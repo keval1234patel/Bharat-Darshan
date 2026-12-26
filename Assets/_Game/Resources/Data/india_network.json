@@ -1,0 +1,8658 @@
+{
+ "source": "(c) OpenStreetMap contributors",
+ "license": "Open Database License (ODbL)",
+ "note": "Each road is stored from 'from' to 'to'; town and landmark km are road km from the 'from' city.",
+ "cities": [
+  {
+   "id": "delhi",
+   "name": "Delhi",
+   "nameHi": "दिल्ली",
+   "state": "Delhi",
+   "lat": 28.614,
+   "lon": 77.209,
+   "start": true
+  },
+  {
+   "id": "jaipur",
+   "name": "Jaipur",
+   "nameHi": "जयपुर",
+   "state": "Rajasthan",
+   "lat": 26.912,
+   "lon": 75.787,
+   "start": true
+  },
+  {
+   "id": "agra",
+   "name": "Agra",
+   "nameHi": "आगरा",
+   "state": "Uttar Pradesh",
+   "lat": 27.177,
+   "lon": 78.008,
+   "start": false
+  },
+  {
+   "id": "lucknow",
+   "name": "Lucknow",
+   "nameHi": "लखनऊ",
+   "state": "Uttar Pradesh",
+   "lat": 26.847,
+   "lon": 80.947,
+   "start": true
+  },
+  {
+   "id": "jhansi",
+   "name": "Jhansi",
+   "nameHi": "झाँसी",
+   "state": "Uttar Pradesh",
+   "lat": 25.448,
+   "lon": 78.568,
+   "start": false
+  },
+  {
+   "id": "varanasi",
+   "name": "Varanasi",
+   "nameHi": "वाराणसी",
+   "state": "Uttar Pradesh",
+   "lat": 25.317,
+   "lon": 82.974,
+   "start": false
+  },
+  {
+   "id": "ahmedabad",
+   "name": "Ahmedabad",
+   "nameHi": "अहमदाबाद",
+   "state": "Gujarat",
+   "lat": 23.023,
+   "lon": 72.571,
+   "start": true
+  },
+  {
+   "id": "mumbai",
+   "name": "Mumbai",
+   "nameHi": "मुंबई",
+   "state": "Maharashtra",
+   "lat": 19.076,
+   "lon": 72.878,
+   "start": true
+  },
+  {
+   "id": "pune",
+   "name": "Pune",
+   "nameHi": "पुणे",
+   "state": "Maharashtra",
+   "lat": 18.52,
+   "lon": 73.857,
+   "start": false
+  },
+  {
+   "id": "indore",
+   "name": "Indore",
+   "nameHi": "इंदौर",
+   "state": "Madhya Pradesh",
+   "lat": 22.719,
+   "lon": 75.857,
+   "start": false
+  },
+  {
+   "id": "bhopal",
+   "name": "Bhopal",
+   "nameHi": "भोपाल",
+   "state": "Madhya Pradesh",
+   "lat": 23.26,
+   "lon": 77.413,
+   "start": false
+  },
+  {
+   "id": "nagpur",
+   "name": "Nagpur",
+   "nameHi": "नागपुर",
+   "state": "Maharashtra",
+   "lat": 21.1497,
+   "lon": 79.0806,
+   "start": true
+  },
+  {
+   "id": "raipur",
+   "name": "Raipur",
+   "nameHi": "रायपुर",
+   "state": "Chhattisgarh",
+   "lat": 21.251,
+   "lon": 81.63,
+   "start": false
+  },
+  {
+   "id": "hyderabad",
+   "name": "Hyderabad",
+   "nameHi": "हैदराबाद",
+   "state": "Telangana",
+   "lat": 17.385,
+   "lon": 78.487,
+   "start": true
+  },
+  {
+   "id": "bengaluru",
+   "name": "Bengaluru",
+   "nameHi": "बेंगलुरु",
+   "state": "Karnataka",
+   "lat": 12.972,
+   "lon": 77.594,
+   "start": true
+  },
+  {
+   "id": "chennai",
+   "name": "Chennai",
+   "nameHi": "चेन्नई",
+   "state": "Tamil Nadu",
+   "lat": 13.083,
+   "lon": 80.27,
+   "start": true
+  },
+  {
+   "id": "vijayawada",
+   "name": "Vijayawada",
+   "nameHi": "विजयवाड़ा",
+   "state": "Andhra Pradesh",
+   "lat": 16.506,
+   "lon": 80.648,
+   "start": false
+  },
+  {
+   "id": "visakhapatnam",
+   "name": "Visakhapatnam",
+   "nameHi": "विशाखापत्तनम",
+   "state": "Andhra Pradesh",
+   "lat": 17.687,
+   "lon": 83.218,
+   "start": false
+  },
+  {
+   "id": "bhubaneswar",
+   "name": "Bhubaneswar",
+   "nameHi": "भुवनेश्वर",
+   "state": "Odisha",
+   "lat": 20.296,
+   "lon": 85.825,
+   "start": false
+  },
+  {
+   "id": "kolkata",
+   "name": "Kolkata",
+   "nameHi": "कोलकाता",
+   "state": "West Bengal",
+   "lat": 22.573,
+   "lon": 88.364,
+   "start": true
+  }
+ ],
+ "roads": [
+  {
+   "id": "nagpur-jhansi",
+   "from": "nagpur",
+   "to": "jhansi",
+   "highway": "NH44",
+   "totalKm": 600,
+   "towns": [
+    {
+     "name": "Pali",
+     "nameHi": "पाली",
+     "state": "Maharashtra",
+     "km": 39,
+     "isCity": false,
+     "lat": 21.4402,
+     "lon": 79.1943
+    },
+    {
+     "name": "Wagholi",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 60,
+     "isCity": false,
+     "lat": 21.5719,
+     "lon": 79.3068
+    },
+    {
+     "name": "Turiya",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 82,
+     "isCity": false,
+     "lat": 21.7362,
+     "lon": 79.3671
+    },
+    {
+     "name": "Sindariya",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 101,
+     "isCity": false,
+     "lat": 21.874,
+     "lon": 79.438
+    },
+    {
+     "name": "Seoni",
+     "nameHi": "सिवनी",
+     "state": "Madhya Pradesh",
+     "km": 132,
+     "isCity": true,
+     "lat": 22.091,
+     "lon": 79.5508
+    },
+    {
+     "name": "Nayagaonparasiya",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 159,
+     "isCity": false,
+     "lat": 22.3026,
+     "lon": 79.5835
+    },
+    {
+     "name": "Lakhnadon",
+     "nameHi": "लखनादौन",
+     "state": "Madhya Pradesh",
+     "km": 197,
+     "isCity": false,
+     "lat": 22.6012,
+     "lon": 79.6091
+    },
+    {
+     "name": "Panjra",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 231,
+     "isCity": false,
+     "lat": 22.7881,
+     "lon": 79.4015
+    },
+    {
+     "name": "Narsinghpur",
+     "nameHi": "नरसिंहपुर",
+     "state": "Madhya Pradesh",
+     "km": 262,
+     "isCity": false,
+     "lat": 22.9467,
+     "lon": 79.198
+    },
+    {
+     "name": "Kumhrora",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 285,
+     "isCity": false,
+     "lat": 23.1062,
+     "lon": 79.0966
+    },
+    {
+     "name": "Maharajpur",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 308,
+     "isCity": false,
+     "lat": 23.2832,
+     "lon": 79.0526
+    },
+    {
+     "name": "Gaurjhamar",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 341,
+     "isCity": false,
+     "lat": 23.5248,
+     "lon": 78.9374
+    },
+    {
+     "name": "Mokalpur",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 362,
+     "isCity": false,
+     "lat": 23.6671,
+     "lon": 78.8565
+    },
+    {
+     "name": "Sagar",
+     "nameHi": "सागर",
+     "state": "Madhya Pradesh",
+     "km": 387,
+     "isCity": true,
+     "lat": 23.8418,
+     "lon": 78.7467
+    },
+    {
+     "name": "Imaliya",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 415,
+     "isCity": false,
+     "lat": 24.0524,
+     "lon": 78.6859
+    },
+    {
+     "name": "Dharli",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 444,
+     "isCity": false,
+     "lat": 24.2653,
+     "lon": 78.606
+    },
+    {
+     "name": "Dongra Kalan",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 470,
+     "isCity": false,
+     "lat": 24.4488,
+     "lon": 78.4908
+    },
+    {
+     "name": "Lalitpur",
+     "nameHi": "ललितपुर",
+     "state": "Uttar Pradesh",
+     "km": 502,
+     "isCity": true,
+     "lat": 24.6936,
+     "lon": 78.4179
+    },
+    {
+     "name": "Bansi",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 525,
+     "isCity": false,
+     "lat": 24.8631,
+     "lon": 78.4793
+    },
+    {
+     "name": "Pawa",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 553,
+     "isCity": false,
+     "lat": 25.0909,
+     "lon": 78.4751
+    },
+    {
+     "name": "Babina",
+     "nameHi": "बबीना",
+     "state": "Uttar Pradesh",
+     "km": 571,
+     "isCity": false,
+     "lat": 25.2394,
+     "lon": 78.4699
+    },
+    {
+     "name": "Jhansi",
+     "nameHi": "झाँसी",
+     "state": "Uttar Pradesh",
+     "km": 600,
+     "isCity": true,
+     "lat": 25.448,
+     "lon": 78.568
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Sitabuldi Fort",
+     "type": "Fort",
+     "km": 0.0,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Samta Nagar",
+     "type": "Area",
+     "km": 7.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kolar River",
+     "type": "River",
+     "km": 14.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Dongartal Fort",
+     "type": "Fort",
+     "km": 65.6,
+     "offKm": 4,
+     "side": "R"
+    },
+    {
+     "name": "Neori River",
+     "type": "River",
+     "km": 104.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Wainganga River",
+     "type": "River",
+     "km": 163.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Maa Gayatri Temple",
+     "type": "Temple",
+     "km": 197.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Gurda Nadi",
+     "type": "River",
+     "km": 210.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Macharewa Nadi",
+     "type": "River",
+     "km": 239.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sher River",
+     "type": "River",
+     "km": 268.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Narmada River",
+     "type": "River",
+     "km": 280.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sonar River",
+     "type": "River",
+     "km": 339.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Guru Chopda Hanuman Mandir",
+     "type": "Temple",
+     "km": 346.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Dehar River",
+     "type": "River",
+     "km": 353.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Ram Janki Hanuman Mandir",
+     "type": "Temple",
+     "km": 384.3,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Hanuman Temple",
+     "type": "Temple",
+     "km": 390.8,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Gadpahra Fort",
+     "type": "Fort",
+     "km": 397.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Shri Karsna Baldau Mandir",
+     "type": "Temple",
+     "km": 404.8,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Dhasan River",
+     "type": "River",
+     "km": 410.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Jamni River",
+     "type": "River",
+     "km": 433.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Shri Narsingh Bhagwan Mandir",
+     "type": "Temple",
+     "km": 501.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Orchha Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 582.4,
+     "offKm": 7,
+     "side": "R"
+    },
+    {
+     "name": "Ram-Raja",
+     "type": "Temple",
+     "km": 589.0,
+     "offKm": 8,
+     "side": "R"
+    },
+    {
+     "name": "Jhansi Fort",
+     "type": "Fort",
+     "km": 600.0,
+     "offKm": 1,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "jhansi-agra",
+   "from": "jhansi",
+   "to": "agra",
+   "highway": "NH44",
+   "totalKm": 235,
+   "towns": [
+    {
+     "name": "Datia",
+     "nameHi": "दतिया",
+     "state": "Madhya Pradesh",
+     "km": 30,
+     "isCity": false,
+     "lat": 25.6689,
+     "lon": 78.4582
+    },
+    {
+     "name": "Dabra",
+     "nameHi": "डबरा",
+     "state": "Madhya Pradesh",
+     "km": 61,
+     "isCity": false,
+     "lat": 25.8831,
+     "lon": 78.3323
+    },
+    {
+     "name": "Tekanpur",
+     "nameHi": "टेकनपुर",
+     "state": "Madhya Pradesh",
+     "km": 75,
+     "isCity": false,
+     "lat": 25.9915,
+     "lon": 78.2811
+    },
+    {
+     "name": "Gwalior",
+     "nameHi": "ग्वालियर",
+     "state": "Madhya Pradesh",
+     "km": 105,
+     "isCity": true,
+     "lat": 26.2037,
+     "lon": 78.1574
+    },
+    {
+     "name": "Pahadi",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 126,
+     "isCity": false,
+     "lat": 26.3441,
+     "lon": 78.0601
+    },
+    {
+     "name": "Morena",
+     "nameHi": "मुरैना",
+     "state": "Madhya Pradesh",
+     "km": 147,
+     "isCity": true,
+     "lat": 26.491,
+     "lon": 77.9814
+    },
+    {
+     "name": "Dhaulpur",
+     "nameHi": "धौलपुर",
+     "state": "Rajasthan",
+     "km": 175,
+     "isCity": true,
+     "lat": 26.7011,
+     "lon": 77.8967
+    },
+    {
+     "name": "Maniyan",
+     "nameHi": "मनियां",
+     "state": "Rajasthan",
+     "km": 190,
+     "isCity": false,
+     "lat": 26.8212,
+     "lon": 77.9177
+    },
+    {
+     "name": "Tehra",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 212,
+     "isCity": false,
+     "lat": 26.9979,
+     "lon": 77.9642
+    },
+    {
+     "name": "Agra",
+     "nameHi": "आगरा",
+     "state": "Uttar Pradesh",
+     "km": 235,
+     "isCity": true,
+     "lat": 27.177,
+     "lon": 78.008
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Jhansi Fort",
+     "type": "Fort",
+     "km": 0.7,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Pahuj river",
+     "type": "River",
+     "km": 8.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Angori Nadi",
+     "type": "River",
+     "km": 18.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Pitambara Peetha",
+     "type": "Temple",
+     "km": 29.5,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Sindh River",
+     "type": "River",
+     "km": 53.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Shri Kamleshwar Temple",
+     "type": "Temple",
+     "km": 60.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Gwalior Fort",
+     "type": "Fort",
+     "km": 107.0,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Sank Nadi",
+     "type": "River",
+     "km": 124.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Asan River",
+     "type": "River",
+     "km": 139.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kunwari River",
+     "type": "River",
+     "km": 152.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kesarbagh Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 172.7,
+     "offKm": 8,
+     "side": "L"
+    },
+    {
+     "name": "Gambhir River",
+     "type": "River",
+     "km": 199.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Khari River",
+     "type": "River",
+     "km": 216.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Taj Mahal",
+     "type": "Monument",
+     "km": 235.0,
+     "offKm": 3,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "agra-delhi",
+   "from": "agra",
+   "to": "delhi",
+   "highway": "NH19",
+   "totalKm": 235,
+   "towns": [
+    {
+     "name": "Mandaura",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 31,
+     "isCity": false,
+     "lat": 27.336,
+     "lon": 77.8362
+    },
+    {
+     "name": "Mathura",
+     "nameHi": "मथुरा",
+     "state": "Uttar Pradesh",
+     "km": 60,
+     "isCity": true,
+     "lat": 27.4956,
+     "lon": 77.6856
+    },
+    {
+     "name": "Undi",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 94,
+     "isCity": false,
+     "lat": 27.7093,
+     "lon": 77.5609
+    },
+    {
+     "name": "Hassanpur",
+     "nameHi": "हसनपुर",
+     "state": "Haryana",
+     "km": 130,
+     "isCity": false,
+     "lat": 27.9689,
+     "lon": 77.4942
+    },
+    {
+     "name": "Palwal",
+     "nameHi": "पलवल",
+     "state": "Haryana",
+     "km": 160,
+     "isCity": true,
+     "lat": 28.1406,
+     "lon": 77.326
+    },
+    {
+     "name": "Faridabad",
+     "nameHi": "फ़रीदाबाद",
+     "state": "Haryana",
+     "km": 197,
+     "isCity": true,
+     "lat": 28.4031,
+     "lon": 77.3106
+    },
+    {
+     "name": "Delhi",
+     "nameHi": "दिल्ली",
+     "state": "Delhi",
+     "km": 235,
+     "isCity": true,
+     "lat": 28.614,
+     "lon": 77.209
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Taj Mahal",
+     "type": "Monument",
+     "km": 0.0,
+     "offKm": 4,
+     "side": "R"
+    },
+    {
+     "name": "Yamuna River",
+     "type": "River",
+     "km": 9.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Gokul Temple",
+     "type": "Temple",
+     "km": 48.7,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Dwarikadeesh Temple",
+     "type": "Temple",
+     "km": 61.5,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Prem Mandir",
+     "type": "Temple",
+     "km": 70.5,
+     "offKm": 3,
+     "side": "R"
+    },
+    {
+     "name": "Sanatan Dharam Mandir",
+     "type": "Temple",
+     "km": 159.2,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Rarehra Khera",
+     "type": "Area",
+     "km": 187.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Faridabad Kali Mata Temple",
+     "type": "Temple",
+     "km": 193.4,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Badkhal Lake",
+     "type": "Lake",
+     "km": 199.9,
+     "offKm": 3,
+     "side": "L"
+    },
+    {
+     "name": "Surajkund",
+     "type": "Heritage Site",
+     "km": 208.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Qutub Minar Complex",
+     "type": "Attraction",
+     "km": 217.7,
+     "offKm": 8,
+     "side": "L"
+    },
+    {
+     "name": "Humayun's Tomb",
+     "type": "Monument",
+     "km": 224.1,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Red Fort",
+     "type": "Fort",
+     "km": 232.6,
+     "offKm": 2,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "delhi-jaipur",
+   "from": "delhi",
+   "to": "jaipur",
+   "highway": "NH48",
+   "totalKm": 280,
+   "towns": [
+    {
+     "name": "Gurgaon",
+     "nameHi": "",
+     "state": "Haryana",
+     "km": 28,
+     "isCity": true,
+     "lat": 28.4646,
+     "lon": 77.0299
+    },
+    {
+     "name": "Manesar",
+     "nameHi": "मानेसर",
+     "state": "Haryana",
+     "km": 45,
+     "isCity": true,
+     "lat": 28.3617,
+     "lon": 76.9402
+    },
+    {
+     "name": "Shahjahanpur",
+     "nameHi": "शाहजहांपुर",
+     "state": "Rajasthan",
+     "km": 120,
+     "isCity": false,
+     "lat": 27.9953,
+     "lon": 76.4509
+    },
+    {
+     "name": "Behror",
+     "nameHi": "भेरोद",
+     "state": "Rajasthan",
+     "km": 143,
+     "isCity": false,
+     "lat": 27.8901,
+     "lon": 76.2858
+    },
+    {
+     "name": "Kotputli",
+     "nameHi": "कोटपुतली",
+     "state": "Rajasthan",
+     "km": 168,
+     "isCity": false,
+     "lat": 27.7072,
+     "lon": 76.1996
+    },
+    {
+     "name": "Paota",
+     "nameHi": "पावटा",
+     "state": "Rajasthan",
+     "km": 189,
+     "isCity": false,
+     "lat": 27.5865,
+     "lon": 76.0736
+    },
+    {
+     "name": "Shahpur",
+     "nameHi": "शाहपुर",
+     "state": "Rajasthan",
+     "km": 218,
+     "isCity": false,
+     "lat": 27.3835,
+     "lon": 75.9624
+    },
+    {
+     "name": "Bilaunchi",
+     "nameHi": "बिलौंची",
+     "state": "Rajasthan",
+     "km": 252,
+     "isCity": false,
+     "lat": 27.1358,
+     "lon": 75.8553
+    },
+    {
+     "name": "Jaipur",
+     "nameHi": "जयपुर",
+     "state": "Rajasthan",
+     "km": 280,
+     "isCity": true,
+     "lat": 26.912,
+     "lon": 75.787
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Red Fort",
+     "type": "Fort",
+     "km": 0.0,
+     "offKm": 6,
+     "side": "R"
+    },
+    {
+     "name": "Qutub Minar Complex",
+     "type": "Attraction",
+     "km": 9.7,
+     "offKm": 6,
+     "side": "L"
+    },
+    {
+     "name": "Kapashera",
+     "type": "Area",
+     "km": 18.4,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Sheetla Mata Mandir",
+     "type": "Temple",
+     "km": 27.1,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Islampur",
+     "type": "Area",
+     "km": 37.9,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Industrial Modern Township Manesar",
+     "type": "Area",
+     "km": 46.1,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Hanuman Temple",
+     "type": "Temple",
+     "km": 58.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Bhartari Mandir",
+     "type": "Temple",
+     "km": 142.7,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Sota River",
+     "type": "River",
+     "km": 152.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sheetla Dham Temple",
+     "type": "Temple",
+     "km": 217.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Banganga River",
+     "type": "River",
+     "km": 228.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Durga Maa Temple",
+     "type": "Temple",
+     "km": 242.7,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Amber Fort",
+     "type": "Fort",
+     "km": 270.4,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Jantar Mantar",
+     "type": "Heritage Site",
+     "km": 278.7,
+     "offKm": 0,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "jaipur-agra",
+   "from": "jaipur",
+   "to": "agra",
+   "highway": "NH21",
+   "totalKm": 240,
+   "towns": [
+    {
+     "name": "Deeppura",
+     "nameHi": "दीपपुरा",
+     "state": "Rajasthan",
+     "km": 31,
+     "isCity": false,
+     "lat": 26.8851,
+     "lon": 76.0832
+    },
+    {
+     "name": "Dausa",
+     "nameHi": "दौसा",
+     "state": "Rajasthan",
+     "km": 58,
+     "isCity": false,
+     "lat": 26.8933,
+     "lon": 76.3377
+    },
+    {
+     "name": "Sikandra",
+     "nameHi": "सिकन्दरा",
+     "state": "Rajasthan",
+     "km": 84,
+     "isCity": false,
+     "lat": 26.9473,
+     "lon": 76.5778
+    },
+    {
+     "name": "Mahwa",
+     "nameHi": "महवा",
+     "state": "Rajasthan",
+     "km": 123,
+     "isCity": false,
+     "lat": 27.0471,
+     "lon": 76.9288
+    },
+    {
+     "name": "Bhusawar",
+     "nameHi": "भुसावर",
+     "state": "Rajasthan",
+     "km": 135,
+     "isCity": false,
+     "lat": 27.0361,
+     "lon": 77.0523
+    },
+    {
+     "name": "Dahra",
+     "nameHi": "डहरा",
+     "state": "Rajasthan",
+     "km": 160,
+     "isCity": false,
+     "lat": 27.1433,
+     "lon": 77.263
+    },
+    {
+     "name": "Bharatpur",
+     "nameHi": "भरतपुर",
+     "state": "Rajasthan",
+     "km": 186,
+     "isCity": true,
+     "lat": 27.2154,
+     "lon": 77.4987
+    },
+    {
+     "name": "Achhnera",
+     "nameHi": "अछनेरा",
+     "state": "Uttar Pradesh",
+     "km": 213,
+     "isCity": false,
+     "lat": 27.1771,
+     "lon": 77.7575
+    },
+    {
+     "name": "Agra",
+     "nameHi": "आगरा",
+     "state": "Uttar Pradesh",
+     "km": 240,
+     "isCity": true,
+     "lat": 27.177,
+     "lon": 78.008
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Dakshin Mukhi Hanuman Mandir",
+     "type": "Temple",
+     "km": 0.0,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Amber Fort",
+     "type": "Fort",
+     "km": 6.4,
+     "offKm": 8,
+     "side": "L"
+    },
+    {
+     "name": "Dhund River",
+     "type": "River",
+     "km": 15.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Shyam Mandir",
+     "type": "Temple",
+     "km": 56.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Giriraj Dharan Mandir",
+     "type": "Temple",
+     "km": 63.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Chand Baori Step Well",
+     "type": "Attraction",
+     "km": 88.9,
+     "offKm": 5,
+     "side": "L"
+    },
+    {
+     "name": "Banganga River",
+     "type": "River",
+     "km": 144.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sher Singh Colony",
+     "type": "Area",
+     "km": 184.0,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Keoladeo National Park",
+     "type": "National Park",
+     "km": 189.3,
+     "offKm": 5,
+     "side": "R"
+    },
+    {
+     "name": "Fatehpur Sikri",
+     "type": "Attraction",
+     "km": 204.7,
+     "offKm": 12,
+     "side": "R"
+    },
+    {
+     "name": "Mariam's Tomb",
+     "type": "Monument",
+     "km": 232.6,
+     "offKm": 4,
+     "side": "L"
+    },
+    {
+     "name": "Taj Mahal",
+     "type": "Monument",
+     "km": 240.0,
+     "offKm": 3,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "jaipur-ahmedabad",
+   "from": "jaipur",
+   "to": "ahmedabad",
+   "highway": "NH48",
+   "totalKm": 665,
+   "towns": [
+    {
+     "name": "Bagru",
+     "nameHi": "बगरू",
+     "state": "Rajasthan",
+     "km": 30,
+     "isCity": false,
+     "lat": 26.8088,
+     "lon": 75.5423
+    },
+    {
+     "name": "Dudu",
+     "nameHi": "दुदु",
+     "state": "Rajasthan",
+     "km": 67,
+     "isCity": false,
+     "lat": 26.6811,
+     "lon": 75.2321
+    },
+    {
+     "name": "Tolamal",
+     "nameHi": "तोलमाल",
+     "state": "Rajasthan",
+     "km": 102,
+     "isCity": false,
+     "lat": 26.6011,
+     "lon": 74.9288
+    },
+    {
+     "name": "Nolkha",
+     "nameHi": "नोलखा",
+     "state": "Rajasthan",
+     "km": 125,
+     "isCity": false,
+     "lat": 26.4878,
+     "lon": 74.7874
+    },
+    {
+     "name": "Nasirabad",
+     "nameHi": "नसीराबाद",
+     "state": "Rajasthan",
+     "km": 148,
+     "isCity": false,
+     "lat": 26.297,
+     "lon": 74.7369
+    },
+    {
+     "name": "Bhinay",
+     "nameHi": "भिनाय",
+     "state": "Rajasthan",
+     "km": 177,
+     "isCity": false,
+     "lat": 26.0528,
+     "lon": 74.7729
+    },
+    {
+     "name": "Vijainagar",
+     "nameHi": "विजय नगर",
+     "state": "Rajasthan",
+     "km": 193,
+     "isCity": false,
+     "lat": 25.9305,
+     "lon": 74.6513
+    },
+    {
+     "name": "Vijaypur",
+     "nameHi": "विजयपुर",
+     "state": "Rajasthan",
+     "km": 217,
+     "isCity": false,
+     "lat": 25.722,
+     "lon": 74.6696
+    },
+    {
+     "name": "Banera",
+     "nameHi": "बनेड़ा",
+     "state": "Rajasthan",
+     "km": 243,
+     "isCity": false,
+     "lat": 25.5057,
+     "lon": 74.6744
+    },
+    {
+     "name": "Bhilwara",
+     "nameHi": "भीलवाड़ा",
+     "state": "Rajasthan",
+     "km": 262,
+     "isCity": true,
+     "lat": 25.348,
+     "lon": 74.636
+    },
+    {
+     "name": "Hameergarh",
+     "nameHi": "",
+     "state": "Rajasthan",
+     "km": 281,
+     "isCity": false,
+     "lat": 25.1879,
+     "lon": 74.6319
+    },
+    {
+     "name": "Gangrar",
+     "nameHi": "गंगरार",
+     "state": "Rajasthan",
+     "km": 298,
+     "isCity": false,
+     "lat": 25.0514,
+     "lon": 74.6101
+    },
+    {
+     "name": "Chittorgarh",
+     "nameHi": "चित्तोडगढ",
+     "state": "Rajasthan",
+     "km": 318,
+     "isCity": true,
+     "lat": 24.8837,
+     "lon": 74.6244
+    },
+    {
+     "name": "Rughnathpura",
+     "nameHi": "रघुनाथपुरा",
+     "state": "Rajasthan",
+     "km": 354,
+     "isCity": false,
+     "lat": 24.7763,
+     "lon": 74.3197
+    },
+    {
+     "name": "Vallabhnagar",
+     "nameHi": "वल्लभनगर",
+     "state": "Rajasthan",
+     "km": 391,
+     "isCity": false,
+     "lat": 24.6733,
+     "lon": 74.0024
+    },
+    {
+     "name": "Udaipur",
+     "nameHi": "उदयपुर",
+     "state": "Rajasthan",
+     "km": 428,
+     "isCity": true,
+     "lat": 24.5787,
+     "lon": 73.6863
+    },
+    {
+     "name": "Teeri",
+     "nameHi": "टीड़ी",
+     "state": "Rajasthan",
+     "km": 457,
+     "isCity": false,
+     "lat": 24.3424,
+     "lon": 73.6617
+    },
+    {
+     "name": "Kojawara",
+     "nameHi": "कोजावाडा",
+     "state": "Rajasthan",
+     "km": 484,
+     "isCity": false,
+     "lat": 24.1165,
+     "lon": 73.5943
+    },
+    {
+     "name": "Kherwara",
+     "nameHi": "खेरवाड़ा",
+     "state": "Rajasthan",
+     "km": 500,
+     "isCity": false,
+     "lat": 23.9853,
+     "lon": 73.5945
+    },
+    {
+     "name": "Dabaycha",
+     "nameHi": "डाबायचा",
+     "state": "Rajasthan",
+     "km": 521,
+     "isCity": false,
+     "lat": 23.8954,
+     "lon": 73.4349
+    },
+    {
+     "name": "Bhiloda",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 546,
+     "isCity": false,
+     "lat": 23.7689,
+     "lon": 73.2479
+    },
+    {
+     "name": "Himatnagar",
+     "nameHi": "हिम्मतनगर",
+     "state": "Gujarat",
+     "km": 584,
+     "isCity": false,
+     "lat": 23.5971,
+     "lon": 72.9588
+    },
+    {
+     "name": "Prantij",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 607,
+     "isCity": false,
+     "lat": 23.4372,
+     "lon": 72.8518
+    },
+    {
+     "name": "Gandhinagar",
+     "nameHi": "गाँधीनगर",
+     "state": "Gujarat",
+     "km": 640,
+     "isCity": true,
+     "lat": 23.2233,
+     "lon": 72.6492
+    },
+    {
+     "name": "Ahmedabad",
+     "nameHi": "अहमदाबाद",
+     "state": "Gujarat",
+     "km": 665,
+     "isCity": true,
+     "lat": 23.023,
+     "lon": 72.571
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Amber Fort",
+     "type": "Fort",
+     "km": 0.0,
+     "offKm": 11,
+     "side": "R"
+    },
+    {
+     "name": "Akshardham-Mandir Temple",
+     "type": "Temple",
+     "km": 5.2,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Laxminarayan Temple",
+     "type": "Temple",
+     "km": 111.9,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Nasirabad Cantonment",
+     "type": "Area",
+     "km": 147.7,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Sankat Mochan Hanuman Mandir",
+     "type": "Temple",
+     "km": 262.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Khadiya Mahadev",
+     "type": "Temple",
+     "km": 317.8,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Bohra Ganesh",
+     "type": "Temple",
+     "km": 423.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Jagdish Mandir",
+     "type": "Temple",
+     "km": 428.2,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Oldest Shiv Mahadev Temple Bhiloda",
+     "type": "Temple",
+     "km": 545.9,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Pakshi Mandir",
+     "type": "Temple",
+     "km": 569.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Jalaram Temple",
+     "type": "Temple",
+     "km": 581.7,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Shree Ambaji Mandir",
+     "type": "Temple",
+     "km": 627.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Narendra Modi Stadium",
+     "type": "Attraction",
+     "km": 656.8,
+     "offKm": 3,
+     "side": "R"
+    },
+    {
+     "name": "Historic City of Ahmedabad",
+     "type": "Area",
+     "km": 663.9,
+     "offKm": 0,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "ahmedabad-mumbai",
+   "from": "ahmedabad",
+   "to": "mumbai",
+   "highway": "NH48",
+   "totalKm": 530,
+   "towns": [
+    {
+     "name": "Barejadi",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 20,
+     "isCity": false,
+     "lat": 22.8959,
+     "lon": 72.6782
+    },
+    {
+     "name": "Mahemdavad",
+     "nameHi": "महेमदावाद",
+     "state": "Gujarat",
+     "km": 33,
+     "isCity": false,
+     "lat": 22.8245,
+     "lon": 72.7534
+    },
+    {
+     "name": "Nadiad",
+     "nameHi": "नडियाद",
+     "state": "Gujarat",
+     "km": 54,
+     "isCity": true,
+     "lat": 22.6896,
+     "lon": 72.8714
+    },
+    {
+     "name": "Anand",
+     "nameHi": "आणंद",
+     "state": "Gujarat",
+     "km": 74,
+     "isCity": true,
+     "lat": 22.5587,
+     "lon": 72.9627
+    },
+    {
+     "name": "Vasad",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 92,
+     "isCity": false,
+     "lat": 22.4516,
+     "lon": 73.0672
+    },
+    {
+     "name": "Vadodara",
+     "nameHi": "वडोदरा",
+     "state": "Gujarat",
+     "km": 116,
+     "isCity": true,
+     "lat": 22.2973,
+     "lon": 73.1943
+    },
+    {
+     "name": "Karjan",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 148,
+     "isCity": false,
+     "lat": 22.0523,
+     "lon": 73.1217
+    },
+    {
+     "name": "Palej",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 165,
+     "isCity": false,
+     "lat": 21.9219,
+     "lon": 73.0754
+    },
+    {
+     "name": "Bharuch",
+     "nameHi": "भरूच",
+     "state": "Gujarat",
+     "km": 193,
+     "isCity": true,
+     "lat": 21.708,
+     "lon": 72.9957
+    },
+    {
+     "name": "Kosamba",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 223,
+     "isCity": false,
+     "lat": 21.4666,
+     "lon": 72.9519
+    },
+    {
+     "name": "Surat",
+     "nameHi": "सूरत",
+     "state": "Gujarat",
+     "km": 258,
+     "isCity": true,
+     "lat": 21.2095,
+     "lon": 72.8317
+    },
+    {
+     "name": "Sachin",
+     "nameHi": "सचीन",
+     "state": "Gujarat",
+     "km": 274,
+     "isCity": true,
+     "lat": 21.0853,
+     "lon": 72.8805
+    },
+    {
+     "name": "Navsari",
+     "nameHi": "नवसारी",
+     "state": "Gujarat",
+     "km": 292,
+     "isCity": true,
+     "lat": 20.9524,
+     "lon": 72.9324
+    },
+    {
+     "name": "Bilimora",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 315,
+     "isCity": false,
+     "lat": 20.7672,
+     "lon": 72.9693
+    },
+    {
+     "name": "Valsad",
+     "nameHi": "वलसाड",
+     "state": "Gujarat",
+     "km": 335,
+     "isCity": true,
+     "lat": 20.6068,
+     "lon": 72.9273
+    },
+    {
+     "name": "Udvada",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 351,
+     "isCity": false,
+     "lat": 20.4827,
+     "lon": 72.8684
+    },
+    {
+     "name": "Vapi",
+     "nameHi": "वापी",
+     "state": "Gujarat",
+     "km": 365,
+     "isCity": true,
+     "lat": 20.3716,
+     "lon": 72.9167
+    },
+    {
+     "name": "Bhilad",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 377,
+     "isCity": false,
+     "lat": 20.2754,
+     "lon": 72.8814
+    },
+    {
+     "name": "Talasari",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 396,
+     "isCity": false,
+     "lat": 20.1222,
+     "lon": 72.9164
+    },
+    {
+     "name": "Saphale",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 464,
+     "isCity": false,
+     "lat": 19.5786,
+     "lon": 72.8216
+    },
+    {
+     "name": "Vasai-Virar",
+     "nameHi": "वसई-विरार",
+     "state": "Maharashtra",
+     "km": 484,
+     "isCity": true,
+     "lat": 19.421,
+     "lon": 72.8197
+    },
+    {
+     "name": "Mira-Bhayander",
+     "nameHi": "मीरा-भायन्दर",
+     "state": "Maharashtra",
+     "km": 500,
+     "isCity": true,
+     "lat": 19.297,
+     "lon": 72.8587
+    },
+    {
+     "name": "Mumbai",
+     "nameHi": "मुंबई",
+     "state": "Maharashtra",
+     "km": 530,
+     "isCity": true,
+     "lat": 19.076,
+     "lon": 72.878
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Historic City of Ahmedabad",
+     "type": "Area",
+     "km": 0.7,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Jethabhai's Stepwell",
+     "type": "Monument",
+     "km": 7.0,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Khari River",
+     "type": "River",
+     "km": 15.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Meshwa River",
+     "type": "River",
+     "km": 26.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Shedhi River",
+     "type": "River",
+     "km": 44.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Mahi River",
+     "type": "River",
+     "km": 93.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Mrutunjay Mahadev Mandir",
+     "type": "Temple",
+     "km": 515.9,
+     "offKm": 9,
+     "side": "L"
+    },
+    {
+     "name": "Mini Sabarimala",
+     "type": "Temple",
+     "km": 521.1,
+     "offKm": 7,
+     "side": "L"
+    },
+    {
+     "name": "Our Lady of Egypt Church Kalina",
+     "type": "Church",
+     "km": 527.1,
+     "offKm": 0,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "ahmedabad-indore",
+   "from": "ahmedabad",
+   "to": "indore",
+   "highway": "NH47",
+   "totalKm": 400,
+   "towns": [
+    {
+     "name": "Kujad",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 19,
+     "isCity": false,
+     "lat": 23.0067,
+     "lon": 72.7329
+    },
+    {
+     "name": "Kathlal",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 53,
+     "isCity": false,
+     "lat": 22.8986,
+     "lon": 72.9909
+    },
+    {
+     "name": "Sevalia",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 103,
+     "isCity": false,
+     "lat": 22.8179,
+     "lon": 73.4048
+    },
+    {
+     "name": "Godhra",
+     "nameHi": "गोधरा",
+     "state": "Gujarat",
+     "km": 130,
+     "isCity": true,
+     "lat": 22.7785,
+     "lon": 73.6245
+    },
+    {
+     "name": "Piplod",
+     "nameHi": "",
+     "state": "Gujarat",
+     "km": 164,
+     "isCity": false,
+     "lat": 22.8176,
+     "lon": 73.9097
+    },
+    {
+     "name": "Dahod",
+     "nameHi": "दाहोद",
+     "state": "Gujarat",
+     "km": 206,
+     "isCity": false,
+     "lat": 22.8359,
+     "lon": 74.2557
+    },
+    {
+     "name": "Pitol",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 231,
+     "isCity": false,
+     "lat": 22.7864,
+     "lon": 74.4655
+    },
+    {
+     "name": "Jhabua",
+     "nameHi": "झाबुआ",
+     "state": "Madhya Pradesh",
+     "km": 247,
+     "isCity": false,
+     "lat": 22.7697,
+     "lon": 74.5912
+    },
+    {
+     "name": "Rajgarh",
+     "nameHi": "राजगढ़",
+     "state": "Madhya Pradesh",
+     "km": 290,
+     "isCity": false,
+     "lat": 22.6783,
+     "lon": 74.9446
+    },
+    {
+     "name": "Biloda",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 330,
+     "isCity": false,
+     "lat": 22.7103,
+     "lon": 75.2863
+    },
+    {
+     "name": "Betma",
+     "nameHi": "बेटमा",
+     "state": "Madhya Pradesh",
+     "km": 369,
+     "isCity": false,
+     "lat": 22.6875,
+     "lon": 75.6117
+    },
+    {
+     "name": "Indore",
+     "nameHi": "इंदौर",
+     "state": "Madhya Pradesh",
+     "km": 400,
+     "isCity": true,
+     "lat": 22.719,
+     "lon": 75.857
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Historic City of Ahmedabad",
+     "type": "Area",
+     "km": 1.7,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Vastral",
+     "type": "Area",
+     "km": 11.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Khari River",
+     "type": "River",
+     "km": 18.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Meshwa River",
+     "type": "River",
+     "km": 26.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Watrak River",
+     "type": "River",
+     "km": 38.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Galteshwar Temple",
+     "type": "Temple",
+     "km": 89.4,
+     "offKm": 8,
+     "side": "R"
+    },
+    {
+     "name": "Mahi River",
+     "type": "River",
+     "km": 99.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Imam Khan Masjid",
+     "type": "Mosque",
+     "km": 129.0,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Panam River",
+     "type": "River",
+     "km": 149.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Hadaph River",
+     "type": "River",
+     "km": 183.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Shiva Temple, Bavka",
+     "type": "Temple",
+     "km": 198.1,
+     "offKm": 9,
+     "side": "R"
+    },
+    {
+     "name": "Mod River",
+     "type": "River",
+     "km": 237.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Anas River",
+     "type": "River",
+     "km": 248.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sunar River",
+     "type": "River",
+     "km": 265.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sardarpur Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 286.3,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Chambal River",
+     "type": "River",
+     "km": 356.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Gambhir River",
+     "type": "River",
+     "km": 382.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Rajwada Palace",
+     "type": "Palace",
+     "km": 398.4,
+     "offKm": 0,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "mumbai-pune",
+   "from": "mumbai",
+   "to": "pune",
+   "highway": "Mumbai-Pune Expressway",
+   "totalKm": 150,
+   "towns": [
+    {
+     "name": "Navi Mumbai",
+     "nameHi": "नवी मुम्बई",
+     "state": "Maharashtra",
+     "km": 19,
+     "isCity": true,
+     "lat": 19.0308,
+     "lon": 73.0199
+    },
+    {
+     "name": "Panvel",
+     "nameHi": "पनवेल",
+     "state": "Maharashtra",
+     "km": 33,
+     "isCity": true,
+     "lat": 18.9895,
+     "lon": 73.1222
+    },
+    {
+     "name": "Rasayani",
+     "nameHi": "रसायनी",
+     "state": "Maharashtra",
+     "km": 46,
+     "isCity": false,
+     "lat": 18.8979,
+     "lon": 73.1804
+    },
+    {
+     "name": "Lonavala",
+     "nameHi": "लोनावला",
+     "state": "Maharashtra",
+     "km": 80,
+     "isCity": false,
+     "lat": 18.7549,
+     "lon": 73.4017
+    },
+    {
+     "name": "Kamshet",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 99,
+     "isCity": false,
+     "lat": 18.7629,
+     "lon": 73.5576
+    },
+    {
+     "name": "Talegaon Dabhade",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 114,
+     "isCity": false,
+     "lat": 18.7337,
+     "lon": 73.6729
+    },
+    {
+     "name": "Pimpri-Chinchwad",
+     "nameHi": "पिंपरी-चिंचवड",
+     "state": "Maharashtra",
+     "km": 135,
+     "isCity": true,
+     "lat": 18.6279,
+     "lon": 73.801
+    },
+    {
+     "name": "Pune",
+     "nameHi": "पुणे",
+     "state": "Maharashtra",
+     "km": 150,
+     "isCity": true,
+     "lat": 18.52,
+     "lon": 73.857
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Tilak Nagar",
+     "type": "Area",
+     "km": 2.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Cheeta Camp",
+     "type": "Area",
+     "km": 10.0,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Hare Rama Hare Krishna",
+     "type": "Temple",
+     "km": 20.8,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Balleshwar Temple",
+     "type": "Temple",
+     "km": 31.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Christ the King Church",
+     "type": "Church",
+     "km": 47.2,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Varadvinayak Ashtavinayak Temple",
+     "type": "Temple",
+     "km": 65.3,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Baap Dev Mandir",
+     "type": "Temple",
+     "km": 71.0,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Shantinath Jain Temple",
+     "type": "Temple",
+     "km": 79.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Wageshwar Mandir",
+     "type": "Temple",
+     "km": 96.9,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Tulja Bhavani Mata Mandir",
+     "type": "Temple",
+     "km": 115.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Ganesh Mandir",
+     "type": "Temple",
+     "km": 124.8,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Narsimha Temple",
+     "type": "Temple",
+     "km": 130.7,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Pimple Saudagar",
+     "type": "Area",
+     "km": 137.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Ganpati Mandir",
+     "type": "Temple",
+     "km": 144.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Shaniwarwada",
+     "type": "Fort",
+     "km": 150.0,
+     "offKm": 0,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "mumbai-indore",
+   "from": "mumbai",
+   "to": "indore",
+   "highway": "NH52",
+   "totalKm": 585,
+   "towns": [
+    {
+     "name": "Thane",
+     "nameHi": "ठाणे",
+     "state": "Maharashtra",
+     "km": 18,
+     "isCity": true,
+     "lat": 19.1943,
+     "lon": 72.9702
+    },
+    {
+     "name": "Bhiwandi",
+     "nameHi": "भिवंडी",
+     "state": "Maharashtra",
+     "km": 35,
+     "isCity": true,
+     "lat": 19.3026,
+     "lon": 73.0588
+    },
+    {
+     "name": "Shahapur",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 71,
+     "isCity": false,
+     "lat": 19.4518,
+     "lon": 73.3266
+    },
+    {
+     "name": "Kasara",
+     "nameHi": "कसारा",
+     "state": "Maharashtra",
+     "km": 100,
+     "isCity": false,
+     "lat": 19.6446,
+     "lon": 73.4746
+    },
+    {
+     "name": "Igatpuri",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 112,
+     "isCity": false,
+     "lat": 19.6953,
+     "lon": 73.5651
+    },
+    {
+     "name": "Gondedumala",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 133,
+     "isCity": false,
+     "lat": 19.8275,
+     "lon": 73.6815
+    },
+    {
+     "name": "Nashik",
+     "nameHi": "नासिक",
+     "state": "Maharashtra",
+     "km": 159,
+     "isCity": true,
+     "lat": 20.0112,
+     "lon": 73.7902
+    },
+    {
+     "name": "Ojhar",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 178,
+     "isCity": false,
+     "lat": 20.0943,
+     "lon": 73.928
+    },
+    {
+     "name": "Chandvad",
+     "nameHi": "चांदवड",
+     "state": "Maharashtra",
+     "km": 225,
+     "isCity": false,
+     "lat": 20.3278,
+     "lon": 74.2387
+    },
+    {
+     "name": "Saudane",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 249,
+     "isCity": false,
+     "lat": 20.4541,
+     "lon": 74.3977
+    },
+    {
+     "name": "Malegaon",
+     "nameHi": "मालेगाँव",
+     "state": "Maharashtra",
+     "km": 269,
+     "isCity": true,
+     "lat": 20.5576,
+     "lon": 74.5247
+    },
+    {
+     "name": "Lakhani",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 292,
+     "isCity": false,
+     "lat": 20.7021,
+     "lon": 74.6444
+    },
+    {
+     "name": "Dhule",
+     "nameHi": "धुले",
+     "state": "Maharashtra",
+     "km": 320,
+     "isCity": true,
+     "lat": 20.898,
+     "lon": 74.7732
+    },
+    {
+     "name": "Kapadne",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 338,
+     "isCity": false,
+     "lat": 21.0323,
+     "lon": 74.8091
+    },
+    {
+     "name": "Nardane",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 358,
+     "isCity": false,
+     "lat": 21.1947,
+     "lon": 74.825
+    },
+    {
+     "name": "Shirpur",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 379,
+     "isCity": false,
+     "lat": 21.3528,
+     "lon": 74.8842
+    },
+    {
+     "name": "Hated",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 402,
+     "isCity": false,
+     "lat": 21.5066,
+     "lon": 74.9998
+    },
+    {
+     "name": "Sendhwa",
+     "nameHi": "सेन्धवा",
+     "state": "Madhya Pradesh",
+     "km": 427,
+     "isCity": false,
+     "lat": 21.6871,
+     "lon": 75.092
+    },
+    {
+     "name": "Julwania",
+     "nameHi": "जुलवानिया",
+     "state": "Madhya Pradesh",
+     "km": 453,
+     "isCity": false,
+     "lat": 21.8642,
+     "lon": 75.2084
+    },
+    {
+     "name": "Dhamnod",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 506,
+     "isCity": false,
+     "lat": 22.2098,
+     "lon": 75.4721
+    },
+    {
+     "name": "Manpur",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 539,
+     "isCity": false,
+     "lat": 22.4322,
+     "lon": 75.6206
+    },
+    {
+     "name": "Dr. Ambedkar Nagar",
+     "nameHi": "डॉ॰ आम्बेडकर नगर",
+     "state": "Madhya Pradesh",
+     "km": 562,
+     "isCity": false,
+     "lat": 22.5587,
+     "lon": 75.7687
+    },
+    {
+     "name": "Indore",
+     "nameHi": "इंदौर",
+     "state": "Madhya Pradesh",
+     "km": 585,
+     "isCity": true,
+     "lat": 22.719,
+     "lon": 75.857
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Asalpha",
+     "type": "Area",
+     "km": 3.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Nahur",
+     "type": "Area",
+     "km": 13.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Majiwada",
+     "type": "Area",
+     "km": 20.7,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Gavdevi Jarimari Mandir",
+     "type": "Temple",
+     "km": 33.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Peer Gaibansha Baba",
+     "type": "Mosque",
+     "km": 79.0,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Our Town",
+     "type": "Area",
+     "km": 88.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Sri Sheetala Mata Mandir, Gavdevi",
+     "type": "Temple",
+     "km": 111.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kapildhara Tirth",
+     "type": "Temple",
+     "km": 123.3,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Shanidev Mandir",
+     "type": "Temple",
+     "km": 152.4,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Navthya Maruti Devasthan",
+     "type": "Temple",
+     "km": 159.2,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Mahalshmi Temple",
+     "type": "Temple",
+     "km": 179.1,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Renuka Mata Temple",
+     "type": "Temple",
+     "km": 227.4,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Digambar Jain Mandir Malegaon",
+     "type": "Jain Temple",
+     "km": 267.8,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Shri Ram Mandir",
+     "type": "Temple",
+     "km": 322.6,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Aamoda",
+     "type": "Area",
+     "km": 377.1,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Dr. Bhimrao Ambedkar Janmsthali",
+     "type": "Buddhist Site",
+     "km": 562.3,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Shiva Temple",
+     "type": "Temple",
+     "km": 570.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Manas Mandir",
+     "type": "Temple",
+     "km": 578.6,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Rajwada Palace",
+     "type": "Palace",
+     "km": 583.8,
+     "offKm": 1,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "mumbai-nagpur",
+   "from": "mumbai",
+   "to": "nagpur",
+   "highway": "Samruddhi Mahamarg",
+   "totalKm": 700,
+   "towns": [
+    {
+     "name": "Thane",
+     "nameHi": "ठाणे",
+     "state": "Maharashtra",
+     "km": 16,
+     "isCity": true,
+     "lat": 19.1943,
+     "lon": 72.9702
+    },
+    {
+     "name": "Bhiwandi",
+     "nameHi": "भिवंडी",
+     "state": "Maharashtra",
+     "km": 31,
+     "isCity": true,
+     "lat": 19.3026,
+     "lon": 73.0588
+    },
+    {
+     "name": "Shahapur",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 62,
+     "isCity": false,
+     "lat": 19.4518,
+     "lon": 73.3266
+    },
+    {
+     "name": "Igatpuri",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 97,
+     "isCity": false,
+     "lat": 19.6953,
+     "lon": 73.5651
+    },
+    {
+     "name": "Aundhewadi",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 127,
+     "isCity": false,
+     "lat": 19.765,
+     "lon": 73.8446
+    },
+    {
+     "name": "Sinnar",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 144,
+     "isCity": false,
+     "lat": 19.8453,
+     "lon": 74.0
+    },
+    {
+     "name": "Wavi",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 170,
+     "isCity": false,
+     "lat": 19.8039,
+     "lon": 74.249
+    },
+    {
+     "name": "Sainagar",
+     "nameHi": "शिरडी",
+     "state": "Maharashtra",
+     "km": 193,
+     "isCity": false,
+     "lat": 19.7668,
+     "lon": 74.4754
+    },
+    {
+     "name": "Vaijapur",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 224,
+     "isCity": false,
+     "lat": 19.9266,
+     "lon": 74.7286
+    },
+    {
+     "name": "Devli",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 255,
+     "isCity": false,
+     "lat": 19.909,
+     "lon": 75.0303
+    },
+    {
+     "name": "Chhatrapati Sambhajinagar",
+     "nameHi": "छत्रपती संभाजीनगर",
+     "state": "Maharashtra",
+     "km": 286,
+     "isCity": true,
+     "lat": 19.8773,
+     "lon": 75.339
+    },
+    {
+     "name": "Hasanabadwadi",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 314,
+     "isCity": false,
+     "lat": 19.8694,
+     "lon": 75.6097
+    },
+    {
+     "name": "Jalna",
+     "nameHi": "जालना",
+     "state": "Maharashtra",
+     "km": 341,
+     "isCity": true,
+     "lat": 19.8393,
+     "lon": 75.8819
+    },
+    {
+     "name": "Sindkhed Raja",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 369,
+     "isCity": false,
+     "lat": 19.9541,
+     "lon": 76.1258
+    },
+    {
+     "name": "Mandwa",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 394,
+     "isCity": false,
+     "lat": 20.0412,
+     "lon": 76.3512
+    },
+    {
+     "name": "Mehkar",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 419,
+     "isCity": false,
+     "lat": 20.1508,
+     "lon": 76.569
+    },
+    {
+     "name": "Belgaon",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 443,
+     "isCity": false,
+     "lat": 20.2353,
+     "lon": 76.7958
+    },
+    {
+     "name": "Ansing",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 468,
+     "isCity": false,
+     "lat": 20.3117,
+     "lon": 77.0253
+    },
+    {
+     "name": "Nagi",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 493,
+     "isCity": false,
+     "lat": 20.3764,
+     "lon": 77.2647
+    },
+    {
+     "name": "Karanja Lad",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 518,
+     "isCity": false,
+     "lat": 20.4821,
+     "lon": 77.4892
+    },
+    {
+     "name": "Parjana",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 539,
+     "isCity": false,
+     "lat": 20.5038,
+     "lon": 77.6901
+    },
+    {
+     "name": "Muktyapur",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 562,
+     "isCity": false,
+     "lat": 20.5604,
+     "lon": 77.9143
+    },
+    {
+     "name": "Falegaon",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 585,
+     "isCity": false,
+     "lat": 20.6334,
+     "lon": 78.1259
+    },
+    {
+     "name": "Pulgaon",
+     "nameHi": "पुलगाँव",
+     "state": "Maharashtra",
+     "km": 606,
+     "isCity": false,
+     "lat": 20.7258,
+     "lon": 78.3176
+    },
+    {
+     "name": "Wardha",
+     "nameHi": "वर्धा",
+     "state": "Maharashtra",
+     "km": 634,
+     "isCity": true,
+     "lat": 20.7465,
+     "lon": 78.5998
+    },
+    {
+     "name": "Sailu",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 649,
+     "isCity": false,
+     "lat": 20.8375,
+     "lon": 78.7067
+    },
+    {
+     "name": "Hingna",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 686,
+     "isCity": false,
+     "lat": 21.0752,
+     "lon": 78.9684
+    },
+    {
+     "name": "Nagpur",
+     "nameHi": "नागपुर",
+     "state": "Maharashtra",
+     "km": 700,
+     "isCity": true,
+     "lat": 21.1497,
+     "lon": 79.0806
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Asalpha",
+     "type": "Area",
+     "km": 2.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Nahur",
+     "type": "Area",
+     "km": 11.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Majiwada",
+     "type": "Area",
+     "km": 18.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Gavdevi Jarimari Mandir",
+     "type": "Temple",
+     "km": 29.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Peer Gaibansha Baba",
+     "type": "Mosque",
+     "km": 68.8,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Our Town",
+     "type": "Area",
+     "km": 76.7,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Sri Sheetala Mata Mandir, Gavdevi",
+     "type": "Temple",
+     "km": 97.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Prayag Tirth",
+     "type": "Temple",
+     "km": 132.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Shri Gondeshwar Temple",
+     "type": "Temple",
+     "km": 144.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Shirdi Sai Baba Samadhi Mandir",
+     "type": "Temple",
+     "km": 193.3,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Machhindranath Maharaj Temple",
+     "type": "Temple",
+     "km": 278.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Jama Mosque",
+     "type": "Mosque",
+     "km": 284.8,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Hanuman Temple",
+     "type": "Temple",
+     "km": 291.2,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Mama-Devi Mandir",
+     "type": "Temple",
+     "km": 342.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Aai Ekvira Devi Mandir",
+     "type": "Temple",
+     "km": 519.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Shitala Mata Mandir",
+     "type": "Temple",
+     "km": 633.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Dham River",
+     "type": "River",
+     "km": 642.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Vena River",
+     "type": "River",
+     "km": 686.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Gajanan Maharaj Mandir",
+     "type": "Temple",
+     "km": 694.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Nag River",
+     "type": "River",
+     "km": 699.4,
+     "offKm": 0,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "pune-hyderabad",
+   "from": "pune",
+   "to": "hyderabad",
+   "highway": "NH65",
+   "totalKm": 560,
+   "towns": [
+    {
+     "name": "Ambale",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 38,
+     "isCity": false,
+     "lat": 18.4047,
+     "lon": 74.1662
+    },
+    {
+     "name": "Supe",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 63,
+     "isCity": false,
+     "lat": 18.335,
+     "lon": 74.3776
+    },
+    {
+     "name": "Karkhel",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 78,
+     "isCity": false,
+     "lat": 18.2917,
+     "lon": 74.4979
+    },
+    {
+     "name": "Kalas",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 114,
+     "isCity": false,
+     "lat": 18.1716,
+     "lon": 74.792
+    },
+    {
+     "name": "Indapur",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 141,
+     "isCity": false,
+     "lat": 18.1171,
+     "lon": 75.0263
+    },
+    {
+     "name": "Tembhurni",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 163,
+     "isCity": false,
+     "lat": 18.0277,
+     "lon": 75.1949
+    },
+    {
+     "name": "Shetfal",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 193,
+     "isCity": false,
+     "lat": 17.9062,
+     "lon": 75.43
+    },
+    {
+     "name": "Mohol",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 220,
+     "isCity": false,
+     "lat": 17.8092,
+     "lon": 75.6444
+    },
+    {
+     "name": "Solapur",
+     "nameHi": "सोलापुर",
+     "state": "Maharashtra",
+     "km": 254,
+     "isCity": true,
+     "lat": 17.67,
+     "lon": 75.9008
+    },
+    {
+     "name": "Musti",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 279,
+     "isCity": false,
+     "lat": 17.7265,
+     "lon": 76.1202
+    },
+    {
+     "name": "Naldurg",
+     "nameHi": "नलदुर्ग",
+     "state": "Maharashtra",
+     "km": 300,
+     "isCity": false,
+     "lat": 17.815,
+     "lon": 76.279
+    },
+    {
+     "name": "Umarga",
+     "nameHi": "उमरगा",
+     "state": "Maharashtra",
+     "km": 339,
+     "isCity": false,
+     "lat": 17.8365,
+     "lon": 76.625
+    },
+    {
+     "name": "Matala",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 365,
+     "isCity": false,
+     "lat": 17.8234,
+     "lon": 76.858
+    },
+    {
+     "name": "Humanabad",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 397,
+     "isCity": false,
+     "lat": 17.7718,
+     "lon": 77.1285
+    },
+    {
+     "name": "Minakera",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 425,
+     "isCity": false,
+     "lat": 17.7035,
+     "lon": 77.3761
+    },
+    {
+     "name": "Zaheerabad",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 453,
+     "isCity": false,
+     "lat": 17.6794,
+     "lon": 77.6153
+    },
+    {
+     "name": "Sadasivpet",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 491,
+     "isCity": false,
+     "lat": 17.6212,
+     "lon": 77.9503
+    },
+    {
+     "name": "Sangareddy",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 506,
+     "isCity": false,
+     "lat": 17.6155,
+     "lon": 78.0817
+    },
+    {
+     "name": "Ramachandrapuram",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 531,
+     "isCity": false,
+     "lat": 17.5119,
+     "lon": 78.2759
+    },
+    {
+     "name": "Hyderabad",
+     "nameHi": "हैदराबाद",
+     "state": "Telangana",
+     "km": 560,
+     "isCity": true,
+     "lat": 17.385,
+     "lon": 78.487
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Kasba Ganpati",
+     "type": "Temple",
+     "km": 0.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Fatima Nagar",
+     "type": "Area",
+     "km": 5.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Tukai Temple",
+     "type": "Temple",
+     "km": 10.9,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Bhuleshwar Temple",
+     "type": "Temple",
+     "km": 44.2,
+     "offKm": 5,
+     "side": "L"
+    },
+    {
+     "name": "Shri Moreshwar Temple",
+     "type": "Temple",
+     "km": 59.0,
+     "offKm": 9,
+     "side": "R"
+    },
+    {
+     "name": "Shri Koreshwar Mandir",
+     "type": "Temple",
+     "km": 74.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Mahadev Temple",
+     "type": "Temple",
+     "km": 141.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Bhima River",
+     "type": "River",
+     "km": 152.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Ambabai Temple",
+     "type": "Temple",
+     "km": 206.6,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Sina River",
+     "type": "River",
+     "km": 228.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Bhuikot Fort",
+     "type": "Fort",
+     "km": 254.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Naldurg Fort",
+     "type": "Fort",
+     "km": 301.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Bennetora River",
+     "type": "River",
+     "km": 317.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kalleshwar Temple",
+     "type": "Temple",
+     "km": 360.0,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Kalyani Fort",
+     "type": "Fort",
+     "km": 374.1,
+     "offKm": 11,
+     "side": "L"
+    },
+    {
+     "name": "Shirdi Sai Baba Temple",
+     "type": "Temple",
+     "km": 395.9,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Nagara Halla River",
+     "type": "River",
+     "km": 414.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Masjid-e- Yousuf Aziz",
+     "type": "Mosque",
+     "km": 424.2,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Jamia Masjid",
+     "type": "Mosque",
+     "km": 429.9,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Satwara",
+     "type": "Church",
+     "km": 441.7,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Venkateshwara Swami Temple",
+     "type": "Temple",
+     "km": 453.3,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Mallana Swamy",
+     "type": "Temple",
+     "km": 458.5,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Sri Ram Mandhir",
+     "type": "Temple",
+     "km": 491.2,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Hanuman Temple",
+     "type": "Temple",
+     "km": 505.5,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Pochamma Temple",
+     "type": "Temple",
+     "km": 523.0,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Patancheru",
+     "type": "Area",
+     "km": 529.1,
+     "offKm": 3,
+     "side": "L"
+    },
+    {
+     "name": "Nallagandla",
+     "type": "Area",
+     "km": 536.3,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Ranganadhaswamy Temple",
+     "type": "Temple",
+     "km": 543.5,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Golconda Fort",
+     "type": "Fort",
+     "km": 551.6,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Charminar",
+     "type": "Monument",
+     "km": 560.0,
+     "offKm": 0,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "pune-bengaluru",
+   "from": "pune",
+   "to": "bengaluru",
+   "highway": "NH48",
+   "totalKm": 840,
+   "towns": [
+    {
+     "name": "Nasrapur",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 33,
+     "isCity": false,
+     "lat": 18.2488,
+     "lon": 73.8882
+    },
+    {
+     "name": "Wai",
+     "nameHi": "वाई",
+     "state": "Maharashtra",
+     "km": 69,
+     "isCity": false,
+     "lat": 17.952,
+     "lon": 73.8913
+    },
+    {
+     "name": "Satara",
+     "nameHi": "सातारा",
+     "state": "Maharashtra",
+     "km": 103,
+     "isCity": true,
+     "lat": 17.6883,
+     "lon": 74.0042
+    },
+    {
+     "name": "Umbraj",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 139,
+     "isCity": false,
+     "lat": 17.401,
+     "lon": 74.1006
+    },
+    {
+     "name": "Karad",
+     "nameHi": "कराड",
+     "state": "Maharashtra",
+     "km": 156,
+     "isCity": false,
+     "lat": 17.2852,
+     "lon": 74.1822
+    },
+    {
+     "name": "Ishwarpur",
+     "nameHi": "ईश्वरपुर",
+     "state": "Maharashtra",
+     "km": 185,
+     "isCity": false,
+     "lat": 17.0502,
+     "lon": 74.2662
+    },
+    {
+     "name": "Kodoli",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 206,
+     "isCity": false,
+     "lat": 16.875,
+     "lon": 74.1901
+    },
+    {
+     "name": "Kolhapur",
+     "nameHi": "कोल्हापुर",
+     "state": "Maharashtra",
+     "km": 227,
+     "isCity": true,
+     "lat": 16.7028,
+     "lon": 74.2405
+    },
+    {
+     "name": "Kagal",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 244,
+     "isCity": false,
+     "lat": 16.5751,
+     "lon": 74.3153
+    },
+    {
+     "name": "Modhage",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 308,
+     "isCity": false,
+     "lat": 16.0586,
+     "lon": 74.4185
+    },
+    {
+     "name": "Belagavi",
+     "nameHi": "बेलगाँव",
+     "state": "Karnataka",
+     "km": 334,
+     "isCity": true,
+     "lat": 15.8573,
+     "lon": 74.5069
+    },
+    {
+     "name": "Hirebagevadi",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 352,
+     "isCity": false,
+     "lat": 15.7757,
+     "lon": 74.6451
+    },
+    {
+     "name": "Kittur",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 379,
+     "isCity": false,
+     "lat": 15.5993,
+     "lon": 74.7879
+    },
+    {
+     "name": "Dharwad",
+     "nameHi": "धारवाड़",
+     "state": "Karnataka",
+     "km": 409,
+     "isCity": true,
+     "lat": 15.4541,
+     "lon": 75.0067
+    },
+    {
+     "name": "Hubli",
+     "nameHi": "हुबली",
+     "state": "Karnataka",
+     "km": 428,
+     "isCity": true,
+     "lat": 15.3518,
+     "lon": 75.138
+    },
+    {
+     "name": "Kundagola",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 444,
+     "isCity": false,
+     "lat": 15.2565,
+     "lon": 75.2479
+    },
+    {
+     "name": "Bankapur",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 482,
+     "isCity": false,
+     "lat": 14.9217,
+     "lon": 75.2639
+    },
+    {
+     "name": "Haveri",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 503,
+     "isCity": false,
+     "lat": 14.7875,
+     "lon": 75.3997
+    },
+    {
+     "name": "Byadagi",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 519,
+     "isCity": false,
+     "lat": 14.672,
+     "lon": 75.4858
+    },
+    {
+     "name": "Ranebennur",
+     "nameHi": "राणेबेन्नूर",
+     "state": "Karnataka",
+     "km": 537,
+     "isCity": true,
+     "lat": 14.6166,
+     "lon": 75.6342
+    },
+    {
+     "name": "Harihara",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 560,
+     "isCity": false,
+     "lat": 14.5117,
+     "lon": 75.8093
+    },
+    {
+     "name": "Davanagere",
+     "nameHi": "दावणगेरे",
+     "state": "Karnataka",
+     "km": 574,
+     "isCity": true,
+     "lat": 14.4661,
+     "lon": 75.9206
+    },
+    {
+     "name": "Hampanuru",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 605,
+     "isCity": false,
+     "lat": 14.3522,
+     "lon": 76.1636
+    },
+    {
+     "name": "Chitradurga",
+     "nameHi": "चित्रदुर्ग",
+     "state": "Karnataka",
+     "km": 635,
+     "isCity": true,
+     "lat": 14.2266,
+     "lon": 76.4005
+    },
+    {
+     "name": "Aimangala",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 657,
+     "isCity": false,
+     "lat": 14.0946,
+     "lon": 76.5357
+    },
+    {
+     "name": "Hiriyur",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 678,
+     "isCity": false,
+     "lat": 13.9443,
+     "lon": 76.6167
+    },
+    {
+     "name": "Kariyala",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 700,
+     "isCity": false,
+     "lat": 13.8002,
+     "lon": 76.7424
+    },
+    {
+     "name": "Kanchiganahalli",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 724,
+     "isCity": false,
+     "lat": 13.6469,
+     "lon": 76.8793
+    },
+    {
+     "name": "Gaudanahalli",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 746,
+     "isCity": false,
+     "lat": 13.5031,
+     "lon": 77.0001
+    },
+    {
+     "name": "Tumakuru",
+     "nameHi": "तुमकुर",
+     "state": "Karnataka",
+     "km": 769,
+     "isCity": true,
+     "lat": 13.3401,
+     "lon": 77.1006
+    },
+    {
+     "name": "Dabaspete",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 790,
+     "isCity": false,
+     "lat": 13.2274,
+     "lon": 77.2425
+    },
+    {
+     "name": "Nelamangala",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 814,
+     "isCity": false,
+     "lat": 13.0953,
+     "lon": 77.3964
+    },
+    {
+     "name": "Bengaluru",
+     "nameHi": "बेंगलुरु",
+     "state": "Karnataka",
+     "km": 840,
+     "isCity": true,
+     "lat": 12.972,
+     "lon": 77.594
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Kasba Ganpati",
+     "type": "Temple",
+     "km": 0.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Katraj",
+     "type": "Area",
+     "km": 8.0,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Shri Kalubai Temple",
+     "type": "Temple",
+     "km": 15.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Shri Mari Aai Mata Mandir",
+     "type": "Temple",
+     "km": 21.0,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Sagar Kanya Colony",
+     "type": "Area",
+     "km": 101.0,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Janai Malai Mandir",
+     "type": "Temple",
+     "km": 106.8,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Yamai Devi Mandir",
+     "type": "Temple",
+     "km": 122.9,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Shri Hanuman and Navgrah Temple",
+     "type": "Temple",
+     "km": 156.0,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Datta Mandir",
+     "type": "Temple",
+     "km": 222.9,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Mahakali Mandir",
+     "type": "Temple",
+     "km": 229.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Hanuman Statue",
+     "type": "Temple",
+     "km": 334.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Jumma Masjid",
+     "type": "Mosque",
+     "km": 390.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Ganapathi Temple",
+     "type": "Temple",
+     "km": 409.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Hanuman Temple",
+     "type": "Temple",
+     "km": 418.5,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Shri Uttaradi Math",
+     "type": "Temple",
+     "km": 425.3,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Bidnal",
+     "type": "Area",
+     "km": 431.3,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Jamiya Masjid",
+     "type": "Mosque",
+     "km": 458.4,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Shri Veerabhadreshwara Temple",
+     "type": "Temple",
+     "km": 503.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Ganapati Temple",
+     "type": "Temple",
+     "km": 573.5,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Jain Temple",
+     "type": "Jain Temple",
+     "km": 578.7,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Raghavendra Mutt",
+     "type": "Temple",
+     "km": 635.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Jamiya Mosque",
+     "type": "Mosque",
+     "km": 651.9,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Teru Malleshvara Temple",
+     "type": "Temple",
+     "km": 677.3,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Maradi Ranganathaswamy Temple",
+     "type": "Temple",
+     "km": 719.3,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Ganesha Temple",
+     "type": "Temple",
+     "km": 766.4,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Anjaneya Temple",
+     "type": "Temple",
+     "km": 771.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Jamia Masjid",
+     "type": "Mosque",
+     "km": 780.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Noorani Masjid",
+     "type": "Mosque",
+     "km": 790.2,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Adakamaranahalli",
+     "type": "Area",
+     "km": 820.2,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Puttenahalli Lake",
+     "type": "Lake",
+     "km": 828.5,
+     "offKm": 11,
+     "side": "L"
+    },
+    {
+     "name": "Prasanna Veeranjaneya Temple",
+     "type": "Temple",
+     "km": 833.7,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Dharmaraya Swamy Temple",
+     "type": "Temple",
+     "km": 840.0,
+     "offKm": 1,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "indore-bhopal",
+   "from": "indore",
+   "to": "bhopal",
+   "highway": "NH46",
+   "totalKm": 195,
+   "towns": [
+    {
+     "name": "Dewas",
+     "nameHi": "देवास",
+     "state": "Madhya Pradesh",
+     "km": 37,
+     "isCity": true,
+     "lat": 22.9636,
+     "lon": 76.0549
+    },
+    {
+     "name": "Sonkach",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 70,
+     "isCity": false,
+     "lat": 22.9735,
+     "lon": 76.3475
+    },
+    {
+     "name": "Mundikheri",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 98,
+     "isCity": false,
+     "lat": 22.9823,
+     "lon": 76.5975
+    },
+    {
+     "name": "Mana Khedi",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 128,
+     "isCity": false,
+     "lat": 23.1023,
+     "lon": 76.8322
+    },
+    {
+     "name": "Sehore",
+     "nameHi": "सीहोर",
+     "state": "Madhya Pradesh",
+     "km": 159,
+     "isCity": true,
+     "lat": 23.2049,
+     "lon": 77.0846
+    },
+    {
+     "name": "Bhopal",
+     "nameHi": "भोपाल",
+     "state": "Madhya Pradesh",
+     "km": 195,
+     "isCity": true,
+     "lat": 23.26,
+     "lon": 77.413
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Rajwada Palace",
+     "type": "Palace",
+     "km": 0.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sai Temple",
+     "type": "Temple",
+     "km": 8.2,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Eidgah Masjid (junior)",
+     "type": "Mosque",
+     "km": 37.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sanwer Temple",
+     "type": "Temple",
+     "km": 70.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Ram Mandir Budhwara",
+     "type": "Temple",
+     "km": 112.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Radha Swami Satsang Vyas",
+     "type": "Temple",
+     "km": 129.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Taj-ul-Masajid",
+     "type": "Mosque",
+     "km": 194.1,
+     "offKm": 1,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "bhopal-jhansi",
+   "from": "bhopal",
+   "to": "jhansi",
+   "highway": "NH146",
+   "totalKm": 330,
+   "towns": [
+    {
+     "name": "Ghorachauk",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 29,
+     "isCity": false,
+     "lat": 23.3999,
+     "lon": 77.5983
+    },
+    {
+     "name": "Vidisha",
+     "nameHi": "विदिशा",
+     "state": "Madhya Pradesh",
+     "km": 58,
+     "isCity": true,
+     "lat": 23.5208,
+     "lon": 77.8063
+    },
+    {
+     "name": "Gulabganj",
+     "nameHi": "गुलाबगंज",
+     "state": "Madhya Pradesh",
+     "km": 83,
+     "isCity": false,
+     "lat": 23.6841,
+     "lon": 77.9107
+    },
+    {
+     "name": "Basoda",
+     "nameHi": "बासौदा",
+     "state": "Madhya Pradesh",
+     "km": 104,
+     "isCity": false,
+     "lat": 23.8481,
+     "lon": 77.9415
+    },
+    {
+     "name": "Mandi Bamora",
+     "nameHi": "मंडी बामोरा",
+     "state": "Madhya Pradesh",
+     "km": 136,
+     "isCity": false,
+     "lat": 24.0585,
+     "lon": 78.0804
+    },
+    {
+     "name": "Bina Etawa",
+     "nameHi": "बीना",
+     "state": "Madhya Pradesh",
+     "km": 158,
+     "isCity": false,
+     "lat": 24.1846,
+     "lon": 78.2058
+    },
+    {
+     "name": "Dudhawani",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 190,
+     "isCity": false,
+     "lat": 24.4151,
+     "lon": 78.2994
+    },
+    {
+     "name": "Lalitpur",
+     "nameHi": "ललितपुर",
+     "state": "Uttar Pradesh",
+     "km": 229,
+     "isCity": true,
+     "lat": 24.6936,
+     "lon": 78.4179
+    },
+    {
+     "name": "Bansi",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 253,
+     "isCity": false,
+     "lat": 24.8631,
+     "lon": 78.4793
+    },
+    {
+     "name": "Pawa",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 282,
+     "isCity": false,
+     "lat": 25.0909,
+     "lon": 78.4751
+    },
+    {
+     "name": "Babina",
+     "nameHi": "बबीना",
+     "state": "Uttar Pradesh",
+     "km": 300,
+     "isCity": false,
+     "lat": 25.2394,
+     "lon": 78.4699
+    },
+    {
+     "name": "Jhansi",
+     "nameHi": "झाँसी",
+     "state": "Uttar Pradesh",
+     "km": 330,
+     "isCity": true,
+     "lat": 25.448,
+     "lon": 78.568
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Kali Mandir",
+     "type": "Temple",
+     "km": 0.0,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Shri Batukeshwar Mahadev Temple",
+     "type": "Temple",
+     "km": 5.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Great Stupa",
+     "type": "Buddhist Site",
+     "km": 48.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Gurudwara Vidisha",
+     "type": "Gurudwara",
+     "km": 59.0,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Moti Mandir",
+     "type": "Temple",
+     "km": 157.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Tuvan Mandir",
+     "type": "Temple",
+     "km": 228.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Betwa River",
+     "type": "River",
+     "km": 293.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Orchha Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 312.0,
+     "offKm": 7,
+     "side": "R"
+    },
+    {
+     "name": "Ram-Raja",
+     "type": "Temple",
+     "km": 318.7,
+     "offKm": 8,
+     "side": "R"
+    },
+    {
+     "name": "Hanuman Temple",
+     "type": "Temple",
+     "km": 329.1,
+     "offKm": 0,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "bhopal-nagpur",
+   "from": "bhopal",
+   "to": "nagpur",
+   "highway": "NH46 / NH47",
+   "totalKm": 355,
+   "towns": [
+    {
+     "name": "Mandideep",
+     "nameHi": "मण्डीदीप",
+     "state": "Madhya Pradesh",
+     "km": 24,
+     "isCity": false,
+     "lat": 23.0966,
+     "lon": 77.5145
+    },
+    {
+     "name": "Obaidullaganj",
+     "nameHi": "औबेदुल्लागंज",
+     "state": "Madhya Pradesh",
+     "km": 39,
+     "isCity": false,
+     "lat": 22.9973,
+     "lon": 77.5869
+    },
+    {
+     "name": "Narmadapuram",
+     "nameHi": "नर्मदापुरम",
+     "state": "Madhya Pradesh",
+     "km": 73,
+     "isCity": true,
+     "lat": 22.7546,
+     "lon": 77.7198
+    },
+    {
+     "name": "Itarsi",
+     "nameHi": "इटारसी",
+     "state": "Madhya Pradesh",
+     "km": 92,
+     "isCity": false,
+     "lat": 22.6125,
+     "lon": 77.7628
+    },
+    {
+     "name": "Shahpur",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 147,
+     "isCity": false,
+     "lat": 22.1936,
+     "lon": 77.9051
+    },
+    {
+     "name": "Betul",
+     "nameHi": "बैतूल",
+     "state": "Madhya Pradesh",
+     "km": 183,
+     "isCity": true,
+     "lat": 21.8998,
+     "lon": 77.8959
+    },
+    {
+     "name": "Multai",
+     "nameHi": "मुलताई",
+     "state": "Madhya Pradesh",
+     "km": 229,
+     "isCity": false,
+     "lat": 21.7746,
+     "lon": 78.2635
+    },
+    {
+     "name": "Pandhurna",
+     "nameHi": "",
+     "state": "Madhya Pradesh",
+     "km": 267,
+     "isCity": false,
+     "lat": 21.5955,
+     "lon": 78.5258
+    },
+    {
+     "name": "Saoner",
+     "nameHi": "सावनेर",
+     "state": "Maharashtra",
+     "km": 320,
+     "isCity": false,
+     "lat": 21.3847,
+     "lon": 78.9188
+    },
+    {
+     "name": "Nagpur",
+     "nameHi": "नागपुर",
+     "state": "Maharashtra",
+     "km": 355,
+     "isCity": true,
+     "lat": 21.1497,
+     "lon": 79.0806
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Taj-ul-Masajid",
+     "type": "Mosque",
+     "km": 0.0,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Machna River",
+     "type": "River",
+     "km": 184.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Tawa River",
+     "type": "River",
+     "km": 220.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Wardha River",
+     "type": "River",
+     "km": 241.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Jam River",
+     "type": "River",
+     "km": 269.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kolar River",
+     "type": "River",
+     "km": 330.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Pivli Nadi",
+     "type": "River",
+     "km": 349.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Meetha Neem Dargah",
+     "type": "Dargah",
+     "km": 354.6,
+     "offKm": 0,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "jhansi-lucknow",
+   "from": "jhansi",
+   "to": "lucknow",
+   "highway": "NH27",
+   "totalKm": 300,
+   "towns": [
+    {
+     "name": "Chirgaon",
+     "nameHi": "चिरगाँव",
+     "state": "Uttar Pradesh",
+     "km": 29,
+     "isCity": false,
+     "lat": 25.5735,
+     "lon": 78.8127
+    },
+    {
+     "name": "Moth",
+     "nameHi": "मोठ",
+     "state": "Uttar Pradesh",
+     "km": 52,
+     "isCity": false,
+     "lat": 25.7294,
+     "lon": 78.9508
+    },
+    {
+     "name": "Poonch",
+     "nameHi": "पूंछ",
+     "state": "Uttar Pradesh",
+     "km": 66,
+     "isCity": false,
+     "lat": 25.8242,
+     "lon": 79.0445
+    },
+    {
+     "name": "Ait",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 89,
+     "isCity": false,
+     "lat": 25.8933,
+     "lon": 79.2419
+    },
+    {
+     "name": "Orai",
+     "nameHi": "उरई",
+     "state": "Uttar Pradesh",
+     "km": 114,
+     "isCity": true,
+     "lat": 25.9864,
+     "lon": 79.4535
+    },
+    {
+     "name": "Kalpi",
+     "nameHi": "कालपी",
+     "state": "Uttar Pradesh",
+     "km": 148,
+     "isCity": false,
+     "lat": 26.1217,
+     "lon": 79.7458
+    },
+    {
+     "name": "Pukhrayan",
+     "nameHi": "पुखरायाँ",
+     "state": "Uttar Pradesh",
+     "km": 163,
+     "isCity": false,
+     "lat": 26.2269,
+     "lon": 79.8398
+    },
+    {
+     "name": "Kanpur",
+     "nameHi": "कानपुर",
+     "state": "Uttar Pradesh",
+     "km": 221,
+     "isCity": true,
+     "lat": 26.4609,
+     "lon": 80.3218
+    },
+    {
+     "name": "Unnao",
+     "nameHi": "उन्नाव",
+     "state": "Uttar Pradesh",
+     "km": 241,
+     "isCity": true,
+     "lat": 26.5436,
+     "lon": 80.4871
+    },
+    {
+     "name": "Nawab Ganj",
+     "nameHi": "नवाबगंज",
+     "state": "Uttar Pradesh",
+     "km": 262,
+     "isCity": false,
+     "lat": 26.6213,
+     "lon": 80.6664
+    },
+    {
+     "name": "Lucknow",
+     "nameHi": "लखनऊ",
+     "state": "Uttar Pradesh",
+     "km": 300,
+     "isCity": true,
+     "lat": 26.847,
+     "lon": 80.947
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Jhansi Fort",
+     "type": "Fort",
+     "km": 1.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Shukla Ji Ka Mandir",
+     "type": "Temple",
+     "km": 112.7,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "JK Temple",
+     "type": "Temple",
+     "km": 220.6,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Sadrauna",
+     "type": "Area",
+     "km": 290.4,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Alambagh",
+     "type": "Area",
+     "km": 296.1,
+     "offKm": 1,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "agra-lucknow",
+   "from": "agra",
+   "to": "lucknow",
+   "highway": "Agra-Lucknow Expressway",
+   "totalKm": 335,
+   "towns": [
+    {
+     "name": "Tundla",
+     "nameHi": "टूण्डला",
+     "state": "Uttar Pradesh",
+     "km": 26,
+     "isCity": false,
+     "lat": 27.2133,
+     "lon": 78.2371
+    },
+    {
+     "name": "Firozabad",
+     "nameHi": "फ़िरोज़ाबाद",
+     "state": "Uttar Pradesh",
+     "km": 44,
+     "isCity": false,
+     "lat": 27.1528,
+     "lon": 78.3991
+    },
+    {
+     "name": "Shikohabad",
+     "nameHi": "शिकोहाबाद",
+     "state": "Uttar Pradesh",
+     "km": 67,
+     "isCity": true,
+     "lat": 27.1038,
+     "lon": 78.5881
+    },
+    {
+     "name": "Gursahaiganj",
+     "nameHi": "गुरसहायगंज",
+     "state": "Uttar Pradesh",
+     "km": 196,
+     "isCity": false,
+     "lat": 27.1178,
+     "lon": 79.7316
+    },
+    {
+     "name": "Kannauj",
+     "nameHi": "कन्नौज",
+     "state": "Uttar Pradesh",
+     "km": 217,
+     "isCity": false,
+     "lat": 27.0536,
+     "lon": 79.9202
+    },
+    {
+     "name": "Kakori",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 318,
+     "isCity": false,
+     "lat": 26.869,
+     "lon": 80.7877
+    },
+    {
+     "name": "Lucknow",
+     "nameHi": "लखनऊ",
+     "state": "Uttar Pradesh",
+     "km": 335,
+     "isCity": true,
+     "lat": 26.847,
+     "lon": 80.947
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Taj Mahal",
+     "type": "Monument",
+     "km": 3.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sankat Mochan Hanuman Mandir",
+     "type": "Temple",
+     "km": 327.9,
+     "offKm": 10,
+     "side": "L"
+    },
+    {
+     "name": "Hanuman Setu Temple",
+     "type": "Temple",
+     "km": 334.7,
+     "offKm": 2,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "delhi-lucknow",
+   "from": "delhi",
+   "to": "lucknow",
+   "highway": "NH9 / NH30",
+   "totalKm": 555,
+   "towns": [
+    {
+     "name": "Ghaziabad",
+     "nameHi": "ग़ाज़ियाबाद",
+     "state": "Uttar Pradesh",
+     "km": 24,
+     "isCity": true,
+     "lat": 28.6712,
+     "lon": 77.412
+    },
+    {
+     "name": "Pilkhuwa",
+     "nameHi": "पिलखुवा",
+     "state": "Uttar Pradesh",
+     "km": 53,
+     "isCity": false,
+     "lat": 28.7142,
+     "lon": 77.6549
+    },
+    {
+     "name": "Hapur",
+     "nameHi": "हापुड़",
+     "state": "Uttar Pradesh",
+     "km": 67,
+     "isCity": false,
+     "lat": 28.73,
+     "lon": 77.7755
+    },
+    {
+     "name": "Garhmuktesar",
+     "nameHi": "गढ़मुक्तेश्वर",
+     "state": "Uttar Pradesh",
+     "km": 103,
+     "isCity": false,
+     "lat": 28.7884,
+     "lon": 78.0903
+    },
+    {
+     "name": "Gajraula",
+     "nameHi": "गजरौला",
+     "state": "Uttar Pradesh",
+     "km": 122,
+     "isCity": false,
+     "lat": 28.8361,
+     "lon": 78.2453
+    },
+    {
+     "name": "Joya",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 148,
+     "isCity": false,
+     "lat": 28.8385,
+     "lon": 78.4745
+    },
+    {
+     "name": "Dhanupura",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 165,
+     "isCity": false,
+     "lat": 28.8287,
+     "lon": 78.6227
+    },
+    {
+     "name": "Moradabad",
+     "nameHi": "मुरादाबाद",
+     "state": "Uttar Pradesh",
+     "km": 182,
+     "isCity": true,
+     "lat": 28.8335,
+     "lon": 78.7733
+    },
+    {
+     "name": "Rampur",
+     "nameHi": "रामपुर",
+     "state": "Uttar Pradesh",
+     "km": 212,
+     "isCity": false,
+     "lat": 28.8014,
+     "lon": 79.0284
+    },
+    {
+     "name": "Meerganj",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 250,
+     "isCity": false,
+     "lat": 28.5399,
+     "lon": 79.2078
+    },
+    {
+     "name": "Bareilly",
+     "nameHi": "बरेली",
+     "state": "Uttar Pradesh",
+     "km": 283,
+     "isCity": true,
+     "lat": 28.3551,
+     "lon": 79.4179
+    },
+    {
+     "name": "Faridpur",
+     "nameHi": "फरीदपुर",
+     "state": "Uttar Pradesh",
+     "km": 305,
+     "isCity": false,
+     "lat": 28.2083,
+     "lon": 79.5376
+    },
+    {
+     "name": "Tilhar",
+     "nameHi": "तिलहर",
+     "state": "Uttar Pradesh",
+     "km": 343,
+     "isCity": false,
+     "lat": 27.9627,
+     "lon": 79.7376
+    },
+    {
+     "name": "Shahjahanpur",
+     "nameHi": "शाहजहाँपुर",
+     "state": "Uttar Pradesh",
+     "km": 364,
+     "isCity": false,
+     "lat": 27.8827,
+     "lon": 79.911
+    },
+    {
+     "name": "Jung Bahadurgnj",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 397,
+     "isCity": false,
+     "lat": 27.7708,
+     "lon": 80.1763
+    },
+    {
+     "name": "Maigalganj",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 418,
+     "isCity": false,
+     "lat": 27.7176,
+     "lon": 80.3437
+    },
+    {
+     "name": "Maholi",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 435,
+     "isCity": false,
+     "lat": 27.6522,
+     "lon": 80.4754
+    },
+    {
+     "name": "Sitapur",
+     "nameHi": "सीतापुर",
+     "state": "Uttar Pradesh",
+     "km": 461,
+     "isCity": true,
+     "lat": 27.5616,
+     "lon": 80.684
+    },
+    {
+     "name": "Sidhauli",
+     "nameHi": "सिधौली",
+     "state": "Uttar Pradesh",
+     "km": 499,
+     "isCity": false,
+     "lat": 27.2825,
+     "lon": 80.8356
+    },
+    {
+     "name": "Lucknow",
+     "nameHi": "लखनऊ",
+     "state": "Uttar Pradesh",
+     "km": 555,
+     "isCity": true,
+     "lat": 26.847,
+     "lon": 80.947
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Red Fort",
+     "type": "Fort",
+     "km": 5.0,
+     "offKm": 3,
+     "side": "L"
+    },
+    {
+     "name": "Vivek Vihar",
+     "type": "Area",
+     "km": 14.0,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Vasundhara",
+     "type": "Area",
+     "km": 19.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Hari Har Temple",
+     "type": "Temple",
+     "km": 26.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Ghari Mandir",
+     "type": "Temple",
+     "km": 52.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kelaa Mata Devi Temple",
+     "type": "Temple",
+     "km": 66.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Babugarh Cantonment",
+     "type": "Area",
+     "km": 74.8,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Manokamna Shree Hanuman Mandir",
+     "type": "Temple",
+     "km": 181.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Santoshi Mata Mandir",
+     "type": "Temple",
+     "km": 278.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Bareilly Cantonment",
+     "type": "Area",
+     "km": 286.7,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Rosa",
+     "type": "Area",
+     "km": 366.8,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Devi Mandir",
+     "type": "Temple",
+     "km": 459.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sankat Mochan Hanuman Mandir",
+     "type": "Temple",
+     "km": 541.9,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Hanuman Setu Temple",
+     "type": "Temple",
+     "km": 552.5,
+     "offKm": 1,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "lucknow-varanasi",
+   "from": "lucknow",
+   "to": "varanasi",
+   "highway": "NH731",
+   "totalKm": 300,
+   "towns": [
+    {
+     "name": "Amethi",
+     "nameHi": "अमेठी",
+     "state": "Uttar Pradesh",
+     "km": 26,
+     "isCity": false,
+     "lat": 26.7561,
+     "lon": 81.1577
+    },
+    {
+     "name": "Haidargarh",
+     "nameHi": "हैदरगढ़",
+     "state": "Uttar Pradesh",
+     "km": 55,
+     "isCity": false,
+     "lat": 26.6034,
+     "lon": 81.364
+    },
+    {
+     "name": "Inhauna",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 73,
+     "isCity": false,
+     "lat": 26.5248,
+     "lon": 81.4908
+    },
+    {
+     "name": "Jagdishpur",
+     "nameHi": "जगदीशपुर",
+     "state": "Uttar Pradesh",
+     "km": 89,
+     "isCity": false,
+     "lat": 26.4561,
+     "lon": 81.6198
+    },
+    {
+     "name": "Musarfirkhana",
+     "nameHi": "मुसाफिरखाना",
+     "state": "Uttar Pradesh",
+     "km": 112,
+     "isCity": false,
+     "lat": 26.375,
+     "lon": 81.8031
+    },
+    {
+     "name": "Sultanpur",
+     "nameHi": "सुल्तानपुर",
+     "state": "Uttar Pradesh",
+     "km": 145,
+     "isCity": true,
+     "lat": 26.2589,
+     "lon": 82.0717
+    },
+    {
+     "name": "Lambhua",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 168,
+     "isCity": false,
+     "lat": 26.1374,
+     "lon": 82.2279
+    },
+    {
+     "name": "Dhakwa",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 192,
+     "isCity": false,
+     "lat": 26.002,
+     "lon": 82.3747
+    },
+    {
+     "name": "Jaunpur",
+     "nameHi": "जौनपुर",
+     "state": "Uttar Pradesh",
+     "km": 239,
+     "isCity": true,
+     "lat": 25.7472,
+     "lon": 82.689
+    },
+    {
+     "name": "Trilochan",
+     "nameHi": "",
+     "state": "Uttar Pradesh",
+     "km": 261,
+     "isCity": false,
+     "lat": 25.5809,
+     "lon": 82.7831
+    },
+    {
+     "name": "Mangari",
+     "nameHi": "मंगरी",
+     "state": "Uttar Pradesh",
+     "km": 280,
+     "isCity": false,
+     "lat": 25.4577,
+     "lon": 82.8839
+    },
+    {
+     "name": "Varanasi",
+     "nameHi": "वाराणसी",
+     "state": "Uttar Pradesh",
+     "km": 300,
+     "isCity": true,
+     "lat": 25.317,
+     "lon": 82.974
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Hanuman Setu Temple",
+     "type": "Temple",
+     "km": 0.0,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Radha Krishna Mandir",
+     "type": "Temple",
+     "km": 6.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Marhar Mau Khurd",
+     "type": "Area",
+     "km": 12.2,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Gomti River",
+     "type": "River",
+     "km": 33.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Atala Mosque",
+     "type": "Mosque",
+     "km": 238.2,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Sai River",
+     "type": "River",
+     "km": 257.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Lamahi",
+     "type": "Area",
+     "km": 294.8,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Ganges River",
+     "type": "River",
+     "km": 300.0,
+     "offKm": 0,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "varanasi-kolkata",
+   "from": "varanasi",
+   "to": "kolkata",
+   "highway": "NH19",
+   "totalKm": 680,
+   "towns": [
+    {
+     "name": "Pandit Deen Dayal Upadhyaya Nagar",
+     "nameHi": "पंडित दीन दयाल उपाध्याय नगर",
+     "state": "Uttar Pradesh",
+     "km": 17,
+     "isCity": true,
+     "lat": 25.2807,
+     "lon": 83.1251
+    },
+    {
+     "name": "Chandauli",
+     "nameHi": "चंदौली",
+     "state": "Uttar Pradesh",
+     "km": 32,
+     "isCity": false,
+     "lat": 25.2593,
+     "lon": 83.2668
+    },
+    {
+     "name": "Bhabua",
+     "nameHi": "भभुआ",
+     "state": "Bihar",
+     "km": 76,
+     "isCity": false,
+     "lat": 25.042,
+     "lon": 83.6088
+    },
+    {
+     "name": "Kudra",
+     "nameHi": "कुदरा",
+     "state": "Bihar",
+     "km": 94,
+     "isCity": false,
+     "lat": 25.0466,
+     "lon": 83.7921
+    },
+    {
+     "name": "Sasaram",
+     "nameHi": "सासाराम",
+     "state": "Bihar",
+     "km": 120,
+     "isCity": true,
+     "lat": 24.951,
+     "lon": 84.0149
+    },
+    {
+     "name": "Dehri",
+     "nameHi": "डेहरी",
+     "state": "Bihar",
+     "km": 139,
+     "isCity": true,
+     "lat": 24.9078,
+     "lon": 84.1901
+    },
+    {
+     "name": "Aurangabad",
+     "nameHi": "औरंगाबाद",
+     "state": "Bihar",
+     "km": 166,
+     "isCity": true,
+     "lat": 24.7537,
+     "lon": 84.3747
+    },
+    {
+     "name": "Amas",
+     "nameHi": "",
+     "state": "Bihar",
+     "km": 200,
+     "isCity": false,
+     "lat": 24.6273,
+     "lon": 84.6567
+    },
+    {
+     "name": "Sherghati",
+     "nameHi": "",
+     "state": "Bihar",
+     "km": 217,
+     "isCity": false,
+     "lat": 24.5685,
+     "lon": 84.8017
+    },
+    {
+     "name": "Dobhi",
+     "nameHi": "",
+     "state": "Bihar",
+     "km": 229,
+     "isCity": false,
+     "lat": 24.5332,
+     "lon": 84.9053
+    },
+    {
+     "name": "Barhi",
+     "nameHi": "बरही",
+     "state": "Jharkhand",
+     "km": 290,
+     "isCity": false,
+     "lat": 24.3045,
+     "lon": 85.4195
+    },
+    {
+     "name": "Barakatha",
+     "nameHi": "",
+     "state": "Jharkhand",
+     "km": 316,
+     "isCity": false,
+     "lat": 24.1695,
+     "lon": 85.6094
+    },
+    {
+     "name": "Bagodar",
+     "nameHi": "",
+     "state": "Jharkhand",
+     "km": 342,
+     "isCity": false,
+     "lat": 24.0777,
+     "lon": 85.8324
+    },
+    {
+     "name": "Dumri",
+     "nameHi": "",
+     "state": "Jharkhand",
+     "km": 364,
+     "isCity": false,
+     "lat": 23.9943,
+     "lon": 86.0119
+    },
+    {
+     "name": "Gomoh",
+     "nameHi": "",
+     "state": "Jharkhand",
+     "km": 384,
+     "isCity": false,
+     "lat": 23.8735,
+     "lon": 86.1516
+    },
+    {
+     "name": "Dhanbad",
+     "nameHi": "धनबाद",
+     "state": "Jharkhand",
+     "km": 415,
+     "isCity": true,
+     "lat": 23.7953,
+     "lon": 86.431
+    },
+    {
+     "name": "Baliapur",
+     "nameHi": "",
+     "state": "Jharkhand",
+     "km": 427,
+     "isCity": false,
+     "lat": 23.7201,
+     "lon": 86.5253
+    },
+    {
+     "name": "Nirsa",
+     "nameHi": "निरसा",
+     "state": "Jharkhand",
+     "km": 444,
+     "isCity": false,
+     "lat": 23.7844,
+     "lon": 86.7069
+    },
+    {
+     "name": "Asansol",
+     "nameHi": "असनसोल",
+     "state": "West Bengal",
+     "km": 475,
+     "isCity": true,
+     "lat": 23.6869,
+     "lon": 86.9746
+    },
+    {
+     "name": "Andal",
+     "nameHi": "",
+     "state": "West Bengal",
+     "km": 501,
+     "isCity": false,
+     "lat": 23.5743,
+     "lon": 87.1853
+    },
+    {
+     "name": "Durgapur",
+     "nameHi": "दुर्गापुर",
+     "state": "West Bengal",
+     "km": 518,
+     "isCity": true,
+     "lat": 23.535,
+     "lon": 87.338
+    },
+    {
+     "name": "Kanksa",
+     "nameHi": "",
+     "state": "West Bengal",
+     "km": 534,
+     "isCity": false,
+     "lat": 23.4494,
+     "lon": 87.4558
+    },
+    {
+     "name": "Galsi",
+     "nameHi": "",
+     "state": "West Bengal",
+     "km": 563,
+     "isCity": false,
+     "lat": 23.3388,
+     "lon": 87.6907
+    },
+    {
+     "name": "Bardhaman",
+     "nameHi": "बर्धमान",
+     "state": "West Bengal",
+     "km": 584,
+     "isCity": true,
+     "lat": 23.2496,
+     "lon": 87.8682
+    },
+    {
+     "name": "Dashghara",
+     "nameHi": "",
+     "state": "West Bengal",
+     "km": 621,
+     "isCity": false,
+     "lat": 22.9728,
+     "lon": 88.0276
+    },
+    {
+     "name": "Gangadharpur",
+     "nameHi": "गंगाधरपुर",
+     "state": "West Bengal",
+     "km": 653,
+     "isCity": false,
+     "lat": 22.7604,
+     "lon": 88.2217
+    },
+    {
+     "name": "Kolkata",
+     "nameHi": "कोलकाता",
+     "state": "West Bengal",
+     "km": 680,
+     "isCity": true,
+     "lat": 22.573,
+     "lon": 88.364
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Nepalese Temple",
+     "type": "Temple",
+     "km": 4.2,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Diesel Colony",
+     "type": "Area",
+     "km": 15.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kali Mata Temple",
+     "type": "Temple",
+     "km": 82.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Pink Temple",
+     "type": "Temple",
+     "km": 118.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Tarachandi Mandir",
+     "type": "Temple",
+     "km": 125.3,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Bastipur",
+     "type": "Area",
+     "km": 138.7,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Punpun River",
+     "type": "River",
+     "km": 150.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Batane River",
+     "type": "River",
+     "km": 158.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Mahakal Mandir",
+     "type": "Temple",
+     "km": 165.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Morhar River",
+     "type": "River",
+     "km": 215.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Niranjana River",
+     "type": "River",
+     "km": 230.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Mohana River",
+     "type": "River",
+     "km": 254.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Barakar River",
+     "type": "River",
+     "km": 280.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Noni Nadi",
+     "type": "River",
+     "km": 286.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Nadhadwa Nadi",
+     "type": "River",
+     "km": 291.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Barsoti Nadi",
+     "type": "River",
+     "km": 317.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Harihar Dham",
+     "type": "Temple",
+     "km": 341.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Isri",
+     "type": "Area",
+     "km": 366.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Katri River",
+     "type": "River",
+     "km": 401.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sri Sai Nath Temple",
+     "type": "Temple",
+     "km": 414.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Hanuman Mandir Kalubathan",
+     "type": "Temple",
+     "km": 440.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kulti",
+     "type": "Area",
+     "km": 459.7,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Gousia Masjid",
+     "type": "Mosque",
+     "km": 465.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Sacred Heart Cathedral",
+     "type": "Church",
+     "km": 474.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Raniganj",
+     "type": "Area",
+     "km": 493.0,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Kali Mandir",
+     "type": "Temple",
+     "km": 502.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Baro-thakur Er Mandir",
+     "type": "Temple",
+     "km": 518.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Khari Maa Temple",
+     "type": "Temple",
+     "km": 541.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Khano Dakshinpara Masjidtola",
+     "type": "Mosque",
+     "km": 566.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Renaissance Township",
+     "type": "Area",
+     "km": 580.1,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Christ Church",
+     "type": "Church",
+     "km": 585.3,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Damodar River",
+     "type": "River",
+     "km": 592.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Jagatnagar Anandamoyee Kali Mandir",
+     "type": "Temple",
+     "km": 650.9,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Chamunda Mandir",
+     "type": "Temple",
+     "km": 664.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Dakshineswar Kali Hindu Temple",
+     "type": "Temple",
+     "km": 671.7,
+     "offKm": 5,
+     "side": "L"
+    },
+    {
+     "name": "Howrah Bridge",
+     "type": "Attraction",
+     "km": 677.8,
+     "offKm": 1,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "kolkata-bhubaneswar",
+   "from": "kolkata",
+   "to": "bhubaneswar",
+   "highway": "NH16",
+   "totalKm": 445,
+   "towns": [
+    {
+     "name": "Maheshtala",
+     "nameHi": "महेशतला",
+     "state": "West Bengal",
+     "km": 16,
+     "isCity": true,
+     "lat": 22.506,
+     "lon": 88.2502
+    },
+    {
+     "name": "Uluberia",
+     "nameHi": "उलुबेरिया",
+     "state": "West Bengal",
+     "km": 34,
+     "isCity": true,
+     "lat": 22.47,
+     "lon": 88.1011
+    },
+    {
+     "name": "Bagnan",
+     "nameHi": "बागनान",
+     "state": "West Bengal",
+     "km": 49,
+     "isCity": false,
+     "lat": 22.4674,
+     "lon": 87.969
+    },
+    {
+     "name": "Panskura",
+     "nameHi": "",
+     "state": "West Bengal",
+     "km": 79,
+     "isCity": false,
+     "lat": 22.3995,
+     "lon": 87.7175
+    },
+    {
+     "name": "Balichak",
+     "nameHi": "",
+     "state": "West Bengal",
+     "km": 98,
+     "isCity": false,
+     "lat": 22.3593,
+     "lon": 87.5582
+    },
+    {
+     "name": "Kharagpur",
+     "nameHi": "खड़गपुर",
+     "state": "West Bengal",
+     "km": 128,
+     "isCity": true,
+     "lat": 22.3431,
+     "lon": 87.3013
+    },
+    {
+     "name": "Balasore",
+     "nameHi": "",
+     "state": "Odisha",
+     "km": 242,
+     "isCity": false,
+     "lat": 21.5017,
+     "lon": 86.9217
+    },
+    {
+     "name": "Bhadrak",
+     "nameHi": "भद्रक",
+     "state": "Odisha",
+     "km": 315,
+     "isCity": true,
+     "lat": 21.0633,
+     "lon": 86.5054
+    },
+    {
+     "name": "Jajpur",
+     "nameHi": "",
+     "state": "Odisha",
+     "km": 347,
+     "isCity": false,
+     "lat": 20.8523,
+     "lon": 86.3386
+    },
+    {
+     "name": "Cuttack",
+     "nameHi": "कटक",
+     "state": "Odisha",
+     "km": 419,
+     "isCity": true,
+     "lat": 20.4686,
+     "lon": 85.8792
+    },
+    {
+     "name": "Bhubaneswar",
+     "nameHi": "भुवनेश्वर",
+     "state": "Odisha",
+     "km": 445,
+     "isCity": true,
+     "lat": 20.296,
+     "lon": 85.825
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Howrah Bridge",
+     "type": "Attraction",
+     "km": 2.0,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Shibpur",
+     "type": "Area",
+     "km": 8.0,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Batanagar",
+     "type": "Area",
+     "km": 18.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Komagata Maru Shaheed Ganj",
+     "type": "Monument",
+     "km": 23.9,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Birshibpur",
+     "type": "Area",
+     "km": 39.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Damodar River",
+     "type": "River",
+     "km": 44.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sarat Chandra Kuthi",
+     "type": "Attraction",
+     "km": 55.6,
+     "offKm": 4,
+     "side": "R"
+    },
+    {
+     "name": "Kangsabati River",
+     "type": "River",
+     "km": 79.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sai Baba Mandir",
+     "type": "Temple",
+     "km": 128.5,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Birupa River",
+     "type": "River",
+     "km": 410.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Barabati Fort",
+     "type": "Fort",
+     "km": 418.3,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Nandankanan Zoological Park",
+     "type": "Zoo",
+     "km": 428.6,
+     "offKm": 5,
+     "side": "R"
+    },
+    {
+     "name": "Parsurameswara Temple",
+     "type": "Temple",
+     "km": 445.0,
+     "offKm": 2,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "bhubaneswar-visakhapatnam",
+   "from": "bhubaneswar",
+   "to": "visakhapatnam",
+   "highway": "NH16",
+   "totalKm": 445,
+   "towns": [
+    {
+     "name": "Khordha",
+     "nameHi": "खोर्धा",
+     "state": "Odisha",
+     "km": 28,
+     "isCity": false,
+     "lat": 20.1728,
+     "lon": 85.6139
+    },
+    {
+     "name": "Tangi",
+     "nameHi": "टांगी",
+     "state": "Odisha",
+     "km": 67,
+     "isCity": false,
+     "lat": 19.9265,
+     "lon": 85.3989
+    },
+    {
+     "name": "Balugaon",
+     "nameHi": "",
+     "state": "Odisha",
+     "km": 98,
+     "isCity": false,
+     "lat": 19.7492,
+     "lon": 85.2064
+    },
+    {
+     "name": "Nuapalli",
+     "nameHi": "",
+     "state": "Odisha",
+     "km": 137,
+     "isCity": false,
+     "lat": 19.4991,
+     "lon": 84.9934
+    },
+    {
+     "name": "Brahmapur",
+     "nameHi": "ब्रह्मपुर",
+     "state": "Odisha",
+     "km": 170,
+     "isCity": true,
+     "lat": 19.3098,
+     "lon": 84.7972
+    },
+    {
+     "name": "Ichchapuram",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 197,
+     "isCity": false,
+     "lat": 19.1127,
+     "lon": 84.6887
+    },
+    {
+     "name": "Sompeta",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 220,
+     "isCity": false,
+     "lat": 18.9425,
+     "lon": 84.584
+    },
+    {
+     "name": "Palasa - Kasibugga",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 249,
+     "isCity": false,
+     "lat": 18.7719,
+     "lon": 84.4097
+    },
+    {
+     "name": "Tekkali",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 278,
+     "isCity": false,
+     "lat": 18.6084,
+     "lon": 84.2311
+    },
+    {
+     "name": "Narasannapeta",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 310,
+     "isCity": false,
+     "lat": 18.4151,
+     "lon": 84.0447
+    },
+    {
+     "name": "Srikakulam",
+     "nameHi": "श्रीकाकुलम",
+     "state": "Andhra Pradesh",
+     "km": 332,
+     "isCity": true,
+     "lat": 18.2949,
+     "lon": 83.8939
+    },
+    {
+     "name": "Pydibheemavaram",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 367,
+     "isCity": false,
+     "lat": 18.1432,
+     "lon": 83.6288
+    },
+    {
+     "name": "Vizianagaram",
+     "nameHi": "विजयनगरम",
+     "state": "Andhra Pradesh",
+     "km": 392,
+     "isCity": true,
+     "lat": 18.1141,
+     "lon": 83.4114
+    },
+    {
+     "name": "Chittivalasa",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 412,
+     "isCity": false,
+     "lat": 17.9345,
+     "lon": 83.4291
+    },
+    {
+     "name": "Madhurawada",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 429,
+     "isCity": false,
+     "lat": 17.8102,
+     "lon": 83.354
+    },
+    {
+     "name": "Visakhapatnam",
+     "nameHi": "विशाखापत्तनम",
+     "state": "Andhra Pradesh",
+     "km": 445,
+     "isCity": true,
+     "lat": 17.687,
+     "lon": 83.218
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Yameswar Temple",
+     "type": "Temple",
+     "km": 3.0,
+     "offKm": 6,
+     "side": "L"
+    },
+    {
+     "name": "Lokeswar Temple",
+     "type": "Temple",
+     "km": 29.2,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Mandagini River",
+     "type": "River",
+     "km": 50.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Raghunath Temple, Kayathapalla",
+     "type": "Temple",
+     "km": 79.4,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Dadhibaman Dev",
+     "type": "Temple",
+     "km": 98.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Nirmaljhara",
+     "type": "Temple",
+     "km": 122.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Rushikulya River",
+     "type": "River",
+     "km": 142.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Tata Colony",
+     "type": "Area",
+     "km": 161.0,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Oriya Baptist Church",
+     "type": "Church",
+     "km": 170.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Bahuda River",
+     "type": "River",
+     "km": 200.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Jadupudi Colony",
+     "type": "Area",
+     "km": 211.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Purusgottapuram",
+     "type": "Area",
+     "km": 217.2,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Madala River",
+     "type": "River",
+     "km": 229.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Mandasa Vasudeva Perumal Temple",
+     "type": "Temple",
+     "km": 235.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Bendi Gedda River",
+     "type": "River",
+     "km": 254.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Garibula Gedda River",
+     "type": "River",
+     "km": 292.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Maruthi Nagar",
+     "type": "Area",
+     "km": 309.8,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Vamsadhara River",
+     "type": "River",
+     "km": 318.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Duppalavalasa",
+     "type": "Area",
+     "km": 334.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Hanuman Temple, Etcherla",
+     "type": "Temple",
+     "km": 339.2,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Pedda Gedda River",
+     "type": "River",
+     "km": 348.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kandivalasa River",
+     "type": "River",
+     "km": 367.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sai Baba Temple",
+     "type": "Temple",
+     "km": 383.2,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Vinayaka Swamy Temple",
+     "type": "Temple",
+     "km": 393.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Gosthani River",
+     "type": "River",
+     "km": 410.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Shivalayam, Mettamedapalem",
+     "type": "Temple",
+     "km": 419.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kambalakonda Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 429.0,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Chinna Gadhili",
+     "type": "Area",
+     "km": 436.4,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Kali Temple",
+     "type": "Temple",
+     "km": 442.0,
+     "offKm": 2,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "visakhapatnam-vijayawada",
+   "from": "visakhapatnam",
+   "to": "vijayawada",
+   "highway": "NH16",
+   "totalKm": 350,
+   "towns": [
+    {
+     "name": "Koppaka",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 20,
+     "isCity": false,
+     "lat": 17.6975,
+     "lon": 83.0472
+    },
+    {
+     "name": "Tallapalem",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 41,
+     "isCity": false,
+     "lat": 17.6342,
+     "lon": 82.8913
+    },
+    {
+     "name": "Ramachandrapuram",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 67,
+     "isCity": false,
+     "lat": 17.5113,
+     "lon": 82.7197
+    },
+    {
+     "name": "Tuni",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 95,
+     "isCity": false,
+     "lat": 17.3615,
+     "lon": 82.5468
+    },
+    {
+     "name": "Annavaram",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 114,
+     "isCity": false,
+     "lat": 17.2833,
+     "lon": 82.408
+    },
+    {
+     "name": "Prathipadu",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 140,
+     "isCity": false,
+     "lat": 17.2305,
+     "lon": 82.194
+    },
+    {
+     "name": "Jaggampeta",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 158,
+     "isCity": false,
+     "lat": 17.1726,
+     "lon": 82.0579
+    },
+    {
+     "name": "Rajanagaram",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 180,
+     "isCity": false,
+     "lat": 17.0835,
+     "lon": 81.9048
+    },
+    {
+     "name": "Rajamahendravaram",
+     "nameHi": "राजमहेंद्रवरम",
+     "state": "Andhra Pradesh",
+     "km": 198,
+     "isCity": true,
+     "lat": 17.005,
+     "lon": 81.7805
+    },
+    {
+     "name": "Nidadavolu",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 215,
+     "isCity": false,
+     "lat": 16.91,
+     "lon": 81.6732
+    },
+    {
+     "name": "Chebrolu",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 250,
+     "isCity": false,
+     "lat": 16.8256,
+     "lon": 81.3937
+    },
+    {
+     "name": "Eluru",
+     "nameHi": "एलुरु",
+     "state": "Andhra Pradesh",
+     "km": 286,
+     "isCity": true,
+     "lat": 16.7104,
+     "lon": 81.1154
+    },
+    {
+     "name": "Hanuman Junction",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 306,
+     "isCity": false,
+     "lat": 16.6357,
+     "lon": 80.9715
+    },
+    {
+     "name": "Gollanapalle",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 329,
+     "isCity": false,
+     "lat": 16.6041,
+     "lon": 80.7793
+    },
+    {
+     "name": "Vijayawada",
+     "nameHi": "विजयवाड़ा",
+     "state": "Andhra Pradesh",
+     "km": 350,
+     "isCity": true,
+     "lat": 16.506,
+     "lon": 80.648
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Kali Temple",
+     "type": "Temple",
+     "km": 0.0,
+     "offKm": 11,
+     "side": "R"
+    },
+    {
+     "name": "Vinakaya Temple",
+     "type": "Temple",
+     "km": 7.7,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Lankelapalem",
+     "type": "Area",
+     "km": 14.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Anakapalle",
+     "type": "Area",
+     "km": 25.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kaspa Veedi Ramalayam",
+     "type": "Temple",
+     "km": 31.2,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Sarada River",
+     "type": "River",
+     "km": 39.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Syamala Nagar",
+     "type": "Area",
+     "km": 51.0,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Varaha River",
+     "type": "River",
+     "km": 66.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "SAI Baba Temple",
+     "type": "Temple",
+     "km": 96.5,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Venkateshwaraswami Temple",
+     "type": "Temple",
+     "km": 119.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Chandrampalli",
+     "type": "Area",
+     "km": 148.4,
+     "offKm": 4,
+     "side": "L"
+    },
+    {
+     "name": "Lord Durga-Vinayaka",
+     "type": "Temple",
+     "km": 168.7,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Bala Tripura Sundari Temple",
+     "type": "Temple",
+     "km": 193.1,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Hanuman Temple",
+     "type": "Temple",
+     "km": 198.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Venkateswara Swami Temple",
+     "type": "Temple",
+     "km": 203.9,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Yerrakaluva River",
+     "type": "River",
+     "km": 225.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Ramalayam",
+     "type": "Temple",
+     "km": 253.4,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Kolleru Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 282.8,
+     "offKm": 9,
+     "side": "L"
+    },
+    {
+     "name": "Narasimha Rao Pet",
+     "type": "Area",
+     "km": 288.4,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Indiranagaram",
+     "type": "Area",
+     "km": 306.5,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Ramalingswara Swamy Temple",
+     "type": "Temple",
+     "km": 336.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Gunadala Matha Shrine",
+     "type": "Church",
+     "km": 346.1,
+     "offKm": 1,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "vijayawada-chennai",
+   "from": "vijayawada",
+   "to": "chennai",
+   "highway": "NH16",
+   "totalKm": 450,
+   "towns": [
+    {
+     "name": "Guntur",
+     "nameHi": "गुंटूर",
+     "state": "Andhra Pradesh",
+     "km": 34,
+     "isCity": true,
+     "lat": 16.2915,
+     "lon": 80.4542
+    },
+    {
+     "name": "Pedanandipadu",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 64,
+     "isCity": false,
+     "lat": 16.0715,
+     "lon": 80.3326
+    },
+    {
+     "name": "Parchuru",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 79,
+     "isCity": false,
+     "lat": 15.9696,
+     "lon": 80.2753
+    },
+    {
+     "name": "Edumudi",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 110,
+     "isCity": false,
+     "lat": 15.7209,
+     "lon": 80.1906
+    },
+    {
+     "name": "Ongole",
+     "nameHi": "ओंगोल",
+     "state": "Andhra Pradesh",
+     "km": 141,
+     "isCity": true,
+     "lat": 15.5059,
+     "lon": 80.0499
+    },
+    {
+     "name": "Tanguturu",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 161,
+     "isCity": false,
+     "lat": 15.3402,
+     "lon": 80.0393
+    },
+    {
+     "name": "Subbarayudu Satram",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 187,
+     "isCity": false,
+     "lat": 15.1282,
+     "lon": 80.0241
+    },
+    {
+     "name": "Kavali",
+     "nameHi": "कवाली",
+     "state": "Andhra Pradesh",
+     "km": 213,
+     "isCity": false,
+     "lat": 14.9136,
+     "lon": 79.9927
+    },
+    {
+     "name": "Allur",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 242,
+     "isCity": false,
+     "lat": 14.6834,
+     "lon": 80.0536
+    },
+    {
+     "name": "Nellore",
+     "nameHi": "नेल्लौर",
+     "state": "Andhra Pradesh",
+     "km": 270,
+     "isCity": true,
+     "lat": 14.4494,
+     "lon": 79.9874
+    },
+    {
+     "name": "Naidupalem",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 291,
+     "isCity": false,
+     "lat": 14.2886,
+     "lon": 79.93
+    },
+    {
+     "name": "Gudur",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 311,
+     "isCity": false,
+     "lat": 14.1456,
+     "lon": 79.8475
+    },
+    {
+     "name": "Nayudupeta",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 340,
+     "isCity": false,
+     "lat": 13.9091,
+     "lon": 79.8965
+    },
+    {
+     "name": "Sullurpeta",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 368,
+     "isCity": false,
+     "lat": 13.7013,
+     "lon": 80.0207
+    },
+    {
+     "name": "Gummidipoondi",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 405,
+     "isCity": false,
+     "lat": 13.4167,
+     "lon": 80.1271
+    },
+    {
+     "name": "Ponneri",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 417,
+     "isCity": false,
+     "lat": 13.3362,
+     "lon": 80.1948
+    },
+    {
+     "name": "Chennai",
+     "nameHi": "चेन्नई",
+     "state": "Tamil Nadu",
+     "km": 450,
+     "isCity": true,
+     "lat": 13.083,
+     "lon": 80.27
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Moghalraja Puram",
+     "type": "Area",
+     "km": 0.0,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Undavalli Caves",
+     "type": "Heritage Site",
+     "km": 5.7,
+     "offKm": 5,
+     "side": "R"
+    },
+    {
+     "name": "Atmakuru",
+     "type": "Area",
+     "km": 11.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Hrinkar Jain Tirth",
+     "type": "Temple",
+     "km": 21.4,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Uppalapadu Bird Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 28.5,
+     "offKm": 4,
+     "side": "L"
+    },
+    {
+     "name": "Ankamma Thalli Temple",
+     "type": "Temple",
+     "km": 34.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Veera Bhadra Swamy Temple",
+     "type": "Temple",
+     "km": 64.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Gundlakamma River",
+     "type": "River",
+     "km": 128.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Lord Venkateswara Temple",
+     "type": "Temple",
+     "km": 141.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Valluramma Temple",
+     "type": "Temple",
+     "km": 150.8,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Arundathi Nagar",
+     "type": "Area",
+     "km": 161.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Sri Anjaneya Swamy Temple",
+     "type": "Temple",
+     "km": 171.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Durga Temple",
+     "type": "Temple",
+     "km": 182.7,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Vinayaka Temple",
+     "type": "Temple",
+     "km": 215.3,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Veeranjaneya Swami Temple",
+     "type": "Temple",
+     "km": 235.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "PRR Colony",
+     "type": "Area",
+     "km": 262.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sri Ranganatha Temple",
+     "type": "Temple",
+     "km": 268.3,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Hanuman Temple",
+     "type": "Temple",
+     "km": 273.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Vishnu Temple",
+     "type": "Temple",
+     "km": 303.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Maha Lakshmi Temple",
+     "type": "Temple",
+     "km": 312.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Swarnamukhi River",
+     "type": "River",
+     "km": 335.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Nellapattu Bird Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 351.3,
+     "offKm": 3,
+     "side": "R"
+    },
+    {
+     "name": "Mizpah Trinity God Prayer House",
+     "type": "Church",
+     "km": 368.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kalangi River",
+     "type": "River",
+     "km": 381.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Thervazhi",
+     "type": "Area",
+     "km": 403.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Vinayagar Temple",
+     "type": "Temple",
+     "km": 416.7,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Kosasthalaiyar River",
+     "type": "River",
+     "km": 424.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Ennore Creek",
+     "type": "Lake",
+     "km": 432.1,
+     "offKm": 4,
+     "side": "L"
+    },
+    {
+     "name": "Mathur",
+     "type": "Area",
+     "km": 438.5,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "MKB Nagar",
+     "type": "Area",
+     "km": 444.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Fort St. George",
+     "type": "Fort",
+     "km": 450.0,
+     "offKm": 0,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "hyderabad-vijayawada",
+   "from": "hyderabad",
+   "to": "vijayawada",
+   "highway": "NH65",
+   "totalKm": 275,
+   "towns": [
+    {
+     "name": "Choutuppal",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 50,
+     "isCity": false,
+     "lat": 17.2526,
+     "lon": 78.8964
+    },
+    {
+     "name": "Chityal",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 77,
+     "isCity": false,
+     "lat": 17.2315,
+     "lon": 79.1293
+    },
+    {
+     "name": "Nakrekal",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 112,
+     "isCity": false,
+     "lat": 17.1648,
+     "lon": 79.4274
+    },
+    {
+     "name": "Suryapet",
+     "nameHi": "सूर्यापेट",
+     "state": "Telangana",
+     "km": 135,
+     "isCity": true,
+     "lat": 17.1405,
+     "lon": 79.6225
+    },
+    {
+     "name": "Kodada",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 180,
+     "isCity": false,
+     "lat": 16.9948,
+     "lon": 79.975
+    },
+    {
+     "name": "Jaggayyapeta",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 199,
+     "isCity": false,
+     "lat": 16.893,
+     "lon": 80.0986
+    },
+    {
+     "name": "Nandigama",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 225,
+     "isCity": false,
+     "lat": 16.7735,
+     "lon": 80.2855
+    },
+    {
+     "name": "Ibrahimpatnam",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 260,
+     "isCity": false,
+     "lat": 16.594,
+     "lon": 80.5225
+    },
+    {
+     "name": "Vijayawada",
+     "nameHi": "विजयवाड़ा",
+     "state": "Andhra Pradesh",
+     "km": 275,
+     "isCity": true,
+     "lat": 16.506,
+     "lon": 80.648
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Charminar",
+     "type": "Monument",
+     "km": 0.0,
+     "offKm": 3,
+     "side": "R"
+    },
+    {
+     "name": "Sai Baba Temple",
+     "type": "Temple",
+     "km": 5.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Hayathnagar",
+     "type": "Area",
+     "km": 15.1,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Sanghi Temple",
+     "type": "Temple",
+     "km": 25.4,
+     "offKm": 6,
+     "side": "R"
+    },
+    {
+     "name": "Musi River",
+     "type": "River",
+     "km": 126.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Wyra River",
+     "type": "River",
+     "km": 231.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Amareswaraswamy Temple",
+     "type": "Temple",
+     "km": 246.4,
+     "offKm": 12,
+     "side": "R"
+    },
+    {
+     "name": "Kondapalli Fort",
+     "type": "Fort",
+     "km": 258.3,
+     "offKm": 3,
+     "side": "L"
+    },
+    {
+     "name": "Budameru River",
+     "type": "River",
+     "km": 264.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Moghalraja Puram",
+     "type": "Area",
+     "km": 275.0,
+     "offKm": 3,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "nagpur-hyderabad",
+   "from": "nagpur",
+   "to": "hyderabad",
+   "highway": "NH44",
+   "totalKm": 500,
+   "towns": [
+    {
+     "name": "Hinganghat",
+     "nameHi": "हिंगणघाट",
+     "state": "Maharashtra",
+     "km": 82,
+     "isCity": true,
+     "lat": 20.5484,
+     "lon": 78.8411
+    },
+    {
+     "name": "Pandharkawada",
+     "nameHi": "पांढरकवडा",
+     "state": "Maharashtra",
+     "km": 157,
+     "isCity": false,
+     "lat": 20.0231,
+     "lon": 78.5477
+    },
+    {
+     "name": "Adilabad",
+     "nameHi": "आदिलाबाद",
+     "state": "Telangana",
+     "km": 201,
+     "isCity": true,
+     "lat": 19.6759,
+     "lon": 78.534
+    },
+    {
+     "name": "Ichoda",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 234,
+     "isCity": false,
+     "lat": 19.4287,
+     "lon": 78.4529
+    },
+    {
+     "name": "Nirmal",
+     "nameHi": "निर्मल",
+     "state": "Telangana",
+     "km": 279,
+     "isCity": false,
+     "lat": 19.0925,
+     "lon": 78.3486
+    },
+    {
+     "name": "Armoor",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 317,
+     "isCity": false,
+     "lat": 18.7904,
+     "lon": 78.2907
+    },
+    {
+     "name": "Kamareddy",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 377,
+     "isCity": false,
+     "lat": 18.3222,
+     "lon": 78.3387
+    },
+    {
+     "name": "Ramayampet",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 404,
+     "isCity": false,
+     "lat": 18.1164,
+     "lon": 78.4307
+    },
+    {
+     "name": "Hyderabad",
+     "nameHi": "हैदराबाद",
+     "state": "Telangana",
+     "km": 500,
+     "isCity": true,
+     "lat": 17.385,
+     "lon": 78.487
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Sitabuldi Fort",
+     "type": "Fort",
+     "km": 0.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Swami Samartha Maath",
+     "type": "Temple",
+     "km": 6.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Brahmakumaris",
+     "type": "Temple",
+     "km": 18.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Dham River",
+     "type": "River",
+     "km": 64.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Wena River",
+     "type": "River",
+     "km": 90.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Wardha River",
+     "type": "River",
+     "km": 115.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Pandaradevi Temple",
+     "type": "Temple",
+     "km": 140.7,
+     "offKm": 5,
+     "side": "L"
+    },
+    {
+     "name": "Sankatmochan Temple",
+     "type": "Temple",
+     "km": 155.7,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Khuni River",
+     "type": "River",
+     "km": 163.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Penganga River",
+     "type": "River",
+     "km": 182.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sat River",
+     "type": "River",
+     "km": 194.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kranthi Nagar Sai Baba Temple",
+     "type": "Temple",
+     "km": 200.0,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Gundi River",
+     "type": "River",
+     "km": 236.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kaddam River",
+     "type": "River",
+     "km": 243.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Mahalakshmi Temple",
+     "type": "Temple",
+     "km": 275.8,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Sri Ramalayam Kadthal",
+     "type": "Temple",
+     "km": 283.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sai Baba Temple, Soanpet",
+     "type": "Temple",
+     "km": 293.8,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Farooq Masjid",
+     "type": "Mosque",
+     "km": 375.8,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Pocharam Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 391.9,
+     "offKm": 11,
+     "side": "R"
+    },
+    {
+     "name": "Peddamma Talli Temple",
+     "type": "Temple",
+     "km": 422.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Haldi River",
+     "type": "River",
+     "km": 430.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Gopalaswamy",
+     "type": "Temple",
+     "km": 441.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Mysamma Gudi",
+     "type": "Temple",
+     "km": 474.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Jeedimetla Village",
+     "type": "Area",
+     "km": 481.3,
+     "offKm": 3,
+     "side": "L"
+    },
+    {
+     "name": "Peddamma Temple",
+     "type": "Temple",
+     "km": 490.1,
+     "offKm": 6,
+     "side": "R"
+    },
+    {
+     "name": "Charminar",
+     "type": "Monument",
+     "km": 499.9,
+     "offKm": 0,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "hyderabad-bengaluru",
+   "from": "hyderabad",
+   "to": "bengaluru",
+   "highway": "NH44",
+   "totalKm": 570,
+   "towns": [
+    {
+     "name": "Shadnagar",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 50,
+     "isCity": false,
+     "lat": 17.0672,
+     "lon": 78.2046
+    },
+    {
+     "name": "Jadcherla",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 87,
+     "isCity": false,
+     "lat": 16.7699,
+     "lon": 78.1377
+    },
+    {
+     "name": "Khilla Ghanpur",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 111,
+     "isCity": false,
+     "lat": 16.5738,
+     "lon": 78.0509
+    },
+    {
+     "name": "Wanaparthy",
+     "nameHi": "",
+     "state": "Telangana",
+     "km": 137,
+     "isCity": false,
+     "lat": 16.3618,
+     "lon": 78.0611
+    },
+    {
+     "name": "Kurnool",
+     "nameHi": "कर्नूल",
+     "state": "Andhra Pradesh",
+     "km": 201,
+     "isCity": true,
+     "lat": 15.8309,
+     "lon": 78.0425
+    },
+    {
+     "name": "Dhone",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 257,
+     "isCity": false,
+     "lat": 15.397,
+     "lon": 77.8718
+    },
+    {
+     "name": "Gooty",
+     "nameHi": "गूटी",
+     "state": "Andhra Pradesh",
+     "km": 300,
+     "isCity": false,
+     "lat": 15.1228,
+     "lon": 77.636
+    },
+    {
+     "name": "Pamidi",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 322,
+     "isCity": false,
+     "lat": 14.945,
+     "lon": 77.5928
+    },
+    {
+     "name": "Anantapur",
+     "nameHi": "अनन्तपुर",
+     "state": "Andhra Pradesh",
+     "km": 354,
+     "isCity": true,
+     "lat": 14.6783,
+     "lon": 77.6065
+    },
+    {
+     "name": "Penukonda",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 426,
+     "isCity": false,
+     "lat": 14.0847,
+     "lon": 77.5967
+    },
+    {
+     "name": "Bagepalli",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 469,
+     "isCity": false,
+     "lat": 13.7837,
+     "lon": 77.7972
+    },
+    {
+     "name": "Chikkaballapura",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 511,
+     "isCity": false,
+     "lat": 13.4359,
+     "lon": 77.7312
+    },
+    {
+     "name": "Devanahalli",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 534,
+     "isCity": false,
+     "lat": 13.2484,
+     "lon": 77.7134
+    },
+    {
+     "name": "Bengaluru",
+     "nameHi": "बेंगलुरु",
+     "state": "Karnataka",
+     "km": 570,
+     "isCity": true,
+     "lat": 12.972,
+     "lon": 77.594
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Charminar",
+     "type": "Monument",
+     "km": 3.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Pahadi Shareef Dargah",
+     "type": "Dargah",
+     "km": 12.1,
+     "offKm": 7,
+     "side": "L"
+    },
+    {
+     "name": "Madhura Nagar",
+     "type": "Area",
+     "km": 19.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Venkateshwara Swamy Temple",
+     "type": "Temple",
+     "km": 48.8,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Dindi River",
+     "type": "River",
+     "km": 65.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Raghavendra Swamy Temple",
+     "type": "Temple",
+     "km": 87.7,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Hanuman Temple",
+     "type": "Temple",
+     "km": 102.3,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Pochamma Temple",
+     "type": "Temple",
+     "km": 132.9,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Krishna River",
+     "type": "River",
+     "km": 177.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Konda Reddy Fort",
+     "type": "Fort",
+     "km": 200.8,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Sri Abhaya Rama Swamy Temple",
+     "type": "Temple",
+     "km": 208.2,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Handri River",
+     "type": "River",
+     "km": 215.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Gooty Fort",
+     "type": "Fort",
+     "km": 300.7,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Penna River",
+     "type": "River",
+     "km": 321.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Bindela Colony",
+     "type": "Area",
+     "km": 351.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Upparapalle",
+     "type": "Area",
+     "km": 357.1,
+     "offKm": 3,
+     "side": "L"
+    },
+    {
+     "name": "Sri Kaleshwar Ashram",
+     "type": "Temple",
+     "km": 426.3,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Chitravati River",
+     "type": "River",
+     "km": 455.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kottapalli",
+     "type": "Area",
+     "km": 469.1,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Anjaneya Temple",
+     "type": "Temple",
+     "km": 516.1,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Venugopalaswamy Temple",
+     "type": "Temple",
+     "km": 534.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Nadaprabhu Kempegowda Statue",
+     "type": "Monument",
+     "km": 541.1,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Razak Palya",
+     "type": "Area",
+     "km": 547.7,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Puttenahalli Lake",
+     "type": "Lake",
+     "km": 555.5,
+     "offKm": 7,
+     "side": "R"
+    },
+    {
+     "name": "Govindapura",
+     "type": "Area",
+     "km": 562.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Bangalore Palace",
+     "type": "Palace",
+     "km": 567.5,
+     "offKm": 1,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "bengaluru-chennai",
+   "from": "bengaluru",
+   "to": "chennai",
+   "highway": "NH48",
+   "totalKm": 345,
+   "towns": [
+    {
+     "name": "Electronic City",
+     "nameHi": "",
+     "state": "Karnataka",
+     "km": 18,
+     "isCity": false,
+     "lat": 12.8436,
+     "lon": 77.6687
+    },
+    {
+     "name": "Hosur",
+     "nameHi": "होसूर",
+     "state": "Tamil Nadu",
+     "km": 40,
+     "isCity": true,
+     "lat": 12.7329,
+     "lon": 77.8309
+    },
+    {
+     "name": "Shoolagiri",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 63,
+     "isCity": false,
+     "lat": 12.6648,
+     "lon": 78.0106
+    },
+    {
+     "name": "Krishnagiri",
+     "nameHi": "कृष्णगिरि",
+     "state": "Tamil Nadu",
+     "km": 93,
+     "isCity": false,
+     "lat": 12.5189,
+     "lon": 78.2207
+    },
+    {
+     "name": "Bargur",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 108,
+     "isCity": false,
+     "lat": 12.5426,
+     "lon": 78.3567
+    },
+    {
+     "name": "Vaniyambadi",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 143,
+     "isCity": false,
+     "lat": 12.6787,
+     "lon": 78.62
+    },
+    {
+     "name": "Ambur",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 159,
+     "isCity": false,
+     "lat": 12.7874,
+     "lon": 78.7188
+    },
+    {
+     "name": "Pallikonda",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 188,
+     "isCity": false,
+     "lat": 12.9055,
+     "lon": 78.9409
+    },
+    {
+     "name": "Vellore",
+     "nameHi": "वेल्लोर",
+     "state": "Tamil Nadu",
+     "km": 209,
+     "isCity": true,
+     "lat": 12.9072,
+     "lon": 79.131
+    },
+    {
+     "name": "Puttuthakku",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 221,
+     "isCity": false,
+     "lat": 12.9441,
+     "lon": 79.2329
+    },
+    {
+     "name": "Ranipet",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 233,
+     "isCity": false,
+     "lat": 12.9292,
+     "lon": 79.3322
+    },
+    {
+     "name": "Sriperumbudur",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 304,
+     "isCity": false,
+     "lat": 12.9666,
+     "lon": 79.9458
+    },
+    {
+     "name": "Thirumazhisai",
+     "nameHi": "",
+     "state": "Tamil Nadu",
+     "km": 320,
+     "isCity": false,
+     "lat": 13.054,
+     "lon": 80.0608
+    },
+    {
+     "name": "Ambattur",
+     "nameHi": "अम्बत्तूर",
+     "state": "Tamil Nadu",
+     "km": 333,
+     "isCity": false,
+     "lat": 13.1056,
+     "lon": 80.164
+    },
+    {
+     "name": "Chennai",
+     "nameHi": "चेन्नई",
+     "state": "Tamil Nadu",
+     "km": 345,
+     "isCity": true,
+     "lat": 13.083,
+     "lon": 80.27
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Shri Someshwara Temple",
+     "type": "Temple",
+     "km": 4.8,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Then Pennai River",
+     "type": "River",
+     "km": 47.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Ponnaiyar River",
+     "type": "River",
+     "km": 53.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Markandeya River",
+     "type": "River",
+     "km": 81.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Krishnagiri Fort",
+     "type": "Fort",
+     "km": 90.9,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Palar River",
+     "type": "River",
+     "km": 164.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Vellore Fort",
+     "type": "Fort",
+     "km": 209.3,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
+     "name": "Ponnai River",
+     "type": "River",
+     "km": 226.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Delhi Gate",
+     "type": "Monument",
+     "km": 233.2,
+     "offKm": 2,
+     "side": "R"
+    },
+    {
+     "name": "Kaveripakkam River",
+     "type": "River",
+     "km": 249.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Ekambaranathar Temple",
+     "type": "Temple",
+     "km": 274.3,
+     "offKm": 11,
+     "side": "R"
+    },
+    {
+     "name": "Rajiv Gandhi Memorial",
+     "type": "Monument",
+     "km": 303.7,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Kundrathur Murugan Temple",
+     "type": "Temple",
+     "km": 320.5,
+     "offKm": 3,
+     "side": "R"
+    },
+    {
+     "name": "Thrisulanathar Temple",
+     "type": "Temple",
+     "km": 328.0,
+     "offKm": 7,
+     "side": "R"
+    },
+    {
+     "name": "Vadapalani Murugan Temple",
+     "type": "Temple",
+     "km": 336.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Fort St. George",
+     "type": "Fort",
+     "km": 345.0,
+     "offKm": 0,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "nagpur-raipur",
+   "from": "nagpur",
+   "to": "raipur",
+   "highway": "NH53",
+   "totalKm": 290,
+   "towns": [
+    {
+     "name": "Mauda",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 35,
+     "isCity": false,
+     "lat": 21.1438,
+     "lon": 79.3956
+    },
+    {
+     "name": "Bhandara",
+     "nameHi": "भंडारा",
+     "state": "Maharashtra",
+     "km": 65,
+     "isCity": true,
+     "lat": 21.1707,
+     "lon": 79.6566
+    },
+    {
+     "name": "Lakhani",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 86,
+     "isCity": false,
+     "lat": 21.0721,
+     "lon": 79.8261
+    },
+    {
+     "name": "Sakoli",
+     "nameHi": "साकोली",
+     "state": "Maharashtra",
+     "km": 104,
+     "isCity": false,
+     "lat": 21.0874,
+     "lon": 79.9974
+    },
+    {
+     "name": "Sadak-Arjuni",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 122,
+     "isCity": false,
+     "lat": 21.0932,
+     "lon": 80.1542
+    },
+    {
+     "name": "Deori",
+     "nameHi": "",
+     "state": "Maharashtra",
+     "km": 145,
+     "isCity": false,
+     "lat": 21.0723,
+     "lon": 80.3666
+    },
+    {
+     "name": "Rajnandgaon",
+     "nameHi": "राजनांदगांव",
+     "state": "Chhattisgarh",
+     "km": 220,
+     "isCity": true,
+     "lat": 21.0965,
+     "lon": 81.0292
+    },
+    {
+     "name": "Durg",
+     "nameHi": "दुर्ग",
+     "state": "Chhattisgarh",
+     "km": 250,
+     "isCity": true,
+     "lat": 21.1896,
+     "lon": 81.2851
+    },
+    {
+     "name": "Kumhari",
+     "nameHi": "",
+     "state": "Chhattisgarh",
+     "km": 278,
+     "isCity": false,
+     "lat": 21.2546,
+     "lon": 81.5219
+    },
+    {
+     "name": "Raipur",
+     "nameHi": "रायपुर",
+     "state": "Chhattisgarh",
+     "km": 290,
+     "isCity": true,
+     "lat": 21.251,
+     "lon": 81.63
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Sitabuldi Fort",
+     "type": "Fort",
+     "km": 0.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Shitla Mata Mandir",
+     "type": "Temple",
+     "km": 5.7,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Baradwari Lake",
+     "type": "Lake",
+     "km": 11.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Kanhan River",
+     "type": "River",
+     "km": 29.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sai Mandir",
+     "type": "Temple",
+     "km": 35.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Brahma Kumaris Meditation Center",
+     "type": "Temple",
+     "km": 61.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Wainganga River",
+     "type": "River",
+     "km": 66.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Koka Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 80.8,
+     "offKm": 3,
+     "side": "L"
+    },
+    {
+     "name": "Chilband River",
+     "type": "River",
+     "km": 116.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sasakuran River",
+     "type": "River",
+     "km": 124.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Bagh River",
+     "type": "River",
+     "km": 156.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Gayatri Temple",
+     "type": "Temple",
+     "km": 220.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Mennonite Church",
+     "type": "Church",
+     "km": 250.3,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Jama Masjid Bhilai",
+     "type": "Mosque",
+     "km": 257.8,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Gurudwara Shri Guru Ramdas Ji",
+     "type": "Gurudwara",
+     "km": 264.1,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Deobaloda Shiva Temple",
+     "type": "Temple",
+     "km": 271.9,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Kharun River",
+     "type": "River",
+     "km": 282.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Kankali Mandir",
+     "type": "Temple",
+     "km": 289.3,
+     "offKm": 0,
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "id": "raipur-bhubaneswar",
+   "from": "raipur",
+   "to": "bhubaneswar",
+   "highway": "NH53 / NH55",
+   "totalKm": 560,
+   "towns": [
+    {
+     "name": "Arang",
+     "nameHi": "",
+     "state": "Chhattisgarh",
+     "km": 39,
+     "isCity": false,
+     "lat": 21.1986,
+     "lon": 81.966
+    },
+    {
+     "name": "Mahasamund",
+     "nameHi": "महासमुन्द",
+     "state": "Chhattisgarh",
+     "km": 58,
+     "isCity": false,
+     "lat": 21.1101,
+     "lon": 82.0987
+    },
+    {
+     "name": "Pithora",
+     "nameHi": "",
+     "state": "Chhattisgarh",
+     "km": 109,
+     "isCity": false,
+     "lat": 21.2531,
+     "lon": 82.5157
+    },
+    {
+     "name": "Basna",
+     "nameHi": "",
+     "state": "Chhattisgarh",
+     "km": 145,
+     "isCity": false,
+     "lat": 21.2777,
+     "lon": 82.8277
+    },
+    {
+     "name": "Saraipali",
+     "nameHi": "",
+     "state": "Chhattisgarh",
+     "km": 165,
+     "isCity": false,
+     "lat": 21.3152,
+     "lon": 83.0048
+    },
+    {
+     "name": "Bargarh",
+     "nameHi": "बरगढ़",
+     "state": "Odisha",
+     "km": 236,
+     "isCity": false,
+     "lat": 21.3335,
+     "lon": 83.619
+    },
+    {
+     "name": "Sambalpur",
+     "nameHi": "सम्बलपुर",
+     "state": "Odisha",
+     "km": 281,
+     "isCity": true,
+     "lat": 21.4705,
+     "lon": 83.9762
+    },
+    {
+     "name": "Angul",
+     "nameHi": "अनुगुल",
+     "state": "Odisha",
+     "km": 432,
+     "isCity": false,
+     "lat": 20.8382,
+     "lon": 85.0974
+    },
+    {
+     "name": "Dhenkanal",
+     "nameHi": "",
+     "state": "Odisha",
+     "km": 494,
+     "isCity": false,
+     "lat": 20.6614,
+     "lon": 85.601
+    },
+    {
+     "name": "Khuntuni",
+     "nameHi": "",
+     "state": "Odisha",
+     "km": 513,
+     "isCity": false,
+     "lat": 20.5627,
+     "lon": 85.7267
+    },
+    {
+     "name": "Cuttack",
+     "nameHi": "कटक",
+     "state": "Odisha",
+     "km": 534,
+     "isCity": true,
+     "lat": 20.4686,
+     "lon": 85.8792
+    },
+    {
+     "name": "Bhubaneswar",
+     "nameHi": "भुवनेश्वर",
+     "state": "Odisha",
+     "km": 560,
+     "isCity": true,
+     "lat": 20.296,
+     "lon": 85.825
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Radha Krishna Temple",
+     "type": "Temple",
+     "km": 0.0,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Mata Kaushalya Temple, Chandkhuri",
+     "type": "Temple",
+     "km": 19.4,
+     "offKm": 11,
+     "side": "L"
+    },
+    {
+     "name": "Kulhan River",
+     "type": "River",
+     "km": 27.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Bhand Dewal",
+     "type": "Heritage Site",
+     "km": 39.8,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Mahanadi River",
+     "type": "River",
+     "km": 46.5,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sitla Mandir Mahasamund",
+     "type": "Temple",
+     "km": 57.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Sukha River",
+     "type": "River",
+     "km": 103.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Jonk River",
+     "type": "River",
+     "km": 122.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Surangi Nadi",
+     "type": "River",
+     "km": 140.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Jasra Nadi",
+     "type": "River",
+     "km": 200.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Vaishno Devi Mandir",
+     "type": "Temple",
+     "km": 228.5,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Sarai",
+     "type": "Area",
+     "km": 235.3,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Danta River",
+     "type": "River",
+     "km": 245.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Hirakud Dam",
+     "type": "Dam",
+     "km": 274.0,
+     "offKm": 10,
+     "side": "L"
+    },
+    {
+     "name": "Jagannath Mandir",
+     "type": "Temple",
+     "km": 279.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Champal River",
+     "type": "River",
+     "km": 345.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Nandir River",
+     "type": "River",
+     "km": 425.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Barabati Fort",
+     "type": "Fort",
+     "km": 531.2,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Devi River",
+     "type": "River",
+     "km": 537.0,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Nandankanan Zoological Park",
+     "type": "Zoo",
+     "km": 543.7,
+     "offKm": 5,
+     "side": "R"
+    },
+    {
+     "name": "Parsurameswara Temple",
+     "type": "Temple",
+     "km": 560.0,
+     "offKm": 2,
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "id": "raipur-visakhapatnam",
+   "from": "raipur",
+   "to": "visakhapatnam",
+   "highway": "NH30 / NH26",
+   "totalKm": 530,
+   "towns": [
+    {
+     "name": "Dhamtari",
+     "nameHi": "",
+     "state": "Chhattisgarh",
+     "km": 68,
+     "isCity": false,
+     "lat": 20.7103,
+     "lon": 81.5487
+    },
+    {
+     "name": "Kanker",
+     "nameHi": "कांकेर",
+     "state": "Chhattisgarh",
+     "km": 124,
+     "isCity": false,
+     "lat": 20.2693,
+     "lon": 81.4932
+    },
+    {
+     "name": "Kondagaon",
+     "nameHi": "कोंडागांव",
+     "state": "Chhattisgarh",
+     "km": 211,
+     "isCity": false,
+     "lat": 19.5886,
+     "lon": 81.6629
+    },
+    {
+     "name": "Jagdalpur",
+     "nameHi": "जगदलपुर",
+     "state": "Chhattisgarh",
+     "km": 287,
+     "isCity": true,
+     "lat": 19.0871,
+     "lon": 82.0236
+    },
+    {
+     "name": "Jeypore",
+     "nameHi": "जयपुर",
+     "state": "Odisha",
+     "km": 356,
+     "isCity": false,
+     "lat": 18.8588,
+     "lon": 82.572
+    },
+    {
+     "name": "Koraput",
+     "nameHi": "कोरापुट",
+     "state": "Odisha",
+     "km": 374,
+     "isCity": false,
+     "lat": 18.8109,
+     "lon": 82.7141
+    },
+    {
+     "name": "Araku Valley",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 438,
+     "isCity": false,
+     "lat": 18.3234,
+     "lon": 82.8806
+    },
+    {
+     "name": "Kothavalasa",
+     "nameHi": "",
+     "state": "Andhra Pradesh",
+     "km": 502,
+     "isCity": false,
+     "lat": 17.8958,
+     "lon": 83.1837
+    },
+    {
+     "name": "Visakhapatnam",
+     "nameHi": "विशाखापत्तनम",
+     "state": "Andhra Pradesh",
+     "km": 530,
+     "isCity": true,
+     "lat": 17.687,
+     "lon": 83.218
+    }
+   ],
+   "landmarks": [
+    {
+     "name": "Kankali Mandir",
+     "type": "Temple",
+     "km": 1.8,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
+     "name": "Kharun River",
+     "type": "River",
+     "km": 39.4,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Mahanadi River",
+     "type": "River",
+     "km": 74.6,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sendar River",
+     "type": "River",
+     "km": 110.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Chhinar River",
+     "type": "River",
+     "km": 119.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Hatkul River",
+     "type": "River",
+     "km": 133.1,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Baordhig River",
+     "type": "River",
+     "km": 196.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Narangi River",
+     "type": "River",
+     "km": 207.7,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Petpula River",
+     "type": "River",
+     "km": 259.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Indravati River",
+     "type": "River",
+     "km": 278.8,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Hatkachora",
+     "type": "Area",
+     "km": 288.7,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Sabari River",
+     "type": "River",
+     "km": 317.9,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Upper Kolab Dam",
+     "type": "Dam",
+     "km": 362.4,
+     "offKm": 6,
+     "side": "R"
+    },
+    {
+     "name": "Raiwada Reservoir",
+     "type": "Lake",
+     "km": 475.0,
+     "offKm": 9,
+     "side": "R"
+    },
+    {
+     "name": "Kambalakonda Sanctuary",
+     "type": "Wildlife Sanctuary",
+     "km": 517.0,
+     "offKm": 9,
+     "side": "L"
+    },
+    {
+     "name": "Madhava Dhara",
+     "type": "Area",
+     "km": 523.0,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Kali Temple",
+     "type": "Temple",
+     "km": 529.6,
+     "offKm": 3,
+     "side": "L"
+    }
+   ]
+  }
+ ]
+}

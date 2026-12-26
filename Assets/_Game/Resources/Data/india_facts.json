@@ -1,0 +1,221 @@
+{
+  "states": [
+    {
+      "name": "Andhra Pradesh",
+      "greeting": "Namaskaram!",
+      "language": "Telugu",
+      "capital": "Amaravati",
+      "food": "Pesarattu and spicy Andhra meals",
+      "dance": "Kuchipudi",
+      "festival": "Sankranti",
+      "fact": "The Tirumala temple near Tirupati is visited by tens of thousands of people every day."
+    },
+    {
+      "name": "Bihar",
+      "greeting": "Pranam!",
+      "language": "Hindi, Bhojpuri and Maithili",
+      "capital": "Patna",
+      "food": "Litti chokha",
+      "dance": "Jat-Jatin",
+      "festival": "Chhath Puja",
+      "fact": "Nalanda in Bihar was one of the world's first great universities, over 1,500 years ago."
+    },
+    {
+      "name": "Chhattisgarh",
+      "greeting": "Jai Johar!",
+      "language": "Chhattisgarhi and Hindi",
+      "capital": "Raipur",
+      "food": "Chila and fara",
+      "dance": "Panthi",
+      "festival": "Bastar Dussehra, which lasts 75 days",
+      "fact": "Chitrakote Falls on the Indravati river is called the Niagara of India."
+    },
+    {
+      "name": "Delhi",
+      "greeting": "Namaste!",
+      "language": "Hindi",
+      "capital": "New Delhi, the capital of India",
+      "food": "Chole bhature and parathas",
+      "dance": "Kathak shows from all over India",
+      "festival": "The Republic Day parade on 26 January",
+      "fact": "The Qutub Minar in Delhi is about 73 metres tall: the tallest brick minaret in the world."
+    },
+    {
+      "name": "Gujarat",
+      "greeting": "Kem cho!",
+      "language": "Gujarati",
+      "capital": "Gandhinagar",
+      "food": "Dhokla and thepla",
+      "dance": "Garba",
+      "festival": "Navratri and the Uttarayan kite festival",
+      "fact": "Gir forest is the only place in the world where wild Asiatic lions live."
+    },
+    {
+      "name": "Haryana",
+      "greeting": "Ram Ram!",
+      "language": "Haryanvi and Hindi",
+      "capital": "Chandigarh",
+      "food": "Bajra roti with white butter, and lassi",
+      "dance": "Phag",
+      "festival": "Teej",
+      "fact": "Kurukshetra in Haryana is where the Bhagavad Gita was told, in the Mahabharata."
+    },
+    {
+      "name": "Jharkhand",
+      "greeting": "Johar!",
+      "language": "Hindi and Santali",
+      "capital": "Ranchi",
+      "food": "Dhuska",
+      "dance": "Chhau",
+      "festival": "Sarhul, the spring flower festival",
+      "fact": "Jharkhand means land of forests, and it is rich in coal and iron."
+    },
+    {
+      "name": "Karnataka",
+      "greeting": "Namaskara!",
+      "language": "Kannada",
+      "capital": "Bengaluru",
+      "food": "Masala dosa and Mysore pak",
+      "dance": "Yakshagana",
+      "festival": "Mysuru Dasara",
+      "fact": "Hampi in Karnataka was the capital of the great Vijayanagara empire."
+    },
+    {
+      "name": "Madhya Pradesh",
+      "greeting": "Namaste!",
+      "language": "Hindi",
+      "capital": "Bhopal",
+      "food": "Poha and jalebi",
+      "dance": "Matki",
+      "festival": "Diwali and the Khajuraho Dance Festival",
+      "fact": "Called the Heart of India, it has more tigers than any other state."
+    },
+    {
+      "name": "Maharashtra",
+      "greeting": "Namaskar!",
+      "language": "Marathi",
+      "capital": "Mumbai",
+      "food": "Vada pav and puran poli",
+      "dance": "Lavani",
+      "festival": "Ganesh Chaturthi",
+      "fact": "The Ajanta and Ellora caves were carved out of solid rock by hand."
+    },
+    {
+      "name": "Odisha",
+      "greeting": "Namaskar!",
+      "language": "Odia",
+      "capital": "Bhubaneswar",
+      "food": "Pakhala bhata and rasagola",
+      "dance": "Odissi",
+      "festival": "Rath Yatra at Puri",
+      "fact": "The Sun Temple at Konark is shaped like a giant chariot with 24 stone wheels."
+    },
+    {
+      "name": "Rajasthan",
+      "greeting": "Khamma Ghani!",
+      "language": "Rajasthani and Hindi",
+      "capital": "Jaipur",
+      "food": "Dal baati churma",
+      "dance": "Ghoomar",
+      "festival": "Teej and the Pushkar camel fair",
+      "fact": "Rajasthan is India's largest state, and the Thar desert covers much of it."
+    },
+    {
+      "name": "Tamil Nadu",
+      "greeting": "Vanakkam!",
+      "language": "Tamil",
+      "capital": "Chennai",
+      "food": "Idli, dosa and sambar",
+      "dance": "Bharatanatyam",
+      "festival": "Pongal",
+      "fact": "Tamil is one of the oldest languages in the world that people still speak."
+    },
+    {
+      "name": "Telangana",
+      "greeting": "Namaskaram!",
+      "language": "Telugu and Urdu",
+      "capital": "Hyderabad",
+      "food": "Hyderabadi biryani",
+      "dance": "Perini Sivatandavam",
+      "festival": "Bathukamma, the festival of flowers",
+      "fact": "Telangana became India's newest state in 2014."
+    },
+    {
+      "name": "Uttar Pradesh",
+      "greeting": "Namaste!",
+      "language": "Hindi and Urdu",
+      "capital": "Lucknow",
+      "food": "Lucknowi kebabs and Agra's petha",
+      "dance": "Kathak",
+      "festival": "Holi in Mathura and the Kumbh Mela",
+      "fact": "More people live in Uttar Pradesh than in any other state of India."
+    },
+    {
+      "name": "West Bengal",
+      "greeting": "Nomoshkar!",
+      "language": "Bengali",
+      "capital": "Kolkata",
+      "food": "Fish curry with rice, and rosogolla",
+      "dance": "Chhau and Rabindra Nritya",
+      "festival": "Durga Puja",
+      "fact": "The Sundarbans mangrove forest is the home of the Royal Bengal tiger."
+    }
+  ],
+  "cities": [
+    { "id": "delhi", "question": "Where are the Red Fort and India Gate?", "answer": "The Red Fort and India Gate are in Delhi.", "fact": "India's capital. The President lives here in Rashtrapati Bhavan, a palace with 340 rooms." },
+    { "id": "jaipur", "question": "Which city is called the Pink City?", "answer": "Jaipur is the Pink City.", "fact": "The old city was painted pink in 1876 to welcome a visiting prince, and it is still pink today." },
+    { "id": "agra", "question": "Where is the Taj Mahal?", "answer": "The Taj Mahal is in Agra.", "fact": "Emperor Shah Jahan built the Taj Mahal here in memory of his wife Mumtaz Mahal." },
+    { "id": "lucknow", "question": "Which city is called the City of Nawabs?", "answer": "Lucknow is the City of Nawabs.", "fact": "The City of Nawabs is famous for soft kebabs, fine embroidery called chikankari and polite manners." },
+    { "id": "jhansi", "question": "Which city's brave queen, Rani Lakshmibai, fought in 1857?", "answer": "Rani Lakshmibai was the Queen of Jhansi.", "fact": "Rani Lakshmibai, the brave queen of Jhansi, fought the British army here in 1857 and 1858." },
+    { "id": "varanasi", "question": "Which holy city has its famous ghats on the Ganga?", "answer": "Varanasi's ghats are on the Ganga.", "fact": "One of the oldest living cities in the world, with more than 80 ghats (steps) down to the Ganga." },
+    { "id": "ahmedabad", "question": "Where is Mahatma Gandhi's Sabarmati Ashram?", "answer": "Sabarmati Ashram is in Ahmedabad.", "fact": "India's first World Heritage City. Mahatma Gandhi lived at the Sabarmati Ashram here." },
+    { "id": "mumbai", "question": "Where is the Gateway of India?", "answer": "The Gateway of India is in Mumbai.", "fact": "India's biggest city and the home of Bollywood films. The Gateway of India looks out over the sea." },
+    { "id": "pune", "question": "Which city has the Shaniwar Wada fort?", "answer": "Shaniwar Wada is in Pune.", "fact": "Shaniwar Wada was the palace of the Peshwas. Pune is also called the Oxford of the East for its colleges." },
+    { "id": "indore", "question": "Which city has been voted India's cleanest city many times?", "answer": "Indore is India's cleanest city.", "fact": "Indore has been voted India's cleanest city again and again. Its night food market is famous too." },
+    { "id": "bhopal", "question": "Which city is called the City of Lakes?", "answer": "Bhopal is the City of Lakes.", "fact": "The City of Lakes. Its Upper Lake was made by King Bhoj almost 1,000 years ago." },
+    { "id": "nagpur", "question": "Which Orange City has the Zero Mile stone at India's centre?", "answer": "Nagpur is the Orange City with the Zero Mile.", "fact": "The Orange City sits near the centre of India. The Zero Mile Stone here marks the middle of the old map." },
+    { "id": "raipur", "question": "Which city is the capital of Chhattisgarh?", "answer": "Raipur is the capital of Chhattisgarh.", "fact": "The capital of Chhattisgarh, a state of rice fields and forests often called the rice bowl of India." },
+    { "id": "hyderabad", "question": "Where is the Charminar?", "answer": "The Charminar is in Hyderabad.", "fact": "The Charminar was built in 1591. Hyderabad is famous for biryani and for pearls." },
+    { "id": "bengaluru", "question": "Which city is called the Silicon Valley of India?", "answer": "Bengaluru is India's Silicon Valley.", "fact": "India's Silicon Valley, full of computer companies, and a garden city with the big Lalbagh park." },
+    { "id": "chennai", "question": "Which city has Marina Beach, one of the longest city beaches in the world?", "answer": "Marina Beach is in Chennai.", "fact": "Marina Beach in Chennai is one of the longest city beaches in the world." },
+    { "id": "vijayawada", "question": "Which city on the Krishna river has the Kanaka Durga temple?", "answer": "The Kanaka Durga temple is in Vijayawada.", "fact": "It stands on the Krishna River, beside the Prakasam Barrage, with the Kanaka Durga temple on a hill." },
+    { "id": "visakhapatnam", "question": "Which port city has a real submarine as a museum on its beach?", "answer": "The submarine museum is in Visakhapatnam.", "fact": "A port city between green hills and the sea. A real submarine is a museum on its beach!" },
+    { "id": "bhubaneswar", "question": "Which city is called the Temple City of India?", "answer": "Bhubaneswar is the Temple City of India.", "fact": "The Temple City of India: hundreds of old stone temples still stand here." },
+    { "id": "kolkata", "question": "Where is the Howrah Bridge?", "answer": "The Howrah Bridge is in Kolkata.", "fact": "India's capital until 1911. It has the Howrah Bridge and India's first metro railway, opened in 1984." }
+  ],
+  "rivers": [
+    { "key": "ganges", "name": "Ganga", "fact": "India's holiest river. It flows about 2,500 km from the Himalayas to the Bay of Bengal." },
+    { "key": "yamuna", "name": "Yamuna", "fact": "The Taj Mahal stands on its bank in Agra. It joins the Ganga at Prayagraj." },
+    { "key": "narmada", "name": "Narmada", "fact": "One of the few big Indian rivers that flows west, all the way to the Arabian Sea." },
+    { "key": "chambal", "name": "Chambal", "fact": "Its clean water is home to gharials, rare crocodiles with long, thin snouts." },
+    { "key": "krishna", "name": "Krishna", "fact": "One of South India's longest rivers. It starts in the hills of Maharashtra and reaches the Bay of Bengal." },
+    { "key": "mahanadi", "name": "Mahanadi", "fact": "Its name means 'great river'. The long Hirakud Dam holds back its water in Odisha." },
+    { "key": "mahi", "name": "Mahi", "fact": "A special river: it crosses the Tropic of Cancer twice on its way to the sea!" },
+    { "key": "betwa", "name": "Betwa", "fact": "The old palaces and temples of Orchha stand right on its banks." },
+    { "key": "gomti", "name": "Gomti", "fact": "Lucknow, the capital of Uttar Pradesh, is built on the banks of this river." },
+    { "key": "damodar", "name": "Damodar", "fact": "It was once called the Sorrow of Bengal because of its floods. Dams now keep it calm." },
+    { "key": "wainganga", "name": "Wainganga", "fact": "This river flows through the forests that inspired The Jungle Book, the story of Mowgli." },
+    { "key": "tawa", "name": "Tawa", "fact": "The longest river that flows into the Narmada. The Satpura hills rise around it." },
+    { "key": "musi", "name": "Musi", "fact": "This river flows through the middle of Hyderabad, close to the Charminar." },
+    { "key": "wardha", "name": "Wardha", "fact": "It joins the Wainganga River, and together they form the Pranhita River." },
+    { "key": "bhima", "name": "Bhima", "fact": "Pilgrims walk to the famous Vithoba temple at Pandharpur, on the bank of this river." },
+    { "key": "indravati", "name": "Indravati", "fact": "It makes the wide Chitrakote Falls, sometimes called the Niagara of India." },
+    { "key": "kharun", "name": "Kharun", "fact": "This river gives water to Raipur, the capital of Chhattisgarh." },
+    { "key": "sindh", "name": "Sindh", "fact": "A river of Madhya Pradesh that flows north and joins the Yamuna." },
+    { "key": "palar", "name": "Palar", "fact": "It flows through Vellore in Tamil Nadu, home to a big old fort with a moat." },
+    { "key": "penna", "name": "Penna", "fact": "Also called the Pennar. It flows across Andhra Pradesh into the Bay of Bengal near Nellore." },
+    { "key": "barakar", "name": "Barakar", "fact": "It joins the Damodar River. The Maithon Dam stands where the two meet." },
+    { "key": "punpun", "name": "Punpun", "fact": "A river of Bihar that joins the mighty Ganga near Patna." },
+    { "key": "niranjana", "name": "Niranjana", "fact": "The Buddha meditated near this river at Bodh Gaya, under the Bodhi tree." },
+    { "key": "nag", "name": "Nag", "fact": "Nagpur, the Orange City, is named after this little river!" },
+    { "key": "swarnamukhi", "name": "Swarnamukhi", "fact": "The temple town of Srikalahasti stands on its bank. Its name means 'golden face'." },
+    { "key": "rushikulya", "name": "Rushikulya", "fact": "Where it meets the sea, thousands of Olive Ridley sea turtles come to lay their eggs." },
+    { "key": "kangsabati", "name": "Kangsabati", "fact": "Also called the Kasai. It flows through the red soil country of West Bengal." }
+  ],
+  "riverFallbacks": [
+    "Rivers bring water to farms, so villages and towns grow up along their banks.",
+    "Most Indian rivers fill up in the monsoon rains, from June to September.",
+    "In Hindi, a river is called a 'nadi'. India has hundreds of them!",
+    "Many rivers in India are thought of as holy, and people celebrate festivals on their banks."
+  ]
+}
