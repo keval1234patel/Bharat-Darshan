@@ -78,7 +78,7 @@ namespace InfiniteRoad.Journey
             TextAsset file = Resources.Load<TextAsset>(ResourcePath);
             if (file == null)
             {
-                Debug.LogWarning("Infinite World: " + ResourcePath + ".json not found, no famous place notifications.");
+                Debug.LogWarning("Bharat Darshan: " + ResourcePath + ".json not found, no famous place notifications.");
                 return;
             }
 
@@ -99,7 +99,7 @@ namespace InfiniteRoad.Journey
             catch (Exception error)
             {
                 // A typo in the JSON file: say so in the log, carry on without notifications
-                Debug.LogWarning("Infinite World: could not read famous_places.json: " + error.Message);
+                Debug.LogWarning("Bharat Darshan: could not read famous_places.json: " + error.Message);
             }
         }
     }

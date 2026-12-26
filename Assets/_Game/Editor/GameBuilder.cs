@@ -15,7 +15,7 @@ using Object = UnityEngine.Object;
 
 namespace InfiniteRoad.EditorTools
 {
-    // GameBuilder sets up the whole game with one click (menu: Infinite World > Build Game).
+    // GameBuilder sets up the whole game with one click (menu: Bharat Darshan > Build Game).
     // It creates:
     //   1. all textures (see TextureGenerator)
     //   2. realistic materials for the highway, Indian towns, obstacles and the runner
@@ -64,7 +64,7 @@ namespace InfiniteRoad.EditorTools
         // ------------------------------------------------------------------
 
         // Menu item: builds (or rebuilds) everything
-        [MenuItem("Infinite World/Build Game (textures, materials, lighting, scene)", priority = 1)]
+        [MenuItem("Bharat Darshan/Build Game (textures, materials, lighting, scene)", priority = 1)]
         public static void BuildEverythingMenu()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return; // user cancelled
@@ -73,7 +73,7 @@ namespace InfiniteRoad.EditorTools
         }
 
         // Menu item: renders preview screenshots into the "Previews" folder next to Assets
-        [MenuItem("Infinite World/Capture Preview Screenshots", priority = 2)]
+        [MenuItem("Bharat Darshan/Capture Preview Screenshots", priority = 2)]
         public static void CapturePreviewsMenu()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -125,27 +125,27 @@ namespace InfiniteRoad.EditorTools
         {
             try
             {
-                EditorUtility.DisplayProgressBar("Infinite World", "Creating folders...", 0.05f);
+                EditorUtility.DisplayProgressBar("Bharat Darshan", "Creating folders...", 0.05f);
                 CreateFolders();
 
-                EditorUtility.DisplayProgressBar("Infinite World", "Painting textures (this takes a moment)...", 0.15f);
+                EditorUtility.DisplayProgressBar("Bharat Darshan", "Painting textures (this takes a moment)...", 0.15f);
                 TextureGenerator.Results textures = TextureGenerator.GenerateAll();
 
-                EditorUtility.DisplayProgressBar("Infinite World", "Creating materials...", 0.55f);
+                EditorUtility.DisplayProgressBar("Bharat Darshan", "Creating materials...", 0.55f);
                 WorldTheme theme = CreateTheme(textures);
 
-                EditorUtility.DisplayProgressBar("Infinite World", "Setting up rendering...", 0.7f);
+                EditorUtility.DisplayProgressBar("Bharat Darshan", "Setting up rendering...", 0.7f);
                 SetupRenderPipeline();
                 VolumeProfile profile = CreatePostProcessing();
                 Material skybox = CreateSkybox(textures.sky);
                 LightingSettings lighting = CreateLightingSettings();
 
-                EditorUtility.DisplayProgressBar("Infinite World", "Building the scene...", 0.85f);
+                EditorUtility.DisplayProgressBar("Bharat Darshan", "Building the scene...", 0.85f);
                 BuildScene(theme, profile, skybox, textures.sky, lighting);
                 ConfigurePlayerSettings();
 
                 AssetDatabase.SaveAssets();
-                Debug.Log("Infinite World: game built successfully. Open " + ScenePath + " and press Play.");
+                Debug.Log("Bharat Darshan: game built successfully. Open " + ScenePath + " and press Play.");
             }
             finally
             {
@@ -337,7 +337,7 @@ namespace InfiniteRoad.EditorTools
             Shader litShader = Shader.Find(CurvedLitShaderName);
             if (litShader == null)
             {
-                Debug.LogWarning("Infinite World: Curved Lit shader not found, using URP Lit (the road will not bend).");
+                Debug.LogWarning("Bharat Darshan: Curved Lit shader not found, using URP Lit (the road will not bend).");
                 litShader = Shader.Find("Universal Render Pipeline/Lit");
             }
             if (litShader == null)
@@ -653,7 +653,8 @@ namespace InfiniteRoad.EditorTools
         // Project-wide player settings
         private static void ConfigurePlayerSettings()
         {
-            PlayerSettings.productName = AndroidBuilder.AppName; // "Infinite World", the name shown on phones and in the window title
+            PlayerSettings.productName = AndroidBuilder.AppName; // "Bharat Darshan", the name shown on phones and in the window title
+            IconGenerator.Apply(); // and its icon
             PlayerSettings.colorSpace = ColorSpace.Linear;  // physically correct lighting
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait; // phones: hold upright
             AndroidBuilder.EnsureShaderAlwaysIncluded("UI/Default"); // the code-built UI needs this shader in every build
@@ -864,7 +865,7 @@ namespace InfiniteRoad.EditorTools
             else
             {
                 // The scene should always have the UI; if not, skip these screenshots instead of failing the build
-                Debug.LogWarning("Infinite World: no GameUI in the scene, start screen preview skipped.");
+                Debug.LogWarning("Bharat Darshan: no GameUI in the scene, start screen preview skipped.");
             }
 
             CurvedWorld.Apply(0f, 0f); // straighten again so the editor views are not bent
@@ -872,7 +873,7 @@ namespace InfiniteRoad.EditorTools
 
             // Throw away the preview objects without saving them into the scene
             EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-            Debug.Log("Infinite World: previews saved to " + Path.GetFullPath(PreviewFolder));
+            Debug.Log("Bharat Darshan: previews saved to " + Path.GetFullPath(PreviewFolder));
         }
 
         // The bike-and-coins preview: how far ahead the bike is, and the coin line (meters)
@@ -1142,7 +1143,7 @@ namespace InfiniteRoad.EditorTools
             if (theme == null)
             {
                 // No materials: nothing can be drawn, skip this screenshot's split
-                Debug.LogWarning("Infinite World: no WorldTheme on the TrackManager, road split preview skipped.");
+                Debug.LogWarning("Bharat Darshan: no WorldTheme on the TrackManager, road split preview skipped.");
                 return;
             }
 
@@ -1195,7 +1196,7 @@ namespace InfiniteRoad.EditorTools
             if (theme == null)
             {
                 // Without the theme there are no materials to draw with; skip this screenshot's obstacles
-                Debug.LogWarning("Infinite World: no WorldTheme on the TrackManager, sudden preview skipped.");
+                Debug.LogWarning("Bharat Darshan: no WorldTheme on the TrackManager, sudden preview skipped.");
                 return;
             }
 

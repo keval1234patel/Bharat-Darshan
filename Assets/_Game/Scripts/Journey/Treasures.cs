@@ -95,7 +95,7 @@ namespace InfiniteRoad.Journey
             TextAsset file = Resources.Load<TextAsset>(ResourcePath);
             if (file == null)
             {
-                Debug.LogWarning("Infinite World: " + ResourcePath + ".json not found, no treasures.");
+                Debug.LogWarning("Bharat Darshan: " + ResourcePath + ".json not found, no treasures.");
                 return;
             }
 
@@ -113,7 +113,7 @@ namespace InfiniteRoad.Journey
             catch (Exception error)
             {
                 // A typo in the JSON file: say so in the log, carry on without treasures
-                Debug.LogWarning("Infinite World: could not read treasures.json: " + error.Message);
+                Debug.LogWarning("Bharat Darshan: could not read treasures.json: " + error.Message);
             }
         }
     }

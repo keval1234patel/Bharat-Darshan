@@ -1,6 +1,6 @@
-# Infinite World
+# Bharat Darshan
 
-An endless running game across India, made in Unity 6.6 (URP). Pick one of 10 big cities to start from, then run along real national highways. At every big city the road splits in two, and the lane you are in decides where you go next. The run lasts until you crash. Real town names, states, famous places and distances come from OpenStreetMap. Obstacles are random every run, and there's always a fair way through.
+A calm running journey across India for children, made in Unity 6.6 (URP). ("Bharat Darshan" means "seeing India".) Pick one of 10 big cities to start from, then run along real national highways. At every big city the road splits in two, and the lane you are in decides where you go next. There are no obstacles: the trip goes on until you tap END TRIP. Real town names, states, famous places and distances come from OpenStreetMap, with cards, quizzes, treasures and 3D landmarks along the way.
 
 ## How to open and play
 
@@ -9,9 +9,9 @@ An endless running game across India, made in Unity 6.6 (URP). Pick one of 10 bi
 3. The first time the project opens, the game builds itself: textures, materials, lighting and the scene. This takes about a minute.
 4. Open `Assets/_Game/Scenes/Main.unity` and press **Play**.
 
-If anything looks wrong, run **Infinite World → Build Game** from the top menu to rebuild everything.
+If anything looks wrong, run **Bharat Darshan → Build Game** from the top menu to rebuild everything.
 
-**On an Android phone:** connect the phone by USB with USB debugging on, run **Infinite World → Build Android APK**, then install `Builds/Android/InfiniteWorld.apk` (for example with `adb install -r`).
+**On an Android phone:** connect the phone by USB with USB debugging on, run **Bharat Darshan → Build Android APK**, then install `Builds/Android/BharatDarshan.apk` (for example with `adb install -r`).
 
 ## Controls
 
@@ -43,7 +43,7 @@ If anything looks wrong, run **Infinite World → Build Game** from the top menu
 - **Big cities:** reaching one shows a large blue "WELCOME TO JAIPUR" card at the top, with its state and one short, interesting fact about the city (in `india_facts.json`).
 - **Famous places:** passing a truly famous place (Taj Mahal, Red Fort, Charminar, Howrah Bridge, big rivers like the Ganga ...) slides down a card with one short fact. Only the 36 places in `Resources/Data/famous_places.json` do this (edit that file to add more or change the facts). They stay rare: at least a minute apart (two before a river), once per run, and never on top of the road choice, the city card or a lane warning.
 - **Coins:** gold coins lie in lines along open lanes and in arcs over jump barriers. Run through them to collect ("● 25" at the top). Coins are kept between runs on the phone.
-- **Sound:** an upbeat electronic running track (140 BPM: punchy kick, claps, pumping octave bass, sparkling arpeggio and a catchy lead, chords C-G-Am-F) and sound effects for jumping, sliding, coins (quick coins ring higher and higher), points, crashes, the shield, warnings, city and famous-place cards and the shop. Autos, tempos and riding bikes have their own engine sound that you hear as you pass them, and some honk. After a crash the music and engines stop and a "disappointed" sad-trombone tune plays; the music returns on a continue or a new run. Everything is made by code (no sound files); MUSIC (background music) and SOUND (effects, engines, horns) switches are on the start and pause screens. *Infinite World > Export Sounds (wav)* saves them all to `Previews/Audio` to listen on the PC.
+- **Sound:** an upbeat electronic running track (140 BPM: punchy kick, claps, pumping octave bass, sparkling arpeggio and a catchy lead, chords C-G-Am-F) and sound effects for jumping, sliding, coins (quick coins ring higher and higher), points, crashes, the shield, warnings, city and famous-place cards and the shop. Autos, tempos and riding bikes have their own engine sound that you hear as you pass them, and some honk. After a crash the music and engines stop and a "disappointed" sad-trombone tune plays; the music returns on a continue or a new run. Everything is made by code (no sound files); MUSIC (background music) and SOUND (effects, engines, horns) switches are on the start and pause screens. *Bharat Darshan > Export Sounds (wav)* saves them all to `Previews/Audio` to listen on the PC.
 - **Shop:** tap "SHOP" on the start screen. Spend coins on runner looks (vest, shorts and shoe colours, 400–2,500 coins) or on boosts used on your next run: **Shield** (survive one crash, 300) and **Coin Magnet** (pulls in nearby coins from every lane, 500). No real money.
 - **Learn about India:**
   - **State cards:** entering a new state (and the start state) shows a green "WELCOME TO GUJARAT" card with the local hello, the capital, a famous food, dance and festival, and one fun fact (16 states, in `Resources/Data/india_facts.json`).
@@ -123,7 +123,9 @@ Assets/_Game/
   Scripts/Util/          MeshBuilder, SweepMesh (geometry generation)
   Resources/Data/        india_network.json (cities and roads), famous_places.json (famous place facts),
                          india_facts.json (state facts, city quiz questions and facts, river facts), treasures.json (one treasure per state)
-  Editor/                GameBuilder (one-click setup), AndroidBuilder (phone build), TextureGenerator, AudioExporter (sounds to wav)
+  Editor/                GameBuilder (one-click setup), AndroidBuilder (phone build), TextureGenerator, AudioExporter (sounds to wav),
+                         IconGenerator (paints the app icon: Taj Mahal at sunset with the road; menu Bharat Darshan > Make App Icon)
+  Art/Icon/              AppIcon.png (normal icon) and AppIconAdaptive.png (Android adaptive icon), made by IconGenerator
   Shaders/               CurvedLit (URP Lit that bends), CurvedText (board lettering)
   Settings/              URP assets, post-processing, WorldTheme (all materials)
 Tools/RouteData/         build_network.py (makes the network data), build_routes.py (helpers)

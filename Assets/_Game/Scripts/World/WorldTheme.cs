@@ -5,8 +5,8 @@ namespace InfiniteRoad.World
     // WorldTheme is a data asset that holds every material used to build the world and the runner.
     // Keeping them in one place means the look of the game can be changed (new textures, a night
     // version, a desert version, ...) without touching any code.
-    // The editor tool "Infinite World > Build Game" creates and fills this asset automatically.
-    [CreateAssetMenu(fileName = "WorldTheme", menuName = "Infinite World/World Theme")]
+    // The editor tool "Bharat Darshan > Build Game" creates and fills this asset automatically.
+    [CreateAssetMenu(fileName = "WorldTheme", menuName = "Bharat Darshan/World Theme")]
     public class WorldTheme : ScriptableObject
     {
         // ---------- Highway ----------

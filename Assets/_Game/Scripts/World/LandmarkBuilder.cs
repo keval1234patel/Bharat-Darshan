@@ -99,7 +99,7 @@ namespace InfiniteRoad.World
                 case "Gate": BuildGate(builder); break;
                 case "Truss": BuildTruss(builder); break;
                 default:
-                    Debug.LogWarning("Infinite World: unknown monument model '" + model + "' in famous_places.json.");
+                    Debug.LogWarning("Bharat Darshan: unknown monument model '" + model + "' in famous_places.json.");
                     return null;
             }
             Mesh mesh = builder.Build("Monument " + model);

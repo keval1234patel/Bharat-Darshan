@@ -15,8 +15,8 @@ namespace InfiniteRoad.EditorTools
         // Where the files go (next to the screenshot previews)
         private const string AudioFolder = "Previews/Audio";
 
-        // Menu item: Infinite World > Export Sounds
-        [MenuItem("Infinite World/Export Sounds (wav)")]
+        // Menu item: Bharat Darshan > Export Sounds
+        [MenuItem("Bharat Darshan/Export Sounds (wav)")]
         public static void ExportMenu()
         {
             ExportAll();
@@ -33,7 +33,7 @@ namespace InfiniteRoad.EditorTools
             catch (Exception error)
             {
                 // Something failed while building or saving a sound: report it and fail the batch run
-                Debug.LogError("Infinite World: sound export failed: " + error);
+                Debug.LogError("Bharat Darshan: sound export failed: " + error);
                 EditorApplication.Exit(1);
             }
         }
@@ -47,7 +47,7 @@ namespace InfiniteRoad.EditorTools
             float[] music = MusicComposer.Compose();
             timer.Stop();
             Save("music", music);
-            Debug.Log("Infinite World: music composed in " + timer.ElapsedMilliseconds + " ms, " + MusicComposer.LoopSeconds.ToString("0.0") + " s long");
+            Debug.Log("Bharat Darshan: music composed in " + timer.ElapsedMilliseconds + " ms, " + MusicComposer.LoopSeconds.ToString("0.0") + " s long");
 
             foreach (Sfx sfx in Enum.GetValues(typeof(Sfx))) Save("sfx_" + sfx, SoundEffects.Build(sfx));
             foreach (VehicleVoice voice in Enum.GetValues(typeof(VehicleVoice)))
@@ -55,7 +55,7 @@ namespace InfiniteRoad.EditorTools
                 Save("engine_" + voice, SoundEffects.BuildEngine(voice));
                 Save("horn_" + voice, SoundEffects.BuildHorn(voice));
             }
-            Debug.Log("Infinite World: sounds exported to " + Path.GetFullPath(AudioFolder));
+            Debug.Log("Bharat Darshan: sounds exported to " + Path.GetFullPath(AudioFolder));
         }
 
         // Saves samples as a 16-bit mono .wav file and logs its peak and average loudness
@@ -70,7 +70,7 @@ namespace InfiniteRoad.EditorTools
             }
             float rms = (float)Math.Sqrt(sumOfSquares / Math.Max(1, samples.Length));
             bool broken = float.IsNaN(peak) || float.IsNaN(rms);
-            Debug.Log("Infinite World: sound " + fileName + " " + (samples.Length / (float)SoundSynth.SampleRate).ToString("0.00") +
+            Debug.Log("Bharat Darshan: sound " + fileName + " " + (samples.Length / (float)SoundSynth.SampleRate).ToString("0.00") +
                 " s, peak " + peak.ToString("0.00") + ", rms " + rms.ToString("0.000") + (broken ? "  BROKEN (NaN)" : ""));
 
             using (BinaryWriter writer = new BinaryWriter(File.Create(Path.Combine(AudioFolder, fileName + ".wav"))))

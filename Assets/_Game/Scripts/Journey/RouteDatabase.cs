@@ -90,7 +90,7 @@ namespace InfiniteRoad.Journey
             TextAsset file = Resources.Load<TextAsset>(ResourcePath);
             if (file == null)
             {
-                Debug.LogError("Infinite World: network file Resources/" + ResourcePath + ".json is missing. Run Tools/RouteData/build_network.py.");
+                Debug.LogError("Bharat Darshan: network file Resources/" + ResourcePath + ".json is missing. Run Tools/RouteData/build_network.py.");
                 return null;
             }
 
@@ -100,7 +100,7 @@ namespace InfiniteRoad.Journey
                 if (database == null || database.cities == null || database.roads == null ||
                     database.cities.Length == 0 || database.roads.Length == 0)
                 {
-                    Debug.LogError("Infinite World: network file has no cities or roads.");
+                    Debug.LogError("Bharat Darshan: network file has no cities or roads.");
                     return null;
                 }
                 cached = database;
@@ -109,7 +109,7 @@ namespace InfiniteRoad.Journey
             catch (Exception exception)
             {
                 // A hand edit broke the JSON (missing comma, quote...): say so clearly
-                Debug.LogError("Infinite World: network file could not be read: " + exception.Message);
+                Debug.LogError("Bharat Darshan: network file could not be read: " + exception.Message);
                 return null;
             }
         }

@@ -135,7 +135,7 @@ namespace InfiniteRoad.Journey
             TextAsset file = Resources.Load<TextAsset>(ResourcePath);
             if (file == null)
             {
-                Debug.LogWarning("Infinite World: " + ResourcePath + ".json not found, no state cards or quiz.");
+                Debug.LogWarning("Bharat Darshan: " + ResourcePath + ".json not found, no state cards or quiz.");
                 return;
             }
 
@@ -174,7 +174,7 @@ namespace InfiniteRoad.Journey
             catch (Exception error)
             {
                 // A typo in the JSON file: say so in the log, carry on without facts
-                Debug.LogWarning("Infinite World: could not read india_facts.json: " + error.Message);
+                Debug.LogWarning("Bharat Darshan: could not read india_facts.json: " + error.Message);
             }
         }
     }

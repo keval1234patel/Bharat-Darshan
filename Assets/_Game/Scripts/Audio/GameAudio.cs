@@ -158,7 +158,7 @@ namespace InfiniteRoad.Audio
             catch (Exception error)
             {
                 // Threads might not be available on some platform: compose right here instead
-                Debug.LogWarning("Infinite World: composing music on the main thread (" + error.Message + ")");
+                Debug.LogWarning("Bharat Darshan: composing music on the main thread (" + error.Message + ")");
                 musicTask = Task.FromResult(MusicComposer.Compose());
             }
         }
@@ -288,7 +288,7 @@ namespace InfiniteRoad.Audio
             if (musicTask.IsFaulted || musicTask.Result == null)
             {
                 // Composing failed: play without music rather than stopping the game
-                Debug.LogWarning("Infinite World: could not compose the music. " + musicTask.Exception);
+                Debug.LogWarning("Bharat Darshan: could not compose the music. " + musicTask.Exception);
                 musicTask = null;
                 return;
             }

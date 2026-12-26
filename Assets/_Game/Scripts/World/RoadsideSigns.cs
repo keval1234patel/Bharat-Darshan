@@ -173,7 +173,7 @@ namespace InfiniteRoad.World
                 if (theme.signText == null)
                 {
                     // Without the material the letters cannot be drawn correctly; use the font's own material instead
-                    Debug.LogWarning("Infinite World: WorldTheme has no sign text material. Run Infinite World > Build Game.");
+                    Debug.LogWarning("Bharat Darshan: WorldTheme has no sign text material. Run Bharat Darshan > Build Game.");
                     return font.material;
                 }
                 textMaterial = new Material(theme.signText) { name = "SignText (runtime)" };

@@ -8,28 +8,28 @@ using UnityEngine;
 namespace InfiniteRoad.EditorTools
 {
     // AndroidBuilder makes an installable Android app (.apk) of the game.
-    // Use the menu "Infinite World > Build Android APK", or the command line
+    // Use the menu "Bharat Darshan > Build Android APK", or the command line
     // (-buildTarget Android -executeMethod InfiniteRoad.EditorTools.AndroidBuilder.BuildFromCommandLine).
     // The app is signed with Unity's debug key, which is fine for installing on your own phone.
     // (Publishing on Google Play needs your own upload key and an .aab file instead.)
     public static class AndroidBuilder
     {
         // The name shown under the app icon on the phone
-        public const string AppName = "Infinite World";
+        public const string AppName = "Bharat Darshan";
 
         // The app's unique ID on Android. It must never change once the app is published,
         // otherwise phones see it as a different app.
         private const string ApplicationId = "com.infiniterun.game";
 
         // Where the finished .apk is saved (outside Assets, so Unity does not import it)
-        public const string ApkPath = "Builds/Android/InfiniteWorld.apk";
+        public const string ApkPath = "Builds/Android/BharatDarshan.apk";
 
         // Version shown to players, and the internal number that must go up with every release
-        private const string VersionName = "0.6.0";   // step 6 of the plan
-        private const int VersionCode = 6;
+        private const string VersionName = "0.7.0";   // renamed to Bharat Darshan, with its own icon
+        private const int VersionCode = 7;
 
         // Menu item: builds the Android app and shows the file
-        [MenuItem("Infinite World/Build Android APK", priority = 20)]
+        [MenuItem("Bharat Darshan/Build Android APK", priority = 20)]
         public static void BuildMenu()
         {
             if (BuildApk())
@@ -61,8 +61,8 @@ namespace InfiniteRoad.EditorTools
             // Only the game scene goes into the app
             if (!File.Exists(GameBuilder.ScenePath))
             {
-                // The scene is created by "Infinite World > Build Game"; without it there is nothing to play
-                Debug.LogError("Infinite World: scene not found at " + GameBuilder.ScenePath + ". Run 'Infinite World > Build Game' first.");
+                // The scene is created by "Bharat Darshan > Build Game"; without it there is nothing to play
+                Debug.LogError("Bharat Darshan: scene not found at " + GameBuilder.ScenePath + ". Run 'Bharat Darshan > Build Game' first.");
                 return false;
             }
 
@@ -80,11 +80,11 @@ namespace InfiniteRoad.EditorTools
             BuildSummary summary = report.summary;
             if (summary.result != BuildResult.Succeeded)
             {
-                Debug.LogError("Infinite World: Android build failed (" + summary.result + ", " + summary.totalErrors + " errors).");
+                Debug.LogError("Bharat Darshan: Android build failed (" + summary.result + ", " + summary.totalErrors + " errors).");
                 return false;
             }
 
-            Debug.Log("Infinite World: Android build succeeded: " + Path.GetFullPath(ApkPath) +
+            Debug.Log("Bharat Darshan: Android build succeeded: " + Path.GetFullPath(ApkPath) +
                       " (" + (summary.totalSize / (1024 * 1024)) + " MB)");
             return true;
         }
@@ -95,6 +95,7 @@ namespace InfiniteRoad.EditorTools
             NamedBuildTarget android = NamedBuildTarget.Android;
 
             PlayerSettings.productName = AppName;
+            IconGenerator.Apply(); // the Bharat Darshan launcher icon (painted in code)
             PlayerSettings.SetApplicationIdentifier(android, ApplicationId);
             PlayerSettings.bundleVersion = VersionName;
             PlayerSettings.Android.bundleVersionCode = VersionCode;
@@ -121,7 +122,7 @@ namespace InfiniteRoad.EditorTools
             if (shader == null)
             {
                 // Should never happen for built-in shaders; warn instead of stopping the build
-                Debug.LogWarning("Infinite World: shader '" + shaderName + "' not found, cannot add it to the build.");
+                Debug.LogWarning("Bharat Darshan: shader '" + shaderName + "' not found, cannot add it to the build.");
                 return;
             }
 

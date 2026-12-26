@@ -479,7 +479,7 @@ namespace InfiniteRoad.UI
             // From top to bottom: title, start point, difficulty buttons + description,
             // direction buttons + route description, how to play, best, "tap to run", map credit.
             // (Numbers are distances from the bottom of the screen, in UI pixels.)
-            Text title = CreateText("Title", panel, "INFINITE WORLD", 100, FontStyle.Bold, TextAnchor.MiddleCenter, Surface);
+            Text title = CreateText("Title", panel, "BHARAT DARSHAN", 100, FontStyle.Bold, TextAnchor.MiddleCenter, Surface);
             SetAnchors(title.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 695f), new Vector2(-40f, 815f));
 
             Text startPoint = CreateText("StartPoint", panel, "Run across India  ·  pick your road at every big city",
