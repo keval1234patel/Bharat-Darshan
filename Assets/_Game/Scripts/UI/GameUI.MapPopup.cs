@@ -72,6 +72,7 @@ namespace InfiniteRoad.UI
             popupMap.LabelFont = font;
             popupMap.FreeView = true;        // the player moves this map, not the run
             popupMap.ShowHistory = true;     // every road covered in earlier runs too
+            popupMap.ShowStates = true;      // the real map of India: every state's shape, border and name
             popupMap.LineScale = MapPopupLineScale;
             popupMap.LabelScale = MapPopupLabelScale;
 

@@ -22,6 +22,9 @@ namespace InfiniteRoad.World
         [Tooltip("All materials used to build the street.")]
         [SerializeField] private WorldTheme theme;
 
+        // The street materials, for other world builders (the state showcase uses them)
+        public WorldTheme Theme => theme;
+
         [Tooltip("The runner. Chunks are created and removed based on its position.")]
         [SerializeField] private Transform player;
 
@@ -672,7 +675,7 @@ namespace InfiniteRoad.World
             float side = random.NextDouble() < 0.5 ? -1f : 1f;
             if (side == monumentSide) side = -side;
 
-            AnimalKind kind = Animals.PickForRegion(RegionAt(chunkMiddleRun), random);
+            AnimalKind kind = Animals.PickForPlace(RegionAt(chunkMiddleRun), journey != null ? journey.StateAtRun(chunkMiddleRun) : null, random); // rhinos in Assam
             Vector2Int groupSize = Animals.GroupSize(kind);
             int count = random.Next(groupSize.x, groupSize.y + 1);
 
@@ -807,7 +810,9 @@ namespace InfiniteRoad.World
         private static ScenicRegion RegionAt(float run)
         {
             JourneyManager journey = JourneyManager.Instance;
-            return ScenicRegions.ForState(journey != null ? journey.StateAtRun(run) : null);
+            if (journey == null) return ScenicRegions.ForState(null);
+            Vector2 place = journey.MapPositionAtRun(run); // some parts of a state look different (the Darjeeling hills)
+            return ScenicRegions.ForPlace(journey.StateAtRun(run), place.x, place.y);
         }
 
         // The side (-1 left, +1 right) of a famous monument standing near the chunk that starts at a run distance; 0 = none

@@ -6,39 +6,17 @@ using UnityEngine.UI;
 
 namespace InfiniteRoad.UI
 {
-    // IndiaMapGraphic draws the "My India" map: a simple outline of the country, the game's highways,
-    // and a dot with a name for every big city. Cities the player has reached are green; the others grey.
-    // It is a UI graphic made of triangles (no picture files), like the mini-map.
+    // IndiaMapGraphic draws the "My India" map: the outline of the country (India's official boundary, with the
+    // Andaman and Nicobar Islands and Lakshadweep), the game's highways, and a dot with a name for every big city.
+    // Cities the player has reached are green; the others grey.
+    // It is a UI graphic made of triangles (no picture files), like the mini-map. The outline comes from
+    // Resources/Data/india_outline.json (see IndiaOutline).
     [RequireComponent(typeof(CanvasRenderer))]
     public class IndiaMapGraphic : MaskableGraphic
     {
-        // A simplified outline of India's mainland (longitude, latitude), going round clockwise from Kutch.
-        // It is only a sketch for children, good enough to recognise the shape of the country.
-        private static readonly Vector2[] Outline =
-        {
-            new Vector2(68.4f, 23.6f), new Vector2(69.5f, 24.3f), new Vector2(70.6f, 25.7f), new Vector2(70.1f, 26.6f),
-            new Vector2(69.6f, 27.2f), new Vector2(70.4f, 28.0f), new Vector2(71.9f, 27.9f), new Vector2(73.4f, 29.9f),
-            new Vector2(74.5f, 30.9f), new Vector2(74.6f, 31.9f), new Vector2(75.3f, 32.3f), new Vector2(74.6f, 33.0f),
-            new Vector2(73.9f, 34.6f), new Vector2(74.6f, 35.4f), new Vector2(77.8f, 35.5f), new Vector2(78.4f, 34.0f),
-            new Vector2(78.9f, 32.5f), new Vector2(78.8f, 31.3f), new Vector2(80.2f, 30.4f), new Vector2(81.1f, 30.0f),
-            new Vector2(80.1f, 28.8f), new Vector2(82.0f, 27.6f), new Vector2(84.1f, 27.4f), new Vector2(85.9f, 26.6f),
-            new Vector2(88.1f, 26.4f), new Vector2(88.2f, 27.9f), new Vector2(88.9f, 27.3f), new Vector2(89.8f, 26.7f),
-            new Vector2(92.1f, 26.9f), new Vector2(94.0f, 27.6f), new Vector2(95.5f, 28.3f), new Vector2(96.2f, 29.4f),
-            new Vector2(97.4f, 28.2f), new Vector2(97.0f, 27.1f), new Vector2(95.2f, 26.0f), new Vector2(94.6f, 24.7f),
-            new Vector2(94.1f, 23.2f), new Vector2(93.3f, 22.0f), new Vector2(92.6f, 22.0f), new Vector2(92.3f, 23.7f),
-            new Vector2(91.9f, 24.2f), new Vector2(91.2f, 25.1f), new Vector2(89.9f, 25.3f), new Vector2(88.6f, 24.3f),
-            new Vector2(88.8f, 23.2f), new Vector2(89.1f, 21.9f), new Vector2(88.0f, 21.6f), new Vector2(87.0f, 21.5f),
-            new Vector2(86.8f, 20.8f), new Vector2(86.4f, 19.9f), new Vector2(85.2f, 19.5f), new Vector2(84.1f, 18.3f),
-            new Vector2(82.3f, 17.0f), new Vector2(81.3f, 16.3f), new Vector2(80.3f, 15.6f), new Vector2(80.1f, 13.4f),
-            new Vector2(79.9f, 11.5f), new Vector2(79.8f, 10.3f), new Vector2(78.9f, 9.2f), new Vector2(77.5f, 8.1f),
-            new Vector2(76.6f, 8.9f), new Vector2(76.2f, 10.0f), new Vector2(75.8f, 11.6f), new Vector2(74.9f, 12.8f),
-            new Vector2(74.4f, 14.5f), new Vector2(73.8f, 15.6f), new Vector2(73.3f, 17.0f), new Vector2(72.8f, 19.0f),
-            new Vector2(72.8f, 20.5f), new Vector2(72.6f, 21.4f), new Vector2(72.5f, 22.3f), new Vector2(72.1f, 21.5f),
-            new Vector2(70.8f, 20.7f), new Vector2(69.1f, 22.2f), new Vector2(69.7f, 22.8f),
-        };
-
         // Line and dot sizes (UI pixels)
-        private const float OutlineThickness = 5f;
+        private const float OutlineThickness = 3f;   // thin: the real outline has many small bends
+        private const float IslandDotRadius = 4f;    // a tiny island (too small to draw its shape)
         private const float RoadThickness = 3f;
         private const float CityDotRadius = 9f;
         private const float VisitedDotRadius = 13f;
@@ -52,6 +30,11 @@ namespace InfiniteRoad.UI
         private static readonly Vector2 LabelBoxSize = new Vector2(190f, 30f);
         private static readonly Vector2 LabelOffset = new Vector2(12f, 4f);
 
+        // Island group names ("Lakshadweep"...): a little smaller, and how far from the islands they sit (UI pixels)
+        private const int IslandLabelFontSize = 18;
+        private static readonly Vector2 IslandLabelBoxSize = new Vector2(240f, 50f);
+        private const float IslandLabelGap = 16f;
+
         // Colours (Google palette)
         private static readonly Color OutlineColor = new Color32(0x1A, 0x73, 0xE8, 0xFF);   // blue
         private static readonly Color LandColor = new Color(0.1f, 0.45f, 0.9f, 0.08f);     // very light blue wash
@@ -60,6 +43,11 @@ namespace InfiniteRoad.UI
         private static readonly Color UnvisitedColor = new Color(0.6f, 0.62f, 0.64f, 1f);  // light grey
         private static readonly Color LabelVisited = new Color32(0x20, 0x21, 0x24, 0xFF);  // near black
         private static readonly Color LabelUnvisited = new Color32(0x80, 0x86, 0x8B, 0xFF);
+        private static readonly Color VisitedStateColor = new Color(0.2f, 0.66f, 0.33f, 0.22f); // soft green over a visited state
+        private static readonly Color StateBorderColor = new Color(0.37f, 0.39f, 0.41f, 0.85f); // thin grey line between states, clear on the light card
+
+        // Thickness of the lines between states (UI pixels): thinner than the country's outline
+        private const float StateBorderThickness = 1.5f;
 
         // The font for the city labels (set by GameUI)
         public Font LabelFont { get; set; }
@@ -67,31 +55,110 @@ namespace InfiniteRoad.UI
         private NetworkDatabase database;                          // cities and roads to draw
         private readonly List<Vector2[]> roadLines = new List<Vector2[]>(); // every road as map points (km)
         private readonly List<Text> labels = new List<Text>();    // one name label per city
-        private Vector2[] outlineMap;                              // the outline in map km
+        private readonly List<Text> islandLabels = new List<Text>(); // one name label per island group
+
+        // One shape of the outline (the mainland or an island) in map km, with its fill triangles
+        private class MapShape
+        {
+            public Vector2[] points;   // the corners, going round the shape
+            public int[] triangles;    // three corner numbers per filled triangle
+        }
+
+        private List<MapShape> shapes;                             // the outline in map km (null until built)
+        private readonly List<Vector2> islandDots = new List<Vector2>(); // tiny islands (map km)
+        private readonly List<Vector2> groupCenters = new List<Vector2>(); // middle of each island group (map km)
+        private readonly List<Vector2> groupLowest = new List<Vector2>();  // lowest point of each group (map km)
         private Rect mapBounds;                                    // the area to fit in the box (map km)
 
         // Shows a road network (call again to refresh the visited colours)
         public void Show(NetworkDatabase network)
         {
             database = network;
-            if (outlineMap == null) BuildOutline();
+            if (shapes == null) BuildOutline();
             BuildRoads();
             BuildLabels();
             SetVerticesDirty();
         }
 
-        // Turns the outline into map km and finds the area to show
+        // Turns the outline file into map km and finds the area to show (all of India and its islands)
         private void BuildOutline()
         {
-            outlineMap = new Vector2[Outline.Length];
+            shapes = new List<MapShape>();
+            islandDots.Clear();
             Vector2 min = Vector2.one * float.MaxValue, max = Vector2.one * float.MinValue;
-            for (int i = 0; i < Outline.Length; i++)
+            IndiaOutline.OutlineFile outline = IndiaOutline.Load();
+
+            foreach (IndiaOutline.Shape shape in outline.shapes)
             {
-                outlineMap[i] = RouteGeometry.ToMap(Outline[i].y, Outline[i].x);
-                min = Vector2.Min(min, outlineMap[i]);
-                max = Vector2.Max(max, outlineMap[i]);
+                // A broken shape (missing or uneven lists) is left out
+                if (shape == null || shape.lon == null || shape.lat == null || shape.lon.Length != shape.lat.Length || shape.lon.Length < 3) continue;
+                MapShape mapShape = new MapShape { points = new Vector2[shape.lon.Length], triangles = shape.triangles ?? new int[0] };
+                for (int i = 0; i < mapShape.points.Length; i++)
+                {
+                    mapShape.points[i] = RouteGeometry.ToMap(shape.lat[i], shape.lon[i]);
+                    min = Vector2.Min(min, mapShape.points[i]);
+                    max = Vector2.Max(max, mapShape.points[i]);
+                }
+                shapes.Add(mapShape);
             }
-            mapBounds = new Rect(min, max - min);
+            foreach (IndiaOutline.Dot dot in outline.dots)
+            {
+                if (dot == null) continue;
+                Vector2 point = RouteGeometry.ToMap(dot.lat, dot.lon);
+                islandDots.Add(point);
+                min = Vector2.Min(min, point);
+                max = Vector2.Max(max, point);
+            }
+
+            // Without an outline file, fit the cities instead (so the roads still show)
+            if (shapes.Count == 0 && database != null && database.cities != null)
+            {
+                foreach (CityData city in database.cities)
+                {
+                    Vector2 point = RouteGeometry.ToMap(city.lat, city.lon);
+                    min = Vector2.Min(min, point);
+                    max = Vector2.Max(max, point);
+                }
+            }
+            mapBounds = min.x <= max.x ? new Rect(min, max - min) : new Rect(Vector2.zero, Vector2.one);
+            BuildIslandGroups(outline);
+        }
+
+        // Finds where each island group is (its middle and its lowest point), for its name label
+        private void BuildIslandGroups(IndiaOutline.OutlineFile outline)
+        {
+            groupCenters.Clear();
+            groupLowest.Clear();
+            foreach (IndiaOutline.Group group in outline.groups)
+            {
+                if (group == null) continue;
+                Vector2 center = RouteGeometry.ToMap(group.lat, group.lon);
+                groupCenters.Add(center);
+
+                // The lowest island of the group: its label goes just below it
+                // (the first shape is the mainland, so the island shapes start at 1)
+                Vector2 lowest = center;
+                for (int s = 1; s < shapes.Count; s++)
+                {
+                    foreach (Vector2 point in shapes[s].points)
+                    {
+                        if (IsNear(point, center) && point.y < lowest.y) lowest = point;
+                    }
+                }
+                foreach (Vector2 point in islandDots)
+                {
+                    if (IsNear(point, center) && point.y < lowest.y) lowest = point;
+                }
+                groupLowest.Add(lowest);
+            }
+        }
+
+        // True when an island is close enough to a group's middle to belong to that group
+        // (the two groups, Andaman and Nicobar and Lakshadweep, are over 2,000 km apart)
+        private static bool IsNear(Vector2 point, Vector2 groupCenter)
+        {
+            const float GroupRadiusKm = 700f;
+            return (point - groupCenter).sqrMagnitude <= GroupRadiusKm * GroupRadiusKm;
         }
 
         // Every road of the network as a line of map points
@@ -144,20 +211,89 @@ namespace InfiniteRoad.UI
                 rect.sizeDelta = LabelBoxSize;
                 labels.Add(label);
             }
+            BuildIslandLabels();
             PlaceLabels();
         }
 
-        // Puts each label beside its city's dot
+        // A name label for every island group ("Lakshadweep", "Andaman and Nicobar Islands")
+        private void BuildIslandLabels()
+        {
+            foreach (Text label in islandLabels)
+            {
+                if (label == null) continue;
+                if (Application.isPlaying) Destroy(label.gameObject);
+                else DestroyImmediate(label.gameObject);
+            }
+            islandLabels.Clear();
+
+            foreach (IndiaOutline.Group group in IndiaOutline.Load().groups)
+            {
+                if (group == null) continue;
+                GameObject labelObject = new GameObject("Label " + group.name, typeof(RectTransform));
+                labelObject.transform.SetParent(transform, false);
+                Text label = labelObject.AddComponent<Text>();
+                label.font = LabelFont;
+                label.fontSize = IslandLabelFontSize;
+                label.fontStyle = FontStyle.Italic;
+                label.color = OutlineColor; // blue, like the islands themselves
+                label.text = group.name;
+                label.alignment = TextAnchor.UpperCenter;
+                label.raycastTarget = false;
+                label.horizontalOverflow = HorizontalWrapMode.Wrap; // a long name goes on two lines
+
+                RectTransform rect = label.rectTransform;
+                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+                rect.sizeDelta = IslandLabelBoxSize;
+                islandLabels.Add(label);
+            }
+        }
+
+        // Puts each island group's name just below its islands, or to their left when there is no room below
+        private void PlaceIslandLabels()
+        {
+            Rect box = rectTransform.rect;
+            for (int i = 0; i < islandLabels.Count && i < groupCenters.Count; i++)
+            {
+                RectTransform rect = islandLabels[i].rectTransform;
+                Vector2 below = MapToLocal(groupLowest[i]) - box.center;
+                float roomBelow = below.y - IslandLabelGap - IslandLabelBoxSize.y - (box.yMin - box.center.y);
+                if (roomBelow >= 0f)
+                {
+                    // Centred under the lowest island
+                    rect.pivot = new Vector2(0.5f, 1f);
+                    islandLabels[i].alignment = TextAnchor.UpperCenter;
+                    rect.anchoredPosition = below + new Vector2(0f, -IslandLabelGap);
+                }
+                else
+                {
+                    // To the left of the group (out in the sea, away from the mainland's city names)
+                    Vector2 middle = MapToLocal(groupCenters[i]) - box.center;
+                    rect.pivot = new Vector2(1f, 0.5f);
+                    islandLabels[i].alignment = TextAnchor.MiddleRight;
+                    rect.anchoredPosition = middle + new Vector2(-IslandLabelGap * 2f, 0f);
+                }
+            }
+        }
+
+        // How important each name is (same order as the labels): reached cities first, then the starting cities
+        private readonly List<int> labelPriority = new List<int>();
+        private const int PriorityReached = 2, PriorityStart = 1, PriorityOther = 0;
+
+        // Puts each label beside its city's dot; where cities crowd together, only the most important names show
         private void PlaceLabels()
         {
             if (database == null) return;
             Rect box = rectTransform.rect;
+            labelPriority.Clear();
             for (int i = 0; i < labels.Count && i < database.cities.Length; i++)
             {
                 CityData city = database.cities[i];
                 Vector2 point = MapToLocal(RouteGeometry.ToMap(city.lat, city.lon)) - box.center;
                 labels[i].rectTransform.anchoredPosition = point + LabelOffset;
+                labelPriority.Add(IndiaProgress.HasCity(city.id) ? PriorityReached : city.start ? PriorityStart : PriorityOther);
             }
+            if (labelPriority.Count == labels.Count) MapLabelLayout.Declutter(labels, labelPriority);
+            PlaceIslandLabels();
         }
 
         // Where a map position is drawn inside the box (one scale both ways, so India keeps its shape)
@@ -177,26 +313,49 @@ namespace InfiniteRoad.UI
             PlaceLabels();
         }
 
-        // Builds all the triangles: the land wash, the outline, the roads and the city dots
+        // Builds all the triangles: the land wash, the outline, the islands, the roads and the city dots
         protected override void OnPopulateMesh(VertexHelper vertexHelper)
         {
             vertexHelper.Clear();
-            if (outlineMap == null) return;
+            if (shapes == null) return;
 
-            // A soft wash of colour over the land (a fan from the middle works for this rounded shape)
-            Vector2 middle = MapToLocal(mapBounds.center);
-            for (int i = 0; i < outlineMap.Length; i++)
+            foreach (MapShape shape in shapes)
             {
-                Vector2 a = MapToLocal(outlineMap[i]);
-                Vector2 b = MapToLocal(outlineMap[(i + 1) % outlineMap.Length]);
-                AddTriangle(vertexHelper, middle, a, b, LandColor);
+                // A soft wash of colour over the land (the triangles come ready-made in the outline file)
+                Vector2[] local = new Vector2[shape.points.Length];
+                for (int i = 0; i < local.Length; i++) local[i] = MapToLocal(shape.points[i]);
+                for (int t = 0; t + 2 < shape.triangles.Length; t += 3)
+                {
+                    int a = shape.triangles[t], b = shape.triangles[t + 1], c = shape.triangles[t + 2];
+                    if (a < 0 || b < 0 || c < 0 || a >= local.Length || b >= local.Length || c >= local.Length) continue; // bad data
+                    AddTriangle(vertexHelper, local[a], local[b], local[c], LandColor);
+                }
+
+                // The coast and border
+                for (int i = 0; i < local.Length; i++)
+                {
+                    AddLine(vertexHelper, local[i], local[(i + 1) % local.Length], OutlineColor, OutlineThickness);
+                }
             }
 
-            // The country's outline
-            for (int i = 0; i < outlineMap.Length; i++)
+            // The states: visited ones washed green, and a thin line between every two states
+            // (official boundaries, from IndiaStates), so the map looks like the real map of India
+            foreach (IndiaStates.State state in IndiaStates.States)
             {
-                AddLine(vertexHelper, MapToLocal(outlineMap[i]), MapToLocal(outlineMap[(i + 1) % outlineMap.Length]), OutlineColor, OutlineThickness);
+                if (!IndiaProgress.HasState(state.Name)) continue;
+                Vector2[] corners = state.Triangles;
+                for (int i = 0; i + 2 < corners.Length; i += 3)
+                {
+                    AddTriangle(vertexHelper, MapToLocal(corners[i]), MapToLocal(corners[i + 1]), MapToLocal(corners[i + 2]), VisitedStateColor);
+                }
             }
+            foreach (Vector2[] border in IndiaStates.StateBorders)
+            {
+                for (int i = 1; i < border.Length; i++) AddLine(vertexHelper, MapToLocal(border[i - 1]), MapToLocal(border[i]), StateBorderColor, StateBorderThickness);
+            }
+
+            // Tiny islands (Lakshadweep and the smallest Andaman and Nicobar islands)
+            foreach (Vector2 dot in islandDots) AddDot(vertexHelper, MapToLocal(dot), IslandDotRadius, OutlineColor);
 
             // The highways
             foreach (Vector2[] line in roadLines)

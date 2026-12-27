@@ -10,7 +10,9 @@ namespace InfiniteRoad.World
         Desert,    // the Thar desert (Rajasthan): sand, dunes, thorny khejri trees, cactus and camels
         Tropical,  // the south and east coast: coconut palms, banana plants, bright green paddy
         Forest,    // central India (Madhya Pradesh, Chhattisgarh, Jharkhand): dense teak and sal forest, green hills
-        Deccan     // the Deccan plateau (Maharashtra, Telangana, Gujarat): dry fields, dark soil, granite boulders
+        Deccan,    // the Deccan plateau (Maharashtra, Telangana, Gujarat): dry fields, dark soil, granite boulders
+        Mountain,  // the Himalaya and the northeast hills: deodar and pine, bamboo, terraced fields, snowy peaks
+        ColdDesert // Ladakh: bare brown mountains with snow on top, gravel, poplars, chortens and prayer flags
     }
 
     // Which countryside each state has
@@ -30,8 +32,67 @@ namespace InfiniteRoad.World
             { "jharkhand", ScenicRegion.Forest },
             { "maharashtra", ScenicRegion.Deccan },
             { "telangana", ScenicRegion.Deccan },
-            { "gujarat", ScenicRegion.Deccan }
+            { "gujarat", ScenicRegion.Deccan },
+            { "dadra and nagar haveli and daman and diu", ScenicRegion.Deccan },
+            // The rest of India's states, added with the all-India roads
+            { "kerala", ScenicRegion.Tropical },
+            { "goa", ScenicRegion.Tropical },
+            { "puducherry", ScenicRegion.Tropical },
+            { "assam", ScenicRegion.Tropical },      // paddy, banana, betel palms and tea gardens in the Brahmaputra valley
+            { "tripura", ScenicRegion.Tropical },
+            { "uttarakhand", ScenicRegion.Forest },  // the sal forest of the Doon valley
+            { "himachal pradesh", ScenicRegion.Mountain },
+            { "jammu and kashmir", ScenicRegion.Mountain },
+            { "sikkim", ScenicRegion.Mountain },
+            { "arunachal pradesh", ScenicRegion.Mountain },
+            { "meghalaya", ScenicRegion.Mountain },
+            { "nagaland", ScenicRegion.Mountain },
+            { "manipur", ScenicRegion.Mountain },
+            { "mizoram", ScenicRegion.Mountain },
+            { "ladakh", ScenicRegion.ColdDesert }
         };
+
+        // Parts of a state whose land is different from the rest of it (a box of latitude and longitude):
+        // the Darjeeling hills of West Bengal, the plains around Jammu, and the forested Western Ghats of Coorg
+        private struct RegionPatch
+        {
+            public string state;                       // lower case
+            public float minLat, maxLat, minLon, maxLon;
+            public ScenicRegion region;
+
+            public RegionPatch(string state, float minLat, float maxLat, float minLon, float maxLon, ScenicRegion region)
+            {
+                this.state = state; this.minLat = minLat; this.maxLat = maxLat; this.minLon = minLon; this.maxLon = maxLon; this.region = region;
+            }
+
+            // True when a place of this state lies inside the box
+            public bool Contains(string lowerState, float lat, float lon)
+            {
+                return lowerState == state && lat >= minLat && lat <= maxLat && lon >= minLon && lon <= maxLon;
+            }
+        }
+
+        private static readonly RegionPatch[] patches =
+        {
+            new RegionPatch("west bengal", 26.8f, 27.4f, 87.9f, 88.9f, ScenicRegion.Mountain),         // Darjeeling and Kurseong
+            new RegionPatch("jammu and kashmir", 32.3f, 32.85f, 74.6f, 75.7f, ScenicRegion.Plains),     // Kathua, Samba, Jammu
+            new RegionPatch("karnataka", 12.2f, 12.85f, 75.15f, 76.05f, ScenicRegion.Forest)           // Coorg (Madikeri, Sullia)
+        };
+
+        // The countryside of a place: its state's, unless the place lies in one of the special patches
+        public static ScenicRegion ForPlace(string stateName, float lat, float lon)
+        {
+            if (PreviewOverride.HasValue) return PreviewOverride.Value;
+            if (!string.IsNullOrEmpty(stateName))
+            {
+                string lower = stateName.Trim().ToLowerInvariant();
+                foreach (RegionPatch patch in patches)
+                {
+                    if (patch.Contains(lower, lat, lon)) return patch.region;
+                }
+            }
+            return ForState(stateName);
+        }
 
         // Editor screenshots only: when set, every chunk uses this countryside instead of its state's
         public static ScenicRegion? PreviewOverride;

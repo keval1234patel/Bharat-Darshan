@@ -34,10 +34,11 @@ namespace InfiniteRoad.UI
         private const int TreasuresPage = 3; // the page number of TREASURES
 
         // Map page
-        private const float IndiaMapHeight = 720f;
-        private const int StateChipColumns = 4;
-        private const float StateChipHeight = 58f;
-        private const float StateChipGapY = 12f;
+        // The map is a little shorter than before, so the chips of all 34 states and union territories fit under it
+        private const float IndiaMapHeight = 640f;
+        private const int StateChipColumns = 5;
+        private const float StateChipHeight = 44f;
+        private const float StateChipGapY = 8f;
 
         // Passport page: 4 stamps across
         private const int StampColumns = 4;
@@ -61,6 +62,7 @@ namespace InfiniteRoad.UI
         private IndiaMapGraphic indiaMap;                  // the map on the MAP page
         private RectTransform stateChipsArea;              // where the state chips go on the MAP page
         private RectTransform postcardContent;             // the scrolling list of postcards
+        private RectTransform stampContent;                // the scrolling sheet of city stamps
         private int indiaPageShown;                        // which page is open
 
         // The green "MY INDIA" button under the shop button on the start screen
@@ -125,7 +127,8 @@ namespace InfiniteRoad.UI
                     new Vector2(IndiaPageLeft, IndiaPageTop - IndiaPageHeight), new Vector2(IndiaPageLeft + IndiaPageWidth, IndiaPageTop));
             }
             BuildMapPage(indiaPages[0]);
-            BuildPostcardScroller(indiaPages[2]);
+            stampContent = BuildPageScroller(indiaPages[1]);   // 46 city stamps: more than one page, so it scrolls
+            postcardContent = BuildPageScroller(indiaPages[2]);
 
             Button close = CreateButton("Close", indiaCard, "CLOSE", Primary, 44);
             PlaceInCard((RectTransform)close.transform, (IndiaCardWidth - 520f) * 0.5f, -1370f, 520f, 100f);
@@ -157,23 +160,24 @@ namespace InfiniteRoad.UI
                 new Vector2(0f, -IndiaPageHeight), new Vector2(IndiaPageWidth, -IndiaMapHeight - 60f));
         }
 
-        // The POSTCARDS page: a scrolling list (drag up and down)
-        private void BuildPostcardScroller(RectTransform page)
+        // Makes a page scroll up and down (the STAMPS and POSTCARDS pages) and returns the part that moves
+        private RectTransform BuildPageScroller(RectTransform page)
         {
-            page.gameObject.AddComponent<RectMask2D>(); // hides the postcards scrolled out of the page
+            page.gameObject.AddComponent<RectMask2D>(); // hides what is scrolled out of the page
             Image catcher = page.gameObject.AddComponent<Image>();
             catcher.color = new Color(0f, 0f, 0f, 0f);   // invisible, but catches drags anywhere on the page
 
-            postcardContent = CreateRect("Content", page, new Vector2(0f, 1f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero);
-            postcardContent.pivot = new Vector2(0.5f, 1f);
+            RectTransform content = CreateRect("Content", page, new Vector2(0f, 1f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero);
+            content.pivot = new Vector2(0.5f, 1f);
 
             ScrollRect scroller = page.gameObject.AddComponent<ScrollRect>();
-            scroller.content = postcardContent;
+            scroller.content = content;
             scroller.viewport = page;
             scroller.horizontal = false;
             scroller.vertical = true;
             scroller.movementType = ScrollRect.MovementType.Elastic;
             scroller.scrollSensitivity = 40f;
+            return content;
         }
 
         // Opens the book (fresh numbers and pages every time)
@@ -257,22 +261,33 @@ namespace InfiniteRoad.UI
                 int column = i % StateChipColumns, row = i / StateChipColumns;
                 Image chip = CreateImage("State " + states[i], stateChipsArea, visited ? Success : WithAlpha(CardMuted, 0.25f), true);
                 PlaceInCard(chip.rectTransform, column * (chipWidth + TileGap * 0.6f), -row * (StateChipHeight + StateChipGapY), chipWidth, StateChipHeight);
-                Text label = CreateText("Label", chip.rectTransform, states[i], 24, FontStyle.Bold, TextAnchor.MiddleCenter,
+                Text label = CreateText("Label", chip.rectTransform, ChipName(states[i]), 24, FontStyle.Bold, TextAnchor.MiddleCenter,
                     visited ? Color.white : CardMuted);
                 SetAnchors(label.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 0f), new Vector2(-6f, 0f));
                 label.resizeTextForBestFit = true;
-                label.resizeTextMinSize = 16;
+                label.resizeTextMinSize = 12; // two-word names ("Arunachal Pradesh") shrink onto two small lines
                 label.resizeTextMaxSize = 24;
                 if (!visited) NoShadow(label);
             }
         }
 
+        // The name written on a state chip: the full name, except for the one too long for a small chip
+        private static string ChipName(string state)
+        {
+            const string longestName = "Dadra and Nagar Haveli and Daman and Diu";
+            return state == longestName ? "Daman, Diu & DNH" : state;
+        }
+
         // One stamp per big city: a coloured, slightly crooked stamp when reached; a grey "?" when not
         private void BuildStamps(NetworkDatabase database)
         {
-            RectTransform page = indiaPages[1];
+            RectTransform page = stampContent;
             ClearChildren(page);
             if (database == null || database.cities == null) return;
+            // The sheet is as tall as its rows of stamps, and opens at the top
+            int stampRows = (database.cities.Length + StampColumns - 1) / StampColumns;
+            page.sizeDelta = new Vector2(0f, stampRows * (StampHeight + StampGapY) + StampMaxTilt * 4f);
+            page.anchoredPosition = Vector2.zero;
 
             float stampWidth = (IndiaPageWidth - (StampColumns - 1) * TileGap * 0.8f) / StampColumns;
             for (int i = 0; i < database.cities.Length; i++)

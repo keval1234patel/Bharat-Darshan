@@ -17,7 +17,7 @@ namespace InfiniteRoad.World
         private const int GroundGreenDeep = 7, GroundDryPale = 8;
 
         // Number of material slots of the ground mesh (see GroundMaterials)
-        private const int GroundSlotCount = 9;
+        private const int GroundSlotCount = 10; // slot 9 is Ladakh's gravel (HighwayBuilder.Mountains.cs)
 
         // Colours of the two extra field shades (multiplied with the field texture)
         private static readonly Color DeepGreenFieldTint = new Color(0.78f, 0.88f, 0.72f);
@@ -54,7 +54,8 @@ namespace InfiniteRoad.World
                 theme.sand != null ? theme.sand : theme.fieldDry,
                 theme.mustard != null ? theme.mustard : theme.fieldDry,
                 TintedCopy(theme.fieldGreen, DeepGreenFieldTint, "FieldGreenDeep", false),
-                TintedCopy(theme.fieldDry, PaleDryFieldTint, "FieldDryPale", false)
+                TintedCopy(theme.fieldDry, PaleDryFieldTint, "FieldDryPale", false),
+                TintedCopy(theme.sand != null ? theme.sand : theme.fieldDry, BarrenGroundTint, "GroundBarren", false)
             };
             groundPaletteTheme = theme;
             return groundPalette;
@@ -127,7 +128,8 @@ namespace InfiniteRoad.World
         // Straw haystacks standing in the fields: a rounded stack, sometimes with a smaller one beside it
         private static void AddHaystacks(MeshBuilder builder, System.Random random, float side, float length, ScenicRegion region)
         {
-            if (region == ScenicRegion.Desert || random.NextDouble() >= HaystackChance) return;
+            // No haystacks in the deserts, nor on the terraces (they would sink into the steps)
+            if (region == ScenicRegion.Desert || IsHillRegion(region) || random.NextDouble() >= HaystackChance) return;
             Vector3 ground = new Vector3(side * RandomRange(random, HaystackMinX, HaystackMaxX), FieldTop, RandomRange(random, 3f, length - 3f));
             AddHaystack(builder, random, ground, RandomRange(random, 0.9f, 1.3f));
             if (random.NextDouble() < 0.5)

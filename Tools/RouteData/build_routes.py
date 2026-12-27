@@ -41,8 +41,8 @@ OUTPUT_FILE = os.path.join(PROJECT_DIR, "Assets", "_Game", "Resources", "Data", 
 # (free servers; please keep requests few and small)
 # Public Overpass servers (same OpenStreetMap data). Each retry uses the next one, so a busy server is skipped.
 OVERPASS_URLS = [
+    "https://overpass-api.de/api/interpreter",          # answered best in December 2026
     "https://overpass.private.coffee/api/interpreter",
-    "https://overpass-api.de/api/interpreter",
 ]
 
 # A generic name for this tool, sent with each request (no personal details)
@@ -261,7 +261,9 @@ def download_states(node_ids):
       out;
     );
     """
-    elements = overpass(query, f"states_{len(node_ids)}.json")["elements"]
+    # The file name carries the number of towns and the smallest id, so two different questions with the
+    # same number of towns never share one cached answer
+    elements = overpass(query, f"states_{len(node_ids)}_{min(node_ids)}.json")["elements"]
     states = {}
     for element in elements:
         tags = element.get("tags", {})

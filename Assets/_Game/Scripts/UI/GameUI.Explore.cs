@@ -42,6 +42,7 @@ namespace InfiniteRoad.UI
 
         private StateFacts stateWaiting;         // a state card waiting for the screen to be free (null = none)
         private float stateWaitingFrom;          // it may not show before this time (real seconds)
+        private StateFacts showcaseStartedFor;   // the state whose famous thing already flew in (the card follows it)
         private readonly HashSet<string> statesShownThisRun = new HashSet<string>(); // each state's card once per run
 
         // ---------- Road quiz ----------
@@ -145,11 +146,40 @@ namespace InfiniteRoad.UI
             if (stateCardTimer > 0f || cityCardTimer > 0f || famousTimer > 0f || toastTimer > 0f) return;
             if (forkPrompt != null && forkPrompt.activeSelf) return;
 
+            // First the state's famous thing flies down from the sky; the card comes once it has gone
+            if (showcaseStartedFor != stateWaiting)
+            {
+                // Not just before a road split: the "choose your road" box and the quiz would cover the model.
+                // The show (and the card after it) waits until the road has been chosen.
+                if (ForkPromptDueDuringShowcase()) return;
+                showcaseStartedFor = stateWaiting;
+                if (StateShowcase.Play(stateWaiting.name))
+                {
+                    Speech.Speak("Look! The " + StateShowcase.TitleFor(stateWaiting.name) + "!", Speech.StateTag);
+                    return;
+                }
+            }
+            if (StateShowcase.Playing) return;
+
             FillStateCard(stateWaiting);
             Speech.Speak("Welcome to " + stateWaiting.name + "! Here people say " + stateWaiting.greeting + " " + stateWaiting.fact, Speech.StateTag);
             stateWaiting = null;
             stateCardTimer = StateCardDuration;
             GameAudio.Play(Sfx.FamousChime);
+        }
+
+        // Extra meters of road kept clear after the showcase ends, before the "choose your road" box may appear
+        private const float ShowcaseForkMarginMeters = 40f;
+
+        // True when a road split's "choose your road" box (with the quiz) would appear before the state showcase
+        // has finished: the model would then be hidden behind those boxes.
+        private bool ForkPromptDueDuringShowcase()
+        {
+            JourneyManager journey = JourneyManager.Instance;
+            GameManager game = GameManager.Instance;
+            if (journey == null || game == null || !journey.ForkPending) return false; // no split ahead
+            float metersDuringShow = game.CurrentSpeed * StateShowcase.TotalDuration + ShowcaseForkMarginMeters;
+            return journey.MetersToFork - ForkPromptMeters < metersDuringShow;
         }
 
         // Writes a state's facts onto the card
@@ -162,6 +192,8 @@ namespace InfiniteRoad.UI
                 "<b>Food:</b>  " + facts.food + "\n" +
                 "<b>Dance:</b>  " + facts.dance + "\n" +
                 "<b>Festival:</b>  " + facts.festival;
+            string famousThing = StateShowcase.TitleFor(facts.name);
+            if (!string.IsNullOrEmpty(famousThing)) stateCardFacts.text += "\n<b>Famous:</b>  " + famousThing;
             stateCardFact.text = facts.fact;
         }
 
@@ -221,7 +253,7 @@ namespace InfiniteRoad.UI
             stateCardName = CreateText("StateName", stateCardRect, "", 78, FontStyle.Bold, TextAnchor.MiddleCenter, Color.white);
             SetAnchors(stateCardName.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(24f, -140f), new Vector2(-24f, -50f));
             stateCardName.resizeTextForBestFit = true;
-            stateCardName.resizeTextMinSize = 44;
+            stateCardName.resizeTextMinSize = 30; // "DADRA AND NAGAR HAVELI AND DAMAN AND DIU" must still fit on one line
             stateCardName.resizeTextMaxSize = 78;
 
             stateCardGreeting = CreateText("Greeting", stateCardRect, "", 36, FontStyle.Bold, TextAnchor.MiddleCenter, Warning);

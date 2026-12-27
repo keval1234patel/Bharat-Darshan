@@ -29,7 +29,7 @@ namespace InfiniteRoad.World
             TreeFlowerYellow = 10, TreeLeavesDry = 11, TreeBarkPale = 12;
 
         // Number of material slots of a tree mesh (see TreeMaterials)
-        internal const int TreeSlotCount = 13;
+        internal const int TreeSlotCount = 14; // slot 13 is the prayer-flag blue (HighwayBuilder.Mountains.cs)
 
         // Colours of the extra leaf shades: multiplied with the leaf texture, so the leafy pattern stays
         private static readonly Color DeepLeafTint = new Color(0.55f, 0.72f, 0.6f);
@@ -69,6 +69,7 @@ namespace InfiniteRoad.World
             materials[TreeFlowerYellow] = TintedCopy(theme.leavesLight, FlowerYellowColor, "FlowerYellow", true);
             materials[TreeLeavesDry] = TintedCopy(theme.leavesLight, DryLeafColor, "LeavesDry", true);
             materials[TreeBarkPale] = TintedCopy(theme.bark, PaleBarkColor, "BarkPale", true);
+            materials[TreeFlagBlue] = TintedCopy(theme.leavesLight, FlagBlueColor, "FlagBlue", true);
 
             treePaletteTheme = theme;
             treePalette = materials;
@@ -93,15 +94,18 @@ namespace InfiniteRoad.World
         // ---------- Kinds of tree ----------
 
         // The broad-leaved trees (palms, banana and khejri have their own builders)
-        internal enum TreeKind { Neem, Mango, Banyan, Peepal, Ashoka, Eucalyptus, Gulmohar, Amaltas, Sal, Babul }
+        // Deodar, Pine, Poplar and Bamboo are the hill trees (built in HighwayBuilder.Mountains.cs)
+        internal enum TreeKind { Neem, Mango, Banyan, Peepal, Ashoka, Eucalyptus, Gulmohar, Amaltas, Sal, Babul, Deodar, Pine, Poplar, Bamboo }
 
         // How common each kind is in each region, in TreeKind order (relative weights)
-        //                                                 Neem Mango Banyan Peepal Ashoka Euca Gulm Amal  Sal Babul
-        private static readonly float[] PlainsTreeMix   = { 28,  18,    8,     8,    10,   12,   7,   5,    0,   4 };
-        private static readonly float[] ForestTreeMix   = { 10,  14,   10,     5,     0,    0,   5,   8,   48,   0 };
-        private static readonly float[] DeccanTreeMix   = { 30,  14,   10,     5,     4,    5,  10,   6,    0,  16 };
-        private static readonly float[] TropicalTreeMix = { 14,  30,   12,     8,    12,    0,  16,   8,    0,   0 };
-        private static readonly float[] DesertTreeMix   = { 30,   0,    0,     5,     0,   10,   0,   5,    0,  50 };
+        //                                                   Neem Mango Banyan Peepal Ashoka Euca Gulm Amal  Sal Babul Deod Pine Popl Bamb
+        private static readonly float[] PlainsTreeMix     = { 28,  18,    8,     8,    10,   12,   7,   5,    0,   4,    0,   0,   0,   0 };
+        private static readonly float[] ForestTreeMix     = { 10,  14,   10,     5,     0,    0,   5,   8,   48,   0,    0,   0,   0,   0 };
+        private static readonly float[] DeccanTreeMix     = { 30,  14,   10,     5,     4,    5,  10,   6,    0,  16,    0,   0,   0,   0 };
+        private static readonly float[] TropicalTreeMix   = { 14,  30,   12,     8,    12,    0,  16,   8,    0,   0,    0,   0,   0,   0 };
+        private static readonly float[] DesertTreeMix     = { 30,   0,    0,     5,     0,   10,   0,   5,    0,  50,    0,   0,   0,   0 };
+        private static readonly float[] MountainTreeMix   = {  0,   0,    0,     4,     0,    4,   0,   0,   12,   0,   36,  30,   4,  10 };
+        private static readonly float[] ColdDesertTreeMix = {  0,   0,    0,     0,     0,    0,   0,   0,    0,   0,    0,   0, 100,   0 };
 
         // Along an avenue, this share of trees is the side's main kind (stretches of the same tree look planted)
         private const double AvenueMainKindShare = 0.6;
@@ -149,6 +153,8 @@ namespace InfiniteRoad.World
                 case ScenicRegion.Deccan: return DeccanTreeMix;
                 case ScenicRegion.Tropical: return TropicalTreeMix;
                 case ScenicRegion.Desert: return DesertTreeMix;
+                case ScenicRegion.Mountain: return MountainTreeMix;
+                case ScenicRegion.ColdDesert: return ColdDesertTreeMix;
                 default: return PlainsTreeMix;
             }
         }
@@ -187,6 +193,10 @@ namespace InfiniteRoad.World
                 case TreeKind.Amaltas: AddAmaltas(builder, random, basePosition, scale, painted, far); break;
                 case TreeKind.Sal: AddSal(builder, random, basePosition, scale, painted, far); break;
                 case TreeKind.Babul: AddKhejri(builder, random, basePosition, scale, far); break;
+                case TreeKind.Deodar: AddDeodar(builder, random, basePosition, scale, far); break;
+                case TreeKind.Pine: AddPine(builder, random, basePosition, scale, far); break;
+                case TreeKind.Poplar: AddPoplar(builder, random, basePosition, scale, far); break;
+                case TreeKind.Bamboo: AddBamboo(builder, random, basePosition, scale, far); break;
                 default: AddNeem(builder, random, basePosition, scale, painted, far); break;
             }
         }
@@ -758,7 +768,8 @@ namespace InfiniteRoad.World
         private static void AddGrass(MeshBuilder builder, System.Random random, float side, float length, ScenicRegion region)
         {
             int[] shades = GrassShades(region);
-            int count = region == ScenicRegion.Desert ? DesertGrassTuftsPerSide : GrassTuftsPerSide;
+            bool dry = region == ScenicRegion.Desert || region == ScenicRegion.ColdDesert;
+            int count = dry ? DesertGrassTuftsPerSide : GrassTuftsPerSide;
             for (int i = 0; i < count; i++)
             {
                 Vector3 ground = new Vector3(side * RandomRange(random, ShoulderOuter + 0.4f, VergeOuter - 0.3f), VergeTop,
@@ -776,6 +787,8 @@ namespace InfiniteRoad.World
                 case ScenicRegion.Deccan: return new[] { TreeLeavesDry, TreeLeavesOlive, TreeLeavesOlive };
                 case ScenicRegion.Tropical: return new[] { TreeLeavesFresh, TreeLeavesLight, TreeLeavesDark };
                 case ScenicRegion.Forest: return new[] { TreeLeavesDark, TreeLeavesLight, TreeLeavesOlive };
+                case ScenicRegion.Mountain: return new[] { TreeLeavesFresh, TreeLeavesLight, TreeLeavesDark };
+                case ScenicRegion.ColdDesert: return new[] { TreeLeavesDry, TreeLeavesDry, TreeLeavesOlive };
                 default: return new[] { TreeLeavesOlive, TreeLeavesLight, TreeLeavesDry };
             }
         }
@@ -815,7 +828,8 @@ namespace InfiniteRoad.World
 
                 TreeKind kind = random.NextDouble() < AvenueMainKindShare ? mainKind : PickTreeKind(random, region);
                 Vector3 position = new Vector3(side * RandomRange(random, 9.4f, 11.6f), VergeTop, treeZ);
-                AddTree(builder, random, position, RandomRange(random, 0.8f, 1.3f), true, region, false, kind);
+                bool painted = !IsHillRegion(region); // hill roads do not paint their trees white and red
+                AddTree(builder, random, position, RandomRange(random, 0.8f, 1.3f), painted, region, false, kind);
             }
         }
 

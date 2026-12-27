@@ -155,11 +155,19 @@ def remap(old_km, anchors):
     return anchors[-1][1] if old_km > anchors[-1][0] else anchors[0][1]
 
 
+# Written into the network file's note once its km are measured (tells a fresh file from a measured one)
+MEASURED_MARKER = "Town km measured along real road paths (OSRM, OpenStreetMap)."
+
+
 def main():
     offline = "--offline" in sys.argv
-    # Always start from the original (simplified-line) data, so running this again never measures twice
-    if not os.path.exists(BACKUP_FILE):
-        shutil.copyfile(NETWORK_FILE, BACKUP_FILE)  # the first run keeps the original
+    # Always start from the original (simplified-line) data, so running this again never measures twice.
+    # A network file that has not been measured yet (just made by build_network.py, perhaps with new roads)
+    # becomes the new original; an already measured one is measured again from the saved original.
+    with open(NETWORK_FILE, encoding="utf-8") as f:
+        current = json.load(f)
+    if not os.path.exists(BACKUP_FILE) or MEASURED_MARKER not in current.get("note", ""):
+        shutil.copyfile(NETWORK_FILE, BACKUP_FILE)
     with open(BACKUP_FILE, encoding="utf-8") as f:
         network = json.load(f)
 
@@ -209,11 +217,19 @@ def main():
             rid, old_total, int(round(total)), sum(br.distance_km(a, b) for a, b in zip(
                 [br.to_xy(lat, lon, ref_lat) for lat, lon in path], [br.to_xy(lat, lon, ref_lat) for lat, lon in path[1:]])) - total))
         road["totalKm"] = int(round(total))
+        # Two stops that ended up at the same km (a filler village right where a town is) would pop up
+        # together: keep only the first one, and always the road's last town (its city)
+        kept = []
+        for i, town in enumerate(road["towns"]):
+            last = i == len(road["towns"]) - 1
+            if kept and not last and town["km"] <= kept[-1]["km"]:
+                continue
+            kept.append(town)
+        road["towns"] = kept
         changed += 1
 
-    marker = "Town km measured along real road paths (OSRM, OpenStreetMap)."
-    if marker not in network.get("note", ""):
-        network["note"] = (network.get("note", "") + " " + marker).strip()
+    if MEASURED_MARKER not in network.get("note", ""):
+        network["note"] = (network.get("note", "") + " " + MEASURED_MARKER).strip()
     with open(NETWORK_FILE, "w", encoding="utf-8") as f:
         json.dump(network, f, ensure_ascii=False, indent=1)
     print("updated", changed, "of", len(network["roads"]), "highways ->", NETWORK_FILE)

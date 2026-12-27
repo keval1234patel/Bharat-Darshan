@@ -1,0 +1,277 @@
+{
+  "note": "One famous thing per state. It flies down from the sky towards the runner when they enter the state. model = a LandmarkBuilder model name, or animal = an AnimalKind name.",
+  "showcases": [
+    {
+      "state": "Andhra Pradesh",
+      "title": "Tirumala Temple",
+      "model": "Temple",
+      "color": "F0E0B8",
+      "accent": "D4A017",
+      "animal": ""
+    },
+    {
+      "state": "Arunachal Pradesh",
+      "title": "Tawang Monastery",
+      "model": "Palace",
+      "color": "F2EEE4",
+      "accent": "A93226",
+      "animal": ""
+    },
+    {
+      "state": "Assam",
+      "title": "One-horned Rhino",
+      "model": "",
+      "color": "",
+      "accent": "",
+      "animal": "Rhino"
+    },
+    {
+      "state": "Bihar",
+      "title": "Mahabodhi Temple",
+      "model": "Temple",
+      "color": "CDB892",
+      "accent": "B8962E",
+      "animal": ""
+    },
+    {
+      "state": "Chandigarh",
+      "title": "Rock Garden",
+      "model": "Caves",
+      "color": "B9A98F",
+      "accent": "8E7F6A",
+      "animal": ""
+    },
+    {
+      "state": "Chhattisgarh",
+      "title": "Bhoramdeo Temple",
+      "model": "Temple",
+      "color": "B58B6A",
+      "accent": "8C6239",
+      "animal": ""
+    },
+    {
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "title": "Diu Fort",
+      "model": "Fort",
+      "color": "C9B58F",
+      "accent": "9C8665",
+      "animal": ""
+    },
+    {
+      "state": "Delhi",
+      "title": "India Gate",
+      "model": "Gate",
+      "color": "D9BE94",
+      "accent": "B89B6E",
+      "animal": ""
+    },
+    {
+      "state": "Goa",
+      "title": "Aguada Fort",
+      "model": "Fort",
+      "color": "B5653E",
+      "accent": "D9C7A6",
+      "animal": ""
+    },
+    {
+      "state": "Gujarat",
+      "title": "Statue of Unity",
+      "model": "Statue",
+      "color": "7A6A55",
+      "accent": "C8B9A0",
+      "animal": ""
+    },
+    {
+      "state": "Haryana",
+      "title": "Surajkund",
+      "model": "Stepwell",
+      "color": "B8A68A",
+      "accent": "8F7F66",
+      "animal": ""
+    },
+    {
+      "state": "Himachal Pradesh",
+      "title": "Hidimba Devi Temple",
+      "model": "Temple",
+      "color": "8A5A34",
+      "accent": "5C3A1E",
+      "animal": ""
+    },
+    {
+      "state": "Jammu and Kashmir",
+      "title": "Shankaracharya Temple",
+      "model": "Temple",
+      "color": "9C978C",
+      "accent": "6F6A60",
+      "animal": ""
+    },
+    {
+      "state": "Jharkhand",
+      "title": "Baidyanath Temple",
+      "model": "Temple",
+      "color": "F0E8D8",
+      "accent": "C0392B",
+      "animal": ""
+    },
+    {
+      "state": "Karnataka",
+      "title": "Mysore Palace",
+      "model": "Palace",
+      "color": "F2E3C4",
+      "accent": "B5553C",
+      "animal": ""
+    },
+    {
+      "state": "Kerala",
+      "title": "Padmanabhaswamy Temple",
+      "model": "Temple",
+      "color": "D8C7A2",
+      "accent": "C9A227",
+      "animal": ""
+    },
+    {
+      "state": "Ladakh",
+      "title": "Thiksey Monastery",
+      "model": "Palace",
+      "color": "F5F2EA",
+      "accent": "A3302A",
+      "animal": ""
+    },
+    {
+      "state": "Madhya Pradesh",
+      "title": "Great Stupa, Sanchi",
+      "model": "Stupa",
+      "color": "D8C4A0",
+      "accent": "B89B72",
+      "animal": ""
+    },
+    {
+      "state": "Maharashtra",
+      "title": "Gateway of India",
+      "model": "Gate",
+      "color": "D6BE92",
+      "accent": "B39B70",
+      "animal": ""
+    },
+    {
+      "state": "Manipur",
+      "title": "Kangla Fort",
+      "model": "Fort",
+      "color": "E0D8C8",
+      "accent": "9E9588",
+      "animal": ""
+    },
+    {
+      "state": "Meghalaya",
+      "title": "Umiam Lake Dam",
+      "model": "Dam",
+      "color": "B8B4AA",
+      "accent": "8A877F",
+      "animal": ""
+    },
+    {
+      "state": "Mizoram",
+      "title": "Solomon's Temple, Aizawl",
+      "model": "Palace",
+      "color": "F4F4F0",
+      "accent": "9AA6B2",
+      "animal": ""
+    },
+    {
+      "state": "Nagaland",
+      "title": "Kohima War Cemetery",
+      "model": "Gate",
+      "color": "C8C2B4",
+      "accent": "8F8A7E",
+      "animal": ""
+    },
+    {
+      "state": "Odisha",
+      "title": "Konark Sun Temple",
+      "model": "Temple",
+      "color": "A8876A",
+      "accent": "6E5843",
+      "animal": ""
+    },
+    {
+      "state": "Puducherry",
+      "title": "Manakula Vinayagar Temple",
+      "model": "Temple",
+      "color": "F4D58D",
+      "accent": "C0392B",
+      "animal": ""
+    },
+    {
+      "state": "Punjab",
+      "title": "Golden Temple",
+      "model": "Temple",
+      "color": "E8B923",
+      "accent": "F5E6A8",
+      "animal": ""
+    },
+    {
+      "state": "Rajasthan",
+      "title": "Hawa Mahal",
+      "model": "Palace",
+      "color": "E39B7B",
+      "accent": "F2D0B8",
+      "animal": ""
+    },
+    {
+      "state": "Sikkim",
+      "title": "Guru Padmasambhava Statue",
+      "model": "Statue",
+      "color": "C9B37E",
+      "accent": "8D6E63",
+      "animal": ""
+    },
+    {
+      "state": "Tamil Nadu",
+      "title": "Meenakshi Temple",
+      "model": "Temple",
+      "color": "E57B5B",
+      "accent": "FFD54F",
+      "animal": ""
+    },
+    {
+      "state": "Telangana",
+      "title": "Charminar",
+      "model": "Charminar",
+      "color": "D9C7A3",
+      "accent": "F4EBD8",
+      "animal": ""
+    },
+    {
+      "state": "Tripura",
+      "title": "Ujjayanta Palace",
+      "model": "Palace",
+      "color": "F5F5F2",
+      "accent": "C9A227",
+      "animal": ""
+    },
+    {
+      "state": "Uttar Pradesh",
+      "title": "Taj Mahal",
+      "model": "Taj",
+      "color": "F4F1EA",
+      "accent": "E6DFD0",
+      "animal": ""
+    },
+    {
+      "state": "Uttarakhand",
+      "title": "Kedarnath Temple",
+      "model": "Temple",
+      "color": "9A958C",
+      "accent": "6B5A48",
+      "animal": ""
+    },
+    {
+      "state": "West Bengal",
+      "title": "Howrah Bridge",
+      "model": "Truss",
+      "color": "8C979A",
+      "accent": "5D6D6E",
+      "animal": ""
+    }
+  ]
+}

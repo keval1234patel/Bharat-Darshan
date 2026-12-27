@@ -72,6 +72,27 @@ namespace InfiniteRoad.UI
         private static readonly Color TargetColor = new Color32(0xEA, 0x43, 0x35, 0xFF);       // red
         private static readonly Color PastRoutesColor = new Color32(0x8A, 0xB4, 0xF8, 0xFF);   // light blue: roads covered in earlier runs
 
+        // The states (big map only): land, visited land, borders and names
+        private static readonly Color LandColor = new Color(0.24f, 0.27f, 0.31f, 1f);          // slate grey, clearly lighter than the dark card (the sea)
+        private static readonly Color VisitedLandColor = new Color(0.16f, 0.36f, 0.22f, 1f);   // green: a state the player has been to
+        private static readonly Color StateBorderColor = new Color(0.78f, 0.8f, 0.84f, 0.85f); // thin, light grey line between states
+        private static readonly Color CountryBorderColor = new Color32(0x8A, 0xB4, 0xF8, 0xE6); // light blue: India's coast and border
+        private static readonly Color StateLabelColor = new Color(0.8f, 0.83f, 0.87f, 0.75f);   // soft grey names, quieter than the cities
+        private static readonly Color VisitedLabelColor = new Color(0.55f, 0.85f, 0.62f, 0.8f); // soft green names of visited states
+
+        // Border thickness (UI pixels, before LineScale): between states, and India's own border
+        private const float StateBorderThickness = 1.3f;
+        private const float CountryBorderThickness = 1.8f;
+        // Radius of a tiny island's dot (UI pixels, before LineScale)
+        private const float IslandDotRadius = 1.6f;
+        // A state's name is written only when the state is at least this many pixels across on screen
+        // (small ones like Delhi, Goa or Chandigarh get their names when the player zooms in)
+        private const float StateLabelMinPixels = 60f;
+        // State names are this share of a city name's size
+        private const float StateLabelSizeShare = 0.75f; // small, so more of them fit between the city names
+        // Priority of state names when names overlap: below every city
+        private const int PriorityState = -1;
+
         // The big map: how far in and out the player may zoom (km across the smaller side of the view)
         private const float MinFreeViewKm = 150f;
         private const float MaxFreeViewShare = 1.6f;   // at most this much more than the whole network
@@ -84,6 +105,9 @@ namespace InfiniteRoad.UI
 
         // Draw every road covered in earlier runs too (light blue), and colour the cities reached green
         public bool ShowHistory { get; set; }
+
+        // Draw the land of India state by state (official boundary), with state borders and names (the big map)
+        public bool ShowStates { get; set; }
 
         // Lines and dots, and city names, are drawn this much bigger (the big map)
         public float LineScale { get; set; } = 1f;
@@ -111,6 +135,19 @@ namespace InfiniteRoad.UI
 
         // One name label per big city (same order as the database's city list)
         private readonly List<Text> cityLabels = new List<Text>();
+
+        // How important each city's name is right now (same order): important names win when names overlap
+        private readonly List<int> labelPriority = new List<int>();
+
+        // One name label per state (same order as IndiaStates.States; empty when ShowStates is off)
+        private readonly List<Text> stateLabels = new List<Text>();
+
+        // City and state names together, handed to the overlap check (reused every frame, nothing new is made)
+        private readonly List<Text> allLabels = new List<Text>();
+        private readonly List<int> allPriority = new List<int>();
+
+        // Priorities of the names (bigger is placed first)
+        private const int PriorityOption = 4, PriorityTarget = 3, PriorityStart = 2, PriorityReached = 1, PriorityOther = 0;
 
         // Shows a journey's network and redraws
         public void Show(JourneyManager journeyToShow)
@@ -141,6 +178,7 @@ namespace InfiniteRoad.UI
             }
 
             BuildCityLabels(database);
+            BuildStateLabels();
             hasView = false; // jump straight to the new view (e.g. another start city was picked)
             Refresh();
         }
@@ -248,6 +286,12 @@ namespace InfiniteRoad.UI
                 max = Vector2.Max(max, point);
             }
             max.x += LabelRoomKm; // room for the names of the cities furthest east
+            if (ShowStates && IndiaStates.Bounds.width > 0f)
+            {
+                // The big map shows all of India: Ladakh in the far north, the islands in the south and east
+                min = Vector2.Min(min, IndiaStates.Bounds.min);
+                max = Vector2.Max(max, IndiaStates.Bounds.max);
+            }
             Vector2 size = (max - min) + Vector2.one * (ViewMarginKm * 2f);
             return new Rect((min + max) * 0.5f - size * 0.5f, size);
         }
@@ -320,6 +364,9 @@ namespace InfiniteRoad.UI
 
             float s = LineScale; // the big map draws everything bigger
 
+            // 0) The big map: the land of India, state by state, under everything else
+            if (ShowStates) AddStates(vertexHelper, s);
+
             // 1) The whole network, faint
             foreach (Vector2[] line in roadLines) AddPolyline(vertexHelper, line, NetworkColor, NetworkThickness * s);
 
@@ -365,6 +412,28 @@ namespace InfiniteRoad.UI
 
             // 5) The runner, drawn last so it is on top
             AddRunner(vertexHelper, s);
+        }
+
+        // The land of India: every state filled (visited ones green), tiny islands as dots,
+        // thin lines between states and a stronger line along India's coast and border
+        private void AddStates(VertexHelper vertexHelper, float s)
+        {
+            foreach (IndiaStates.State state in IndiaStates.States)
+            {
+                Color fill = ShowHistory && IndiaProgress.HasState(state.Name) ? VisitedLandColor : LandColor;
+                Vector2[] corners = state.Triangles;
+                for (int i = 0; i + 2 < corners.Length; i += 3)
+                {
+                    int first = vertexHelper.currentVertCount;
+                    vertexHelper.AddVert(MapToLocal(corners[i]), fill, Vector2.zero);
+                    vertexHelper.AddVert(MapToLocal(corners[i + 1]), fill, Vector2.zero);
+                    vertexHelper.AddVert(MapToLocal(corners[i + 2]), fill, Vector2.zero);
+                    vertexHelper.AddTriangle(first, first + 1, first + 2);
+                }
+                foreach (Vector2 dot in state.Dots) AddDot(vertexHelper, MapToLocal(dot), IslandDotRadius * s, CountryBorderColor);
+            }
+            foreach (Vector2[] line in IndiaStates.StateBorders) AddPolyline(vertexHelper, line, StateBorderColor, StateBorderThickness * s);
+            foreach (Vector2[] line in IndiaStates.CountryBorder) AddPolyline(vertexHelper, line, CountryBorderColor, CountryBorderThickness * s);
         }
 
         // The big map: every road covered in any run, from whichever end it was driven, as far as the player got
@@ -510,6 +579,76 @@ namespace InfiniteRoad.UI
             }
         }
 
+        // Makes one name label per state (once; only on the big map)
+        private void BuildStateLabels()
+        {
+            foreach (Text label in stateLabels)
+            {
+                if (label != null) Destroy(label.gameObject);
+            }
+            stateLabels.Clear();
+            if (!ShowStates || LabelFont == null) return;
+
+            Vector2 anchor = rectTransform.pivot;
+            foreach (IndiaStates.State state in IndiaStates.States)
+            {
+                GameObject labelObject = new GameObject("State " + state.Name, typeof(RectTransform));
+                labelObject.transform.SetParent(transform, false);
+                labelObject.transform.SetAsFirstSibling(); // under the city names
+                RectTransform rect = labelObject.GetComponent<RectTransform>();
+                rect.anchorMin = anchor;
+                rect.anchorMax = anchor;
+                rect.pivot = new Vector2(0.5f, 0.5f); // centred on the state's label point
+                rect.sizeDelta = LabelBoxSize;
+
+                Text label = labelObject.AddComponent<Text>();
+                label.font = LabelFont;
+                label.text = ShortStateName(state.Name);
+                label.alignment = TextAnchor.MiddleCenter;
+                label.horizontalOverflow = HorizontalWrapMode.Overflow;
+                label.fontStyle = FontStyle.Italic;
+                label.raycastTarget = false;
+                stateLabels.Add(label);
+            }
+        }
+
+        // A state's name, short enough for the map ("Jammu & Kashmir", "Daman, Diu & DNH")
+        private static string ShortStateName(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "";
+            if (name.StartsWith("Dadra", System.StringComparison.Ordinal)) return "Daman, Diu & DNH";
+            if (name.StartsWith("Andaman", System.StringComparison.Ordinal)) return "Andaman & Nicobar";
+            return name.Replace(" and ", " & ");
+        }
+
+        // Moves every state name to its place, writes it only where the state is big enough on screen,
+        // and adds it to the overlap check (below every city name)
+        private void PlaceStateLabels()
+        {
+            IReadOnlyList<IndiaStates.State> states = IndiaStates.States;
+            if (stateLabels.Count != states.Count) return;
+            float pixelsPerKm = PixelsPerKm();
+            for (int i = 0; i < stateLabels.Count; i++)
+            {
+                IndiaStates.State state = states[i];
+                Text label = stateLabels[i];
+                bool island = state.Dots.Length > 0; // island groups are tiny but must always be named
+                bool bigEnough = island || state.SizeKm * pixelsPerKm >= StateLabelMinPixels;
+                if (!bigEnough)
+                {
+                    label.enabled = false;
+                    continue;
+                }
+                bool visited = ShowHistory && IndiaProgress.HasState(state.Name);
+                label.rectTransform.anchoredPosition = MapToLocal(state.Label);
+                label.color = visited ? VisitedLabelColor : StateLabelColor;
+                label.fontSize = Mathf.RoundToInt(CityLabelSize * StateLabelSizeShare * LabelScale);
+                label.rectTransform.sizeDelta = LabelBoxSize * LabelScale;
+                allLabels.Add(label);
+                allPriority.Add(PriorityState);
+            }
+        }
+
         // Moves every name next to its dot and colours the special ones
         private void PlaceCityLabels()
         {
@@ -521,6 +660,7 @@ namespace InfiniteRoad.UI
             string leftId = journey.ForkPending ? journey.LeftOption.to.id : "";
             string rightId = journey.ForkPending ? journey.RightOption.to.id : "";
 
+            labelPriority.Clear();
             for (int i = 0; i < cityLabels.Count; i++)
             {
                 CityData city = database.cities[i];
@@ -537,7 +677,17 @@ namespace InfiniteRoad.UI
                 label.fontSize = Mathf.RoundToInt((special ? SpecialLabelSize : CityLabelSize) * LabelScale);
                 label.fontStyle = special ? FontStyle.Bold : FontStyle.Normal;
                 label.rectTransform.sizeDelta = LabelBoxSize * LabelScale;
+                labelPriority.Add(option ? PriorityOption : target ? PriorityTarget : start ? PriorityStart : reached ? PriorityReached : PriorityOther);
             }
+
+            // City names and (on the big map) state names are checked together: where they crowd
+            // (the northeast), only the most important names are written; state names give way to cities
+            allLabels.Clear();
+            allPriority.Clear();
+            allLabels.AddRange(cityLabels);
+            allPriority.AddRange(labelPriority);
+            if (ShowStates) PlaceStateLabels();
+            MapLabelLayout.Declutter(allLabels, allPriority);
         }
 
         // ------------------------------------------------------------------

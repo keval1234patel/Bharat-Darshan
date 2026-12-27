@@ -802,6 +802,7 @@ namespace InfiniteRoad.EditorTools
             // 6e) Animals by the road and close up, then the town at evening and at night
             Step("rendering animals and night");
             RenderAnimalPreviews(track, previewTheme, player, animator, cameraRig, camera);
+            RenderShowcasePreviews(track, previewTheme, player, animator, cameraRig, camera);
             RenderDayNightPreviews(animator, cameraRig, camera);
 
             // 7) Start screen with the difficulty selector, landscape and portrait
@@ -1078,6 +1079,39 @@ namespace InfiniteRoad.EditorTools
         // Animals stand this far ahead of the runner for the close-up row, and this far apart (meters)
         private const float PreviewAnimalAhead = 600f;
         private const float PreviewAnimalSpacing = 4f;
+
+        // States whose famous thing is shown in the showcase screenshots (a building, a golden temple and an animal)
+        private static readonly string[] PreviewShowcaseStates = { "Uttar Pradesh", "Punjab", "Assam" };
+        // Moments of the show captured for each state: half-way down, and floating in front of the runner (seconds)
+        private static readonly float[] PreviewShowcaseTimes = { 1.2f, 3.8f };
+
+        // Renders the state showcase (a famous thing flying down to the runner) in the chase view
+        private static void RenderShowcasePreviews(TrackManager track, WorldTheme theme, PlayerController player, RunnerAnimator animator,
+            CameraRig cameraRig, Camera camera)
+        {
+            if (theme == null) return;
+            animator.PreviewRunPose(0.4f, 14f);
+            camera.aspect = 720f / 1280f;
+            cameraRig.SnapToChaseView();
+            Vector3 anchor = new Vector3(player.transform.position.x * 0.75f, 0f, player.transform.position.z);
+            foreach (string state in PreviewShowcaseStates)
+            {
+                StateShowcaseEntry entry = StateShowcase.For(state);
+                GameObject model = StateShowcase.BuildModel(track.transform, theme, entry, out float fitScale, out float yaw);
+                if (model == null)
+                {
+                    Debug.LogWarning("Showcase preview: nothing to build for " + state);
+                    continue;
+                }
+                for (int i = 0; i < PreviewShowcaseTimes.Length; i++)
+                {
+                    StateShowcase.Pose(model.transform, anchor, PreviewShowcaseTimes[i], fitScale, yaw);
+                    string file = "33_showcase_" + state.ToLowerInvariant().Replace(' ', '_') + "_" + i + ".png";
+                    Render(camera, 720, 1280, file);
+                }
+                Object.DestroyImmediate(model);
+            }
+        }
 
         // Renders the animals beside a country road in the chase view, then all six in a row close up
         private static void RenderAnimalPreviews(TrackManager track, WorldTheme theme, PlayerController player, RunnerAnimator animator,

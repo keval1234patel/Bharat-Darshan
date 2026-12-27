@@ -98,6 +98,7 @@ If anything looks wrong, run **Bharat Darshan → Build Game** from the top menu
 - Every city must have at least 2 roads (the script checks this), so a run can never get stuck.
 - **Real road distances:** after build_network.py, run `python real_road_km.py`. It fetches each highway's real driving path from the OpenStreetMap routing service (OSRM, cached in `raw/osrm_*.json`), removes detours into waypoint town centres, and re-measures every town's km along the real road (landmarks move with the towns around them). It always starts from the saved original (`raw/india_network_before_real_km.json`), so it can be run again safely; `--offline` uses only cached paths.
 - **Credit (required by the data licence, ODbL):** "Map data © OpenStreetMap contributors" is shown on the start screen. Keep it there.
+- **Outline of India (MY INDIA map):** `Tools/RouteData/build_outline.py` makes `Assets/_Game/Resources/Data/india_outline.json` from Natural Earth's "India point of view" boundary (public domain, downloaded once into `raw/`). It is India's **official boundary**: all of Jammu and Kashmir and Ladakh (including Gilgit-Baltistan and Aksai Chin), plus the Andaman and Nicobar Islands and Lakshadweep. Maps shown in India must use this boundary, so never swap in a "world view" outline. The script keeps every city of `india_network.json` inside the outline and cuts the shapes into triangles for the map's colour fill. Run it again after adding a city near the coast or a border.
 
 ## Project layout
 
@@ -143,7 +144,7 @@ Assets/_Game/
   Art/Icon/              AppIcon.png (normal icon) and AppIconAdaptive.png (Android adaptive icon), made by IconGenerator
   Shaders/               CurvedLit (URP Lit that bends), CurvedText (board lettering)
   Settings/              URP assets, post-processing, WorldTheme (all materials)
-Tools/RouteData/         build_network.py (makes the network data), build_routes.py (helpers)
+Tools/RouteData/         build_network.py (makes the network data), build_routes.py (helpers), build_outline.py (India's outline)
 ```
 
 ## Tuning

@@ -16,7 +16,7 @@ namespace InfiniteRoad.World
         // PropRockWarm / PropRockDark: pinkish granite and dark weathered stone, so rock piles are not all one grey
         private const int PropRock = 0, PropSand = 1, PropBark = 2, PropLeavesDark = 3, PropLeavesLight = 4,
             PropRockWarm = 5, PropRockDark = 6;
-        private const int PropSlotCount = 7;
+        private const int PropSlotCount = 8; // slot 7 is the snow (HighwayBuilder.Mountains.cs)
 
         // Colours of the two extra rock shades (multiplied with the rock texture)
         private static readonly Color WarmRockTint = new Color(1.08f, 0.9f, 0.78f);
@@ -37,7 +37,8 @@ namespace InfiniteRoad.World
                 theme.sand != null ? theme.sand : theme.fieldDry,
                 theme.bark, theme.leavesDark, theme.leavesLight,
                 TintedCopy(rock, WarmRockTint, "RockWarm", false),
-                TintedCopy(rock, DarkRockTint, "RockDark", false)
+                TintedCopy(rock, DarkRockTint, "RockDark", false),
+                TintedCopy(rock, SnowColor, "Snow", true)
             };
             propPaletteTheme = theme;
             return propPalette;
@@ -104,6 +105,10 @@ namespace InfiniteRoad.World
                         else AddTree(trees, random, position, RandomRange(random, 0.85f, 1.2f), true, ScenicRegion.Tropical);
                     }
                     break;
+                case ScenicRegion.Mountain:
+                case ScenicRegion.ColdDesert:
+                    AddHillAvenue(trees, random, side, length, skipFrom, skipTo, region);
+                    break;
                 default:
                     AddAvenueTrees(trees, random, side, length, skipFrom, skipTo, region);
                     break;
@@ -129,6 +134,10 @@ namespace InfiniteRoad.World
                     {
                         AddBanana(trees, random, new Vector3(side * RandomRange(random, 12.5f, 14.5f), VergeTop, RandomRange(random, 2f, length - 2f)));
                     }
+                    break;
+                case ScenicRegion.Mountain:
+                case ScenicRegion.ColdDesert:
+                    AddHillBushes(trees, random, side, length, region);
                     break;
                 default:
                     AddBushes(trees, random, side, length);
@@ -184,6 +193,11 @@ namespace InfiniteRoad.World
                     {
                         AddBoulders(props, random, new Vector3(side * RandomRange(random, BoulderMinX, FieldsOuter - 30f), FieldTop, RandomRange(random, 0f, length)));
                     }
+                    break;
+
+                case ScenicRegion.Mountain:
+                case ScenicRegion.ColdDesert:
+                    AddHillFarScenery(trees, props, random, side, length, minX, region);
                     break;
 
                 default:
@@ -265,7 +279,8 @@ namespace InfiniteRoad.World
         // A few small stones lying on the verge (more on the rocky Deccan, some in the desert)
         private static void AddVergeStones(MeshBuilder builder, System.Random random, float side, float length, ScenicRegion region)
         {
-            int count = region == ScenicRegion.Deccan ? random.Next(4, 9) : (region == ScenicRegion.Desert ? random.Next(2, 6) : random.Next(0, 4));
+            bool rocky = region == ScenicRegion.Deccan || region == ScenicRegion.ColdDesert; // stony ground
+            int count = rocky ? random.Next(4, 9) : (region == ScenicRegion.Desert || region == ScenicRegion.Mountain ? random.Next(2, 6) : random.Next(0, 4));
             for (int i = 0; i < count; i++)
             {
                 Vector3 ground = new Vector3(side * RandomRange(random, ShoulderOuter + 0.5f, VergeOuter + 1f), VergeTop, RandomRange(random, 0.5f, length - 0.5f));

@@ -12,7 +12,9 @@ namespace InfiniteRoad.World
         Camel,     // the desert (Rajasthan)
         Elephant,  // the south and the forests
         Deer,      // chital, the spotted deer of the forests
-        Monkey     // grey langur, sitting by the road
+        Monkey,    // grey langur, sitting by the road
+        Yak,       // the shaggy yak of Ladakh and the high Himalaya
+        Rhino      // the great one-horned rhinoceros of Assam (Kaziranga)
     }
 
     // Facts and names of the animals, and which animals live in which kind of countryside
@@ -20,7 +22,7 @@ namespace InfiniteRoad.World
     {
         // Every kind, in enum order (used for counting and for the badges)
         public static readonly AnimalKind[] All =
-            { AnimalKind.Cow, AnimalKind.Peacock, AnimalKind.Camel, AnimalKind.Elephant, AnimalKind.Deer, AnimalKind.Monkey };
+            { AnimalKind.Cow, AnimalKind.Peacock, AnimalKind.Camel, AnimalKind.Elephant, AnimalKind.Deer, AnimalKind.Monkey, AnimalKind.Yak, AnimalKind.Rhino };
 
         // The id saved on the phone when a kind is seen, e.g. "peacock"
         public static string Id(AnimalKind kind) { return kind.ToString().ToLowerInvariant(); }
@@ -32,6 +34,7 @@ namespace InfiniteRoad.World
             {
                 case AnimalKind.Deer: return "Spotted Deer";
                 case AnimalKind.Monkey: return "Langur Monkey";
+                case AnimalKind.Rhino: return "One-horned Rhino";
                 default: return kind.ToString();
             }
         }
@@ -46,6 +49,8 @@ namespace InfiniteRoad.World
                 case AnimalKind.Camel: return "The camel is called the ship of the desert. It can walk for days in the hot sand without drinking water.";
                 case AnimalKind.Elephant: return "The elephant is India's national heritage animal. A grown-up elephant can eat over 100 kg of food a day!";
                 case AnimalKind.Deer: return "This is a chital, or spotted deer. Unlike most deer, it keeps its white spots all its life.";
+                case AnimalKind.Rhino: return "The one-horned rhino lives in Assam. Kaziranga National Park is home to about two out of every three of these rhinos in the whole world!";
+                case AnimalKind.Yak: return "The yak lives high in the Himalaya. Its long, shaggy coat keeps it warm in the snow, and its milk makes butter and cheese.";
                 default: return "This is a grey langur. It has a black face and a tail longer than its body, and leaps from tree to tree.";
             }
         }
@@ -60,6 +65,8 @@ namespace InfiniteRoad.World
                 case AnimalKind.Monkey: return new Vector2Int(3, 5);   // a troop of langurs
                 case AnimalKind.Cow: return new Vector2Int(3, 4);
                 case AnimalKind.Camel: return new Vector2Int(3, 4);    // a little caravan
+                case AnimalKind.Yak: return new Vector2Int(3, 5);      // yaks graze together
+                case AnimalKind.Rhino: return new Vector2Int(2, 3);    // a mother and calf, or a small group in the grass
                 case AnimalKind.Peacock: return new Vector2Int(2, 4);
                 default: return new Vector2Int(2, 3);                  // elephants: a mother, an aunt and a calf
             }
@@ -71,11 +78,28 @@ namespace InfiniteRoad.World
             switch (kind)
             {
                 case AnimalKind.Elephant: return 4.2f;
+                case AnimalKind.Rhino: return 4f;
                 case AnimalKind.Camel: return 3.4f;
+                case AnimalKind.Yak: return 3f;
                 case AnimalKind.Cow: return 2.8f;
                 case AnimalKind.Deer: return 2.2f;
                 default: return 1.7f; // peacocks and monkeys
             }
+        }
+
+        // The state where the one-horned rhino lives (lower case, as journey state names are compared)
+        private const string RhinoState = "assam";
+        // How often an animal group in Assam is a rhino herd (the rest come from the region's usual mix)
+        private const float AssamRhinoShare = 0.45f;
+
+        // Picks an animal for one place: a few states have their own special animal (the rhino in Assam),
+        // otherwise the animal comes from the kind of countryside.
+        //   state - the journey's state name at that place (may be empty when not known)
+        public static AnimalKind PickForPlace(ScenicRegion region, string state, System.Random random)
+        {
+            bool inAssam = !string.IsNullOrEmpty(state) && state.Trim().ToLowerInvariant() == RhinoState;
+            if (inAssam && random.NextDouble() < AssamRhinoShare) return AnimalKind.Rhino;
+            return PickForRegion(region, random);
         }
 
         // Picks an animal that lives in this kind of countryside (each region has its own mix)
@@ -100,6 +124,14 @@ namespace InfiniteRoad.World
                 case ScenicRegion.Deccan:
                     kinds = new[] { AnimalKind.Cow, AnimalKind.Monkey, AnimalKind.Peacock };
                     weights = new[] { 0.35f, 0.3f, 0.35f };
+                    break;
+                case ScenicRegion.Mountain:
+                    kinds = new[] { AnimalKind.Cow, AnimalKind.Monkey, AnimalKind.Yak, AnimalKind.Deer };
+                    weights = new[] { 0.35f, 0.3f, 0.2f, 0.15f };
+                    break;
+                case ScenicRegion.ColdDesert:
+                    kinds = new[] { AnimalKind.Yak };
+                    weights = new[] { 1f };
                     break;
                 default: // the plains
                     kinds = new[] { AnimalKind.Cow, AnimalKind.Peacock, AnimalKind.Monkey };
@@ -168,7 +200,9 @@ namespace InfiniteRoad.World
 
         // Creates one animal under "parent".
         //   localPosition - where it stands; yaw - which way it faces (degrees); scale - 1 = life size
-        public static GameObject Create(Transform parent, WorldTheme theme, AnimalKind kind, Vector3 localPosition, float yaw, float scale)
+        //   allowGrazing - false keeps the head up (the state showcase wants the face to be seen)
+        public static GameObject Create(Transform parent, WorldTheme theme, AnimalKind kind, Vector3 localPosition, float yaw, float scale,
+            bool allowGrazing = true)
         {
             GameObject animal = new GameObject(kind.ToString());
             animal.transform.SetParent(parent, false);
@@ -178,8 +212,8 @@ namespace InfiniteRoad.World
 
             // A repeatable random number per animal, from where it stands (the same spot always gives the same animal)
             System.Random random = new System.Random(SeedFrom(parent, localPosition, kind));
-            bool canGraze = kind == AnimalKind.Cow || kind == AnimalKind.Deer || kind == AnimalKind.Camel;
-            bool grazing = canGraze && random.NextDouble() < GrazingChance;
+            bool canGraze = kind == AnimalKind.Cow || kind == AnimalKind.Deer || kind == AnimalKind.Camel || kind == AnimalKind.Yak || kind == AnimalKind.Rhino;
+            bool grazing = allowGrazing && canGraze && random.NextDouble() < GrazingChance;
 
             animal.AddComponent<MeshFilter>().sharedMesh = MeshFor(kind, grazing);
             MeshRenderer meshRenderer = animal.AddComponent<MeshRenderer>();
@@ -234,6 +268,8 @@ namespace InfiniteRoad.World
                 case AnimalKind.Camel: return new[] { Rgb(0.74f, 0.58f, 0.39f), Rgb(0.6f, 0.46f, 0.3f), Rgb(0.25f, 0.18f, 0.12f), Rgb(0.84f, 0.71f, 0.52f) };
                 case AnimalKind.Elephant: return new[] { Rgb(0.42f, 0.41f, 0.42f), Rgb(0.5f, 0.44f, 0.45f), Rgb(0.12f, 0.12f, 0.12f), Rgb(0.93f, 0.9f, 0.82f) };
                 case AnimalKind.Deer: return new[] { Rgb(0.7f, 0.41f, 0.2f), Rgb(0.56f, 0.42f, 0.28f), Rgb(0.15f, 0.1f, 0.08f), Rgb(0.95f, 0.93f, 0.88f) };
+                case AnimalKind.Rhino: return new[] { Rgb(0.5f, 0.47f, 0.45f), Rgb(0.6f, 0.53f, 0.47f), Rgb(0.13f, 0.12f, 0.11f), Rgb(0.42f, 0.39f, 0.37f) };
+                case AnimalKind.Yak: return new[] { Rgb(0.2f, 0.16f, 0.13f), Rgb(0.82f, 0.8f, 0.74f), Rgb(0.08f, 0.07f, 0.06f), Rgb(0.9f, 0.88f, 0.84f) };
                 default: return new[] { Rgb(0.72f, 0.71f, 0.68f), Rgb(0.58f, 0.57f, 0.55f), Rgb(0.08f, 0.08f, 0.08f), Rgb(0.88f, 0.88f, 0.86f) };
             }
         }
@@ -260,6 +296,8 @@ namespace InfiniteRoad.World
                 case AnimalKind.Camel: BuildCamel(b, grazing); break;
                 case AnimalKind.Elephant: BuildElephant(b); break;
                 case AnimalKind.Deer: BuildDeer(b, grazing); break;
+                case AnimalKind.Yak: BuildYak(b, grazing); break;
+                case AnimalKind.Rhino: BuildRhino(b, grazing); break;
                 default: BuildMonkey(b); break;
             }
             Mesh mesh = b.Build("Animal " + kind + (grazing ? " grazing" : ""));
@@ -579,6 +617,113 @@ namespace InfiniteRoad.World
             Limb(b, new Vector3(0f, 0.15f, -0.12f), new Vector3(0f, 0.05f, -0.45f), 0.032f, Body, 0.9f);
             Limb(b, new Vector3(0f, 0.05f, -0.45f), new Vector3(0f, 0.15f, -0.8f), 0.029f, Body, 0.9f);
             Limb(b, new Vector3(0f, 0.15f, -0.8f), new Vector3(0f, 0.45f, -0.95f), 0.026f, Body, 0.6f);
+        }
+
+        // A yak: a big, low, dark body with a high shoulder hump, a long shaggy skirt of hair hanging almost
+        // to the ground, short legs, wide pale horns curving up, and a bushy tail.
+        //   grazing - the head is down in the grass
+        private static void BuildYak(MeshBuilder b, bool grazing)
+        {
+            const int skirtTufts = 9;        // hanging tufts of hair along each flank
+            FourLegs(b, 0.22f, 0.45f, 0.62f, 0.075f, Body, true);
+            Blob(b, new Vector3(0f, 0.92f, 0.02f), new Vector3(0.38f, 0.36f, 0.66f), Body);          // body
+            Blob(b, new Vector3(0f, 1.18f, 0.32f), new Vector3(0.3f, 0.26f, 0.3f), Body);            // high shoulder hump
+            Blob(b, new Vector3(0f, 0.95f, -0.45f), new Vector3(0.32f, 0.3f, 0.24f), Body);          // rump
+
+            // The shaggy skirt: long tufts of hair hanging from the flanks and belly, almost to the ground
+            for (int side = -1; side <= 1; side += 2)
+            {
+                for (int i = 0; i < skirtTufts; i++)
+                {
+                    float z = Mathf.Lerp(-0.5f, 0.55f, i / (skirtTufts - 1f));
+                    float drop = 0.2f + 0.04f * Mathf.Sin(i * 1.7f);            // tufts are not all the same length
+                    Blob(b, new Vector3(side * 0.3f, 0.7f - drop * 0.5f, z), new Vector3(0.1f, 0.24f + drop * 0.5f, 0.09f), Body);
+                }
+            }
+            Blob(b, new Vector3(0f, 0.55f, 0.05f), new Vector3(0.28f, 0.2f, 0.5f), Body);            // hair under the belly
+
+            if (grazing)
+            {
+                Limb(b, new Vector3(0f, 0.95f, 0.55f), new Vector3(0f, 0.4f, 0.85f), 0.17f, Body, 0.75f);
+                PlaceHead(new Vector3(0f, 0.3f, 0.9f), 70f);
+            }
+            else
+            {
+                Blob(b, new Vector3(0f, 0.86f, 0.62f), new Vector3(0.2f, 0.26f, 0.2f), Body);       // neck under the hump
+                PlaceHead(new Vector3(0f, 0.9f, 0.82f), 15f);
+            }
+
+            HeadBlob(b, Vector3.zero, new Vector3(0.16f, 0.17f, 0.22f), Body);                     // head
+            HeadBlob(b, new Vector3(0f, -0.06f, 0.18f), new Vector3(0.11f, 0.1f, 0.09f), Dark);    // muzzle
+            HeadBlob(b, new Vector3(0f, 0.12f, 0.02f), new Vector3(0.13f, 0.08f, 0.12f), Body);    // shaggy forelock
+            for (int side = -1; side <= 1; side += 2)
+            {
+                // Horns: out to the side first, then curving up and a little forward
+                HeadLimb(b, new Vector3(side * 0.12f, 0.1f, -0.04f), new Vector3(side * 0.3f, 0.14f, -0.02f), 0.04f, Accent);
+                HeadLimb(b, new Vector3(side * 0.3f, 0.14f, -0.02f), new Vector3(side * 0.34f, 0.32f, 0.05f), 0.028f, Accent);
+                HeadBlob(b, new Vector3(side * 0.17f, 0.02f, -0.06f), new Vector3(0.07f, 0.035f, 0.05f), Body); // ear
+                HeadBlob(b, new Vector3(side * 0.11f, 0.05f, 0.1f), new Vector3(0.02f, 0.02f, 0.02f), Dark);    // eye
+            }
+            Limb(b, new Vector3(0f, 1.0f, -0.66f), new Vector3(0f, 0.55f, -0.78f), 0.04f, Body, 0.8f); // tail
+            Blob(b, new Vector3(0f, 0.45f, -0.8f), new Vector3(0.1f, 0.2f, 0.09f), Body);            // bushy tail end
+        }
+
+        // A one-horned rhino: a huge, low, barrel body; thick skin that hangs in heavy folds at the shoulders and
+        // hips like plates of armour; short, thick legs; a long head held low with one thick horn on the nose;
+        // small tube-shaped ears and a thin tail. Body is grey, the skin folds a slightly darker grey (Light slot),
+        // the horn a brownish grey (Accent).
+        //   grazing - the head is down in the grass
+        private static void BuildRhino(MeshBuilder b, bool grazing)
+        {
+            const int foldBumps = 5;          // little round "rivets" on each shoulder and hip plate (like the real skin)
+            FourLegs(b, 0.3f, 0.55f, 0.55f, 0.1f, Body, true);
+            Blob(b, new Vector3(0f, 0.98f, 0f), new Vector3(0.45f, 0.42f, 0.8f), Body);             // barrel body
+            Blob(b, new Vector3(0f, 1.1f, 0.42f), new Vector3(0.42f, 0.36f, 0.32f), Body);          // big shoulders
+            Blob(b, new Vector3(0f, 1.02f, -0.52f), new Vector3(0.4f, 0.38f, 0.3f), Body);          // rump
+            Blob(b, new Vector3(0f, 0.72f, 0.02f), new Vector3(0.36f, 0.22f, 0.6f), Body);          // low belly
+
+            for (int side = -1; side <= 1; side += 2)
+            {
+                // The "armour": a shoulder plate and a hip plate, each with a deep fold line in front of it
+                TurnedBlob(b, new Vector3(side * 0.36f, 1.0f, 0.36f), new Vector3(0.12f, 0.36f, 0.26f),
+                    Quaternion.Euler(0f, 0f, side * -8f), Light);                                       // shoulder plate
+                TurnedBlob(b, new Vector3(side * 0.35f, 0.98f, -0.5f), new Vector3(0.12f, 0.34f, 0.26f),
+                    Quaternion.Euler(0f, 0f, side * -8f), Light);                                       // hip plate
+                Blob(b, new Vector3(side * 0.42f, 0.98f, 0.12f), new Vector3(0.05f, 0.3f, 0.04f), Dark);  // fold behind the shoulder
+                Blob(b, new Vector3(side * 0.42f, 0.96f, -0.26f), new Vector3(0.05f, 0.28f, 0.04f), Dark); // fold in front of the hip
+                for (int i = 0; i < foldBumps; i++)
+                {
+                    float y = 0.82f + i * 0.08f;
+                    Blob(b, new Vector3(side * 0.47f, y, 0.36f + 0.04f * Mathf.Sin(i)), new Vector3(0.025f, 0.025f, 0.025f), Light); // shoulder rivets
+                    Blob(b, new Vector3(side * 0.46f, y, -0.5f + 0.04f * Mathf.Cos(i)), new Vector3(0.025f, 0.025f, 0.025f), Light); // hip rivets
+                }
+            }
+
+            if (grazing)
+            {
+                Limb(b, new Vector3(0f, 1.0f, 0.65f), new Vector3(0f, 0.45f, 0.98f), 0.24f, Body, 0.75f); // thick neck, reaching down
+                Blob(b, new Vector3(0f, 0.82f, 0.74f), new Vector3(0.3f, 0.22f, 0.12f), Light);       // neck fold
+                PlaceHead(new Vector3(0f, 0.34f, 1.08f), 60f);
+            }
+            else
+            {
+                Blob(b, new Vector3(0f, 0.95f, 0.74f), new Vector3(0.3f, 0.3f, 0.2f), Light);         // neck fold
+                PlaceHead(new Vector3(0f, 0.85f, 1.0f), 25f);                                         // the head is always held low
+            }
+
+            HeadBlob(b, new Vector3(0f, 0f, 0.05f), new Vector3(0.2f, 0.2f, 0.34f), Body);          // long head
+            HeadBlob(b, new Vector3(0f, -0.05f, 0.34f), new Vector3(0.14f, 0.12f, 0.1f), Body);     // broad upper lip
+            // The one horn: thick at the base on the nose, curving slightly back to a blunt tip
+            HeadLimb(b, new Vector3(0f, 0.08f, 0.3f), new Vector3(0f, 0.28f, 0.33f), 0.07f, Accent);
+            HeadLimb(b, new Vector3(0f, 0.28f, 0.33f), new Vector3(0f, 0.36f, 0.27f), 0.04f, Accent);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                HeadLimb(b, new Vector3(side * 0.1f, 0.14f, -0.2f), new Vector3(side * 0.15f, 0.32f, -0.24f), 0.045f, Body); // tube ear
+                HeadBlob(b, new Vector3(side * 0.16f, 0.33f, -0.24f), new Vector3(0.03f, 0.04f, 0.03f), Dark);              // ear fringe
+                HeadBlob(b, new Vector3(side * 0.15f, 0.04f, 0.05f), new Vector3(0.02f, 0.02f, 0.02f), Dark);               // small eye
+            }
+            Limb(b, new Vector3(0f, 1.05f, -0.8f), new Vector3(0f, 0.62f, -0.88f), 0.035f, Body, 0.6f); // thin tail
+            Blob(b, new Vector3(0f, 0.58f, -0.88f), new Vector3(0.03f, 0.06f, 0.03f), Dark);        // tail tuft
         }
 
         // A colour from 0..1 values

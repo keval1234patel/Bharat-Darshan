@@ -1,36 +1,310 @@
 {
   "treasures": [
-    { "id": "mango",     "state": "Andhra Pradesh", "name": "Banganapalli Mango", "shape": "Fruit",  "color": "F9A825", "accent": "2E7D32",
-      "fact": "Andhra Pradesh is one of India's biggest mango-growing states, and the golden Banganapalli is its favourite." },
-    { "id": "litchi",    "state": "Bihar",          "name": "Shahi Litchi",       "shape": "Fruit",  "color": "D32F2F", "accent": "2E7D32",
-      "fact": "Muzaffarpur in Bihar is famous for juicy Shahi litchis: red outside, sweet and white inside." },
-    { "id": "rice",      "state": "Chhattisgarh",   "name": "Bowl of Rice",       "shape": "Bowl",   "color": "8D6E63", "accent": "FFFFFF",
-      "fact": "Chhattisgarh is called the 'rice bowl of India' because its farmers grow so much rice." },
-    { "id": "chai",      "state": "Delhi",          "name": "Kulhad Chai",        "shape": "Cup",    "color": "B5654A", "accent": "8D5524",
-      "fact": "In Old Delhi's busy lanes, hot masala chai is served in little clay cups called kulhads." },
-    { "id": "kite",      "state": "Gujarat",        "name": "Uttarayan Kite",     "shape": "Kite",   "color": "E91E63", "accent": "FBBC04",
-      "fact": "On Uttarayan in January, the sky over Gujarat fills with thousands of colourful kites." },
-    { "id": "lassi",     "state": "Haryana",        "name": "Glass of Lassi",     "shape": "Cup",    "color": "ECEFF1", "accent": "FFF8E1",
-      "fact": "Haryana is famous for its dairy farms, and a tall glass of creamy lassi is a favourite drink." },
-    { "id": "mandar",    "state": "Jharkhand",      "name": "Mandar Drum",        "shape": "Drum",   "color": "A0522D", "accent": "F5DEB3",
-      "fact": "The mandar is a drum played at tribal festivals and dances in the villages of Jharkhand." },
-    { "id": "jasmine",   "state": "Karnataka",      "name": "Mysore Jasmine",     "shape": "Flower", "color": "FFFFFF", "accent": "FBC02D",
-      "fact": "Mysore jasmine (mallige) is so special that it has a tag saying it can only come from around Mysuru." },
-    { "id": "poha",      "state": "Madhya Pradesh", "name": "Indori Poha",        "shape": "Bowl",   "color": "B0BEC5", "accent": "F9D71C",
-      "fact": "Indore is famous for poha: flattened rice cooked with onions and peanuts, topped with crunchy sev." },
-    { "id": "modak",     "state": "Maharashtra",    "name": "Modak",              "shape": "Sweet",  "color": "FFF3E0", "accent": "D7A86E",
-      "fact": "Modak is a sweet dumpling said to be Lord Ganesha's favourite. Families make it for Ganesh Chaturthi." },
-    { "id": "konark",    "state": "Odisha",         "name": "Konark Wheel",       "shape": "Wheel",  "color": "8D6E63", "accent": "BCAAA4",
-      "fact": "The Sun Temple at Konark has 24 giant stone wheels, carved as a chariot for the Sun God." },
-    { "id": "bluepot",   "state": "Rajasthan",      "name": "Blue Pottery Pot",   "shape": "Pot",    "color": "1565C0", "accent": "FFFFFF",
-      "fact": "Jaipur is famous for blue pottery: pots painted bright blue with white flowers." },
-    { "id": "diya",      "state": "Tamil Nadu",     "name": "Karthigai Diya",     "shape": "Diya",   "color": "BF6A3A", "accent": "FBBC04",
-      "fact": "During Karthigai Deepam, homes in Tamil Nadu glow with rows of little clay lamps." },
-    { "id": "pearls",    "state": "Telangana",      "name": "Hyderabad Pearls",   "shape": "Pearl",  "color": "FAFAFA", "accent": "FBBC04",
-      "fact": "Hyderabad is called the 'City of Pearls' and has traded pearls for hundreds of years." },
-    { "id": "petha",     "state": "Uttar Pradesh",  "name": "Agra Petha",         "shape": "Cube",   "color": "E8F5E9", "accent": "FFFFFF",
-      "fact": "Agra is famous for petha, a soft sweet made from ash gourd. Visitors to the Taj Mahal love to take some home." },
-    { "id": "rasgulla",  "state": "West Bengal",    "name": "Rasgulla",           "shape": "Balls",  "color": "B5654A", "accent": "FFFDF5",
-      "fact": "Rasgullas are soft, spongy balls of cheese soaked in sugar syrup, a sweet loved all over Bengal." }
+    {
+      "id": "mango",
+      "state": "Andhra Pradesh",
+      "name": "Banganapalli Mango",
+      "shape": "Fruit",
+      "color": "F9A825",
+      "accent": "2E7D32",
+      "fact": "Andhra Pradesh is one of India's biggest mango-growing states, and the golden Banganapalli is its favourite."
+    },
+    {
+      "id": "orchid",
+      "state": "Arunachal Pradesh",
+      "name": "Foxtail Orchid",
+      "shape": "Flower",
+      "color": "CE93D8",
+      "accent": "7B1FA2",
+      "fact": "Arunachal Pradesh has about 600 kinds of orchids, more than any other state."
+    },
+    {
+      "id": "assamtea",
+      "state": "Assam",
+      "name": "Cup of Assam Tea",
+      "shape": "Cup",
+      "color": "8D4E2A",
+      "accent": "FFFFFF",
+      "fact": "Assam grows more tea than any other state; its strong tea is drunk all over the world."
+    },
+    {
+      "id": "litchi",
+      "state": "Bihar",
+      "name": "Shahi Litchi",
+      "shape": "Fruit",
+      "color": "D32F2F",
+      "accent": "2E7D32",
+      "fact": "Muzaffarpur in Bihar is famous for juicy Shahi litchis: red outside, sweet and white inside."
+    },
+    {
+      "id": "rockpot",
+      "state": "Chandigarh",
+      "name": "Rock Garden Pot",
+      "shape": "Pot",
+      "color": "8D6E63",
+      "accent": "90A4AE",
+      "fact": "Nek Chand's Rock Garden is made of things people threw away: broken pots, bangles and tiles."
+    },
+    {
+      "id": "rice",
+      "state": "Chhattisgarh",
+      "name": "Bowl of Rice",
+      "shape": "Bowl",
+      "color": "8D6E63",
+      "accent": "FFFFFF",
+      "fact": "Chhattisgarh is called the 'rice bowl of India' because its farmers grow so much rice."
+    },
+    {
+      "id": "warli",
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "name": "Warli Pot",
+      "shape": "Pot",
+      "color": "6D4C41",
+      "accent": "FFFFFF",
+      "fact": "The Warli people here paint simple white stick figures of people and animals on brown walls and pots."
+    },
+    {
+      "id": "chai",
+      "state": "Delhi",
+      "name": "Kulhad Chai",
+      "shape": "Cup",
+      "color": "B5654A",
+      "accent": "8D5524",
+      "fact": "In Old Delhi's busy lanes, hot masala chai is served in little clay cups called kulhads."
+    },
+    {
+      "id": "bebinca",
+      "state": "Goa",
+      "name": "Bebinca",
+      "shape": "Cube",
+      "color": "A1683A",
+      "accent": "F3D9A4",
+      "fact": "Bebinca is a Goan cake of many thin layers of coconut milk, sugar and egg, baked one at a time."
+    },
+    {
+      "id": "kite",
+      "state": "Gujarat",
+      "name": "Uttarayan Kite",
+      "shape": "Kite",
+      "color": "E91E63",
+      "accent": "FBBC04",
+      "fact": "On Uttarayan in January, the sky over Gujarat fills with thousands of colourful kites."
+    },
+    {
+      "id": "lassi",
+      "state": "Haryana",
+      "name": "Glass of Lassi",
+      "shape": "Cup",
+      "color": "ECEFF1",
+      "accent": "FFF8E1",
+      "fact": "Haryana is famous for its dairy farms, and a tall glass of creamy lassi is a favourite drink."
+    },
+    {
+      "id": "apple",
+      "state": "Himachal Pradesh",
+      "name": "Himachali Apple",
+      "shape": "Fruit",
+      "color": "C62828",
+      "accent": "558B2F",
+      "fact": "Himachal Pradesh's cool hill orchards grow millions of apples every year."
+    },
+    {
+      "id": "kahwa",
+      "state": "Jammu and Kashmir",
+      "name": "Cup of Kahwa",
+      "shape": "Cup",
+      "color": "F9A825",
+      "accent": "8D6E63",
+      "fact": "Kahwa is a golden Kashmiri tea made with saffron, cardamom and almonds."
+    },
+    {
+      "id": "mandar",
+      "state": "Jharkhand",
+      "name": "Mandar Drum",
+      "shape": "Drum",
+      "color": "A0522D",
+      "accent": "F5DEB3",
+      "fact": "The mandar is a drum played at tribal festivals and dances in the villages of Jharkhand."
+    },
+    {
+      "id": "jasmine",
+      "state": "Karnataka",
+      "name": "Mysore Jasmine",
+      "shape": "Flower",
+      "color": "FFFFFF",
+      "accent": "FBC02D",
+      "fact": "Mysore jasmine (mallige) is so special that it has a tag saying it can only come from around Mysuru."
+    },
+    {
+      "id": "coconut",
+      "state": "Kerala",
+      "name": "Kerala Coconut",
+      "shape": "Fruit",
+      "color": "6D4C41",
+      "accent": "2E7D32",
+      "fact": "'Kera' means coconut: coconuts are in Kerala's food, oil, ropes and even its name."
+    },
+    {
+      "id": "apricot",
+      "state": "Ladakh",
+      "name": "Ladakhi Apricot",
+      "shape": "Fruit",
+      "color": "FFA726",
+      "accent": "7CB342",
+      "fact": "Ladakh's sunny valleys grow sweet apricots, dried on the rooftops for the long winter."
+    },
+    {
+      "id": "poha",
+      "state": "Madhya Pradesh",
+      "name": "Indori Poha",
+      "shape": "Bowl",
+      "color": "B0BEC5",
+      "accent": "F9D71C",
+      "fact": "Indore is famous for poha: flattened rice cooked with onions and peanuts, topped with crunchy sev."
+    },
+    {
+      "id": "modak",
+      "state": "Maharashtra",
+      "name": "Modak",
+      "shape": "Sweet",
+      "color": "FFF3E0",
+      "accent": "D7A86E",
+      "fact": "Modak is a sweet dumpling said to be Lord Ganesha's favourite. Families make it for Ganesh Chaturthi."
+    },
+    {
+      "id": "pung",
+      "state": "Manipur",
+      "name": "Pung Drum",
+      "shape": "Drum",
+      "color": "D32F2F",
+      "accent": "FFF8E1",
+      "fact": "In the Pung Cholom dance, drummers leap and spin in the air while playing the pung."
+    },
+    {
+      "id": "khasiorange",
+      "state": "Meghalaya",
+      "name": "Khasi Orange",
+      "shape": "Fruit",
+      "color": "FB8C00",
+      "accent": "2E7D32",
+      "fact": "The Khasi hills grow small, sweet oranges, sold in baskets along the roads."
+    },
+    {
+      "id": "anthurium",
+      "state": "Mizoram",
+      "name": "Anthurium Flower",
+      "shape": "Flower",
+      "color": "D50000",
+      "accent": "FFEB3B",
+      "fact": "Mizoram grows bright red anthurium flowers and holds a festival for them."
+    },
+    {
+      "id": "hornbill",
+      "state": "Nagaland",
+      "name": "Hornbill Kite",
+      "shape": "Kite",
+      "color": "212121",
+      "accent": "FFC107",
+      "fact": "Every Naga tribe honours the great hornbill, with its huge yellow beak; the Hornbill Festival is named after it."
+    },
+    {
+      "id": "konark",
+      "state": "Odisha",
+      "name": "Konark Wheel",
+      "shape": "Wheel",
+      "color": "8D6E63",
+      "accent": "BCAAA4",
+      "fact": "The Sun Temple at Konark has 24 giant stone wheels, carved as a chariot for the Sun God."
+    },
+    {
+      "id": "shells",
+      "state": "Puducherry",
+      "name": "Seashells",
+      "shape": "Pearl",
+      "color": "FFF3E0",
+      "accent": "FFAB91",
+      "fact": "Puducherry's beaches are full of shells, and its markets sell shell crafts."
+    },
+    {
+      "id": "sarson",
+      "state": "Punjab",
+      "name": "Mustard Flower",
+      "shape": "Flower",
+      "color": "FDD835",
+      "accent": "558B2F",
+      "fact": "In winter Punjab's fields turn bright yellow with mustard flowers; the leaves make sarson da saag."
+    },
+    {
+      "id": "bluepot",
+      "state": "Rajasthan",
+      "name": "Blue Pottery Pot",
+      "shape": "Pot",
+      "color": "1565C0",
+      "accent": "FFFFFF",
+      "fact": "Jaipur is famous for blue pottery: pots painted bright blue with white flowers."
+    },
+    {
+      "id": "momo",
+      "state": "Sikkim",
+      "name": "Momo",
+      "shape": "Sweet",
+      "color": "FAFAFA",
+      "accent": "BCAAA4",
+      "fact": "Momos are soft steamed dumplings, loved in Sikkim and all over the hills."
+    },
+    {
+      "id": "diya",
+      "state": "Tamil Nadu",
+      "name": "Karthigai Diya",
+      "shape": "Diya",
+      "color": "BF6A3A",
+      "accent": "FBBC04",
+      "fact": "During Karthigai Deepam, homes in Tamil Nadu glow with rows of little clay lamps."
+    },
+    {
+      "id": "pearls",
+      "state": "Telangana",
+      "name": "Hyderabad Pearls",
+      "shape": "Pearl",
+      "color": "FAFAFA",
+      "accent": "FBBC04",
+      "fact": "Hyderabad is called the 'City of Pearls' and has traded pearls for hundreds of years."
+    },
+    {
+      "id": "pineapple",
+      "state": "Tripura",
+      "name": "Queen Pineapple",
+      "shape": "Fruit",
+      "color": "FBC02D",
+      "accent": "388E3C",
+      "fact": "Tripura's sweet Queen pineapple is the state's own fruit."
+    },
+    {
+      "id": "petha",
+      "state": "Uttar Pradesh",
+      "name": "Agra Petha",
+      "shape": "Cube",
+      "color": "E8F5E9",
+      "accent": "FFFFFF",
+      "fact": "Agra is famous for petha, a soft sweet made from ash gourd. Visitors to the Taj Mahal love to take some home."
+    },
+    {
+      "id": "gangadiya",
+      "state": "Uttarakhand",
+      "name": "Ganga Aarti Lamp",
+      "shape": "Diya",
+      "color": "FF8F00",
+      "accent": "FFD54F",
+      "fact": "At Haridwar's Har Ki Pauri, people float little lamps on the Ganga during the evening aarti."
+    },
+    {
+      "id": "rasgulla",
+      "state": "West Bengal",
+      "name": "Rasgulla",
+      "shape": "Balls",
+      "color": "B5654A",
+      "accent": "FFFDF5",
+      "fact": "Rasgullas are soft, spongy balls of cheese soaked in sugar syrup, a sweet loved all over Bengal."
+    }
   ]
 }

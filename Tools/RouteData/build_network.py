@@ -65,6 +65,35 @@ CITIES = [
     ("visakhapatnam", "Visakhapatnam", "विशाखापत्तनम", "Andhra Pradesh", 17.687, 83.218, False),
     ("bhubaneswar", "Bhubaneswar", "भुवनेश्वर", "Odisha", 20.296, 85.825, False),
     ("kolkata", "Kolkata", "कोलकाता", "West Bengal", 22.573, 88.364, True),
+    # --- Added so every state of India is on the map (north, east, northeast, west coast, south) ---
+    ("chandigarh", "Chandigarh", "चंडीगढ़", "Chandigarh", 30.733, 76.779, False),
+    # Haryana's city: on NH44 between Delhi and Chandigarh (so Haryana has a big city of its own on the map)
+    ("panipat", "Panipat", "पानीपत", "Haryana", 29.391, 76.970, False),
+    ("amritsar", "Amritsar", "अमृतसर", "Punjab", 31.634, 74.872, True),
+    ("jammu", "Jammu", "जम्मू", "Jammu and Kashmir", 32.727, 74.857, False),
+    ("srinagar", "Srinagar", "श्रीनगर", "Jammu and Kashmir", 34.084, 74.797, True),
+    ("leh", "Leh", "लेह", "Ladakh", 34.152, 77.577, False),
+    ("manali", "Manali", "मनाली", "Himachal Pradesh", 32.240, 77.189, False),
+    ("dehradun", "Dehradun", "देहरादून", "Uttarakhand", 30.317, 78.032, False),
+    ("patna", "Patna", "पटना", "Bihar", 25.594, 85.137, True),
+    ("ranchi", "Ranchi", "रांची", "Jharkhand", 23.344, 85.310, False),
+    ("siliguri", "Siliguri", "सिलीगुड़ी", "West Bengal", 26.727, 88.395, False),
+    ("darjeeling", "Darjeeling", "दार्जिलिंग", "West Bengal", 27.041, 88.266, False),
+    ("gangtok", "Gangtok", "गंगटोक", "Sikkim", 27.339, 88.607, False),
+    ("guwahati", "Guwahati", "गुवाहाटी", "Assam", 26.144, 91.736, True),
+    ("shillong", "Shillong", "शिलांग", "Meghalaya", 25.578, 91.893, False),
+    ("silchar", "Silchar", "सिलचर", "Assam", 24.833, 92.779, False),
+    ("aizawl", "Aizawl", "आइज़ोल", "Mizoram", 23.727, 92.718, False),
+    ("agartala", "Agartala", "अगरतला", "Tripura", 23.831, 91.287, False),
+    ("imphal", "Imphal", "इंफाल", "Manipur", 24.817, 93.937, False),
+    ("kohima", "Kohima", "कोहिमा", "Nagaland", 25.674, 94.110, False),
+    ("itanagar", "Itanagar", "ईटानगर", "Arunachal Pradesh", 27.084, 93.605, False),
+    ("panaji", "Panaji", "पणजी", "Goa", 15.490, 73.828, True),
+    ("mangaluru", "Mangaluru", "मंगलुरु", "Karnataka", 12.914, 74.856, False),
+    ("kochi", "Kochi", "कोच्चि", "Kerala", 9.931, 76.267, True),
+    ("thiruvananthapuram", "Thiruvananthapuram", "तिरुवनंतपुरम", "Kerala", 8.524, 76.937, False),
+    ("madurai", "Madurai", "मदुरै", "Tamil Nadu", 9.925, 78.120, False),
+    ("puducherry", "Puducherry", "पुडुचेरी", "Puducherry", 11.934, 79.830, False),
 ]
 
 # ---------------------------------------------------------------------------
@@ -93,7 +122,7 @@ ROADS = [
     ("ahmedabad", "mumbai", "NH48", 530, [
         ("Nadiad", 22.693, 72.861), ("Vadodara", 22.307, 73.181), ("Bharuch", 21.705, 72.998),
         ("Surat", 21.170, 72.831), ("Navsari", 20.951, 72.923), ("Valsad", 20.599, 72.934),
-        ("Vapi", 20.371, 72.905), ("Virar", 19.455, 72.811)]),
+        ("Daman", 20.414, 72.832), ("Virar", 19.455, 72.811)]),
     ("ahmedabad", "indore", "NH47", 400, [
         ("Godhra", 22.776, 73.615), ("Dahod", 22.836, 74.256), ("Jhabua", 22.768, 74.594),
         ("Betma", 22.685, 75.616)]),
@@ -176,6 +205,126 @@ ROADS = [
         ("Dhamtari", 20.707, 81.549), ("Kanker", 20.272, 81.493), ("Kondagaon", 19.590, 81.664),
         ("Jagdalpur", 19.082, 82.021), ("Jeypore", 18.856, 82.571), ("Koraput", 18.812, 82.712),
         ("Araku Valley", 18.327, 82.875)]),
+    # ---------------- Added so every state of India can be reached ----------------
+    # North: Haryana, Chandigarh, Punjab, Jammu and Kashmir, Ladakh, Himachal Pradesh, Uttarakhand
+    # Delhi -> Chandigarh on NH44, split at Panipat (Haryana's city on the map)
+    ("delhi", "panipat", "NH44", 116, [
+        ("Sonipat", 28.994, 77.019), ("Samalkha", 29.235, 77.012)]),
+    ("panipat", "chandigarh", "NH44", 165, [
+        ("Karnal", 29.686, 76.990), ("Kurukshetra", 29.969, 76.878), ("Ambala", 30.378, 76.776),
+        ("Zirakpur", 30.643, 76.817)]),
+    ("chandigarh", "amritsar", "NH5 / NH44", 230, [
+        ("Kharar", 30.746, 76.645), ("Samrala", 30.837, 76.191), ("Ludhiana", 30.901, 75.857),
+        ("Phagwara", 31.224, 75.770), ("Jalandhar", 31.326, 75.576), ("Kartarpur", 31.441, 75.498),
+        ("Beas", 31.518, 75.290)]),
+    ("amritsar", "jammu", "NH54 / NH44", 215, [
+        ("Batala", 31.819, 75.204), ("Gurdaspur", 32.041, 75.405), ("Pathankot", 32.274, 75.652),
+        ("Kathua", 32.370, 75.523), ("Samba", 32.562, 75.119)]),
+    ("jammu", "srinagar", "NH44", 270, [
+        ("Udhampur", 32.916, 75.141), ("Chenani", 33.031, 75.282), ("Ramban", 33.242, 75.194),
+        ("Banihal", 33.437, 75.195), ("Qazigund", 33.592, 75.160), ("Anantnag", 33.731, 75.149),
+        ("Awantipora", 33.919, 75.012), ("Pampore", 34.020, 74.931)]),
+    ("srinagar", "leh", "NH1", 420, [
+        ("Ganderbal", 34.226, 74.775), ("Sonamarg", 34.300, 75.293), ("Drass", 34.429, 75.756),
+        ("Kargil", 34.557, 76.126), ("Mulbekh", 34.383, 76.366), ("Lamayuru", 34.283, 76.775),
+        ("Nimmoo", 34.197, 77.335)]),
+    ("leh", "manali", "Leh-Manali Highway", 430, [
+        ("Upshi", 33.830, 77.817), ("Sarchu", 32.900, 77.570), ("Keylong", 32.571, 77.032),
+        ("Sissu", 32.481, 77.120)]),
+    ("manali", "chandigarh", "NH3 / NH205", 310, [
+        ("Kullu", 31.958, 77.109), ("Mandi", 31.708, 76.932), ("Sundarnagar", 31.533, 76.892),
+        ("Bilaspur", 31.339, 76.760), ("Kiratpur Sahib", 31.180, 76.570), ("Rupnagar", 30.966, 76.533)]),
+    ("delhi", "dehradun", "NH334 / NH7", 250, [
+        ("Meerut", 28.984, 77.706), ("Muzaffarnagar", 29.473, 77.708), ("Roorkee", 29.854, 77.888),
+        ("Haridwar", 29.946, 78.164), ("Doiwala", 30.176, 78.124)]),
+    ("dehradun", "chandigarh", "NH7", 170, [
+        ("Paonta Sahib", 30.437, 77.624), ("Nahan", 30.560, 77.296), ("Kala Amb", 30.506, 77.209),
+        ("Panchkula", 30.694, 76.861)]),
+    # East: Bihar, Jharkhand, north Bengal and Sikkim
+    ("varanasi", "patna", "NH19 / NH922", 250, [
+        ("Pt. Deen Dayal Upadhyaya Nagar", 25.283, 83.120), ("Buxar", 25.564, 83.978), ("Dumraon", 25.553, 84.150),
+        ("Arrah", 25.556, 84.663)]),
+    ("patna", "ranchi", "NH20 / NH33", 330, [
+        ("Bihar Sharif", 25.198, 85.522), ("Nawada", 24.886, 85.544), ("Koderma", 24.468, 85.594),
+        ("Hazaribagh", 23.992, 85.361), ("Ramgarh", 23.630, 85.521)]),
+    ("ranchi", "kolkata", "NH33 / NH16", 400, [
+        ("Bundu", 23.177, 85.590), ("Chandil", 22.959, 86.051), ("Jamshedpur", 22.805, 86.203),
+        ("Baharagora", 22.271, 86.725), ("Kharagpur", 22.346, 87.232), ("Kolaghat", 22.433, 87.870)]),
+    ("patna", "siliguri", "NH31 / NH27", 560, [
+        ("Bakhtiyarpur", 25.461, 85.531), ("Mokama", 25.390, 85.920), ("Begusarai", 25.418, 86.133),
+        ("Khagaria", 25.502, 86.479), ("Naugachia", 25.390, 87.100), ("Purnia", 25.778, 87.475),
+        ("Kishanganj", 26.105, 87.950)]),
+    ("kolkata", "siliguri", "NH12", 570, [
+        ("Ranaghat", 23.180, 88.567), ("Krishnanagar", 23.405, 88.490), ("Baharampur", 24.100, 88.252),
+        ("Farakka", 24.813, 87.900), ("English Bazar", 25.003, 88.143), ("Raiganj", 25.618, 88.122),
+        ("Islampur", 26.267, 88.192)]),
+    ("siliguri", "gangtok", "NH10", 115, [
+        ("Sevoke", 26.888, 88.475), ("Rangpo", 27.177, 88.531), ("Singtam", 27.234, 88.495),
+        ("Ranipool", 27.292, 88.590)]),
+    ("gangtok", "darjeeling", "Gangtok - Darjeeling road", 100, [
+        ("Singtam", 27.234, 88.495), ("Namchi", 27.167, 88.364), ("Jorethang", 27.107, 88.323)]),
+    ("darjeeling", "siliguri", "Hill Cart Road", 65, [
+        ("Ghum", 27.009, 88.252), ("Sonada", 26.962, 88.276), ("Kurseong", 26.881, 88.278)]),
+    # Northeast: Assam, Meghalaya, Mizoram, Tripura, Manipur, Nagaland, Arunachal Pradesh
+    ("siliguri", "guwahati", "NH27", 470, [
+        ("Dhupguri", 26.590, 89.010), ("Falakata", 26.523, 89.209), ("Bongaigaon", 26.477, 90.558),
+        ("Bijni", 26.496, 90.704), ("Nalbari", 26.444, 91.440)]),
+    ("guwahati", "shillong", "NH6", 100, [
+        ("Jorabat", 26.106, 91.876), ("Nongpoh", 25.903, 91.876), ("Umiam", 25.660, 91.900)]),
+    ("shillong", "silchar", "NH6", 210, [
+        ("Jowai", 25.450, 92.200), ("Khliehriat", 25.358, 92.371), ("Badarpur", 24.868, 92.597)]),
+    ("silchar", "aizawl", "NH306", 180, [
+        ("Vairengte", 24.497, 92.761), ("Kolasib", 24.224, 92.678), ("Sairang", 23.810, 92.650)]),
+    ("aizawl", "agartala", "NH108 / NH8", 400, [
+        ("Mamit", 23.930, 92.484), ("Kanchanpur", 24.200, 92.030), ("Kumarghat", 24.162, 91.832),
+        ("Ambassa", 23.927, 91.857), ("Teliamura", 23.840, 91.623)]),
+    ("silchar", "agartala", "NH8", 270, [
+        ("Karimganj", 24.869, 92.355), ("Dharmanagar", 24.374, 92.168), ("Kumarghat", 24.162, 91.832),
+        ("Ambassa", 23.927, 91.857), ("Teliamura", 23.840, 91.623)]),
+    ("silchar", "imphal", "NH37", 260, [
+        ("Jiribam", 24.806, 93.111), ("Nungba", 24.765, 93.432), ("Noney", 24.850, 93.620)]),
+    ("imphal", "kohima", "NH2", 140, [
+        ("Kangpokpi", 25.137, 93.968), ("Senapati", 25.267, 94.021), ("Mao", 25.513, 94.130)]),
+    ("guwahati", "kohima", "NH27 / NH29", 340, [
+        ("Jagiroad", 26.117, 92.200), ("Nagaon", 26.348, 92.684), ("Bokajan", 26.020, 93.770),
+        ("Dimapur", 25.906, 93.727), ("Chumoukedima", 25.800, 93.780)]),
+    ("guwahati", "itanagar", "NH15", 370, [
+        ("Mangaldoi", 26.443, 92.031), ("Tezpur", 26.633, 92.800), ("Biswanath Chariali", 26.727, 93.150),
+        ("Gohpur", 26.881, 93.617), ("Naharlagun", 27.105, 93.695)]),
+    ("itanagar", "kohima", "NH15 / NH715 / NH29", 600, [
+        ("North Lakhimpur", 27.236, 94.106), ("Dhemaji", 27.482, 94.582), ("Dibrugarh", 27.480, 94.910),
+        ("Sivasagar", 26.985, 94.637), ("Jorhat", 26.757, 94.204), ("Golaghat", 26.519, 93.960),
+        ("Dimapur", 25.906, 93.727)]),
+    # West coast and the far south: Goa, coastal Karnataka, Kerala, south Tamil Nadu, Puducherry
+    ("mumbai", "panaji", "NH66", 590, [
+        ("Panvel", 18.989, 73.117), ("Pen", 18.737, 73.096), ("Mahad", 18.083, 73.420),
+        ("Chiplun", 17.533, 73.516), ("Lanja", 16.860, 73.550), ("Kankavli", 16.268, 73.709),
+        ("Kudal", 16.010, 73.690), ("Sawantwadi", 15.905, 73.821), ("Mapusa", 15.591, 73.809)]),
+    ("panaji", "mangaluru", "NH66", 360, [
+        ("Margao", 15.278, 73.958), ("Karwar", 14.814, 74.129), ("Ankola", 14.660, 74.300),
+        ("Kumta", 14.426, 74.418), ("Honnavar", 14.283, 74.444), ("Bhatkal", 13.986, 74.556),
+        ("Kundapura", 13.626, 74.690), ("Udupi", 13.341, 74.747)]),
+    ("mangaluru", "bengaluru", "NH275", 360, [
+        ("Puttur", 12.760, 75.201), ("Sullia", 12.558, 75.389), ("Madikeri", 12.420, 75.739),
+        ("Kushalnagar", 12.457, 75.959), ("Hunsur", 12.310, 76.290), ("Mysuru", 12.296, 76.639),
+        ("Srirangapatna", 12.414, 76.704), ("Mandya", 12.522, 76.897), ("Ramanagara", 12.722, 77.281)]),
+    ("mangaluru", "kochi", "NH66", 420, [
+        ("Kasaragod", 12.500, 74.990), ("Kanhangad", 12.310, 75.090), ("Payyanur", 12.100, 75.200),
+        ("Kannur", 11.874, 75.370), ("Thalassery", 11.749, 75.488), ("Vadakara", 11.600, 75.590),
+        ("Kozhikode", 11.258, 75.780), ("Kuttippuram", 10.840, 76.030), ("Guruvayur", 10.594, 76.039),
+        ("Kodungallur", 10.233, 76.198)]),
+    ("kochi", "thiruvananthapuram", "NH66", 210, [
+        ("Cherthala", 9.684, 76.336), ("Alappuzha", 9.498, 76.339), ("Kayamkulam", 9.172, 76.501),
+        ("Kollam", 8.893, 76.614), ("Attingal", 8.696, 76.815)]),
+    ("thiruvananthapuram", "madurai", "NH66 / NH44", 300, [
+        ("Neyyattinkara", 8.400, 77.087), ("Marthandam", 8.307, 77.222), ("Nagercoil", 8.177, 77.434),
+        ("Kanyakumari", 8.078, 77.541), ("Tirunelveli", 8.713, 77.756), ("Kovilpatti", 9.172, 77.869),
+        ("Virudhunagar", 9.585, 77.958)]),
+    ("madurai", "puducherry", "NH38 / NH36", 330, [
+        ("Melur", 10.030, 78.340), ("Tiruchirappalli", 10.805, 78.686), ("Thanjavur", 10.787, 79.138),
+        ("Kumbakonam", 10.960, 79.385), ("Chidambaram", 11.399, 79.693), ("Cuddalore", 11.748, 79.768)]),
+    ("chennai", "puducherry", "East Coast Road", 155, [
+        ("Mamallapuram", 12.627, 80.192), ("Kalpakkam", 12.520, 80.160), ("Marakkanam", 12.190, 79.950)]),
 ]
 
 # ---------------------------------------------------------------------------
@@ -246,13 +395,40 @@ QUICK_MODE = "--quick" in sys.argv or OFFLINE_MODE
 QUICK_TIMEOUT_SECONDS = 90
 
 # Total seconds of downloading allowed in quick mode; after that only cached data is used
-QUICK_BUDGET_SECONDS = 0 if OFFLINE_MODE else 25 * 60
+QUICK_BUDGET_SECONDS = 0 if OFFLINE_MODE else 60 * 60
 
 # When the quick run started (to measure the budget)
 _quick_started = time.time()
 
 # The careful downloader of build_routes (retries, long waits) - used when not in quick mode
 _careful_overpass = br.overpass
+
+# --new-only: download only for roads that are not in the game yet (the roads already in
+# india_network.json keep using what is cached), so a busy server's time goes to the new roads first
+NEW_ONLY_MODE = "--new-only" in sys.argv
+
+# Seconds to wait between two downloads, so the public server does not refuse us ("too many requests")
+DOWNLOAD_PAUSE_SECONDS = 8
+
+
+def existing_road_ids():
+    """Ids of the roads already in the game's network file (empty when there is no file yet)."""
+    try:
+        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+            return {road["id"] for road in json.load(f).get("roads", [])}
+    except (OSError, ValueError, KeyError) as error:  # no file or a broken one: every road counts as new
+        print(f"  note: could not read the old network ({error}), all roads count as new")
+        return set()
+
+
+# Filled once when --new-only is used
+_old_roads = existing_road_ids() if NEW_ONLY_MODE else set()
+
+
+def is_old_road_download(cache_name):
+    """True when a download belongs to a road that is already in the game (skipped in --new-only mode)."""
+    stem = cache_name.rsplit(".", 1)[0]
+    return any(stem.endswith("_" + road) for road in _old_roads)
 
 
 def quick_overpass(query, cache_name):
@@ -261,6 +437,8 @@ def quick_overpass(query, cache_name):
     if os.path.exists(cache_path):
         with open(cache_path, "r", encoding="utf-8") as cached:
             return json.load(cached)
+    if is_old_road_download(cache_name):
+        return {"elements": []}  # an old road: its cached (or pooled) data is used as before
     if time.time() - _quick_started > QUICK_BUDGET_SECONDS:
         print(f"  skipped {cache_name} (quick-mode time budget used up)")
         return {"elements": []}
@@ -274,9 +452,11 @@ def quick_overpass(query, cache_name):
                 data = json.loads(response.read().decode("utf-8"))
             with open(cache_path, "w", encoding="utf-8") as out:
                 json.dump(data, out, ensure_ascii=False)
+            time.sleep(DOWNLOAD_PAUSE_SECONDS)  # be gentle with the free server
             return data
         except Exception as error:  # busy server, timeout, bad answer: try the next server
             print(f"  failed: {error}")
+            time.sleep(DOWNLOAD_PAUSE_SECONDS)
     print(f"  gave up on {cache_name} for now (empty answer, not cached)")
     return {"elements": []}
 
@@ -372,6 +552,41 @@ REFERENCE_TOWNS = [
     ("Tamil Nadu", [(12.74, 77.83), (12.52, 78.21), (12.92, 79.13), (13.08, 80.27), (13.41, 80.11), (12.83, 79.70)]),
     ("Chhattisgarh", [(21.25, 81.63), (21.19, 81.28), (21.10, 81.03), (21.10, 82.10), (21.33, 83.00), (19.07, 82.03),
                       (20.70, 81.55), (20.27, 81.49)]),
+    # States added for the all-India network (used only when the state lookup could not be downloaded)
+    ("Chandigarh", [(30.73, 76.78), (30.70, 76.80)]),
+    ("Punjab", [(31.63, 74.87), (30.90, 75.86), (31.33, 75.58), (31.22, 75.77), (32.04, 75.41), (32.27, 75.65),
+                (30.75, 76.65), (30.97, 76.53), (31.18, 76.57), (30.84, 76.19), (30.64, 76.82), (31.82, 75.20)]),
+    ("Jammu and Kashmir", [(32.73, 74.86), (32.37, 75.52), (32.56, 75.12), (32.92, 75.14), (33.24, 75.19), (33.73, 75.15),
+                           (34.08, 74.80), (34.30, 75.29), (34.23, 74.78)]),
+    ("Ladakh", [(34.43, 75.76), (34.56, 76.13), (34.28, 76.78), (34.15, 77.58), (33.83, 77.82), (33.30, 77.75)]),
+    ("Himachal Pradesh", [(32.24, 77.19), (31.96, 77.11), (31.71, 76.93), (31.34, 76.76), (32.57, 77.03), (32.90, 77.57),
+                          (30.56, 77.30), (30.44, 77.62), (30.51, 77.21)]),
+    ("Uttarakhand", [(30.32, 78.03), (29.95, 78.16), (29.85, 77.89), (30.18, 78.12)]),
+    ("Haryana", [(29.39, 76.97), (29.69, 76.99), (29.97, 76.88), (30.38, 76.78), (30.69, 76.86), (28.99, 77.02)]),
+    ("Bihar", [(25.59, 85.14), (25.56, 84.66), (25.56, 83.98), (25.20, 85.52), (24.89, 85.54), (25.42, 86.13),
+               (25.50, 86.48), (25.78, 87.48), (26.11, 87.95), (25.39, 85.92)]),
+    ("Jharkhand", [(24.47, 85.59), (23.63, 85.52), (23.18, 85.59), (22.96, 86.05), (22.81, 86.20), (22.27, 86.73)]),
+    ("West Bengal", [(26.73, 88.40), (27.04, 88.27), (26.88, 88.28), (26.89, 88.48), (25.00, 88.14), (25.62, 88.12),
+                     (24.10, 88.25), (23.41, 88.49), (26.27, 88.19), (26.59, 89.01), (26.52, 89.21), (22.43, 87.87)]),
+    ("Sikkim", [(27.34, 88.61), (27.23, 88.50), (27.18, 88.53), (27.17, 88.36), (27.11, 88.32), (27.29, 88.59)]),
+    ("Assam", [(26.14, 91.74), (26.48, 90.56), (26.44, 91.44), (24.83, 92.78), (24.87, 92.36), (26.35, 92.68),
+               (26.63, 92.80), (26.88, 93.62), (27.24, 94.11), (27.48, 94.91), (26.76, 94.20), (26.52, 93.96),
+               (26.02, 93.77), (26.12, 92.20), (24.87, 92.60), (24.81, 93.11)]),
+    ("Meghalaya", [(25.58, 91.89), (25.90, 91.88), (25.45, 92.20), (25.36, 92.37), (25.66, 91.90)]),
+    ("Mizoram", [(23.73, 92.72), (24.22, 92.68), (24.50, 92.76), (23.93, 92.48)]),
+    ("Tripura", [(23.83, 91.29), (24.37, 92.17), (24.16, 91.83), (23.93, 91.86), (23.84, 91.62), (24.20, 92.03)]),
+    ("Manipur", [(24.82, 93.94), (24.77, 93.43), (24.85, 93.62), (25.14, 93.97), (25.27, 94.02), (25.51, 94.13)]),
+    ("Nagaland", [(25.67, 94.11), (25.91, 93.73), (25.80, 93.78)]),
+    ("Arunachal Pradesh", [(27.08, 93.61), (27.10, 93.70)]),
+    ("Goa", [(15.49, 73.83), (15.59, 73.81), (15.28, 73.96), (15.01, 74.05)]),
+    ("Karnataka", [(12.91, 74.86), (14.81, 74.13), (14.43, 74.42), (13.99, 74.56), (13.34, 74.75), (12.42, 75.74),
+                   (12.30, 76.64), (12.52, 76.90), (12.76, 75.20)]),
+    ("Kerala", [(9.93, 76.27), (8.52, 76.94), (12.50, 74.99), (11.87, 75.37), (11.26, 75.78), (10.59, 76.04),
+                (9.50, 76.34), (8.89, 76.61), (8.40, 77.09), (10.23, 76.20)]),
+    ("Tamil Nadu", [(9.93, 78.12), (8.18, 77.43), (8.08, 77.54), (8.71, 77.76), (9.17, 77.87), (10.81, 78.69),
+                    (10.79, 79.14), (10.96, 79.39), (11.40, 79.69), (11.75, 79.77), (12.63, 80.19), (12.19, 79.95), (8.31, 77.22)]),
+    ("Puducherry", [(11.93, 79.83)]),
+    ("Dadra and Nagar Haveli and Daman and Diu", [(20.41, 72.83)]),
 ]
 
 
@@ -429,6 +644,11 @@ def nearest_state(lat, lon, known):
 # Building
 # ---------------------------------------------------------------------------
 
+# Towns that are kept although the highway only touches their state for a moment (a union territory
+# that is a single town just off the highway, so the player still gets to see it)
+KEEP_ACROSS_BORDER = {"Daman"}
+
+
 def road_id(from_id, to_id):
     """A road's id, e.g. "nagpur-jhansi" (also the name of its download files)."""
     return f"{from_id}-{to_id}"
@@ -470,11 +690,13 @@ def main():
 
     print("3/4 Looking up the state of each town...")
     all_ids = {town["id"] for (_, towns, *_rest) in built.values() for town in towns}
-    states = br.download_states(all_ids)
-    # Every real state lookup saved by earlier runs counts too (matched by OpenStreetMap id), so a
+    # Every real state lookup saved by earlier runs counts (matched by OpenStreetMap id), so a
     # change in the number of towns never throws away real answers
-    for node_id, state in cached_real_states().items():
-        states.setdefault(node_id, state)
+    states = dict(cached_real_states())
+    # Only the towns never looked up before are sent to OpenStreetMap (a small, quick question)
+    missing_ids = {node_id for node_id in all_ids if node_id not in states}
+    if missing_ids:
+        states.update(br.download_states(missing_ids))
     # Towns still without a state take the state of the nearest known town
     known = known_town_states(cities)
     for (_, towns, *_rest) in built.values():
@@ -518,7 +740,8 @@ def main():
         # same other state) would make the boards say "Welcome A ... Welcome B ... Welcome A" although
         # the highway never crosses back: leave such a town out (never the road's end city)
         town_list = [town for i, town in enumerate(town_list)
-                     if not (0 < i < len(town_list) - 1
+                     if town["name"] in KEEP_ACROSS_BORDER
+                     or not (0 < i < len(town_list) - 1
                              and town_list[i - 1]["state"] == town_list[i + 1]["state"] != town["state"])]
         roads.append({
             "id": route["id"], "from": from_id, "to": to_id, "highway": route["highway"],

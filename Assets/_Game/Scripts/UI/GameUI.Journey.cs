@@ -45,6 +45,12 @@ namespace InfiniteRoad.UI
         private const float CityListTitleHeight = 120f;
         private const float CityListPadding = 30f;
 
+        // With more starting cities than this, the list is shown in two columns (so it fits on the screen),
+        // in a wider card; the state is then written under the city name instead of beside it
+        private const int MaxSingleColumnCities = 10;
+        private const float TwoColumnListWidth = 1000f;
+        private const float CityColumnGap = 16f;
+
         private RectTransform cityListPanel;               // the whole dropdown (dim background + card)
         private RectTransform cityListCard;                // the card holding the rows
         private readonly List<Image> cityRowBoxes = new List<Image>();   // one box per city (highlighted when chosen)
@@ -693,9 +699,15 @@ namespace InfiniteRoad.UI
         // Adds one row per starting city to the dropdown card, and sizes the card to fit them
         private void BuildCityRows(List<CityData> cities)
         {
-            float rowsHeight = cities.Count * CityRowHeight + (cities.Count - 1) * CityRowGap;
+            bool twoColumns = cities.Count > MaxSingleColumnCities;
+            int columns = twoColumns ? 2 : 1;
+            int rowsPerColumn = (cities.Count + columns - 1) / columns;
+            float listWidth = twoColumns ? TwoColumnListWidth : CityListWidth;
+            float rowWidth = (listWidth - CityListPadding * 2f - CityColumnGap * (columns - 1)) / columns;
+
+            float rowsHeight = rowsPerColumn * CityRowHeight + (rowsPerColumn - 1) * CityRowGap;
             float cardHeight = CityListTitleHeight + rowsHeight + CityListPadding;
-            float halfWidth = CityListWidth * 0.5f;
+            float halfWidth = listWidth * 0.5f;
             SetAnchors(cityListCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 new Vector2(-halfWidth, -cardHeight * 0.5f), new Vector2(halfWidth, cardHeight * 0.5f));
 
@@ -707,21 +719,31 @@ namespace InfiniteRoad.UI
             for (int i = 0; i < cities.Count; i++)
             {
                 CityData city = cities[i]; // a copy for the click handler below
-                float top = -CityListTitleHeight - i * (CityRowHeight + CityRowGap);
+                int column = i / rowsPerColumn;      // the first half of the cities fills the left column
+                int rowIndex = i % rowsPerColumn;
+                float top = -CityListTitleHeight - rowIndex * (CityRowHeight + CityRowGap);
+                float left = CityListPadding + column * (rowWidth + CityColumnGap);
 
                 Button row = CreateButton("City " + city.name, cityListCard, "", Dark, 40);
-                SetAnchors((RectTransform)row.transform, new Vector2(0f, 1f), Vector2.one,
-                    new Vector2(CityListPadding, top - CityRowHeight), new Vector2(-CityListPadding, top));
+                SetAnchors((RectTransform)row.transform, new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(left, top - CityRowHeight), new Vector2(left + rowWidth, top));
                 row.onClick.AddListener(() => PickCityFromList(city));
 
-                // City name on the left, its state on the right
+                // One column: city name on the left, its state on the right.
+                // Two columns: the name on the upper part of the row and the state under it, smaller.
                 Text name = row.GetComponentInChildren<Text>();
                 name.text = city.name.ToUpperInvariant();
-                name.alignment = TextAnchor.MiddleLeft;
-                SetAnchors(name.rectTransform, Vector2.zero, Vector2.one, new Vector2(34f, 0f), new Vector2(-34f, 0f));
+                name.alignment = twoColumns ? TextAnchor.LowerLeft : TextAnchor.MiddleLeft;
+                SetAnchors(name.rectTransform, twoColumns ? new Vector2(0f, 0.42f) : Vector2.zero, Vector2.one,
+                    new Vector2(30f, 0f), new Vector2(-24f, twoColumns ? -8f : 0f));
+                name.resizeTextForBestFit = true; // a long name shrinks instead of running out of the row
+                name.resizeTextMinSize = 24;
+                name.resizeTextMaxSize = twoColumns ? 36 : 40;
 
-                Text state = CreateText("State", row.transform, city.state, 28, FontStyle.Normal, TextAnchor.MiddleRight, Muted);
-                SetAnchors(state.rectTransform, Vector2.zero, Vector2.one, new Vector2(34f, 0f), new Vector2(-34f, 0f));
+                Text state = CreateText("State", row.transform, city.state, twoColumns ? 24 : 28, FontStyle.Normal,
+                    twoColumns ? TextAnchor.UpperLeft : TextAnchor.MiddleRight, Muted);
+                SetAnchors(state.rectTransform, Vector2.zero, twoColumns ? new Vector2(1f, 0.42f) : Vector2.one,
+                    new Vector2(30f, twoColumns ? 6f : 0f), new Vector2(-24f, 0f));
 
                 cityRowBoxes.Add(row.GetComponent<Image>());
                 cityRowNames.Add(name);

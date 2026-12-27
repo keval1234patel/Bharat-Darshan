@@ -286,13 +286,58 @@ namespace InfiniteRoad.UI
             bestText.text = BestLabel(true);
         }
 
-        // Esc / P: pause or resume
+        // Seconds after one Back / Esc press during which another is ignored. On some Android phones the Back
+        // button is reported twice, once when pressed and again when released, which used to resume and then
+        // pause again straight away.
+        private const float BackPressCooldown = 0.6f;
+
+        // When the last Back / Esc press was acted on (real seconds; far in the past at the start)
+        private float lastBackPressTime = -10f;
+
+        // Phone Back button, Esc or P. Like Back in any app, it first closes whatever pop-up is open on top
+        // (the big map, India pages, missions, shop, city list); only when none is open does it pause or resume.
         private void OnPauseRequested()
         {
+            if (Time.unscaledTime - lastBackPressTime < BackPressCooldown) return; // the same press reported twice
+            lastBackPressTime = Time.unscaledTime;
+
+            if (CloseTopPopup()) return;
+
             GameManager game = GameManager.Instance;
             if (game == null) return;
             if (game.State == GameState.Running) game.Pause();
             else if (game.State == GameState.Paused) game.Resume();
+        }
+
+        // Closes the pop-up that is on top, if any. Returns true when one was closed.
+        private bool CloseTopPopup()
+        {
+            if (MapPopupOpen)
+            {
+                CloseMapPopup(); // also resumes the run if opening the map paused it
+                return true;
+            }
+            if (cityListPanel != null && cityListPanel.gameObject.activeSelf)
+            {
+                CloseCityList();
+                return true;
+            }
+            if (indiaPanel != null && indiaPanel.gameObject.activeSelf)
+            {
+                CloseIndia();
+                return true;
+            }
+            if (missionsPanel != null && missionsPanel.gameObject.activeSelf)
+            {
+                CloseMissions();
+                return true;
+            }
+            if (shopPanel != null && shopPanel.gameObject.activeSelf)
+            {
+                CloseShop();
+                return true;
+            }
+            return false;
         }
 
         // A sudden obstacle started warning: show the alert above its lane until the runner gets there

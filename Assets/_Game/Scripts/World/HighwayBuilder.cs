@@ -264,7 +264,7 @@ namespace InfiniteRoad.World
             if (!town)
             {
                 // In the desert the verge is sand instead of grass
-                int vergeSlot = region == ScenicRegion.Desert ? GroundSand : GroundVerge;
+                int vergeSlot = region == ScenicRegion.Desert ? GroundSand : (region == ScenicRegion.ColdDesert ? GroundBarren : GroundVerge);
                 AddGroundStrip(ground, side, ShoulderOuter, VergeOuter, VergeTop, 0f, length, vergeSlot, 4f);
             }
             AddFields(ground, random, side, fieldsStart, length, region);
@@ -290,6 +290,7 @@ namespace InfiniteRoad.World
                 AddRegionalBushes(trees, props, random, side, length, region);
                 AddGrass(trees, random, side, length, region);
                 AddVergeStones(props, random, side, length, region);
+                AddHillRoadside(trees, props, random, side, length, region); // parapet, prayer flags, chortens
 
                 if (random.NextDouble() < BillboardChance) AddBillboard(buildings, theme, random, side, length);
             }
@@ -317,28 +318,38 @@ namespace InfiniteRoad.World
             float zSplit = random.NextDouble() < 0.5 ? RandomRange(random, 9f, length - 9f) : length;
             float[] zBorders = zSplit < length ? new[] { 0f, zSplit, length } : new[] { 0f, length };
 
+            // In the mountains the fields climb the slope in terraces: each column of plots is a step higher
+            bool terraced = region == ScenicRegion.Mountain;
             for (int xi = 0; xi < xBorders.Length - 1; xi++)
             {
+                float plotTop = FieldTop + (terraced ? xi * TerraceStep : 0f);
+                if (terraced && xi > 0)
+                {
+                    // The earth wall of the terrace, from the lower field up to this one
+                    builder.AddBox(new Vector3(side * (xBorders[xi] - BundWidth * 0.5f), FieldTop + (plotTop - FieldTop) * 0.5f - 0.05f, length * 0.5f),
+                        new Vector3(BundWidth, plotTop - FieldTop + 0.1f, length), GroundPloughed, 2f, true);
+                }
                 for (int zi = 0; zi < zBorders.Length - 1; zi++)
                 {
                     int plotSlot = VaryFieldShade(random, PickFieldSlot(random, region));
-                    AddGroundStrip(builder, side, xBorders[xi], xBorders[xi + 1], FieldTop, zBorders[zi], zBorders[zi + 1], plotSlot, 6f);
+                    AddGroundStrip(builder, side, xBorders[xi], xBorders[xi + 1], plotTop, zBorders[zi], zBorders[zi + 1], plotSlot, 6f);
 
                     // The plots nearest the road get real rows (crops, ploughed ridges, stubble); far away the texture is enough
                     if (xi == 0) AddCropRows(builder, random, side, xBorders[xi], xBorders[xi + 1], zBorders[zi], zBorders[zi + 1], plotSlot);
                 }
 
-                // The desert has no farm ridges (bunds): just open sand
-                if (region == ScenicRegion.Desert) continue;
+                // The deserts have no farm ridges (bunds): just open sand or gravel
+                if (region == ScenicRegion.Desert || region == ScenicRegion.ColdDesert) continue;
 
                 // Bund running along the road at the inner edge of each column of plots
                 float bundX = side * xBorders[xi];
-                builder.AddBox(new Vector3(bundX, FieldTop + BundHeight * 0.5f - 0.05f, length * 0.5f),
+                builder.AddBox(new Vector3(bundX, plotTop + BundHeight * 0.5f - 0.05f, length * 0.5f),
                     new Vector3(BundWidth, BundHeight, length), GroundVerge, 2f, true);
             }
 
-            // Bunds across the land at the chunk start (this also hides the seam between chunks) and at the split
-            if (region == ScenicRegion.Desert) return;
+            // Bunds across the land at the chunk start (this also hides the seam between chunks) and at the split.
+            // Terraces get none: their steps would cut through them.
+            if (region == ScenicRegion.Desert || region == ScenicRegion.ColdDesert || terraced) return;
             foreach (float z in zBorders)
             {
                 if (z >= length) continue; // the next chunk adds the bund at its own start
@@ -362,6 +373,9 @@ namespace InfiniteRoad.World
                     return roll < 0.55 ? GroundGreen : roll < 0.85 ? GroundDry : GroundPloughed;
                 case ScenicRegion.Deccan:   // dry fields and dark ploughed soil
                     return roll < 0.2 ? GroundGreen : roll < 0.6 ? GroundDry : GroundPloughed;
+                case ScenicRegion.Mountain:   // green terraces (HighwayBuilder.Mountains.cs)
+                case ScenicRegion.ColdDesert: // gravel with a few barley plots
+                    return PickHillFieldSlot(random, region);
                 default:                    // the plains: green wheat, golden crops, yellow mustard, ploughed earth
                     return roll < 0.4 ? GroundGreen : roll < 0.6 ? GroundDry : roll < 0.8 ? GroundMustard : GroundPloughed;
             }

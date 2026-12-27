@@ -532,6 +532,27 @@ namespace InfiniteRoad.Journey
             return state;
         }
 
+        // Where on the map (latitude, longitude) a run distance lies: between the last town passed and the next one
+        public Vector2 MapPositionAtRun(float run)
+        {
+            JourneyLeg leg = LegAtRun(run);
+            if (leg == null) return StartCity != null ? new Vector2(StartCity.lat, StartCity.lon) : Vector2.zero;
+
+            float km = KmOnLeg(leg, run);
+            TownData previous = leg.from != null ? leg.from.AsTown(0) : null;
+            foreach (TownData town in leg.towns)
+            {
+                if (town.km > km)
+                {
+                    if (previous == null) return new Vector2(town.lat, town.lon);
+                    float share = Mathf.InverseLerp(previous.km, town.km, km);
+                    return new Vector2(Mathf.Lerp(previous.lat, town.lat, share), Mathf.Lerp(previous.lon, town.lon, share));
+                }
+                previous = town;
+            }
+            return previous != null ? new Vector2(previous.lat, previous.lon) : Vector2.zero;
+        }
+
         // How far along a leg a run distance is (real km)
         private float KmOnLeg(JourneyLeg leg, float run)
         {
