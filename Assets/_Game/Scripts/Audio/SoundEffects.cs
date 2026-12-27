@@ -23,7 +23,7 @@ namespace InfiniteRoad.Audio
         Denied,      // a low "uh-uh" when there are not enough coins
         GameOver,    // a "disappointed" sad-trombone tune when the runner crashes ("wah-wah-wah-waaah")
         Go,          // a short rising tune when a run starts or continues
-        River        // flowing, bubbling water while crossing a river bridge (about 7 seconds)
+        River        // flowing, bubbling water while crossing a river bridge (about 10 seconds)
     }
 
     // The three kinds of engine sound for vehicles on the road
@@ -223,10 +223,10 @@ namespace InfiniteRoad.Audio
         }
 
         // ---------- River water ----------
-        private const float RiverSeconds = 7f;         // about as long as a bridge takes to cross
+        private const float RiverSeconds = 10f;        // about as long as a bridge takes to cross
         private const float RiverFadeInSeconds = 1f;   // swells in as the bridge starts
         private const float RiverFadeOutSeconds = 2f;  // dies away after the bridge
-        private const int RiverBubbles = 55;           // little "blub" sounds over the whole length
+        private const int RiverBubbles = 80;           // little "blub" sounds over the whole length
 
         // Flowing water: a deep steady rush, a brighter splashy layer, and little rising "blub" bubbles,
         // fading in and out so it never starts or stops suddenly

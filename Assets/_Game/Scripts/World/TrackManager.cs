@@ -58,6 +58,16 @@ namespace InfiniteRoad.World
         // Re-used list of the boards for one chunk (avoids creating garbage for every chunk)
         private readonly List<RoadSign> signBuffer = new List<RoadSign>();
 
+        // The boards planned for the chunk being built (the sign, and where it stands along the chunk)
+        private readonly List<RoadSign> plannedSigns = new List<RoadSign>();
+        private readonly List<float> plannedSignZ = new List<float>();
+
+        // The same boards, plus those just past the chunk's end, as places the avenue trees keep clear of
+        private readonly List<SignClearing> signClearings = new List<SignClearing>();
+
+        // How far into the next chunk to look for boards: a tree near this chunk's end could hide one standing there
+        private const float SignLookAhead = 12f;
+
         // Boards keep this far from the chunk's ends, and this far from each other on the same side (meters)
         private const float SignEdgeGap = 1f;
         private const float MinSignSpacing = 9f;
@@ -91,9 +101,10 @@ namespace InfiniteRoad.World
 
         // ---------- Bridges over real rivers ----------
 
-        // A bridge over one of India's big rivers is 3 chunks long (90 m), over a smaller river 2 chunks
-        private const int MajorBridgeChunks = 3;
-        private const int MinorBridgeChunks = 2;
+        // A bridge over one of India's big rivers is 4 chunks long (120 m), over a smaller river 3 chunks (90 m):
+        // long enough to look at the water, short enough to keep the run going
+        private const int MajorBridgeChunks = 4;
+        private const int MinorBridgeChunks = 3;
 
         // No bridge this close to a road split (game meters), nor in the first metres of a run
         private const float BridgeAwayFromSplit = 90f;
@@ -531,9 +542,11 @@ namespace InfiniteRoad.World
 
             // How far into the run this chunk's middle is, in game meters (negative = behind the start line)
             float chunkMiddleDistance = nextChunkRunDistance + chunkLength * 0.5f;
+            // Boards are planned first, so the scenery can leave out the tree that would stand in front of each
+            PlanRoadSigns(nextChunkRunDistance);
             chunk.Build(theme, chunkLength, runSeed + chunkCounter * 7919, // 7919 is a prime number: seeds don't repeat in patterns
-                SettlementAt(chunkMiddleDistance), RegionAt(chunkMiddleDistance), MonumentSideNear(nextChunkRunDistance));
-            PlaceRoadSigns(chunk, nextChunkRunDistance);
+                SettlementAt(chunkMiddleDistance), RegionAt(chunkMiddleDistance), MonumentSideNear(nextChunkRunDistance), signClearings);
+            PlaceRoadSigns(chunk);
             PrepareForSplit(chunk, nextChunkRunDistance);
             PlaceAnimals(chunk, chunkMiddleDistance);
 
@@ -739,10 +752,15 @@ namespace InfiniteRoad.World
         }
 
         // Puts up the roadside boards (towns, famous places, distances) that stand along this chunk's stretch of road
-        private void PlaceRoadSigns(TrackChunk chunk, float chunkStartDistance)
+        // Works out which roadside boards the chunk starting at chunkStartDistance gets, and where each one stands.
+        // Fills plannedSigns / plannedSignZ (used by PlaceRoadSigns) and signClearings (used by the tree avenue).
+        private void PlanRoadSigns(float chunkStartDistance)
         {
+            plannedSigns.Clear();
+            plannedSignZ.Clear();
+            signClearings.Clear();
             JourneyManager journey = JourneyManager.Instance;
-            if (journey == null) return;
+            if (journey == null) return; // no journey (editor previews): no boards
 
             journey.SignsBetweenRun(chunkStartDistance, chunkStartDistance + chunkLength, signBuffer);
 
@@ -759,10 +777,29 @@ namespace InfiniteRoad.World
                 if (!sign.rightSide && Mathf.Abs(localZ - PoleLocalZ) < PoleClearance) localZ = PoleLocalZ + PoleClearance;
                 if (localZ > chunkLength - SignEdgeGap) continue; // no room left in this chunk: skip it
 
-                RoadsideSigns.Create(chunk.transform, theme, sign, localZ);
-                if (sign.kind == RoadSignKind.Landmark) TryPlaceMonument(chunk, sign, localZ);
+                plannedSigns.Add(sign);
+                plannedSignZ.Add(localZ);
+                signClearings.Add(new SignClearing(sign.rightSide ? 1f : -1f, localZ));
                 if (sign.rightSide) lastRightZ = localZ;
                 else lastLeftZ = localZ;
+            }
+
+            // Boards near the start of the next chunk: a tree at the end of this chunk could stand in front of them.
+            // Their exact spot is worked out with the next chunk; the run distance is close enough here.
+            journey.SignsBetweenRun(chunkStartDistance + chunkLength, chunkStartDistance + chunkLength + SignLookAhead, signBuffer);
+            foreach (RoadSign sign in signBuffer)
+            {
+                signClearings.Add(new SignClearing(sign.rightSide ? 1f : -1f, sign.run - chunkStartDistance));
+            }
+        }
+
+        // Puts up the boards planned by PlanRoadSigns on a chunk that has just been built
+        private void PlaceRoadSigns(TrackChunk chunk)
+        {
+            for (int i = 0; i < plannedSigns.Count; i++)
+            {
+                RoadsideSigns.Create(chunk.transform, theme, plannedSigns[i], plannedSignZ[i]);
+                if (plannedSigns[i].kind == RoadSignKind.Landmark) TryPlaceMonument(chunk, plannedSigns[i], plannedSignZ[i]);
             }
         }
 

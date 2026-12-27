@@ -223,6 +223,99 @@ namespace InfiniteRoad.Util
             if (capBottom) AddDisc(baseCenter, radius, segments, Vector3.down, submesh, uvTileSize);
         }
 
+        // Adds a cylinder that gets thinner (or wider) towards the top, standing along the local +Y axis.
+        // Used for tree trunks and branches, which taper as they grow.
+        //   bottomRadius / topRadius - the radius at the bottom and at the top
+        public void AddTaperedCylinder(Vector3 baseCenter, float bottomRadius, float topRadius, float height, int segments, int submesh,
+            bool capTop = false, float uvTileSize = 1f)
+        {
+            // The side leans in by this much for every meter up, which tilts the normals a little upwards
+            float slope = (bottomRadius - topRadius) / Mathf.Max(height, 0.001f);
+            float circumference = 2f * Mathf.PI * bottomRadius;
+
+            for (int i = 0; i < segments; i++)
+            {
+                // Angles and outward directions of the two edges of this segment
+                float angleA = (i / (float)segments) * Mathf.PI * 2f;
+                float angleB = ((i + 1) / (float)segments) * Mathf.PI * 2f;
+                Vector3 dirA = new Vector3(Mathf.Cos(angleA), 0f, Mathf.Sin(angleA));
+                Vector3 dirB = new Vector3(Mathf.Cos(angleB), 0f, Mathf.Sin(angleB));
+
+                // Bottom points use the bottom radius, top points the top radius
+                Vector3 a0 = baseCenter + dirA * bottomRadius;
+                Vector3 b0 = baseCenter + dirB * bottomRadius;
+                Vector3 a1 = baseCenter + dirA * topRadius + Vector3.up * height;
+                Vector3 b1 = baseCenter + dirB * topRadius + Vector3.up * height;
+
+                // Smooth normals, tilted up as much as the side leans in
+                Vector3 normalA = (dirA + Vector3.up * slope).normalized;
+                Vector3 normalB = (dirB + Vector3.up * slope).normalized;
+
+                float uA = (i / (float)segments) * circumference / uvTileSize;
+                float uB = ((i + 1) / (float)segments) * circumference / uvTileSize;
+                float vTop = height / uvTileSize;
+
+                int ia0 = AddVertex(a0, normalA, new Vector2(uA, 0f));
+                int ia1 = AddVertex(a1, normalA, new Vector2(uA, vTop));
+                int ib1 = AddVertex(b1, normalB, new Vector2(uB, vTop));
+                int ib0 = AddVertex(b0, normalB, new Vector2(uB, 0f));
+
+                Vector3 middle = (normalA + normalB).normalized;
+                AddTriangleFacing(ia0, ia1, ib1, middle, submesh);
+                AddTriangleFacing(ia0, ib1, ib0, middle, submesh);
+            }
+
+            // The top is only closed when asked (a trunk usually ends inside a crown)
+            if (capTop && topRadius > 0f) AddDisc(baseCenter + Vector3.up * height, topRadius, segments, Vector3.up, submesh, uvTileSize);
+        }
+
+        // Adds a thin leaf seen from both sides: a palm frond, a banana leaf or a blade of grass.
+        // The leaf follows a line of points from its base to its tip; each point says how wide the leaf is there.
+        //   spine     - points along the middle of the leaf, base first
+        //   across    - at each point, the direction towards the leaf's right edge
+        //   up        - at each point, the direction the top of the leaf faces
+        //   halfWidth - at each point, half the leaf's width (0 = a sharp point)
+        //   fold      - how far the two halves rise into a V, as a share of the half width (0 = flat)
+        public void AddLeafStrip(Vector3[] spine, Vector3[] across, Vector3[] up, float[] halfWidth, float fold, int submesh,
+            float uvTileSize = 1f)
+        {
+            int count = spine.Length;
+            if (count < 2) return; // a leaf needs at least a base and a tip
+
+            // Unity draws only the front of a triangle, so the leaf is built twice: top face, then bottom face
+            for (int face = 0; face < 2; face++)
+            {
+                float facing = face == 0 ? 1f : -1f;
+                int[] left = new int[count];
+                int[] middle = new int[count];
+                int[] right = new int[count];
+
+                // Three points across the leaf at every step: left edge, middle rib, right edge
+                float distance = 0f; // how far along the leaf (for the texture)
+                for (int i = 0; i < count; i++)
+                {
+                    if (i > 0) distance += Vector3.Distance(spine[i], spine[i - 1]);
+                    Vector3 lift = up[i] * (halfWidth[i] * fold); // the edges rise into a V
+                    Vector3 normal = up[i] * facing;
+                    float v = distance / uvTileSize;
+                    float u = halfWidth[i] / uvTileSize;
+                    left[i] = AddVertex(spine[i] - across[i] * halfWidth[i] + lift, normal, new Vector2(-u, v));
+                    middle[i] = AddVertex(spine[i], normal, new Vector2(0f, v));
+                    right[i] = AddVertex(spine[i] + across[i] * halfWidth[i] + lift, normal, new Vector2(u, v));
+                }
+
+                // Two triangles per step on each half of the leaf
+                for (int i = 0; i < count - 1; i++)
+                {
+                    Vector3 wanted = up[i] * facing;
+                    AddTriangleFacing(left[i], middle[i], middle[i + 1], wanted, submesh);
+                    AddTriangleFacing(left[i], middle[i + 1], left[i + 1], wanted, submesh);
+                    AddTriangleFacing(middle[i], right[i], right[i + 1], wanted, submesh);
+                    AddTriangleFacing(middle[i], right[i + 1], middle[i + 1], wanted, submesh);
+                }
+            }
+        }
+
         // Adds a flat round disc lying in the XZ plane, facing up or down
         public void AddDisc(Vector3 center, float radius, int segments, Vector3 normal, int submesh, float uvTileSize = 1f)
         {

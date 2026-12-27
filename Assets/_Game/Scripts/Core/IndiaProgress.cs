@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
 namespace InfiniteRoad.Core
@@ -19,6 +20,14 @@ namespace InfiniteRoad.Core
         private const string TreasuresKey = "india_treasures";
         private const string AnimalsKey = "india_animals";
 
+        // How far along each road the player has been, per direction: "roadId>fromCityId=km|..."
+        private const string RoadsKey = "india_roads";
+        private const char RoadDirectionMark = '>';
+        private const char KmMark = '=';
+
+        // Progress is only saved again once it has grown by at least this much (km), to keep saving rare
+        private const float RoadSaveStepKm = 1f;
+
         // Counters (bridges crossed, right quiz answers, km travelled, nights) are saved as "india_count_<name>"
         private const string CountKeyPrefix = "india_count_";
 
@@ -31,6 +40,7 @@ namespace InfiniteRoad.Core
         private static HashSet<string> places;
         private static HashSet<string> treasures;
         private static HashSet<string> animals;
+        private static Dictionary<string, float> roadKm;
 
         // Raised when something new is discovered (the My India screen refreshes)
         public static event Action Changed;
@@ -93,6 +103,55 @@ namespace InfiniteRoad.Core
         private static HashSet<string> Places => places ?? (places = Load(PlacesKey));
         private static HashSet<string> Treasures => treasures ?? (treasures = Load(TreasuresKey));
         private static HashSet<string> Animals => animals ?? (animals = Load(AnimalsKey));
+
+        // How far (km) the player has been along a road, driving it from one of its two end cities (0 = never)
+        public static float RoadKm(string roadId, string fromCityId)
+        {
+            return RoadKmTable.TryGetValue(RoadKey(roadId, fromCityId), out float km) ? km : 0f;
+        }
+
+        // Remembers how far the player got along a road driven from "fromCityId" (only ever grows) and saves it
+        public static void RecordRoadKm(string roadId, string fromCityId, float km)
+        {
+            if (string.IsNullOrEmpty(roadId) || string.IsNullOrEmpty(fromCityId) || km <= 0f) return; // nothing to save
+            string key = RoadKey(roadId, fromCityId);
+            if (RoadKmTable.TryGetValue(key, out float saved) && km < saved + RoadSaveStepKm) return; // no real progress
+
+            RoadKmTable[key] = km;
+            List<string> parts = new List<string>();
+            foreach (KeyValuePair<string, float> road in RoadKmTable)
+            {
+                parts.Add(road.Key + KmMark + road.Value.ToString("0.#", CultureInfo.InvariantCulture));
+            }
+            PlayerPrefs.SetString(RoadsKey, string.Join(Separator.ToString(), parts));
+            PlayerPrefs.Save();
+        }
+
+        // The road progress, loaded the first time it is used
+        private static Dictionary<string, float> RoadKmTable => roadKm ?? (roadKm = LoadRoadKm());
+
+        // Reads the saved road progress (entries that cannot be read are skipped)
+        private static Dictionary<string, float> LoadRoadKm()
+        {
+            Dictionary<string, float> table = new Dictionary<string, float>();
+            string saved = PlayerPrefs.GetString(RoadsKey, "");
+            foreach (string entry in saved.Split(new[] { Separator }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                int mark = entry.LastIndexOf(KmMark);
+                if (mark <= 0) continue; // damaged entry
+                if (float.TryParse(entry.Substring(mark + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out float km))
+                {
+                    table[entry.Substring(0, mark)] = km;
+                }
+            }
+            return table;
+        }
+
+        // The saved name of one road driven in one direction
+        private static string RoadKey(string roadId, string fromCityId)
+        {
+            return Key(roadId) + RoadDirectionMark + Key(fromCityId);
+        }
 
         // Adds an item to a list and saves it; false if it was already there (or empty)
         private static bool Add(HashSet<string> set, string saveKey, string item)

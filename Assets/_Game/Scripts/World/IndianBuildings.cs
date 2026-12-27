@@ -91,6 +91,15 @@ namespace InfiniteRoad.World
         private const double GoodsOutsideChance = 0.65;  // per open shop
         private const double SnackStripsChance = 0.5;    // per open shop
 
+        // Dark rain streaks run down from roof edges and sunshades on real Indian houses
+        private const int MinRoofStreaks = 2, MaxRoofStreaks = 6;   // per house, under the roof edge
+        private const double SunshadeStreakChance = 0.5;            // per upper floor, under its sunshade
+        private const float StreakOut = 0.02f;                      // how far a streak stands off the wall (no flicker)
+
+        // Chance that a house's side walls are left as bare brick or grey plaster (only the front is painted)
+        private const double BareSidesChance = 0.5;
+        private const float PaintedWrap = 0.4f; // the paint goes this far round the corner before the bare wall starts
+
         // The mud-splashed band at the bottom of walls, and the raised step in front of shops (meters)
         private const float GrimeHeight = 0.55f;
         private const float ShopStepHeight = 0.32f;
@@ -228,6 +237,48 @@ namespace InfiniteRoad.World
 
             AddFlatRoof(builder, random, side, frontX, centerX, centerZ, width, height, wallSlot);
             AddRoofLife(builder, random, side, frontX, centerZ, width, height, floors, wallSlot);
+            AddRainStreaks(builder, random, side, frontX, zStart, width, floors, height);
+            if (random.NextDouble() < BareSidesChance) AddBareSideWalls(builder, random, side, frontX, zStart, width, height);
+        }
+
+        // Dark streaks left by years of monsoon rain: running down the front from the roof edge,
+        // and from the ends of some sunshades
+        private static void AddRainStreaks(MeshBuilder builder, System.Random random, float side, float frontX, float zStart,
+            float width, int floors, float height)
+        {
+            int roofStreaks = random.Next(MinRoofStreaks, MaxRoofStreaks + 1);
+            for (int i = 0; i < roofStreaks; i++)
+            {
+                float streakWidth = RandomRange(random, 0.12f, 0.5f);
+                float streakLength = RandomRange(random, 0.5f, Mathf.Min(2.4f, height * 0.6f));
+                float z = RandomRange(random, zStart + streakWidth, zStart + width - streakWidth);
+                AddFrontSlab(builder, side, frontX, z, streakWidth, height - streakLength * 0.5f, StreakOut, streakLength, SlotGrime);
+            }
+
+            // Under the sunshades of the upper floors (the rain drips off their ends)
+            for (int floor = 1; floor < floors; floor++)
+            {
+                if (random.NextDouble() > SunshadeStreakChance) continue;
+                float shadeY = floor * FloorHeight + ChajjaHeightAboveFloor;
+                float streakLength = RandomRange(random, 0.3f, 0.9f);
+                float z = random.NextDouble() < 0.5 ? zStart + RandomRange(random, 0.2f, 0.6f) : zStart + width - RandomRange(random, 0.2f, 0.6f);
+                AddFrontSlab(builder, side, frontX, z, RandomRange(random, 0.12f, 0.3f), shadeY - streakLength * 0.5f - 0.05f,
+                    StreakOut, streakLength, SlotGrime);
+            }
+        }
+
+        // Many Indian houses are painted only at the front: the side walls stay bare brick or grey plaster
+        private static void AddBareSideWalls(MeshBuilder builder, System.Random random, float side, float frontX, float zStart,
+            float width, float height)
+        {
+            const float coverThickness = 0.03f;
+            int slot = random.NextDouble() < 0.55 ? SlotRawBrick : SlotTrim;
+            float depth = HouseDepth - PaintedWrap;
+            float centerX = frontX + side * (PaintedWrap + depth * 0.5f);
+            foreach (float z in new[] { zStart - coverThickness * 0.5f, zStart + width + coverThickness * 0.5f })
+            {
+                builder.AddBox(new Vector3(centerX, height * 0.5f, z), new Vector3(depth, height - 0.02f, coverThickness), slot, 1.5f, true);
+            }
         }
 
         // Adds white air conditioner boxes on brackets under some upper-floor windows

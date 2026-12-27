@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using InfiniteRoad.Core;
 using InfiniteRoad.Journey;
 using UnityEngine;
 using UnityEngine.UI;
@@ -69,6 +70,27 @@ namespace InfiniteRoad.UI
         private static readonly Color CityLabelColor = new Color(0.85f, 0.87f, 0.89f, 0.75f);  // light grey, softer
         private static readonly Color StartColor = new Color32(0x34, 0xA8, 0x53, 0xFF);        // green
         private static readonly Color TargetColor = new Color32(0xEA, 0x43, 0x35, 0xFF);       // red
+        private static readonly Color PastRoutesColor = new Color32(0x8A, 0xB4, 0xF8, 0xFF);   // light blue: roads covered in earlier runs
+
+        // The big map: how far in and out the player may zoom (km across the smaller side of the view)
+        private const float MinFreeViewKm = 150f;
+        private const float MaxFreeViewShare = 1.6f;   // at most this much more than the whole network
+
+        // City names are written to the right of their dots: the whole-India view keeps this much extra room (km) on the right
+        private const float LabelRoomKm = 160f;
+
+        // When the map is moved by the player (the big map) instead of following the runner
+        public bool FreeView { get; set; }
+
+        // Draw every road covered in earlier runs too (light blue), and colour the cities reached green
+        public bool ShowHistory { get; set; }
+
+        // Lines and dots, and city names, are drawn this much bigger (the big map)
+        public float LineScale { get; set; } = 1f;
+        public float LabelScale { get; set; } = 1f;
+
+        // The shape of every road, in the same order as the database's roads (for drawing part of a road)
+        private readonly List<RouteGeometry> roadGeometries = new List<RouteGeometry>();
 
         // ---------- State ----------
 
@@ -101,12 +123,18 @@ namespace InfiniteRoad.UI
                 return;
             }
 
+            roadGeometries.Clear();
             NetworkDatabase database = journey.Database;
             foreach (RoadData road in database.roads)
             {
                 CityData from = database.City(road.from);
-                if (from == null) continue; // a road to an unknown city (bad data): leave it out
+                if (from == null)
+                {
+                    roadGeometries.Add(null); // a road to an unknown city (bad data): leave it out, but keep the order
+                    continue;
+                }
                 RouteGeometry geometry = new RouteGeometry(from.AsTown(0), road.towns ?? new TownData[0]);
+                roadGeometries.Add(geometry);
                 Vector2[] line = new Vector2[geometry.Points.Count];
                 for (int i = 0; i < line.Length; i++) line[i] = geometry.Points[i].map;
                 roadLines.Add(line);
@@ -121,6 +149,15 @@ namespace InfiniteRoad.UI
         public void Refresh()
         {
             if (journey == null || journey.Database == null) return;
+
+            // The big map: the player moves the view; it starts showing all of India
+            if (FreeView)
+            {
+                if (!hasView) FitWholeNetwork();
+                PlaceCityLabels();
+                SetVerticesDirty();
+                return;
+            }
 
             Rect wanted = WantedView();
             if (!hasView)
@@ -178,9 +215,101 @@ namespace InfiniteRoad.UI
         // Where on the screen a map position is drawn (one scale for both directions, so India keeps its shape)
         private Vector2 MapToLocal(Vector2 mapKm)
         {
+            return GetPixelAdjustedRect().center + (mapKm - view.center) * PixelsPerKm();
+        }
+
+        // The other way round: the map position (km) under a point on the map (local UI pixels)
+        private Vector2 LocalToMap(Vector2 local)
+        {
+            return view.center + (local - GetPixelAdjustedRect().center) / Mathf.Max(PixelsPerKm(), 0.0001f);
+        }
+
+        // How many UI pixels one km of map takes right now
+        private float PixelsPerKm()
+        {
             Rect box = GetPixelAdjustedRect();
-            float scale = Mathf.Min(box.width / Mathf.Max(view.width, 1f), box.height / Mathf.Max(view.height, 1f));
-            return box.center + (mapKm - view.center) * scale;
+            return Mathf.Min(box.width / Mathf.Max(view.width, 1f), box.height / Mathf.Max(view.height, 1f));
+        }
+
+        // ------------------------------------------------------------------
+        // Moving the big map (FreeView)
+        // ------------------------------------------------------------------
+
+        // The view that shows every city of the network, with a margin
+        private Rect WholeNetworkView()
+        {
+            NetworkDatabase database = journey != null ? journey.Database : null;
+            if (database == null || database.cities.Length == 0) return new Rect(-MinViewKm, -MinViewKm, MinViewKm * 2f, MinViewKm * 2f);
+            Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
+            foreach (CityData city in database.cities)
+            {
+                Vector2 point = RouteGeometry.ToMap(city.lat, city.lon);
+                min = Vector2.Min(min, point);
+                max = Vector2.Max(max, point);
+            }
+            max.x += LabelRoomKm; // room for the names of the cities furthest east
+            Vector2 size = (max - min) + Vector2.one * (ViewMarginKm * 2f);
+            return new Rect((min + max) * 0.5f - size * 0.5f, size);
+        }
+
+        // Shows all of India's roads
+        public void FitWholeNetwork()
+        {
+            view = WholeNetworkView();
+            hasView = true;
+        }
+
+        // Moves the map with a finger: "screenDelta" is how far the finger moved (screen pixels)
+        public void PanByScreenPixels(Vector2 screenDelta, Camera eventCamera)
+        {
+            if (!hasView) return;
+            Vector2 localDelta = ScreenToLocal(screenDelta, eventCamera) - ScreenToLocal(Vector2.zero, eventCamera);
+            view.center -= localDelta / Mathf.Max(PixelsPerKm(), 0.0001f); // the map follows the finger
+            KeepViewOnIndia();
+        }
+
+        // Zooms in (factor above 1) or out (below 1), keeping the map point under "screenPoint" where it is
+        public void ZoomAtScreenPoint(Vector2 screenPoint, float factor, Camera eventCamera)
+        {
+            ZoomAtLocal(ScreenToLocal(screenPoint, eventCamera), factor);
+        }
+
+        // Zooms in or out around the middle of the map (the + and - buttons)
+        public void ZoomAtCenter(float factor)
+        {
+            ZoomAtLocal(GetPixelAdjustedRect().center, factor);
+        }
+
+        // Zooms around a point of the map (local UI pixels), within the allowed range
+        private void ZoomAtLocal(Vector2 local, float factor)
+        {
+            if (!hasView || factor <= 0f) return;
+            Vector2 anchor = LocalToMap(local);
+            Rect whole = WholeNetworkView();
+            float smallest = MinFreeViewKm;
+            float largest = Mathf.Max(whole.width, whole.height) * MaxFreeViewShare;
+            float currentSide = Mathf.Min(view.width, view.height);
+            float newSide = Mathf.Clamp(currentSide / factor, smallest, largest);
+            float applied = currentSide / newSide; // the zoom really done, after the limits
+            Vector2 size = view.size / applied;
+            Vector2 center = anchor + (view.center - anchor) / applied;
+            view = new Rect(center - size * 0.5f, size);
+            KeepViewOnIndia();
+        }
+
+        // Never lets the middle of the view leave the road network (the map can't get lost off-screen)
+        private void KeepViewOnIndia()
+        {
+            Rect whole = WholeNetworkView();
+            Vector2 center = new Vector2(Mathf.Clamp(view.center.x, whole.xMin, whole.xMax), Mathf.Clamp(view.center.y, whole.yMin, whole.yMax));
+            view = new Rect(center - view.size * 0.5f, view.size);
+        }
+
+        // A screen point as a point of this map (local UI pixels)
+        private Vector2 ScreenToLocal(Vector2 screenPoint, Camera eventCamera)
+        {
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, screenPoint, eventCamera, out Vector2 local);
+            return local;
         }
 
         // Unity calls this whenever the graphic needs to be redrawn: build all the triangles here
@@ -189,14 +318,19 @@ namespace InfiniteRoad.UI
             vertexHelper.Clear();
             if (journey == null || roadLines.Count == 0) return; // nothing to draw (no network file)
 
+            float s = LineScale; // the big map draws everything bigger
+
             // 1) The whole network, faint
-            foreach (Vector2[] line in roadLines) AddPolyline(vertexHelper, line, NetworkColor, NetworkThickness);
+            foreach (Vector2[] line in roadLines) AddPolyline(vertexHelper, line, NetworkColor, NetworkThickness * s);
+
+            // 1b) The big map: every road covered in earlier runs, light blue with a white edge
+            if (ShowHistory) AddRoadsCovered(vertexHelper, s);
 
             // 2) The two roads offered at the next split
             if (journey.ForkPending)
             {
-                AddLeg(vertexHelper, journey.LeftOption, float.MaxValue, OptionColor, OptionThickness);
-                AddLeg(vertexHelper, journey.RightOption, float.MaxValue, OptionColor, OptionThickness);
+                AddLeg(vertexHelper, journey.LeftOption, float.MaxValue, OptionColor, OptionThickness * s);
+                AddLeg(vertexHelper, journey.RightOption, float.MaxValue, OptionColor, OptionThickness * s);
             }
 
             // 3) The roads travelled: a white outline first, then blue on top.
@@ -205,7 +339,7 @@ namespace InfiniteRoad.UI
             for (int pass = 0; pass < 2; pass++)
             {
                 Color lineColor = pass == 0 ? Color.white : Travelled;
-                float thickness = pass == 0 ? TravelledThickness + OutlineExtra : TravelledThickness;
+                float thickness = (pass == 0 ? TravelledThickness + OutlineExtra : TravelledThickness) * s;
                 for (int i = 0; i < legs.Count; i++)
                 {
                     float upToKm = i == legs.Count - 1 ? journey.LegKm : float.MaxValue;
@@ -217,18 +351,68 @@ namespace InfiniteRoad.UI
             NetworkDatabase database = journey.Database;
             foreach (CityData city in database.cities)
             {
-                AddDot(vertexHelper, CityPoint(city), CityDotRadius, CityColor);
+                // On the big map, the cities already reached are green and a little bigger
+                bool reached = ShowHistory && IndiaProgress.HasCity(city.id);
+                AddDot(vertexHelper, CityPoint(city), (reached ? SpecialDotRadius : CityDotRadius) * s, reached ? StartColor : CityColor);
             }
             if (journey.ForkPending)
             {
-                AddDot(vertexHelper, CityPoint(journey.LeftOption.to), SpecialDotRadius, OptionColor);
-                AddDot(vertexHelper, CityPoint(journey.RightOption.to), SpecialDotRadius, OptionColor);
+                AddDot(vertexHelper, CityPoint(journey.LeftOption.to), SpecialDotRadius * s, OptionColor);
+                AddDot(vertexHelper, CityPoint(journey.RightOption.to), SpecialDotRadius * s, OptionColor);
             }
-            if (journey.StartCity != null) AddDot(vertexHelper, CityPoint(journey.StartCity), SpecialDotRadius, StartColor);
-            if (journey.CurrentLeg != null) AddDot(vertexHelper, CityPoint(journey.CurrentLeg.to), SpecialDotRadius, TargetColor);
+            if (journey.StartCity != null) AddDot(vertexHelper, CityPoint(journey.StartCity), SpecialDotRadius * s, StartColor);
+            if (journey.CurrentLeg != null) AddDot(vertexHelper, CityPoint(journey.CurrentLeg.to), SpecialDotRadius * s, TargetColor);
 
             // 5) The runner, drawn last so it is on top
-            AddRunner(vertexHelper);
+            AddRunner(vertexHelper, s);
+        }
+
+        // The big map: every road covered in any run, from whichever end it was driven, as far as the player got
+        private void AddRoadsCovered(VertexHelper vertexHelper, float s)
+        {
+            NetworkDatabase database = journey.Database;
+            for (int pass = 0; pass < 2; pass++)
+            {
+                // A white edge first, then the light blue line on top
+                Color lineColor = pass == 0 ? Color.white : PastRoutesColor;
+                float thickness = (pass == 0 ? TravelledThickness + OutlineExtra : TravelledThickness) * s;
+                for (int i = 0; i < database.roads.Length && i < roadGeometries.Count; i++)
+                {
+                    RoadData road = database.roads[i];
+                    RouteGeometry geometry = roadGeometries[i];
+                    if (geometry == null || !geometry.IsValid) continue;
+
+                    float total = road.totalKm;
+                    float forward = IndiaProgress.RoadKm(road.id, road.from);  // driven from its first city
+                    float backward = IndiaProgress.RoadKm(road.id, road.to);   // driven from its last city
+                    if (forward + backward >= total)
+                    {
+                        AddGeometryPart(vertexHelper, geometry, 0f, total, lineColor, thickness); // the whole road
+                        continue;
+                    }
+                    if (forward > 0f) AddGeometryPart(vertexHelper, geometry, 0f, forward, lineColor, thickness);
+                    if (backward > 0f) AddGeometryPart(vertexHelper, geometry, total - backward, total, lineColor, thickness);
+                }
+            }
+        }
+
+        // Draws the part of a road's line between two km marks
+        private void AddGeometryPart(VertexHelper vertexHelper, RouteGeometry geometry, float fromKm, float toKm, Color lineColor, float thickness)
+        {
+            Vector2 previous = MapToLocal(geometry.PositionAtKm(fromKm));
+            AddDot(vertexHelper, previous, thickness * 0.5f, lineColor); // round start
+            foreach (RouteGeometry.Point point in geometry.Points)
+            {
+                if (point.km <= fromKm) continue; // before the part
+                if (point.km >= toKm) break;      // past the part
+                Vector2 next = MapToLocal(point.map);
+                AddLine(vertexHelper, previous, next, lineColor, thickness);
+                AddDot(vertexHelper, next, thickness * 0.5f, lineColor); // round joint, no gaps at corners
+                previous = next;
+            }
+            Vector2 end = MapToLocal(geometry.PositionAtKm(toKm));
+            AddLine(vertexHelper, previous, end, lineColor, thickness);
+            AddDot(vertexHelper, end, thickness * 0.5f, lineColor);
         }
 
         // Where a city is drawn
@@ -238,13 +422,14 @@ namespace InfiniteRoad.UI
         }
 
         // The runner: an arrow pointing the road's compass direction (a round dot before the first road starts)
-        private void AddRunner(VertexHelper vertexHelper)
+        //   s - how much bigger than on the mini-map
+        private void AddRunner(VertexHelper vertexHelper, float s)
         {
             Vector2 center = MapToLocal(RunnerMapPosition());
             if (journey.CurrentLeg == null || journey.Geometry == null || !journey.Geometry.IsValid)
             {
-                AddDot(vertexHelper, center, ArrowHalfWidth, Color.white);
-                AddDot(vertexHelper, center, ArrowHalfWidth - ArrowEdge, Travelled);
+                AddDot(vertexHelper, center, ArrowHalfWidth * s, Color.white);
+                AddDot(vertexHelper, center, (ArrowHalfWidth - ArrowEdge) * s, Travelled);
                 return;
             }
 
@@ -254,9 +439,9 @@ namespace InfiniteRoad.UI
             Vector2 side = new Vector2(forward.y, -forward.x);
 
             // A white arrow, with a slightly smaller blue arrow on top of it
-            AddArrow(vertexHelper, center, forward, side, 1f, Color.white);
+            AddArrow(vertexHelper, center, forward, side, s, Color.white);
             float inner = 1f - ArrowEdge / ArrowTipLength;
-            AddArrow(vertexHelper, center, forward, side, inner, Travelled);
+            AddArrow(vertexHelper, center, forward, side, inner * s, Travelled);
         }
 
         // Adds an arrow head shape (tip, two back corners and a notch) at a given size (1 = full size)
@@ -346,10 +531,12 @@ namespace InfiniteRoad.UI
                 bool option = city.id == leftId || city.id == rightId;
                 bool target = city.id == targetId;
                 bool start = city.id == startId;
-                bool special = option || target || start;
-                label.color = option ? OptionColor : target ? Color.white : start ? StartColor : CityLabelColor;
-                label.fontSize = special ? SpecialLabelSize : CityLabelSize;
+                bool reached = ShowHistory && IndiaProgress.HasCity(city.id); // the big map: cities reached are green
+                bool special = option || target || start || reached;
+                label.color = option ? OptionColor : target ? Color.white : (start || reached) ? StartColor : CityLabelColor;
+                label.fontSize = Mathf.RoundToInt((special ? SpecialLabelSize : CityLabelSize) * LabelScale);
                 label.fontStyle = special ? FontStyle.Bold : FontStyle.Normal;
+                label.rectTransform.sizeDelta = LabelBoxSize * LabelScale;
             }
         }
 

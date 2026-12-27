@@ -130,6 +130,17 @@ namespace InfiniteRoad.World
             return root;
         }
 
+        // Road dust settles on every vehicle, and paint fades in the sun: up to this share of the colour is dust
+        private const float MaxDustShare = 0.25f;
+        private static readonly Color RoadDust = new Color(0.62f, 0.55f, 0.45f);
+
+        // A paint colour as it really looks after a while on Indian roads: a little faded and dusty
+        private static Color Weathered(Color paint, System.Random random)
+        {
+            if (random == null) return paint; // no random numbers given: the paint as it is
+            return Color.Lerp(paint, RoadDust, (float)random.NextDouble() * MaxDustShare);
+        }
+
         // Creates an object that shows a model's mesh and materials, with a random paint colour for vehicles
         private static GameObject CreateVisual(ObstacleKind kind, ObstacleModel model, Transform parent, System.Random random)
         {
@@ -147,7 +158,7 @@ namespace InfiniteRoad.World
             {
                 if (paintBlock == null) paintBlock = new MaterialPropertyBlock();
                 paintBlock.Clear();
-                paintBlock.SetColor("_BaseColor", model.paints[random.Next(model.paints.Length)]);
+                paintBlock.SetColor("_BaseColor", Weathered(model.paints[random.Next(model.paints.Length)], random));
                 meshRenderer.SetPropertyBlock(paintBlock, model.paintSlot);
             }
             return root;

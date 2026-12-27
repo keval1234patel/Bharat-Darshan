@@ -120,8 +120,14 @@ namespace InfiniteRoad.World
         }
     }
 
-    // AnimalBuilder makes the 3D animals from simple rounded shapes, in their own colours.
-    // Each kind is built once and shared. Every animal faces local +Z and stands on y = 0.
+    // AnimalBuilder makes the 3D animals from rounded shapes, in their own colours.
+    // To look natural rather than like toys:
+    //   - legs bend at the knee (front) and the hock (back), taper down to the hooves, and meet the body
+    //     at rounded shoulders and hips
+    //   - every limb tapers (necks, tails, trunks, horns)
+    //   - cows, deer and camels sometimes graze with their heads down
+    //   - every animal is a slightly different shade, and cows come in white, grey and light brown, as in India
+    // Each kind and pose is built once and shared. Every animal faces local +Z and stands on y = 0.
     public static class AnimalBuilder
     {
         // ---------- Material slots (each one is coloured per animal) ----------
@@ -134,13 +140,31 @@ namespace InfiniteRoad.World
         // Rounded shapes: smooth enough beside the road, light enough for phones
         private const int Rings = 6;
         private const int Segments = 10;
-        private const int LimbSides = 6;
+        private const int LimbSides = 7;
 
-        // One mesh per kind, shared
-        private static readonly Dictionary<AnimalKind, Mesh> meshes = new Dictionary<AnimalKind, Mesh>();
+        // Limbs get thinner towards their end: the end radius is this share of the start radius
+        private const float LimbTaper = 0.78f;
+
+        // Chance that a cow, deer or camel is grazing (head down) instead of looking up
+        private const float GrazingChance = 0.4f;
+
+        // Every animal's colours are a little lighter or darker than the next one's (share, both ways)
+        private const float ShadeVariation = 0.08f;
+
+        // Cows: chance of a grey coat and of a light brown coat (the rest are white)
+        private const float GreyCowChance = 0.2f;
+        private const float BrownCowChance = 0.2f;
+
+        // One mesh per kind and pose, shared (key: kind * 2, plus 1 when grazing)
+        private static readonly Dictionary<int, Mesh> meshes = new Dictionary<int, Mesh>();
 
         // Re-used colour settings (the shared material is never changed)
         private static MaterialPropertyBlock paintBlock;
+
+        // Where and how the head being built sits: parts of a head are described in the head's own space
+        // (centre at 0, facing +Z) and moved into place with this, so the same head can look up or graze
+        private static Vector3 headPosition;
+        private static Quaternion headRotation = Quaternion.identity;
 
         // Creates one animal under "parent".
         //   localPosition - where it stands; yaw - which way it faces (degrees); scale - 1 = life size
@@ -152,27 +176,65 @@ namespace InfiniteRoad.World
             animal.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
             animal.transform.localScale = Vector3.one * scale;
 
-            animal.AddComponent<MeshFilter>().sharedMesh = MeshFor(kind);
+            // A repeatable random number per animal, from where it stands (the same spot always gives the same animal)
+            System.Random random = new System.Random(SeedFrom(parent, localPosition, kind));
+            bool canGraze = kind == AnimalKind.Cow || kind == AnimalKind.Deer || kind == AnimalKind.Camel;
+            bool grazing = canGraze && random.NextDouble() < GrazingChance;
+
+            animal.AddComponent<MeshFilter>().sharedMesh = MeshFor(kind, grazing);
             MeshRenderer meshRenderer = animal.AddComponent<MeshRenderer>();
             Material fur = theme.animalFur != null ? theme.animalFur : theme.vehiclePaint; // older themes: the white paint
             meshRenderer.sharedMaterials = new[] { fur, fur, fur, fur };
 
-            Color[] colors = ColorsFor(kind);
+            Color[] colors = ColorsFor(kind, random);
             for (int slot = 0; slot < SlotCount; slot++) Paint(meshRenderer, slot, colors[slot]);
             return animal;
         }
 
-        // The four slot colours of each kind: body, accent, dark, light
-        private static Color[] ColorsFor(AnimalKind kind)
+        // A seed for one animal's random choices, made from its place in the world and its kind
+        private static int SeedFrom(Transform parent, Vector3 localPosition, AnimalKind kind)
+        {
+            Vector3 world = parent != null ? parent.TransformPoint(localPosition) : localPosition;
+            unchecked
+            {
+                return Mathf.RoundToInt(world.x * 10f) * 73856093 ^ Mathf.RoundToInt(world.z * 10f) * 19349663 ^ (int)kind * 83492791;
+            }
+        }
+
+        // The four slot colours of one animal: body, accent, dark, light.
+        // Each animal gets a slightly different shade; cows also come in grey and light brown.
+        private static Color[] ColorsFor(AnimalKind kind, System.Random random)
+        {
+            Color[] colors = BaseColors(kind);
+            if (kind == AnimalKind.Cow)
+            {
+                double coat = random.NextDouble();
+                if (coat < GreyCowChance) colors[Body] = Rgb(0.7f, 0.69f, 0.66f);
+                else if (coat < GreyCowChance + BrownCowChance) colors[Body] = Rgb(0.74f, 0.58f, 0.42f);
+            }
+
+            // A little lighter or darker overall, and a touch warmer or cooler (the eyes and hooves stay as they are)
+            float shade = 1f + ((float)random.NextDouble() * 2f - 1f) * ShadeVariation;
+            float warmth = ((float)random.NextDouble() * 2f - 1f) * ShadeVariation * 0.5f;
+            foreach (int slot in new[] { Body, Accent, Light })
+            {
+                Color c = colors[slot];
+                colors[slot] = Rgb(Mathf.Clamp01(c.r * shade * (1f + warmth)), Mathf.Clamp01(c.g * shade), Mathf.Clamp01(c.b * shade * (1f - warmth)));
+            }
+            return colors;
+        }
+
+        // The usual colours of each kind: body, accent, dark, light
+        private static Color[] BaseColors(AnimalKind kind)
         {
             switch (kind)
             {
-                case AnimalKind.Cow: return new[] { Rgb(0.93f, 0.91f, 0.86f), Rgb(0.55f, 0.5f, 0.45f), Rgb(0.15f, 0.12f, 0.1f), Rgb(0.98f, 0.97f, 0.94f) };
+                case AnimalKind.Cow: return new[] { Rgb(0.9f, 0.88f, 0.83f), Rgb(0.5f, 0.46f, 0.41f), Rgb(0.15f, 0.12f, 0.1f), Rgb(0.96f, 0.95f, 0.92f) };
                 case AnimalKind.Peacock: return new[] { Rgb(0.1f, 0.33f, 0.75f), Rgb(0.12f, 0.55f, 0.32f), Rgb(0.12f, 0.1f, 0.35f), Rgb(0.95f, 0.75f, 0.2f) };
-                case AnimalKind.Camel: return new[] { Rgb(0.76f, 0.6f, 0.4f), Rgb(0.62f, 0.47f, 0.3f), Rgb(0.25f, 0.18f, 0.12f), Rgb(0.85f, 0.72f, 0.52f) };
-                case AnimalKind.Elephant: return new[] { Rgb(0.45f, 0.44f, 0.45f), Rgb(0.55f, 0.47f, 0.48f), Rgb(0.12f, 0.12f, 0.12f), Rgb(0.95f, 0.93f, 0.85f) };
-                case AnimalKind.Deer: return new[] { Rgb(0.72f, 0.42f, 0.2f), Rgb(0.6f, 0.45f, 0.3f), Rgb(0.15f, 0.1f, 0.08f), Rgb(0.96f, 0.94f, 0.9f) };
-                default: return new[] { Rgb(0.74f, 0.73f, 0.7f), Rgb(0.6f, 0.59f, 0.57f), Rgb(0.08f, 0.08f, 0.08f), Rgb(0.9f, 0.9f, 0.88f) };
+                case AnimalKind.Camel: return new[] { Rgb(0.74f, 0.58f, 0.39f), Rgb(0.6f, 0.46f, 0.3f), Rgb(0.25f, 0.18f, 0.12f), Rgb(0.84f, 0.71f, 0.52f) };
+                case AnimalKind.Elephant: return new[] { Rgb(0.42f, 0.41f, 0.42f), Rgb(0.5f, 0.44f, 0.45f), Rgb(0.12f, 0.12f, 0.12f), Rgb(0.93f, 0.9f, 0.82f) };
+                case AnimalKind.Deer: return new[] { Rgb(0.7f, 0.41f, 0.2f), Rgb(0.56f, 0.42f, 0.28f), Rgb(0.15f, 0.1f, 0.08f), Rgb(0.95f, 0.93f, 0.88f) };
+                default: return new[] { Rgb(0.72f, 0.71f, 0.68f), Rgb(0.58f, 0.57f, 0.55f), Rgb(0.08f, 0.08f, 0.08f), Rgb(0.88f, 0.88f, 0.86f) };
             }
         }
 
@@ -185,22 +247,23 @@ namespace InfiniteRoad.World
             meshRenderer.SetPropertyBlock(paintBlock, slot);
         }
 
-        // The mesh of a kind, from the cache or built now
-        private static Mesh MeshFor(AnimalKind kind)
+        // The mesh of a kind and pose, from the cache or built now
+        private static Mesh MeshFor(AnimalKind kind, bool grazing)
         {
-            if (meshes.TryGetValue(kind, out Mesh cached) && cached != null) return cached;
+            int key = (int)kind * 2 + (grazing ? 1 : 0);
+            if (meshes.TryGetValue(key, out Mesh cached) && cached != null) return cached;
             MeshBuilder b = new MeshBuilder(SlotCount);
             switch (kind)
             {
-                case AnimalKind.Cow: BuildCow(b); break;
+                case AnimalKind.Cow: BuildCow(b, grazing); break;
                 case AnimalKind.Peacock: BuildPeacock(b); break;
-                case AnimalKind.Camel: BuildCamel(b); break;
+                case AnimalKind.Camel: BuildCamel(b, grazing); break;
                 case AnimalKind.Elephant: BuildElephant(b); break;
-                case AnimalKind.Deer: BuildDeer(b); break;
+                case AnimalKind.Deer: BuildDeer(b, grazing); break;
                 default: BuildMonkey(b); break;
             }
-            Mesh mesh = b.Build("Animal " + kind);
-            meshes[kind] = mesh;
+            Mesh mesh = b.Build("Animal " + kind + (grazing ? " grazing" : ""));
+            meshes[key] = mesh;
             return mesh;
         }
 
@@ -208,15 +271,18 @@ namespace InfiniteRoad.World
         // Shared pieces
         // ------------------------------------------------------------------
 
-        // A round "limb" (leg, neck, horn, trunk ...) from one point to another
-        private static void Limb(MeshBuilder b, Vector3 from, Vector3 to, float radius, int slot)
+        // A round "limb" (leg, neck, horn, trunk ...) from one point to another, getting thinner towards "to"
+        //   endShare - the end's radius as a share of the start radius
+        private static void Limb(MeshBuilder b, Vector3 from, Vector3 to, float radius, int slot, float endShare = LimbTaper)
         {
             Vector3 direction = to - from;
             float length = direction.magnitude;
             if (length < 0.001f) return; // the two points are the same: nothing to draw
             b.SetTransform(from, Quaternion.FromToRotation(Vector3.up, direction / length));
-            b.AddCylinder(Vector3.zero, radius, length, LimbSides, slot);
+            b.AddTaperedCylinder(Vector3.zero, radius, radius * endShare, length, LimbSides, slot, true);
             b.ResetTransform();
+            // A small ball at the start hides the joint with whatever the limb grows out of
+            b.AddEllipsoid(from, Vector3.one * radius, 4, LimbSides, slot);
         }
 
         // A rounded blob (body, head, hump ...)
@@ -225,23 +291,67 @@ namespace InfiniteRoad.World
             b.AddEllipsoid(center, radii, Rings, Segments, slot);
         }
 
-        // A blob turned so its long (Y) axis points along a direction (feathers, ears)
-        private static void TurnedBlob(MeshBuilder b, Vector3 center, Vector3 radii, Vector3 upDirection, int slot)
+        // A blob turned by a rotation (heads that look down, ears)
+        private static void TurnedBlob(MeshBuilder b, Vector3 center, Vector3 radii, Quaternion rotation, int slot)
         {
-            b.SetTransform(center, Quaternion.FromToRotation(Vector3.up, upDirection.normalized));
+            b.SetTransform(center, rotation);
             b.AddEllipsoid(Vector3.zero, radii, Rings, Segments, slot);
             b.ResetTransform();
         }
 
-        // Four straight legs under a body, with darker hooves
-        //   halfWidth / halfLength - where the legs stand; height - leg length; radius - leg thickness
+        // A blob turned so its long (Y) axis points along a direction (feathers)
+        private static void TurnedBlob(MeshBuilder b, Vector3 center, Vector3 radii, Vector3 upDirection, int slot)
+        {
+            TurnedBlob(b, center, radii, Quaternion.FromToRotation(Vector3.up, upDirection.normalized), slot);
+        }
+
+        // Sets where the next head parts go: its centre, and how far it is tipped down (degrees; 0 = looking ahead)
+        private static void PlaceHead(Vector3 position, float tipDown)
+        {
+            headPosition = position;
+            headRotation = Quaternion.Euler(tipDown, 0f, 0f);
+        }
+
+        // A point given in the head's own space, moved to where the head is
+        private static Vector3 OnHead(Vector3 point) { return headPosition + headRotation * point; }
+
+        // A blob of the head (described in the head's own space)
+        private static void HeadBlob(MeshBuilder b, Vector3 center, Vector3 radii, int slot)
+        {
+            TurnedBlob(b, OnHead(center), radii, headRotation, slot);
+        }
+
+        // A limb of the head, such as a horn or an antler (described in the head's own space)
+        private static void HeadLimb(MeshBuilder b, Vector3 from, Vector3 to, float radius, int slot)
+        {
+            Limb(b, OnHead(from), OnHead(to), radius, slot, 0.5f);
+        }
+
+        // Four legs under a body. Each leg bends: the front legs at the knee, the back legs at the hock
+        // (which points backwards, as on real cows, deer and camels). Rounded shoulders and hips join the legs
+        // to the body, and the legs end in darker hooves.
+        //   halfWidth / halfLength - where the legs stand; height - leg length; radius - leg thickness at the top
         private static void FourLegs(MeshBuilder b, float halfWidth, float halfLength, float height, float radius, int slot, bool hooves)
         {
+            const float jointHeight = 0.45f;   // knees and hocks are a little under half-way up
+            const float hockBack = 0.12f;      // how far back the hock sits (share of the leg length)
+            const float kneeForward = 0.03f;   // the front knee is slightly forward
             foreach (Vector2 corner in new[] { new Vector2(-1f, -1f), new Vector2(1f, -1f), new Vector2(-1f, 1f), new Vector2(1f, 1f) })
             {
+                bool front = corner.y > 0f;
                 Vector3 foot = new Vector3(corner.x * halfWidth, 0f, corner.y * halfLength);
-                Limb(b, foot, foot + Vector3.up * height, radius, slot);
-                if (hooves) Limb(b, foot, foot + Vector3.up * (radius * 1.4f), radius * 1.1f, Dark);
+                Vector3 top = foot + Vector3.up * height;
+                Vector3 joint = foot + new Vector3(0f, height * jointHeight, (front ? kneeForward : -hockBack) * height);
+
+                // Upper leg (thick and muscled) and lower leg (thin, down to the hoof)
+                Limb(b, top, joint, radius * 1.25f, slot, 0.7f);
+                Limb(b, joint, foot + Vector3.up * (radius * 0.6f), radius * 0.85f, slot, 0.85f);
+
+                // The shoulder or hip where the leg meets the body
+                float muscle = front ? 2.2f : 2.6f;
+                Blob(b, top + Vector3.down * (radius * 0.6f), new Vector3(radius * muscle * 0.8f, radius * muscle * 1.3f, radius * muscle), slot);
+
+                if (hooves) Limb(b, foot, foot + Vector3.up * (radius * 1.2f), radius * 0.95f, Dark, 0.9f);
             }
         }
 
@@ -249,29 +359,45 @@ namespace InfiniteRoad.World
         // The animals
         // ------------------------------------------------------------------
 
-        // A white zebu cow: hump over the shoulders, a hanging dewlap, short curved horns
-        private static void BuildCow(MeshBuilder b)
+        // A zebu cow: hump over the shoulders, a hanging dewlap, short curved horns, a tufted tail.
+        //   grazing - the head is down in the grass
+        private static void BuildCow(MeshBuilder b, bool grazing)
         {
-            FourLegs(b, 0.2f, 0.45f, 0.8f, 0.065f, Body, true);
-            Blob(b, new Vector3(0f, 0.95f, 0f), new Vector3(0.32f, 0.3f, 0.62f), Body);            // body
-            Blob(b, new Vector3(0f, 1.2f, 0.36f), new Vector3(0.16f, 0.15f, 0.17f), Body);         // hump
-            Blob(b, new Vector3(0f, 0.9f, 0.62f), new Vector3(0.15f, 0.28f, 0.17f), Body);         // dewlap and neck
-            Blob(b, new Vector3(0f, 1.05f, 0.85f), new Vector3(0.13f, 0.15f, 0.22f), Body);        // head
-            Blob(b, new Vector3(0f, 0.97f, 1.04f), new Vector3(0.1f, 0.09f, 0.08f), Dark);         // muzzle
+            FourLegs(b, 0.2f, 0.45f, 0.8f, 0.06f, Body, true);
+            Blob(b, new Vector3(0f, 0.97f, 0.05f), new Vector3(0.31f, 0.3f, 0.6f), Body);           // body
+            Blob(b, new Vector3(0f, 0.9f, 0.05f), new Vector3(0.27f, 0.25f, 0.45f), Body);          // round belly
+            Blob(b, new Vector3(0f, 1.0f, -0.42f), new Vector3(0.27f, 0.27f, 0.22f), Body);         // rump
+            Blob(b, new Vector3(0f, 1.2f, 0.36f), new Vector3(0.16f, 0.15f, 0.17f), Body);          // hump
+
+            if (grazing)
+            {
+                // The neck reaches down and forward, the muzzle in the grass
+                Limb(b, new Vector3(0f, 1.0f, 0.5f), new Vector3(0f, 0.42f, 0.88f), 0.15f, Body, 0.7f);
+                Blob(b, new Vector3(0f, 0.75f, 0.68f), new Vector3(0.1f, 0.2f, 0.12f), Body);       // dewlap
+                PlaceHead(new Vector3(0f, 0.3f, 0.93f), 70f);
+            }
+            else
+            {
+                Blob(b, new Vector3(0f, 0.9f, 0.62f), new Vector3(0.15f, 0.28f, 0.17f), Body);      // dewlap and neck
+                PlaceHead(new Vector3(0f, 1.05f, 0.85f), 10f);
+            }
+
+            HeadBlob(b, Vector3.zero, new Vector3(0.13f, 0.15f, 0.22f), Body);                     // head
+            HeadBlob(b, new Vector3(0f, -0.07f, 0.19f), new Vector3(0.1f, 0.09f, 0.08f), Dark);    // muzzle
             for (int side = -1; side <= 1; side += 2)
             {
-                Limb(b, new Vector3(side * 0.08f, 1.16f, 0.8f), new Vector3(side * 0.19f, 1.36f, 0.76f), 0.025f, Accent); // horn
-                Blob(b, new Vector3(side * 0.18f, 1.1f, 0.8f), new Vector3(0.08f, 0.03f, 0.05f), Body);                  // ear
-                Blob(b, new Vector3(side * 0.1f, 1.1f, 0.95f), new Vector3(0.02f, 0.02f, 0.02f), Dark);                  // eye
+                HeadLimb(b, new Vector3(side * 0.08f, 0.11f, -0.05f), new Vector3(side * 0.19f, 0.31f, -0.09f), 0.03f, Accent); // horn
+                HeadBlob(b, new Vector3(side * 0.18f, 0.05f, -0.05f), new Vector3(0.08f, 0.03f, 0.05f), Body);                // ear
+                HeadBlob(b, new Vector3(side * 0.1f, 0.05f, 0.1f), new Vector3(0.02f, 0.02f, 0.02f), Dark);                   // eye
             }
-            Limb(b, new Vector3(0f, 1.05f, -0.6f), new Vector3(0f, 0.45f, -0.72f), 0.025f, Body);  // tail
-            Blob(b, new Vector3(0f, 0.42f, -0.73f), new Vector3(0.05f, 0.08f, 0.05f), Dark);       // tail tuft
+            Limb(b, new Vector3(0f, 1.05f, -0.6f), new Vector3(0f, 0.45f, -0.72f), 0.03f, Body, 0.6f); // tail
+            Blob(b, new Vector3(0f, 0.42f, -0.73f), new Vector3(0.05f, 0.09f, 0.05f), Dark);        // tail tuft
         }
 
         // A peacock with its tail fanned out behind it like a big green wheel full of "eyes"
         private static void BuildPeacock(MeshBuilder b)
         {
-            const int feathers = 13;             // feathers in the fan
+            const int feathers = 15;             // feathers in the fan
             const float fanSpread = 80f;         // degrees each side of straight up
             const float featherLength = 0.6f;    // half-length of one feather (meters)
             Vector3 fanBase = new Vector3(0f, 0.5f, -0.16f);
@@ -280,114 +406,179 @@ namespace InfiniteRoad.World
             {
                 float angle = Mathf.Lerp(-fanSpread, fanSpread, i / (feathers - 1f)) * Mathf.Deg2Rad;
                 Vector3 direction = new Vector3(Mathf.Sin(angle), Mathf.Cos(angle), -0.15f).normalized; // leaning back a little
-                TurnedBlob(b, fanBase + direction * featherLength, new Vector3(0.11f, featherLength, 0.02f), direction, Accent);
+                // Feathers in the middle are the longest, as in a real fan
+                float length = featherLength * (0.85f + 0.15f * Mathf.Cos(angle));
+                TurnedBlob(b, fanBase + direction * length, new Vector3(0.1f, length, 0.02f), direction, Accent);
                 // The "eye" near the tip: a gold ring with a dark blue middle, in front of the feather
-                Vector3 eye = fanBase + direction * (featherLength * 1.65f) + Vector3.forward * 0.025f;
-                Blob(b, eye, new Vector3(0.075f, 0.075f, 0.02f), Light);
-                Blob(b, eye + Vector3.forward * 0.015f, new Vector3(0.045f, 0.045f, 0.02f), Dark);
+                Vector3 eye = fanBase + direction * (length * 1.65f) + Vector3.forward * 0.025f;
+                Blob(b, eye, new Vector3(0.07f, 0.075f, 0.02f), Light);
+                Blob(b, eye + Vector3.forward * 0.015f, new Vector3(0.042f, 0.045f, 0.02f), Dark);
             }
 
             for (int side = -1; side <= 1; side += 2)
             {
-                Limb(b, new Vector3(side * 0.05f, 0f, 0f), new Vector3(side * 0.05f, 0.38f, 0f), 0.015f, Dark); // legs
+                // Legs with a backward-bending joint, like a real bird's
+                Vector3 hip = new Vector3(side * 0.05f, 0.4f, 0f);
+                Vector3 joint = new Vector3(side * 0.05f, 0.2f, -0.05f);
+                Limb(b, hip, joint, 0.02f, Dark, 0.7f);
+                Limb(b, joint, new Vector3(side * 0.05f, 0f, 0.02f), 0.013f, Dark, 0.8f);
             }
             Blob(b, new Vector3(0f, 0.5f, 0f), new Vector3(0.13f, 0.16f, 0.2f), Body);              // body
-            Limb(b, new Vector3(0f, 0.56f, 0.1f), new Vector3(0f, 0.86f, 0.18f), 0.045f, Body);      // neck
+            Limb(b, new Vector3(0f, 0.56f, 0.1f), new Vector3(0f, 0.86f, 0.18f), 0.05f, Body, 0.7f); // neck
             Blob(b, new Vector3(0f, 0.89f, 0.2f), new Vector3(0.05f, 0.05f, 0.065f), Body);         // head
-            Limb(b, new Vector3(0f, 0.88f, 0.25f), new Vector3(0f, 0.87f, 0.3f), 0.012f, Dark);      // beak
+            Limb(b, new Vector3(0f, 0.88f, 0.25f), new Vector3(0f, 0.87f, 0.3f), 0.012f, Dark, 0.4f); // beak
             for (int i = -1; i <= 1; i++)
             {
                 // The little crest: three thin stalks with a blob on top
                 Vector3 top = new Vector3(i * 0.025f, 1.0f, 0.18f);
-                Limb(b, new Vector3(0f, 0.93f, 0.2f), top, 0.006f, Body);
+                Limb(b, new Vector3(0f, 0.93f, 0.2f), top, 0.006f, Body, 1f);
                 Blob(b, top, new Vector3(0.015f, 0.015f, 0.015f), Body);
             }
         }
 
-        // A one-humped desert camel with a long curved neck
-        private static void BuildCamel(MeshBuilder b)
+        // A one-humped desert camel with long, knobbly legs and a curved neck.
+        //   grazing - the long neck reaches down to nibble low plants
+        private static void BuildCamel(MeshBuilder b, bool grazing)
         {
-            FourLegs(b, 0.22f, 0.5f, 1.35f, 0.07f, Accent, false);
-            Blob(b, new Vector3(0f, 1.55f, 0f), new Vector3(0.33f, 0.38f, 0.75f), Body);            // body
-            Blob(b, new Vector3(0f, 1.95f, -0.05f), new Vector3(0.25f, 0.3f, 0.32f), Body);         // hump
-            Limb(b, new Vector3(0f, 1.6f, 0.6f), new Vector3(0f, 2.05f, 0.95f), 0.12f, Body);        // lower neck
-            Limb(b, new Vector3(0f, 2.0f, 0.93f), new Vector3(0f, 2.3f, 1.05f), 0.1f, Body);         // upper neck
-            Blob(b, new Vector3(0f, 2.33f, 1.18f), new Vector3(0.1f, 0.12f, 0.25f), Body);          // head
-            Blob(b, new Vector3(0f, 2.28f, 1.4f), new Vector3(0.08f, 0.08f, 0.06f), Dark);          // mouth
+            FourLegs(b, 0.22f, 0.5f, 1.35f, 0.065f, Accent, false);
+            Blob(b, new Vector3(0f, 1.55f, 0f), new Vector3(0.33f, 0.36f, 0.72f), Body);            // body
+            Blob(b, new Vector3(0f, 1.45f, 0.05f), new Vector3(0.27f, 0.28f, 0.5f), Body);          // belly
+            Blob(b, new Vector3(0f, 1.95f, -0.05f), new Vector3(0.24f, 0.3f, 0.32f), Body);         // hump
+            Blob(b, new Vector3(0f, 1.6f, 0.5f), new Vector3(0.24f, 0.3f, 0.24f), Body);            // chest
+            // Wide, soft foot pads
+            foreach (Vector2 corner in new[] { new Vector2(-1f, -1f), new Vector2(1f, -1f), new Vector2(-1f, 1f), new Vector2(1f, 1f) })
+            {
+                Blob(b, new Vector3(corner.x * 0.22f, 0.04f, corner.y * 0.5f + 0.03f), new Vector3(0.09f, 0.05f, 0.12f), Accent);
+            }
+
+            if (grazing)
+            {
+                Limb(b, new Vector3(0f, 1.6f, 0.6f), new Vector3(0f, 1.3f, 1.25f), 0.13f, Body, 0.85f);   // neck, reaching forward
+                Limb(b, new Vector3(0f, 1.3f, 1.25f), new Vector3(0f, 0.68f, 1.5f), 0.11f, Body, 0.85f);  // and down
+                PlaceHead(new Vector3(0f, 0.55f, 1.55f), 55f);
+            }
+            else
+            {
+                Limb(b, new Vector3(0f, 1.6f, 0.6f), new Vector3(0f, 2.05f, 0.95f), 0.13f, Body, 0.85f);  // lower neck
+                Limb(b, new Vector3(0f, 2.0f, 0.93f), new Vector3(0f, 2.3f, 1.05f), 0.11f, Body, 0.85f);  // upper neck
+                PlaceHead(new Vector3(0f, 2.33f, 1.18f), 0f);
+            }
+
+            HeadBlob(b, Vector3.zero, new Vector3(0.1f, 0.12f, 0.25f), Body);                       // head
+            HeadBlob(b, new Vector3(0f, -0.05f, 0.22f), new Vector3(0.08f, 0.08f, 0.06f), Dark);    // mouth
             for (int side = -1; side <= 1; side += 2)
             {
-                Blob(b, new Vector3(side * 0.08f, 2.45f, 1.08f), new Vector3(0.03f, 0.05f, 0.03f), Body); // ear
-                Blob(b, new Vector3(side * 0.09f, 2.38f, 1.2f), new Vector3(0.02f, 0.02f, 0.02f), Dark);  // eye
+                HeadBlob(b, new Vector3(side * 0.08f, 0.12f, -0.1f), new Vector3(0.03f, 0.05f, 0.03f), Body); // ear
+                HeadBlob(b, new Vector3(side * 0.09f, 0.05f, 0.02f), new Vector3(0.02f, 0.02f, 0.02f), Dark); // eye
             }
-            Limb(b, new Vector3(0f, 1.7f, -0.72f), new Vector3(0f, 1.15f, -0.82f), 0.03f, Accent);  // tail
+            Limb(b, new Vector3(0f, 1.7f, -0.72f), new Vector3(0f, 1.15f, -0.82f), 0.035f, Accent, 0.5f);  // tail
         }
 
-        // An Indian elephant: big ears, a long trunk curling down and two small white tusks
+        // An Indian elephant: two domes on the forehead, a back that slopes down to the tail, big ears,
+        // thick column legs with pale toenails, a trunk curling down and two small white tusks
         private static void BuildElephant(MeshBuilder b)
         {
-            FourLegs(b, 0.42f, 0.65f, 1.3f, 0.2f, Body, false);
-            Blob(b, new Vector3(0f, 1.8f, 0f), new Vector3(0.7f, 0.75f, 1.1f), Body);               // body
-            Blob(b, new Vector3(0f, 2.1f, 1.1f), new Vector3(0.48f, 0.5f, 0.45f), Body);            // head
+            // Column legs: thick, nearly straight, a little wider at the foot
+            foreach (Vector2 corner in new[] { new Vector2(-1f, -1f), new Vector2(1f, -1f), new Vector2(-1f, 1f), new Vector2(1f, 1f) })
+            {
+                Vector3 foot = new Vector3(corner.x * 0.42f, 0f, corner.y * 0.65f);
+                Limb(b, foot + Vector3.up * 1.5f, foot, 0.21f, Body, 1.1f);
+                for (int nail = -1; nail <= 1; nail++)
+                {
+                    Blob(b, foot + new Vector3(nail * 0.09f, 0.06f, 0.2f), new Vector3(0.045f, 0.04f, 0.03f), Light); // toenails
+                }
+            }
+            Blob(b, new Vector3(0f, 1.85f, 0.25f), new Vector3(0.7f, 0.78f, 0.85f), Body);          // front body (the highest point)
+            Blob(b, new Vector3(0f, 1.7f, -0.4f), new Vector3(0.66f, 0.7f, 0.75f), Body);           // back body, sloping down
+            Blob(b, new Vector3(0f, 2.1f, 1.1f), new Vector3(0.46f, 0.5f, 0.42f), Body);            // head
             for (int side = -1; side <= 1; side += 2)
             {
-                Blob(b, new Vector3(side * 0.46f, 2.05f, 0.95f), new Vector3(0.1f, 0.42f, 0.36f), Accent); // ear
+                Blob(b, new Vector3(side * 0.17f, 2.5f, 1.12f), new Vector3(0.2f, 0.17f, 0.2f), Body);     // forehead dome
+                TurnedBlob(b, new Vector3(side * 0.48f, 2.0f, 0.95f), new Vector3(0.07f, 0.42f, 0.34f),
+                    Quaternion.Euler(0f, side * 15f, side * -8f), Accent);                                // ear, folded back a little
                 Blob(b, new Vector3(side * 0.3f, 2.2f, 1.45f), new Vector3(0.04f, 0.04f, 0.04f), Dark);    // eye
-                Limb(b, new Vector3(side * 0.18f, 1.72f, 1.4f), new Vector3(side * 0.22f, 1.45f, 1.75f), 0.05f, Light); // tusk
+                Limb(b, new Vector3(side * 0.18f, 1.72f, 1.4f), new Vector3(side * 0.24f, 1.48f, 1.72f), 0.055f, Light, 0.6f); // tusk
             }
-            // The trunk, in three pieces getting thinner
-            Limb(b, new Vector3(0f, 1.9f, 1.48f), new Vector3(0f, 1.3f, 1.68f), 0.14f, Body);
-            Limb(b, new Vector3(0f, 1.32f, 1.67f), new Vector3(0f, 0.78f, 1.72f), 0.11f, Body);
-            Limb(b, new Vector3(0f, 0.8f, 1.72f), new Vector3(0f, 0.45f, 1.62f), 0.08f, Body);
-            Limb(b, new Vector3(0f, 1.95f, -1.05f), new Vector3(0f, 1.2f, -1.15f), 0.04f, Body);    // tail
+            // The trunk, in pieces getting thinner, curling forward at the tip
+            Vector3[] trunk =
+            {
+                new Vector3(0f, 1.95f, 1.45f), new Vector3(0f, 1.45f, 1.66f), new Vector3(0f, 1.0f, 1.72f),
+                new Vector3(0f, 0.62f, 1.7f), new Vector3(0f, 0.4f, 1.8f)
+            };
+            float trunkRadius = 0.15f;
+            for (int i = 0; i < trunk.Length - 1; i++)
+            {
+                Limb(b, trunk[i], trunk[i + 1], trunkRadius, Body, 0.8f);
+                trunkRadius *= 0.8f;
+            }
+            Limb(b, new Vector3(0f, 1.85f, -1.05f), new Vector3(0f, 1.1f, -1.18f), 0.045f, Body, 0.5f);  // tail
+            Blob(b, new Vector3(0f, 1.07f, -1.19f), new Vector3(0.03f, 0.07f, 0.03f), Dark);              // tail tuft
         }
 
-        // A chital (spotted deer): slim legs, white spots on a golden-brown coat, branching antlers
-        private static void BuildDeer(MeshBuilder b)
+        // A chital (spotted deer): slim legs, white spots on a golden-brown coat, branching antlers.
+        //   grazing - the head is down in the grass
+        private static void BuildDeer(MeshBuilder b, bool grazing)
         {
-            FourLegs(b, 0.14f, 0.36f, 0.78f, 0.035f, Body, true);
-            Blob(b, new Vector3(0f, 0.95f, 0f), new Vector3(0.2f, 0.22f, 0.48f), Body);             // body
-            Blob(b, new Vector3(0f, 0.85f, 0f), new Vector3(0.16f, 0.12f, 0.4f), Light);            // pale belly
+            FourLegs(b, 0.14f, 0.36f, 0.78f, 0.032f, Body, true);
+            Blob(b, new Vector3(0f, 0.95f, 0f), new Vector3(0.19f, 0.21f, 0.46f), Body);            // body
+            Blob(b, new Vector3(0f, 0.97f, -0.3f), new Vector3(0.17f, 0.19f, 0.18f), Body);         // haunch
+            Blob(b, new Vector3(0f, 0.85f, 0f), new Vector3(0.15f, 0.12f, 0.38f), Light);           // pale belly
             // White spots in rows along both sides
             for (int side = -1; side <= 1; side += 2)
             {
                 for (int i = 0; i < 6; i++)
                 {
                     float z = -0.32f + i * 0.13f;
-                    Blob(b, new Vector3(side * 0.19f, 1.02f, z), new Vector3(0.02f, 0.035f, 0.035f), Light);
-                    Blob(b, new Vector3(side * 0.17f, 0.9f, z + 0.06f), new Vector3(0.02f, 0.03f, 0.03f), Light);
+                    Blob(b, new Vector3(side * 0.18f, 1.02f, z), new Vector3(0.02f, 0.035f, 0.035f), Light);
+                    Blob(b, new Vector3(side * 0.165f, 0.9f, z + 0.06f), new Vector3(0.02f, 0.03f, 0.03f), Light);
                 }
             }
-            Limb(b, new Vector3(0f, 1.0f, 0.36f), new Vector3(0f, 1.38f, 0.55f), 0.07f, Body);       // neck
-            Blob(b, new Vector3(0f, 1.42f, 0.66f), new Vector3(0.07f, 0.08f, 0.16f), Body);          // head
-            Blob(b, new Vector3(0f, 1.38f, 0.8f), new Vector3(0.04f, 0.04f, 0.04f), Dark);           // nose
+
+            if (grazing)
+            {
+                Limb(b, new Vector3(0f, 1.0f, 0.36f), new Vector3(0f, 0.36f, 0.72f), 0.075f, Body, 0.75f); // neck, reaching down
+                PlaceHead(new Vector3(0f, 0.26f, 0.78f), 70f);
+            }
+            else
+            {
+                Limb(b, new Vector3(0f, 1.0f, 0.36f), new Vector3(0f, 1.38f, 0.55f), 0.075f, Body, 0.75f); // neck
+                PlaceHead(new Vector3(0f, 1.42f, 0.66f), 5f);
+            }
+
+            HeadBlob(b, Vector3.zero, new Vector3(0.07f, 0.08f, 0.16f), Body);                      // head
+            HeadBlob(b, new Vector3(0f, -0.04f, 0.14f), new Vector3(0.04f, 0.04f, 0.04f), Dark);    // nose
             for (int side = -1; side <= 1; side += 2)
             {
-                Blob(b, new Vector3(side * 0.1f, 1.5f, 0.58f), new Vector3(0.06f, 0.025f, 0.04f), Body);  // ear
+                HeadBlob(b, new Vector3(side * 0.1f, 0.08f, -0.08f), new Vector3(0.06f, 0.025f, 0.04f), Body);  // ear
+                HeadBlob(b, new Vector3(side * 0.06f, 0.03f, 0.04f), new Vector3(0.015f, 0.015f, 0.015f), Dark); // eye
                 // Antler: a main beam and one branch
-                Vector3 root = new Vector3(side * 0.04f, 1.48f, 0.6f);
-                Vector3 tip = new Vector3(side * 0.14f, 1.9f, 0.52f);
-                Limb(b, root, tip, 0.015f, Accent);
-                Limb(b, Vector3.Lerp(root, tip, 0.45f), Vector3.Lerp(root, tip, 0.45f) + new Vector3(0f, 0.15f, 0.12f), 0.012f, Accent);
+                Vector3 root = new Vector3(side * 0.04f, 0.06f, -0.06f);
+                Vector3 tip = new Vector3(side * 0.14f, 0.48f, -0.14f);
+                HeadLimb(b, root, tip, 0.016f, Accent);
+                Vector3 fork = Vector3.Lerp(root, tip, 0.45f);
+                HeadLimb(b, fork, fork + new Vector3(0f, 0.15f, 0.12f), 0.012f, Accent);
             }
-            Limb(b, new Vector3(0f, 1.02f, -0.46f), new Vector3(0f, 0.85f, -0.55f), 0.03f, Light);  // short white tail
+            Limb(b, new Vector3(0f, 1.02f, -0.46f), new Vector3(0f, 0.85f, -0.55f), 0.03f, Light, 0.6f);  // short white tail
         }
 
         // A grey langur sitting on the ground, with a black face and a very long tail curling up behind
         private static void BuildMonkey(MeshBuilder b)
         {
             Blob(b, new Vector3(0f, 0.38f, 0f), new Vector3(0.17f, 0.27f, 0.16f), Body);             // body
+            Blob(b, new Vector3(0f, 0.55f, 0.02f), new Vector3(0.15f, 0.12f, 0.13f), Body);          // shoulders
             for (int side = -1; side <= 1; side += 2)
             {
-                Blob(b, new Vector3(side * 0.11f, 0.13f, 0.1f), new Vector3(0.08f, 0.08f, 0.16f), Body);        // folded leg
-                Limb(b, new Vector3(side * 0.15f, 0.55f, 0.03f), new Vector3(side * 0.12f, 0.15f, 0.17f), 0.035f, Body); // arm
-                Blob(b, new Vector3(side * 0.12f, 0.13f, 0.19f), new Vector3(0.04f, 0.03f, 0.05f), Dark);        // hand
+                Blob(b, new Vector3(side * 0.11f, 0.13f, 0.1f), new Vector3(0.08f, 0.08f, 0.16f), Body);          // folded leg
+                Limb(b, new Vector3(side * 0.15f, 0.55f, 0.03f), new Vector3(side * 0.14f, 0.32f, 0.14f), 0.038f, Body); // upper arm
+                Limb(b, new Vector3(side * 0.14f, 0.32f, 0.14f), new Vector3(side * 0.12f, 0.15f, 0.18f), 0.03f, Body);  // forearm
+                Blob(b, new Vector3(side * 0.12f, 0.13f, 0.19f), new Vector3(0.04f, 0.03f, 0.05f), Dark);          // hand
             }
             Blob(b, new Vector3(0f, 0.72f, 0.02f), new Vector3(0.12f, 0.12f, 0.12f), Body);          // head
             Blob(b, new Vector3(0f, 0.71f, 0.1f), new Vector3(0.075f, 0.085f, 0.05f), Dark);         // black face
-            // The long tail: down behind, along the ground, then curling up
-            Limb(b, new Vector3(0f, 0.15f, -0.12f), new Vector3(0f, 0.05f, -0.45f), 0.03f, Body);
-            Limb(b, new Vector3(0f, 0.05f, -0.45f), new Vector3(0f, 0.15f, -0.8f), 0.028f, Body);
-            Limb(b, new Vector3(0f, 0.15f, -0.8f), new Vector3(0f, 0.45f, -0.95f), 0.025f, Body);
+            // The long tail: down behind, along the ground, then curling up, thinner towards the tip
+            Limb(b, new Vector3(0f, 0.15f, -0.12f), new Vector3(0f, 0.05f, -0.45f), 0.032f, Body, 0.9f);
+            Limb(b, new Vector3(0f, 0.05f, -0.45f), new Vector3(0f, 0.15f, -0.8f), 0.029f, Body, 0.9f);
+            Limb(b, new Vector3(0f, 0.15f, -0.8f), new Vector3(0f, 0.45f, -0.95f), 0.026f, Body, 0.6f);
         }
 
         // A colour from 0..1 values

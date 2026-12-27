@@ -67,6 +67,14 @@ namespace InfiniteRoad.UI
         // The panel appears when the split is this close (game meters)
         private const float ForkPromptMeters = 330f;
 
+        // After a run starts, the player first looks around for this long before the road choice and quiz appear
+        // (the first split is close to the start, so they would otherwise pop up at once) (seconds of running)
+        private const float FirstPromptDelaySeconds = 3f;
+
+        // The road choice waits for a state or city card to finish. Once the split is this close (game meters)
+        // the card is sent away early instead, so the player still has time to pick a road.
+        private const float ForkHurryCardMeters = 120f;
+
         // Where the panel sits, measured down from the top of the screen, and its size (UI pixels)
         private const float ForkPromptTop = 440f;
         private const float ForkPromptHeight = 150f;
@@ -174,6 +182,7 @@ namespace InfiniteRoad.UI
         private void OnTownReached(TownData town, bool newState)
         {
             bool newStamp = RecordTownDiscovery(town);
+            RecordRoadProgress(town); // the big route map remembers how far along this road the player got
             if (newState) QueueStateCard(town.state, 0f);
 
             if (town.isCity)
@@ -403,7 +412,15 @@ namespace InfiniteRoad.UI
         private void UpdateForkPrompt(JourneyManager journey, GameManager game)
         {
             bool show = journey.ForkPending && game.State == GameState.Running &&
-                        journey.MetersToFork > 0f && journey.MetersToFork <= ForkPromptMeters;
+                        journey.MetersToFork > 0f && journey.MetersToFork <= ForkPromptMeters &&
+                        game.RunTime >= FirstPromptDelaySeconds;
+
+            // One thing at a time: a state or city card on screen finishes first (or leaves early near the split)
+            if (show && !forkPrompt.activeSelf && BigCardOnScreen())
+            {
+                if (journey.MetersToFork <= ForkHurryCardMeters) HurryBigCardsAway();
+                show = false;
+            }
             if (forkPrompt.activeSelf != show) forkPrompt.SetActive(show);
             if (!show) return;
 
@@ -426,6 +443,19 @@ namespace InfiniteRoad.UI
                 forkWaitSpokenAt = journey.ForkRun;
                 Speech.Speak("Which way? Swipe left for " + journey.LeftOption.to.name + ", or right for " + journey.RightOption.to.name + ".");
             }
+        }
+
+        // True while the state card or the city card is on screen (they sit where the road choice and quiz go)
+        private bool BigCardOnScreen()
+        {
+            return stateCardTimer > 0f || cityCardTimer > 0f;
+        }
+
+        // Starts the normal slide-out of the state and city cards now (cards already leaving are left alone)
+        private void HurryBigCardsAway()
+        {
+            if (stateCardTimer > StateCardSlideTime) stateCardTimer = StateCardSlideTime;
+            if (cityCardTimer > CityCardSlideTime) cityCardTimer = CityCardSlideTime;
         }
 
         // A colour with a different transparency
@@ -775,6 +805,16 @@ namespace InfiniteRoad.UI
                 new Vector2(MiniMapMargin, MiniMapBottom), new Vector2(MiniMapMargin + MiniMapSize, MiniMapBottom + MiniMapSize));
             card.gameObject.AddComponent<RectMask2D>(); // the zoomed map and its names never spill outside the card
 
+            // Tapping the mini-map opens the big map of every road covered (taps on it never move the runner)
+            card.raycastTarget = true;
+            Button openMap = card.gameObject.AddComponent<Button>();
+            openMap.transition = Selectable.Transition.None;
+            openMap.onClick.AddListener(() =>
+            {
+                GameAudio.Play(Sfx.Click);
+                OpenMapPopup();
+            });
+
             RectTransform mapRect = CreateRect("RouteMap", card.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 6f), new Vector2(-6f, -6f));
             // The renderer is added first on purpose: the clipping mask on the card talks to it straight away
             if (mapRect.GetComponent<CanvasRenderer>() == null) mapRect.gameObject.AddComponent<CanvasRenderer>();
@@ -785,6 +825,10 @@ namespace InfiniteRoad.UI
             // A small "N ↑" in the top-right corner of the card: north is up
             Text north = CreateText("North", card.rectTransform, "N ↑", 20, FontStyle.Bold, TextAnchor.UpperRight, Muted);
             SetAnchors(north.rectTransform, Vector2.zero, Vector2.one, new Vector2(8f, 8f), new Vector2(-10f, -6f));
+
+            // A small hint that the map can be opened
+            Text tapHint = CreateText("TapHint", card.rectTransform, "TAP TO OPEN", 18, FontStyle.Bold, TextAnchor.LowerRight, Muted);
+            SetAnchors(tapHint.rectTransform, Vector2.zero, Vector2.one, new Vector2(8f, 6f), new Vector2(-10f, -8f));
 
             headingText = CreateText("Heading", hud, "", 24, FontStyle.Bold, TextAnchor.LowerLeft, Surface);
             SetAnchors(headingText.rectTransform, Vector2.zero, Vector2.zero,

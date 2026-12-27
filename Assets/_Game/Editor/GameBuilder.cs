@@ -885,6 +885,19 @@ namespace InfiniteRoad.EditorTools
                 cameraRig.SnapToIntroView();
                 gameUI.PreviewIndia(4);
                 Render(camera, 720, 1280, "31_badges_page.png");
+
+                // The big MY ROUTES map (opened by tapping the mini-map), with a few roads covered.
+                // Outside play mode the journey has not loaded its road network (its Awake has not run), so run it here.
+                InfiniteRoad.Journey.JourneyManager journey = Object.FindAnyObjectByType<InfiniteRoad.Journey.JourneyManager>();
+                if (journey != null && InfiniteRoad.Journey.JourneyManager.Instance == null)
+                {
+                    typeof(InfiniteRoad.Journey.JourneyManager)
+                        .GetMethod("Awake", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                        ?.Invoke(journey, null);
+                }
+                cameraRig.SnapToChaseView();
+                gameUI.PreviewMapPopup();
+                Render(camera, 720, 1280, "32_route_map.png");
             }
             else
             {
@@ -1064,7 +1077,7 @@ namespace InfiniteRoad.EditorTools
 
         // Animals stand this far ahead of the runner for the close-up row, and this far apart (meters)
         private const float PreviewAnimalAhead = 600f;
-        private const float PreviewAnimalSpacing = 6f;
+        private const float PreviewAnimalSpacing = 4f;
 
         // Renders the animals beside a country road in the chase view, then all six in a row close up
         private static void RenderAnimalPreviews(TrackManager track, WorldTheme theme, PlayerController player, RunnerAnimator animator,
@@ -1104,7 +1117,7 @@ namespace InfiniteRoad.EditorTools
                 if (i == 0) row = bounds;
                 else row.Encapsulate(bounds);
             }
-            camera.transform.position = row.center + new Vector3(0f, 0.35f, -1f).normalized * row.extents.x * 2.3f;
+            camera.transform.position = row.center + new Vector3(0f, 0.3f, -1f).normalized * row.extents.x * 1.75f; // close enough to see each animal well
             camera.transform.LookAt(row.center);
             camera.fieldOfView = 40f;
             camera.aspect = 1280f / 720f;

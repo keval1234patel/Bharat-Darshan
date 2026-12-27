@@ -4,6 +4,22 @@ using UnityEngine;
 
 namespace InfiniteRoad.World
 {
+    // A roadside board in a chunk that avenue trees must not hide.
+    //   side - -1 = left of the road, +1 = right
+    //   z    - where the board stands along the chunk (local meters)
+    public struct SignClearing
+    {
+        public float side;
+        public float z;
+
+        // Makes a clearing for a board on one side of the road at a local distance along the chunk
+        public SignClearing(float side, float z)
+        {
+            this.side = side;
+            this.z = z;
+        }
+    }
+
     // StreetLayout holds the real-world measurements of the road.
     // Every other script uses these numbers so the road, the lanes and the player always agree.
     public static class StreetLayout
@@ -78,13 +94,15 @@ namespace InfiniteRoad.World
         private const float AvenueSpacing = 7.5f;
         private const double AvenueGapChance = 0.2;
 
+        // No avenue tree stands this far in front of a roadside board (about one tree gap),
+        // or this close past it, so the runner can read the whole board while coming up to it
+        private const float SignClearBefore = 10f;
+        private const float SignClearAfter = 1.5f;
+
         // Number of trees in the distant tree lines on each side, and how many of them are palms
         private const int FarTreesPerSide = 6;
         private const double PalmChance = 0.3;
 
-        // Number of round segments for tree crowns (low enough for phones)
-        private const int CrownRings = 7;
-        private const int CrownSegments = 12;
 
         // ---------- Roadside extras ----------
 
@@ -102,27 +120,37 @@ namespace InfiniteRoad.World
         // Chance of a parked auto/bike/tempo at each forecourt spot in towns
         private const double ParkedVehicleChance = 0.35;
 
+        // Parked vehicles stand up to this many degrees off straight; this share of parked bikes is angled in
+        private const float ParkedSkewDegrees = 8f;
+        private const double ParkedBikeAngledChance = 0.5;
+
         // ---------- Material slots ----------
 
         // Ground mesh slots
         private const int GroundShoulder = 0, GroundVerge = 1, GroundGreen = 2, GroundDry = 3, GroundPloughed = 4,
             GroundSand = 5, GroundMustard = 6;
-        private const int GroundSlotCount = 7;
 
         // Trees mesh slots
         private const int TreeBark = 0, TreeLeavesDark = 1, TreeLeavesLight = 2, TreeTrunkWhite = 3, TreeTrunkRed = 4, TreeWire = 5;
 
-        // Number of material slots of a tree mesh (see TreeMaterials)
-        internal const int TreeSlotCount = 6;
-
-        // The materials of a tree mesh, in slot order (also used by the road split scenery)
-        internal static Material[] TreeMaterials(WorldTheme theme)
-        {
-            return new[] { theme.bark, theme.leavesDark, theme.leavesLight, theme.lanePaint, theme.trunkPaintRed, theme.darkMetal };
-        }
-
         // The electricity pole mesh, shared by every chunk
         private static Mesh poleMesh;
+
+        // The boards of the chunk being built right now (set at the start of Build, cleared at the end).
+        // Kept here so every avenue builder can check it without passing it through each call.
+        private static IReadOnlyList<SignClearing> signClearings;
+
+        // True when a tree at treeZ on this side would stand right in front of a roadside board and hide it
+        private static bool HidesSign(float side, float treeZ)
+        {
+            if (signClearings == null) return false; // no boards in this chunk
+            foreach (SignClearing sign in signClearings)
+            {
+                if (sign.side != side) continue; // a board on the other side is not hidden by this tree
+                if (treeZ > sign.z - SignClearBefore && treeZ < sign.z + SignClearAfter) return true;
+            }
+            return false;
+        }
 
         // Builds all the scenery for one chunk.
         //   parent      - the chunk object everything is placed under
@@ -131,9 +159,12 @@ namespace InfiniteRoad.World
         //   settlement  - 0 = open countryside, 1 = the middle of a busy town
         //   region      - the kind of countryside (desert, palms, forest ...), from the state the chunk is in
         //   clearSide   - -1 or +1: a famous monument stands on that side, so no big trees, dunes or hills there; 0 = none
+        //   signs       - roadside boards in (or just past) this chunk: the avenue tree in front of each is left out; null = none
         public static void Build(Transform parent, WorldTheme theme, float length, System.Random random, List<Mesh> ownedMeshes,
-            float settlement, ScenicRegion region = ScenicRegion.Plains, float clearSide = 0f)
+            float settlement, ScenicRegion region = ScenicRegion.Plains, float clearSide = 0f, IReadOnlyList<SignClearing> signs = null)
         {
+            signClearings = signs;
+
             BuildRoad(parent, theme, length, random, ownedMeshes);
 
             MeshBuilder ground = new MeshBuilder(GroundSlotCount);
@@ -147,6 +178,7 @@ namespace InfiniteRoad.World
                 bool town = random.NextDouble() < settlement * 1.15f;
                 BuildSide(ground, trees, buildings, props, theme, random, side, length, town, settlement, parent, region, side == clearSide);
             }
+            signClearings = null; // done with this chunk's boards
 
             BuildWires(trees, length);
             BuildPole(parent, theme);
@@ -164,16 +196,6 @@ namespace InfiniteRoad.World
         }
 
         // The materials of the ground mesh, in slot order (an older theme without the regional materials falls back to similar ones)
-        private static Material[] GroundMaterials(WorldTheme theme)
-        {
-            return new[]
-            {
-                theme.shoulder, theme.grassVerge, theme.fieldGreen, theme.fieldDry, theme.fieldPloughed,
-                theme.sand != null ? theme.sand : theme.fieldDry,
-                theme.mustard != null ? theme.mustard : theme.fieldDry
-            };
-        }
-
         // ------------------------------------------------------------------
         // Road
         // ------------------------------------------------------------------
@@ -246,6 +268,7 @@ namespace InfiniteRoad.World
                 AddGroundStrip(ground, side, ShoulderOuter, VergeOuter, VergeTop, 0f, length, vergeSlot, 4f);
             }
             AddFields(ground, random, side, fieldsStart, length, region);
+            if (!town) AddHaystacks(trees, random, side, length, region);
 
             if (town)
             {
@@ -265,6 +288,8 @@ namespace InfiniteRoad.World
                 }
                 AddRegionalAvenue(trees, random, side, length, hamletStart - 2f, hamletEnd + 2f, region);
                 AddRegionalBushes(trees, props, random, side, length, region);
+                AddGrass(trees, random, side, length, region);
+                AddVergeStones(props, random, side, length, region);
 
                 if (random.NextDouble() < BillboardChance) AddBillboard(buildings, theme, random, side, length);
             }
@@ -296,7 +321,11 @@ namespace InfiniteRoad.World
             {
                 for (int zi = 0; zi < zBorders.Length - 1; zi++)
                 {
-                    AddGroundStrip(builder, side, xBorders[xi], xBorders[xi + 1], FieldTop, zBorders[zi], zBorders[zi + 1], PickFieldSlot(random, region), 6f);
+                    int plotSlot = VaryFieldShade(random, PickFieldSlot(random, region));
+                    AddGroundStrip(builder, side, xBorders[xi], xBorders[xi + 1], FieldTop, zBorders[zi], zBorders[zi + 1], plotSlot, 6f);
+
+                    // The plots nearest the road get real rows (crops, ploughed ridges, stubble); far away the texture is enough
+                    if (xi == 0) AddCropRows(builder, random, side, xBorders[xi], xBorders[xi + 1], zBorders[zi], zBorders[zi + 1], plotSlot);
                 }
 
                 // The desert has no farm ridges (bunds): just open sand
@@ -335,120 +364,6 @@ namespace InfiniteRoad.World
                     return roll < 0.2 ? GroundGreen : roll < 0.6 ? GroundDry : GroundPloughed;
                 default:                    // the plains: green wheat, golden crops, yellow mustard, ploughed earth
                     return roll < 0.4 ? GroundGreen : roll < 0.6 ? GroundDry : roll < 0.8 ? GroundMustard : GroundPloughed;
-            }
-        }
-
-        // ------------------------------------------------------------------
-        // Trees and bushes
-        // ------------------------------------------------------------------
-
-        // The avenue of shady trees that lines Indian highways, trunks painted white and red.
-        // Trees are left out between skipFrom and skipTo (where a lone house stands).
-        private static void AddAvenueTrees(MeshBuilder builder, System.Random random, float side, float length, float skipFrom, float skipTo)
-        {
-            for (float z = AvenueSpacing * 0.5f; z < length; z += AvenueSpacing)
-            {
-                if (random.NextDouble() < AvenueGapChance) continue;
-                float treeZ = z + RandomRange(random, -1.5f, 1.5f);
-                if (treeZ > skipFrom && treeZ < skipTo) continue;
-
-                Vector3 position = new Vector3(side * RandomRange(random, 9.6f, 11.2f), VergeTop, treeZ);
-                AddTree(builder, random, position, RandomRange(random, 0.85f, 1.25f), true);
-            }
-        }
-
-        // Small round bushes scattered along the verge
-        private static void AddBushes(MeshBuilder builder, System.Random random, float side, float length)
-        {
-            int count = random.Next(1, 4);
-            for (int i = 0; i < count; i++)
-            {
-                float size = RandomRange(random, 0.5f, 0.9f);
-                Vector3 center = new Vector3(side * RandomRange(random, 11.5f, 13.5f), VergeTop + size * 0.45f, RandomRange(random, 1f, length - 1f));
-                int slot = random.NextDouble() < 0.5 ? TreeLeavesDark : TreeLeavesLight;
-                builder.AddEllipsoid(center, new Vector3(size * 1.3f, size * 0.8f, size * 1.2f), 4, 8, slot, 0.15f, random.Next(), 1.5f);
-            }
-        }
-
-        // Big trees and toddy palms dotted across the fields, which give the horizon its tree line
-        private static void AddFarTrees(MeshBuilder builder, System.Random random, float side, float length, float minX)
-        {
-            for (int i = 0; i < FarTreesPerSide; i++)
-            {
-                Vector3 position = new Vector3(side * RandomRange(random, minX, FieldsOuter - 10f), FieldTop, RandomRange(random, 0f, length));
-                if (random.NextDouble() < PalmChance) AddPalm(builder, random, position, RandomRange(random, 0.9f, 1.2f));
-                else AddTree(builder, random, position, RandomRange(random, 1.2f, 2.1f), false);
-            }
-        }
-
-        // Adds a broad, shady tree (like a neem or mango tree): a trunk, two branches and a crown
-        // made of several leafy blobs. "painted" adds the white lime paint and red band of highway trees.
-        internal static void AddTree(MeshBuilder builder, System.Random random, Vector3 basePosition, float scale, bool painted)
-        {
-            float trunkHeight = 2.4f * scale;
-            float trunkRadius = 0.2f * scale;
-
-            // Trunk
-            builder.AddCylinder(basePosition, trunkRadius, trunkHeight, 8, TreeBark, false, false, 1f);
-
-            // White lime paint on the lower trunk with a red band above it
-            if (painted)
-            {
-                const float whiteHeight = 1.1f;
-                const float redHeight = 0.18f;
-                builder.AddCylinder(basePosition, trunkRadius * 1.06f, whiteHeight, 8, TreeTrunkWhite, false, false);
-                builder.AddCylinder(basePosition + Vector3.up * whiteHeight, trunkRadius * 1.06f, redHeight, 8, TreeTrunkRed, false, false);
-            }
-
-            // Two branches leaning out from the top of the trunk
-            float yaw = RandomRange(random, 0f, 360f);
-            Vector3 fork = basePosition + Vector3.up * (trunkHeight * 0.85f);
-            foreach (float tilt in new[] { -30f, 32f })
-            {
-                builder.SetTransform(fork, Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(0f, 0f, tilt));
-                builder.AddCylinder(Vector3.zero, trunkRadius * 0.55f, 1.6f * scale, 6, TreeBark, false, false);
-                builder.ResetTransform();
-            }
-
-            // The crown: one big blob, three smaller ones around it and a sunlit one on top
-            Vector3 crownCenter = basePosition + Vector3.up * (trunkHeight + 1.3f * scale);
-            float spread = RandomRange(random, 0.85f, 1.15f);
-            builder.AddEllipsoid(crownCenter, new Vector3(2.3f, 1.5f, 2.3f) * scale * spread, CrownRings, CrownSegments,
-                TreeLeavesDark, 0.1f, random.Next(), 1.5f);
-            for (int i = 0; i < 3; i++)
-            {
-                float angle = (yaw + i * 120f + RandomRange(random, -25f, 25f)) * Mathf.Deg2Rad;
-                Vector3 offset = new Vector3(Mathf.Cos(angle), -0.35f, Mathf.Sin(angle)) * (1.6f * scale);
-                int slot = random.NextDouble() < 0.5 ? TreeLeavesDark : TreeLeavesLight;
-                builder.AddEllipsoid(crownCenter + offset, new Vector3(1.5f, 1.1f, 1.5f) * scale, CrownRings, CrownSegments,
-                    slot, 0.11f, random.Next(), 1.5f);
-            }
-            builder.AddEllipsoid(crownCenter + Vector3.up * (0.95f * scale), new Vector3(1.4f, 0.9f, 1.4f) * scale, CrownRings, CrownSegments,
-                TreeLeavesLight, 0.11f, random.Next(), 1.5f);
-        }
-
-        // Adds a tall toddy palm: a thin, slightly leaning trunk with a crown of drooping fronds
-        internal static void AddPalm(MeshBuilder builder, System.Random random, Vector3 basePosition, float scale)
-        {
-            const int frondCount = 12;
-            float height = RandomRange(random, 7f, 10f) * scale;
-            Quaternion lean = Quaternion.Euler(RandomRange(random, -6f, 6f), 0f, RandomRange(random, -6f, 6f));
-
-            builder.SetTransform(basePosition, lean);
-            builder.AddCylinder(Vector3.zero, 0.17f * scale, height, 7, TreeBark, false, false);
-            builder.ResetTransform();
-
-            Vector3 top = basePosition + lean * (Vector3.up * height);
-            builder.AddEllipsoid(top, new Vector3(0.5f, 0.45f, 0.5f) * scale, 4, 7, TreeLeavesDark);
-            for (int i = 0; i < frondCount; i++)
-            {
-                float yaw = i * 360f / frondCount + RandomRange(random, -10f, 10f);
-                float droop = RandomRange(random, 15f, 50f); // how far the frond hangs down
-                float frondLength = RandomRange(random, 2.2f, 2.9f) * scale;
-                builder.SetTransform(top, Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(droop, 0f, 0f));
-                builder.AddBox(new Vector3(0f, 0f, frondLength * 0.5f), new Vector3(0.45f * scale, 0.03f, frondLength),
-                    i % 3 == 0 ? TreeLeavesLight : TreeLeavesDark);
-                builder.ResetTransform();
             }
         }
 
@@ -541,7 +456,12 @@ namespace InfiniteRoad.World
                 double roll = random.NextDouble();
                 ObstacleKind kind = roll < 0.45 ? ObstacleKind.AutoRickshaw : roll < 0.8 ? ObstacleKind.ParkedBikes : ObstacleKind.Tempo;
                 Vector3 position = new Vector3(side * RandomRange(random, 8.4f, 9.2f), ShoulderTop, z + RandomRange(random, 0f, 2f));
-                Quaternion rotation = Quaternion.Euler(0f, random.NextDouble() < 0.5 ? 0f : 180f, 0f);
+                // Parked the way people really park: a little crooked, and bikes often angled in, front towards the shops
+                bool facingForward = random.NextDouble() < 0.5;
+                float skew = kind == ObstacleKind.ParkedBikes && random.NextDouble() < ParkedBikeAngledChance
+                    ? RandomRange(random, 20f, 35f) : RandomRange(random, -ParkedSkewDegrees, ParkedSkewDegrees);
+                float yaw = (facingForward ? 0f : 180f) + side * (facingForward ? skew : -skew);
+                Quaternion rotation = Quaternion.Euler(0f, yaw, 0f);
                 ObstacleFactory.CreateDecoration(kind, theme, position, rotation, parent, random);
             }
         }

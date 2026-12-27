@@ -178,6 +178,7 @@ namespace InfiniteRoad.UI
         private void Update()
         {
             UpdateSplash();
+            UpdateMapPopup();
             GameManager game = GameManager.Instance;
             if (game == null) return;
 
@@ -236,10 +237,11 @@ namespace InfiniteRoad.UI
                     gameOverShowTime = -1f; // a continued run: no crash screen pending
                     break;
                 case GameState.Paused:
-                    ShowOnly(pausePanel);
+                    if (!MapPopupOpen) ShowOnly(pausePanel); // the big route map paused the run: it stays on top instead
                     Speech.Stop(); // quiet while paused
                     break;
                 case GameState.GameOver:
+                    RecordRoadProgress(null); // remember how far along the road this run got
                     Speech.Stop();
                     ClearLaneAlerts();
                     HideTownToast();
@@ -421,6 +423,7 @@ namespace InfiniteRoad.UI
             BuildPausePanel(root);
             BuildGameOverPanel(root);
             BuildAdPanel(root);
+            BuildMapPopup(root); // last, so it covers everything when open
         }
 
         // In-game counters along the top of the screen

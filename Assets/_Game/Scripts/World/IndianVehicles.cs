@@ -120,6 +120,7 @@ namespace InfiniteRoad.World
 
             // ---------- Canopy ----------
             builder.AddBox(new Vector3(0f, roofHeight, 1.2f), new Vector3(1.38f, 0.07f, 2.05f), AutoSlotCanopy, 1f);
+            builder.AddEllipsoid(new Vector3(0f, roofHeight + 0.02f, 1.2f), new Vector3(0.69f, 0.1f, 1.02f), 5, 14, AutoSlotCanopy, 0f, 0, 1f); // rounded hood
             // Rear panel of the canopy with its small back window
             builder.AddBox(new Vector3(0f, 1.28f, 0.2f), new Vector3(1.32f, 0.82f, 0.04f), AutoSlotCanopy, 1f);
             builder.AddBox(new Vector3(0f, 1.38f, 0.175f), new Vector3(0.7f, 0.28f, 0.02f), AutoSlotGlass);
@@ -204,8 +205,8 @@ namespace InfiniteRoad.World
             builder.AddBox(new Vector3(0f, bedFloorY + 0.07f, -0.005f), new Vector3(bedHalfWidth * 2f - 0.1f, 0.08f, 0.01f), TempoSlotStripes, 0.6f);
 
             // The load under a blue tarpaulin, with a rounded top and ropes tied across it
-            builder.AddBox(new Vector3(0f, 1.25f, 1.15f), new Vector3(1.38f, 0.7f, 2.1f), TempoSlotTarp, 1f, true);
-            builder.AddBox(new Vector3(0f, 1.64f, 1.15f), new Vector3(1.12f, 0.1f, 1.9f), TempoSlotTarp, 1f, true);
+            builder.AddBox(new Vector3(0f, 1.0f, 1.15f), new Vector3(1.38f, 0.6f, 2.1f), TempoSlotTarp, 1f, true);
+            builder.AddEllipsoid(new Vector3(0f, 1.28f, 1.15f), new Vector3(0.7f, 0.4f, 1.06f), 6, 12, TempoSlotTarp, 0.1f, 7, 1f); // lumpy top of the load
             foreach (float z in new[] { 0.45f, 1.15f, 1.85f })
             {
                 builder.AddBox(new Vector3(0f, 1.42f, z), new Vector3(1.42f, 0.5f, 0.025f), TempoSlotDark);

@@ -13,18 +13,34 @@ namespace InfiniteRoad.World
     public static partial class HighwayBuilder
     {
         // ---------- "Countryside" mesh slots (boulders, dunes, hills, camels, cactus, banana plants) ----------
-        private const int PropRock = 0, PropSand = 1, PropBark = 2, PropLeavesDark = 3, PropLeavesLight = 4;
-        private const int PropSlotCount = 5;
+        // PropRockWarm / PropRockDark: pinkish granite and dark weathered stone, so rock piles are not all one grey
+        private const int PropRock = 0, PropSand = 1, PropBark = 2, PropLeavesDark = 3, PropLeavesLight = 4,
+            PropRockWarm = 5, PropRockDark = 6;
+        private const int PropSlotCount = 7;
+
+        // Colours of the two extra rock shades (multiplied with the rock texture)
+        private static readonly Color WarmRockTint = new Color(1.08f, 0.9f, 0.78f);
+        private static readonly Color DarkRockTint = new Color(0.62f, 0.6f, 0.56f);
+
+        // The countryside materials made for a theme (made once, then shared by every chunk)
+        private static WorldTheme propPaletteTheme;
+        private static Material[] propPalette;
 
         // The materials of the countryside mesh, in slot order (fallbacks for an older theme)
         private static Material[] PropMaterials(WorldTheme theme)
         {
-            return new[]
+            if (propPalette != null && propPaletteTheme == theme) return propPalette; // already made
+            Material rock = theme.rock != null ? theme.rock : theme.concrete;
+            propPalette = new[]
             {
-                theme.rock != null ? theme.rock : theme.concrete,
+                rock,
                 theme.sand != null ? theme.sand : theme.fieldDry,
-                theme.bark, theme.leavesDark, theme.leavesLight
+                theme.bark, theme.leavesDark, theme.leavesLight,
+                TintedCopy(rock, WarmRockTint, "RockWarm", false),
+                TintedCopy(rock, DarkRockTint, "RockDark", false)
             };
+            propPaletteTheme = theme;
+            return propPalette;
         }
 
         // ---------- Amounts per region ----------
@@ -71,6 +87,7 @@ namespace InfiniteRoad.World
                         if (random.NextDouble() < DesertAvenueGapChance) continue;
                         float treeZ = z + RandomRange(random, -1.5f, 1.5f);
                         if (treeZ > skipFrom && treeZ < skipTo) continue;
+                        if (HidesSign(side, treeZ)) continue; // keep the roadside board in view
                         AddKhejri(trees, random, new Vector3(side * RandomRange(random, 10f, 12.5f), VergeTop, treeZ), RandomRange(random, 0.8f, 1.1f));
                     }
                     break;
@@ -81,13 +98,14 @@ namespace InfiniteRoad.World
                         if (random.NextDouble() < AvenueGapChance) continue;
                         float treeZ = z + RandomRange(random, -1.5f, 1.5f);
                         if (treeZ > skipFrom && treeZ < skipTo) continue;
+                        if (HidesSign(side, treeZ)) continue; // keep the roadside board in view
                         Vector3 position = new Vector3(side * RandomRange(random, 9.8f, 11.5f), VergeTop, treeZ);
                         if (random.NextDouble() < TropicalAvenuePalmChance) AddCoconutPalm(trees, random, position, RandomRange(random, 0.9f, 1.15f));
-                        else AddTree(trees, random, position, RandomRange(random, 0.85f, 1.2f), true);
+                        else AddTree(trees, random, position, RandomRange(random, 0.85f, 1.2f), true, ScenicRegion.Tropical);
                     }
                     break;
                 default:
-                    AddAvenueTrees(trees, random, side, length, skipFrom, skipTo);
+                    AddAvenueTrees(trees, random, side, length, skipFrom, skipTo, region);
                     break;
             }
         }
@@ -109,7 +127,7 @@ namespace InfiniteRoad.World
                     AddBushes(trees, random, side, length);
                     if (random.NextDouble() < BananaChance)
                     {
-                        AddBanana(props, random, new Vector3(side * RandomRange(random, 12.5f, 14.5f), VergeTop, RandomRange(random, 2f, length - 2f)));
+                        AddBanana(trees, random, new Vector3(side * RandomRange(random, 12.5f, 14.5f), VergeTop, RandomRange(random, 2f, length - 2f)));
                     }
                     break;
                 default:
@@ -126,7 +144,7 @@ namespace InfiniteRoad.World
             if (clearFar)
             {
                 // Only a couple of small trees close to the road; the view of the monument stays open
-                AddFarTreeLine(trees, random, side, length, minX, minX + 10f, 2, PalmChance, 0.9f, 1.3f);
+                AddFarTreeLine(trees, random, side, length, minX, minX + 10f, 2, PalmChance, 0.9f, 1.3f, false, region);
                 return;
             }
 
@@ -136,7 +154,7 @@ namespace InfiniteRoad.World
                     for (int i = 0; i < DesertFarTrees; i++)
                     {
                         AddKhejri(trees, random, new Vector3(side * RandomRange(random, minX, FieldsOuter - 10f), FieldTop, RandomRange(random, 0f, length)),
-                            RandomRange(random, 1f, 1.5f));
+                            RandomRange(random, 1f, 1.5f), true);
                     }
                     AddDune(props, random, new Vector3(side * RandomRange(random, DuneMinX, FieldsOuter - 20f), FieldTop, RandomRange(random, 0f, length)));
                     if (random.NextDouble() < CamelChance)
@@ -146,13 +164,13 @@ namespace InfiniteRoad.World
                     break;
 
                 case ScenicRegion.Tropical:
-                    AddFarTreeLine(trees, random, side, length, minX, FieldsOuter - 10f, TropicalFarTrees, TropicalPalmChance, 1.1f, 1.8f, true);
+                    AddFarTreeLine(trees, random, side, length, minX, FieldsOuter - 10f, TropicalFarTrees, TropicalPalmChance, 1.1f, 1.8f, true, ScenicRegion.Tropical);
                     break;
 
                 case ScenicRegion.Forest:
                     // The forest starts right behind the verge, then big trees all the way to the hills
-                    AddFarTreeLine(trees, random, side, length, VergeOuter + 4f, VergeOuter + 25f, ForestEdgeTrees, 0, 1.1f, 1.6f);
-                    AddFarTreeLine(trees, random, side, length, minX, FieldsOuter - 10f, ForestFarTrees, 0, 1.4f, 2.3f);
+                    AddFarTreeLine(trees, random, side, length, VergeOuter + 4f, VergeOuter + 25f, ForestEdgeTrees, 0, 1.1f, 1.6f, false, ScenicRegion.Forest);
+                    AddFarTreeLine(trees, random, side, length, minX, FieldsOuter - 10f, ForestFarTrees, 0, 1.4f, 2.3f, false, ScenicRegion.Forest);
                     if (random.NextDouble() < HillChance)
                     {
                         AddHill(props, random, new Vector3(side * RandomRange(random, HillMinX, FieldsOuter + 10f), FieldTop, RandomRange(random, 0f, length)));
@@ -160,7 +178,7 @@ namespace InfiniteRoad.World
                     break;
 
                 case ScenicRegion.Deccan:
-                    AddFarTreeLine(trees, random, side, length, minX, FieldsOuter - 10f, DeccanFarTrees, DeccanPalmChance, 1.1f, 1.7f);
+                    AddFarTreeLine(trees, random, side, length, minX, FieldsOuter - 10f, DeccanFarTrees, DeccanPalmChance, 1.1f, 1.7f, false, ScenicRegion.Deccan);
                     int piles = random.Next(1, 3);
                     for (int i = 0; i < piles; i++)
                     {
@@ -169,113 +187,14 @@ namespace InfiniteRoad.World
                     break;
 
                 default:
-                    AddFarTrees(trees, random, side, length, minX);
+                    AddFarTreeLine(trees, random, side, length, minX, FieldsOuter - 10f, FarTreesPerSide, PalmChance, 1.2f, 2.1f);
                     break;
             }
         }
 
-        // A line of trees (and palms) scattered between two distances from the road.
-        //   coconut - the palms are coconut palms (the south) instead of toddy palms
-        private static void AddFarTreeLine(MeshBuilder trees, System.Random random, float side, float length, float minX, float maxX,
-            int count, double palmChance, float minScale, float maxScale, bool coconut = false)
-        {
-            for (int i = 0; i < count; i++)
-            {
-                Vector3 position = new Vector3(side * RandomRange(random, minX, maxX), FieldTop, RandomRange(random, 0f, length));
-                if (random.NextDouble() < palmChance)
-                {
-                    if (coconut) AddCoconutPalm(trees, random, position, RandomRange(random, 1f, 1.3f));
-                    else AddPalm(trees, random, position, RandomRange(random, 0.9f, 1.2f));
-                }
-                else
-                {
-                    AddTree(trees, random, position, RandomRange(random, minScale, maxScale), false);
-                }
-            }
-        }
-
         // ------------------------------------------------------------------
-        // Trees and plants
+        // Desert plants
         // ------------------------------------------------------------------
-
-        // A coconut palm: a tall trunk that curves as it rises, a crown of long arching fronds and a bunch of coconuts
-        private static void AddCoconutPalm(MeshBuilder builder, System.Random random, Vector3 basePosition, float scale)
-        {
-            const int trunkPieces = 5;
-            const int frondCount = 14;
-            float height = RandomRange(random, 8f, 11f) * scale;
-            float pieceHeight = height / trunkPieces;
-            float yaw = RandomRange(random, 0f, 360f);
-            float bendPerPiece = RandomRange(random, 3f, 6f); // each piece leans a little more: a graceful curve
-
-            // The trunk, piece by piece, each leaning further
-            Vector3 point = basePosition;
-            for (int i = 0; i < trunkPieces; i++)
-            {
-                Quaternion lean = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(bendPerPiece * (i + 1), 0f, 0f);
-                builder.SetTransform(point, lean);
-                builder.AddCylinder(Vector3.zero, 0.2f * scale * (1f - i * 0.08f), pieceHeight + 0.05f, 7, TreeBark, false, false);
-                point += lean * (Vector3.up * pieceHeight);
-            }
-            builder.ResetTransform();
-
-            // Coconuts under the crown
-            for (int i = 0; i < 4; i++)
-            {
-                float angle = i * 90f * Mathf.Deg2Rad;
-                builder.AddEllipsoid(point + new Vector3(Mathf.Cos(angle), -0.3f, Mathf.Sin(angle)) * (0.28f * scale),
-                    Vector3.one * (0.17f * scale), 4, 6, TreeBark);
-            }
-
-            // Long fronds arching out and down; each frond is two pieces, the outer one hanging lower
-            for (int i = 0; i < frondCount; i++)
-            {
-                float frondYaw = i * 360f / frondCount + RandomRange(random, -8f, 8f);
-                float rise = RandomRange(random, -20f, 5f);
-                float frondLength = RandomRange(random, 2f, 2.6f) * scale;
-                int slot = i % 3 == 0 ? TreeLeavesLight : TreeLeavesDark;
-                Quaternion inner = Quaternion.Euler(0f, frondYaw, 0f) * Quaternion.Euler(rise, 0f, 0f);
-                builder.SetTransform(point, inner);
-                builder.AddBox(new Vector3(0f, 0f, frondLength * 0.5f), new Vector3(0.55f * scale, 0.03f, frondLength), slot);
-                Vector3 elbow = point + inner * (Vector3.forward * frondLength);
-                Quaternion outer = Quaternion.Euler(0f, frondYaw, 0f) * Quaternion.Euler(rise + 35f, 0f, 0f);
-                builder.SetTransform(elbow, outer);
-                builder.AddBox(new Vector3(0f, 0f, frondLength * 0.45f), new Vector3(0.45f * scale, 0.03f, frondLength * 0.9f), slot);
-            }
-            builder.ResetTransform();
-        }
-
-        // A khejri tree of the Thar desert: a short, crooked trunk and a flat, thin, umbrella-shaped crown
-        private static void AddKhejri(MeshBuilder builder, System.Random random, Vector3 basePosition, float scale)
-        {
-            float trunkHeight = 2.6f * scale;
-            Quaternion lean = Quaternion.Euler(RandomRange(random, -8f, 8f), 0f, RandomRange(random, -8f, 8f));
-            builder.SetTransform(basePosition, lean);
-            builder.AddCylinder(Vector3.zero, 0.16f * scale, trunkHeight, 7, TreeBark, false, false);
-            builder.ResetTransform();
-
-            Vector3 top = basePosition + lean * (Vector3.up * trunkHeight);
-            builder.AddEllipsoid(top + Vector3.up * (0.3f * scale), new Vector3(2.4f, 0.55f, 2.2f) * scale, LowRings, CrownSegments,
-                TreeLeavesLight, 0.12f, random.Next(), 1.5f);
-            builder.AddEllipsoid(top + new Vector3(0.7f, 0.65f, -0.4f) * scale, new Vector3(1.4f, 0.45f, 1.3f) * scale, LowRings, LowSegments,
-                TreeLeavesDark, 0.12f, random.Next(), 1.5f);
-        }
-
-        // A banana plant: a green stem with big, wide leaves arching out of the top
-        private static void AddBanana(MeshBuilder builder, System.Random random, Vector3 basePosition)
-        {
-            const int leafCount = 6;
-            float height = RandomRange(random, 1.8f, 2.6f);
-            builder.AddCylinder(basePosition, 0.14f, height, 7, PropLeavesLight, false, false);
-            Vector3 top = basePosition + Vector3.up * height;
-            for (int i = 0; i < leafCount; i++)
-            {
-                float yaw = i * 360f / leafCount + RandomRange(random, -15f, 15f);
-                builder.SetTransform(top, Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(RandomRange(random, -35f, -10f), 0f, 0f));
-                builder.AddBox(new Vector3(0f, 0f, 0.85f), new Vector3(0.55f, 0.03f, 1.7f), i % 2 == 0 ? PropLeavesLight : PropLeavesDark);
-            }
-            builder.ResetTransform();
-        }
 
         // A clump of desert cactus (euphorbia): a few ribbed green columns of different heights
         private static void AddCactus(MeshBuilder builder, System.Random random, Vector3 basePosition)
@@ -301,25 +220,90 @@ namespace InfiniteRoad.World
         }
 
         // A wooded hill on the horizon
+        // A hill is a ridge of a few overlapping humps of different sizes, mostly green, with bare rock showing here and there
         private static void AddHill(MeshBuilder builder, System.Random random, Vector3 basePosition)
         {
-            Vector3 radii = new Vector3(RandomRange(random, 30f, 45f), RandomRange(random, 14f, 24f), RandomRange(random, 25f, 40f));
-            builder.AddEllipsoid(basePosition + Vector3.down * (radii.y * 0.25f), radii, 6, 12, PropLeavesDark, 0.07f, random.Next(), 8f);
+            int humps = random.Next(2, 5);
+            float z = basePosition.z;
+            for (int i = 0; i < humps; i++)
+            {
+                Vector3 radii = new Vector3(RandomRange(random, 22f, 40f), RandomRange(random, 10f, 24f), RandomRange(random, 18f, 32f));
+                Vector3 center = new Vector3(basePosition.x + RandomRange(random, -12f, 12f), basePosition.y - radii.y * 0.3f, z);
+                int slot = random.NextDouble() < 0.35 ? PropLeavesLight : PropLeavesDark;
+                builder.AddEllipsoid(center, radii, 6, 12, slot, 0.09f, random.Next(), 8f);
+
+                // A patch of bare rock near the top of some humps
+                if (random.NextDouble() < 0.5)
+                {
+                    Vector3 rockSpot = center + new Vector3(RandomRange(random, -0.4f, 0.4f) * radii.x, radii.y * 0.8f, RandomRange(random, -0.3f, 0.3f) * radii.z);
+                    AddRock(builder, random, rockSpot, RandomRange(random, 3f, 6f), PropRockDark);
+                }
+                z += radii.z * RandomRange(random, 0.9f, 1.3f); // the next hump along the ridge
+            }
+        }
+
+        // One natural rock: a rough, lumpy stone, turned at random and partly sunk into the ground
+        //   ground - the point on the ground where it lies; size - its rough radius (meters)
+        private static void AddRock(MeshBuilder builder, System.Random random, Vector3 ground, float size, int slot)
+        {
+            const float sinkShare = 0.35f;     // this share of the rock is buried
+            const float roughness = 0.22f;     // how lumpy and broken the surface is
+            Vector3 radii = new Vector3(RandomRange(random, 1f, 1.3f), RandomRange(random, 0.6f, 0.9f), RandomRange(random, 0.8f, 1.1f)) * size;
+            Quaternion turn = Quaternion.Euler(RandomRange(random, -15f, 15f), RandomRange(random, 0f, 360f), RandomRange(random, -15f, 15f));
+            builder.SetTransform(ground + Vector3.up * (radii.y * (1f - sinkShare * 2f)), turn);
+            builder.AddEllipsoid(Vector3.zero, radii, 4, 7, slot, roughness, random.Next(), 2f);
+            builder.ResetTransform();
+        }
+
+        // A random rock shade: mostly the plain stone, some warm granite, some dark weathered stone
+        private static int RandomRockSlot(System.Random random)
+        {
+            double roll = random.NextDouble();
+            return roll < 0.5 ? PropRock : (roll < 0.78 ? PropRockWarm : PropRockDark);
+        }
+
+        // A few small stones lying on the verge (more on the rocky Deccan, some in the desert)
+        private static void AddVergeStones(MeshBuilder builder, System.Random random, float side, float length, ScenicRegion region)
+        {
+            int count = region == ScenicRegion.Deccan ? random.Next(4, 9) : (region == ScenicRegion.Desert ? random.Next(2, 6) : random.Next(0, 4));
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 ground = new Vector3(side * RandomRange(random, ShoulderOuter + 0.5f, VergeOuter + 1f), VergeTop, RandomRange(random, 0.5f, length - 0.5f));
+                AddRock(builder, random, ground, RandomRange(random, 0.12f, 0.35f), RandomRockSlot(random));
+            }
         }
 
         // A pile of huge, round granite boulders, the kind balanced on each other across the Deccan
+        // Rough boulders of different sizes and shades lean on each other, one sometimes balanced on top,
+        // with smaller stones and pebbles scattered around the foot of the pile
         private static void AddBoulders(MeshBuilder builder, System.Random random, Vector3 basePosition)
         {
-            int count = random.Next(2, 5);
-            float bottom = basePosition.y;
+            int count = random.Next(2, 6);
+            float biggest = 0f;
             for (int i = 0; i < count; i++)
             {
-                float size = RandomRange(random, 1.4f, 3.6f) * (i == 0 ? 1.3f : 1f);
-                Vector3 offset = i == 0 ? Vector3.zero : new Vector3(RandomRange(random, -2.5f, 2.5f), 0f, RandomRange(random, -2.5f, 2.5f));
-                // Every third rock sits on top of the pile
-                float y = i > 0 && i % 3 == 0 ? bottom + size * 1.4f : bottom + size * 0.55f;
-                builder.AddEllipsoid(new Vector3(basePosition.x + offset.x, y, basePosition.z + offset.z),
-                    new Vector3(size * 1.15f, size * 0.85f, size), LowRings, LowSegments, PropRock, 0.12f, random.Next(), 2f);
+                float size = RandomRange(random, 1.2f, 3.4f) * (i == 0 ? 1.35f : 1f);
+                biggest = Mathf.Max(biggest, size);
+                Vector3 offset = i == 0 ? Vector3.zero : new Vector3(RandomRange(random, -2.8f, 2.8f), 0f, RandomRange(random, -2.8f, 2.8f));
+                AddRock(builder, random, basePosition + offset, size, RandomRockSlot(random));
+            }
+
+            // Now and then a rounded boulder balanced on top of the pile, as seen across the Deccan
+            if (random.NextDouble() < 0.4)
+            {
+                float size = RandomRange(random, 0.9f, 1.6f);
+                builder.AddEllipsoid(basePosition + Vector3.up * (biggest * 1.2f + size * 0.6f), new Vector3(1.1f, 0.85f, 1f) * size,
+                    LowRings, LowSegments, RandomRockSlot(random), 0.12f, random.Next(), 2f);
+            }
+
+            // Smaller stones and pebbles around the foot of the pile
+            int pebbles = random.Next(4, 9);
+            for (int i = 0; i < pebbles; i++)
+            {
+                float angle = RandomRange(random, 0f, Mathf.PI * 2f);
+                float distance = RandomRange(random, biggest * 0.9f, biggest * 2f + 2f);
+                Vector3 spot = basePosition + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance;
+                AddRock(builder, random, spot, RandomRange(random, 0.15f, 0.6f), RandomRockSlot(random));
             }
         }
 
