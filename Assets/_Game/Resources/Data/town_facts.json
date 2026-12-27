@@ -1,0 +1,232 @@
+{
+  "towns": [
+    { "name": "Surat", "state": "Gujarat", "highlights": [
+      { "name": "Diamonds", "fact": "Most of the world's diamonds are cut and polished in Surat's workshops." },
+      { "name": "Surti Ghari", "fact": "A rich sweet filled with nuts and ghee, eaten by everyone on the Chandani Padvo festival." } ] },
+    { "name": "Vadodara", "state": "Gujarat", "highlights": [
+      { "name": "Laxmi Vilas Palace", "fact": "The palace of the Gaekwad kings is about four times as big as Buckingham Palace in London." } ] },
+    { "name": "Anand", "state": "Gujarat", "highlights": [
+      { "name": "Amul", "fact": "Amul milk started here as a farmers' co-operative. Anand is called the Milk Capital of India." } ] },
+    { "name": "Nadiad", "state": "Gujarat", "highlights": [
+      { "name": "Sardar Patel", "fact": "Sardar Vallabhbhai Patel, the Iron Man of India, was born in Nadiad in 1875." } ] },
+    { "name": "Gandhinagar", "state": "Gujarat", "highlights": [
+      { "name": "Akshardham", "fact": "Gujarat's capital has the Akshardham temple, carved from pink sandstone." } ] },
+    { "name": "Navsari", "state": "Gujarat", "highlights": [
+      { "name": "Dandi", "fact": "Near Navsari is Dandi, where Gandhiji's Salt March reached the sea in 1930." } ] },
+    { "name": "Udvada", "state": "Gujarat", "highlights": [
+      { "name": "Holy Fire", "fact": "A holy fire of the Parsi people has been kept burning here for more than 1,000 years." } ] },
+    { "name": "Bharuch", "state": "Gujarat", "highlights": [
+      { "name": "Old Port", "fact": "One of India's oldest towns, on the Narmada. Ships sailed from here to Rome 2,000 years ago." } ] },
+    { "name": "Valsad", "state": "Gujarat", "highlights": [
+      { "name": "Mangoes", "fact": "The orchards around Valsad grow sweet Hafus (Alphonso) and Kesar mangoes." } ] },
+
+    { "name": "Gurgaon", "state": "Haryana", "highlights": [
+      { "name": "Cyber City", "fact": "Gurugram's tall glass towers are full of offices of big companies from around the world." } ] },
+    { "name": "Manesar", "state": "Haryana", "highlights": [
+      { "name": "Car Factories", "fact": "Huge factories here make many of the cars and scooters you see on India's roads." } ] },
+
+    { "name": "Udaipur", "state": "Rajasthan", "highlights": [
+      { "name": "City of Lakes", "fact": "Udaipur's palaces stand beside blue lakes. One palace seems to float in the middle of Lake Pichola." } ] },
+    { "name": "Chittorgarh", "state": "Rajasthan", "highlights": [
+      { "name": "Chittorgarh Fort", "fact": "One of the biggest forts in India, with the nine-storey Vijay Stambha, the Tower of Victory." } ] },
+    { "name": "Bharatpur", "state": "Rajasthan", "highlights": [
+      { "name": "Bird Sanctuary", "fact": "Keoladeo National Park: in winter, birds fly here from as far away as Siberia." } ] },
+    { "name": "Bhilwara", "state": "Rajasthan", "highlights": [
+      { "name": "Textile City", "fact": "Bhilwara's many mills make so much cloth that it is called the Textile City of India." } ] },
+    { "name": "Bagru", "state": "Rajasthan", "highlights": [
+      { "name": "Block Printing", "fact": "Craftspeople press carved wooden blocks dipped in natural colours onto cloth, by hand." } ] },
+    { "name": "Dausa", "state": "Rajasthan", "highlights": [
+      { "name": "Chand Baori", "fact": "Near Dausa is a giant old stepwell with about 3,500 steps going down to the water." } ] },
+
+    { "name": "Mathura", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Krishna's Birthplace", "fact": "Lord Krishna is said to have been born in Mathura. Janmashtami is celebrated here with great joy." },
+      { "name": "Mathura Peda", "fact": "A soft brown milk sweet, Mathura's most famous treat." } ] },
+    { "name": "Firozabad", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Glass Bangles", "fact": "The City of Glass makes most of India's colourful glass bangles." } ] },
+    { "name": "Kanpur", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Leather", "fact": "A big factory city on the Ganga, famous for leather shoes, bags and belts." } ] },
+    { "name": "Kannauj", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Perfume", "fact": "The Perfume Capital of India makes attar, natural perfume, from roses and even the smell of rain on earth." } ] },
+    { "name": "Bareilly", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Jhumka", "fact": "A famous old film song is about an earring lost in Bareilly's market. A giant jhumka statue stands here." } ] },
+    { "name": "Moradabad", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Brass City", "fact": "Moradabad's shining brass pots, lamps and statues are sold all over the world." } ] },
+    { "name": "Rampur", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Raza Library", "fact": "A library in a palace with thousands of old hand-written books and paintings." } ] },
+    { "name": "Garhmuktesar", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Ganga Mela", "fact": "Every November, huge crowds camp on the Ganga's banks here for the Kartik Purnima fair." } ] },
+    { "name": "Kakori", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Kakori Kebab", "fact": "Kebabs so soft they melt in your mouth are named after this little town." } ] },
+    { "name": "Jaunpur", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Imarti", "fact": "Jaunpur is famous for imarti, a bright orange sweet shaped like a flower." } ] },
+    { "name": "Hapur", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Papad", "fact": "Hapur makes crispy papads that are sent to kitchens all over India." } ] },
+    { "name": "Pilkhuwa", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Bedsheets", "fact": "Weavers here make colourful printed bedsheets and cloth for the whole country." } ] },
+    { "name": "Chandauli", "state": "Uttar Pradesh", "highlights": [
+      { "name": "Black Rice", "fact": "Farmers here grow a special black rice that turns purple when it is cooked." } ] },
+
+    { "name": "Gwalior", "state": "Madhya Pradesh", "highlights": [
+      { "name": "Gwalior Fort", "fact": "A mighty fort on a steep hill, called the pearl among the forts of India." },
+      { "name": "Tansen", "fact": "The great singer Tansen lived here. A music festival is held at his tomb every year." } ] },
+    { "name": "Morena", "state": "Madhya Pradesh", "highlights": [
+      { "name": "Gajak", "fact": "A crunchy winter sweet made of sesame seeds and jaggery." } ] },
+    { "name": "Datia", "state": "Madhya Pradesh", "highlights": [
+      { "name": "Datia Palace", "fact": "A seven-storey palace built more than 400 years ago, without wood or iron." } ] },
+    { "name": "Vidisha", "state": "Madhya Pradesh", "highlights": [
+      { "name": "Sanchi Stupa", "fact": "Near Vidisha stands Sanchi, a great round stupa first built by Emperor Ashoka." } ] },
+    { "name": "Dewas", "state": "Madhya Pradesh", "highlights": [
+      { "name": "Dewas Tekri", "fact": "A small hill with temples of two goddesses on top, reached by a long flight of steps." } ] },
+    { "name": "Itarsi", "state": "Madhya Pradesh", "highlights": [
+      { "name": "Railway Junction", "fact": "One of India's busiest railway junctions: trains from all four directions meet here." } ] },
+    { "name": "Narmadapuram", "state": "Madhya Pradesh", "highlights": [
+      { "name": "Sethani Ghat", "fact": "Wide steps lead down to the Narmada River, where lamps float on the water at festivals." } ] },
+    { "name": "Seoni", "state": "Madhya Pradesh", "highlights": [
+      { "name": "Jungle Book", "fact": "The forests of Seoni are where Mowgli's Jungle Book stories take place. Tigers still live here." } ] },
+    { "name": "Jhabua", "state": "Madhya Pradesh", "highlights": [
+      { "name": "Bhil Art", "fact": "The Bhil people here paint bright dotted pictures of animals, trees and festivals." } ] },
+    { "name": "Sagar", "state": "Madhya Pradesh", "highlights": [
+      { "name": "Lakha Banjara Lake", "fact": "Sagar means sea: the town is built around a big lake." } ] },
+
+    { "name": "Nashik", "state": "Maharashtra", "highlights": [
+      { "name": "Grapes", "fact": "Nashik grows so many grapes that it is called the Grape City of India." },
+      { "name": "Kumbh Mela", "fact": "Every 12 years millions of people bathe in the Godavari here at the Kumbh Mela." } ] },
+    { "name": "Lonavala", "state": "Maharashtra", "highlights": [
+      { "name": "Chikki", "fact": "A crunchy sweet of peanuts and jaggery. Travellers always stop to buy a box." } ] },
+    { "name": "Kolhapur", "state": "Maharashtra", "highlights": [
+      { "name": "Kolhapuri Chappals", "fact": "Handmade leather sandals from Kolhapur are worn all over India." },
+      { "name": "Mahalakshmi Temple", "fact": "An old stone temple of Goddess Mahalakshmi stands in the heart of the city." } ] },
+    { "name": "Satara", "state": "Maharashtra", "highlights": [
+      { "name": "Kaas Plateau", "fact": "After the rains, this flat hilltop turns into a carpet of pink, purple and yellow wild flowers." } ] },
+    { "name": "Solapur", "state": "Maharashtra", "highlights": [
+      { "name": "Solapuri Chaddar", "fact": "Soft, colourful cotton bedsheets woven in Solapur are famous across India." } ] },
+    { "name": "Wardha", "state": "Maharashtra", "highlights": [
+      { "name": "Sevagram", "fact": "Mahatma Gandhi lived in a simple mud hut at Sevagram Ashram, near Wardha." } ] },
+    { "name": "Chhatrapati Sambhajinagar", "state": "Maharashtra", "highlights": [
+      { "name": "Ellora Caves", "fact": "Nearby, a whole temple was carved out of one giant rock, from the top down." },
+      { "name": "Bibi Ka Maqbara", "fact": "A white tomb that looks like a small Taj Mahal." } ] },
+    { "name": "Igatpuri", "state": "Maharashtra", "highlights": [
+      { "name": "Hills and Mist", "fact": "A green hill town in the Sahyadri mountains, wrapped in clouds in the rainy season." } ] },
+    { "name": "Karad", "state": "Maharashtra", "highlights": [
+      { "name": "Preeti Sangam", "fact": "The Krishna and Koyna rivers meet here, facing each other like two friends." } ] },
+    { "name": "Wai", "state": "Maharashtra", "highlights": [
+      { "name": "Krishna Ghats", "fact": "A small temple town on the Krishna River, with old stone ghats and many films shot here." } ] },
+    { "name": "Sindkhed Raja", "state": "Maharashtra", "highlights": [
+      { "name": "Jijabai", "fact": "Rajmata Jijabai, the mother of Chhatrapati Shivaji Maharaj, was born here." } ] },
+    { "name": "Pimpri-Chinchwad", "state": "Maharashtra", "highlights": [
+      { "name": "Factories", "fact": "Big factories here build cars, trucks and motorbikes." } ] },
+    { "name": "Vasai-Virar", "state": "Maharashtra", "highlights": [
+      { "name": "Vasai Fort", "fact": "The ruins of a big Portuguese sea fort, almost 500 years old." } ] },
+    { "name": "Naldurg", "state": "Maharashtra", "highlights": [
+      { "name": "Naldurg Fort", "fact": "An old fort with a dam inside it. In the rains, water pours out as a waterfall." } ] },
+    { "name": "Bhiwandi", "state": "Maharashtra", "highlights": [
+      { "name": "Power Looms", "fact": "Thousands of weaving machines clatter here day and night, making cloth." } ] },
+
+    { "name": "Adilabad", "state": "Telangana", "highlights": [
+      { "name": "Kuntala Waterfall", "fact": "Nearby is Kuntala, the tallest waterfall in Telangana, in the middle of a forest." } ] },
+    { "name": "Nirmal", "state": "Telangana", "highlights": [
+      { "name": "Nirmal Toys", "fact": "Light wooden toys and paintings, coloured with natural colours by local artists." } ] },
+
+    { "name": "Guntur", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Chillies", "fact": "Guntur has one of the biggest chilli markets in Asia. Its red chillies are very hot!" } ] },
+    { "name": "Ongole", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Ongole Bulls", "fact": "Big, strong white Ongole bulls are so famous that they were taken to farms in Brazil." } ] },
+    { "name": "Nellore", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Rice Bowl", "fact": "Green rice fields all around: Nellore is known for its fine rice and spicy fish curry." } ] },
+    { "name": "Araku Valley", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Araku Coffee", "fact": "Tribal farmers grow coffee on these misty hills. Nearby are the Borra Caves." } ] },
+    { "name": "Rajamahendravaram", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Godavari Bridges", "fact": "Long road and rail bridges cross the wide Godavari River here." } ] },
+    { "name": "Eluru", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Kolleru Lake", "fact": "A huge freshwater lake where pelicans and painted storks come every winter." } ] },
+    { "name": "Srikakulam", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Arasavalli", "fact": "An old temple of the Sun God, where the morning sun shines on the statue on special days." } ] },
+    { "name": "Gooty", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Gooty Fort", "fact": "A fort high on a rocky hill, with a view over the whole plain." } ] },
+    { "name": "Annavaram", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Hill Temple", "fact": "The Satyanarayana Swamy temple sits on a green hill above the town." } ] },
+    { "name": "Sullurpeta", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Rocket Launches", "fact": "Nearby is Sriharikota, where India launches its rockets into space." } ] },
+    { "name": "Palasa - Kasibugga", "state": "Andhra Pradesh", "highlights": [
+      { "name": "Cashew Nuts", "fact": "Many cashew factories here roast and pack cashews for the whole country." } ] },
+
+    { "name": "Hubli", "state": "Karnataka", "highlights": [
+      { "name": "Busy Junction", "fact": "Hubli-Dharwad is a big trading city. Its railway station has one of the longest platforms in the world." } ] },
+    { "name": "Dharwad", "state": "Karnataka", "highlights": [
+      { "name": "Dharwad Peda", "fact": "A brown, grainy milk sweet that is famous across Karnataka." } ] },
+    { "name": "Belagavi", "state": "Karnataka", "highlights": [
+      { "name": "Kunda", "fact": "Belagavi's favourite sweet, made by slowly cooking milk and sugar." } ] },
+    { "name": "Davanagere", "state": "Karnataka", "highlights": [
+      { "name": "Benne Dosa", "fact": "A soft dosa cooked with lots of butter, the pride of Davanagere." } ] },
+    { "name": "Chitradurga", "state": "Karnataka", "highlights": [
+      { "name": "Stone Fort", "fact": "A huge fort with seven rings of walls among big boulders. Brave Onake Obavva defended it." } ] },
+    { "name": "Kittur", "state": "Karnataka", "highlights": [
+      { "name": "Rani Chennamma", "fact": "Queen Chennamma of Kittur fought the British in 1824, long before 1857." } ] },
+    { "name": "Byadagi", "state": "Karnataka", "highlights": [
+      { "name": "Byadagi Chillies", "fact": "Deep red chillies that give food a lovely colour without too much heat." } ] },
+    { "name": "Electronic City", "state": "Karnataka", "highlights": [
+      { "name": "IT Hub", "fact": "Software for people all over the world is written in the big office buildings here." } ] },
+    { "name": "Devanahalli", "state": "Karnataka", "highlights": [
+      { "name": "Tipu Sultan", "fact": "Tipu Sultan, the Tiger of Mysore, was born here. Bengaluru's airport is nearby." } ] },
+    { "name": "Chikkaballapura", "state": "Karnataka", "highlights": [
+      { "name": "Nandi Hills", "fact": "Nearby Nandi Hills: people climb before dawn to watch the sunrise above the clouds." } ] },
+
+    { "name": "Vellore", "state": "Tamil Nadu", "highlights": [
+      { "name": "Vellore Fort", "fact": "A big stone fort with a water-filled moat all around it." } ] },
+    { "name": "Ambur", "state": "Tamil Nadu", "highlights": [
+      { "name": "Ambur Biryani", "fact": "A tasty biryani made with short-grain rice, famous all over South India." } ] },
+    { "name": "Krishnagiri", "state": "Tamil Nadu", "highlights": [
+      { "name": "Mangoes", "fact": "Krishnagiri grows so many mangoes that it is called the Mango Capital of Tamil Nadu." } ] },
+    { "name": "Hosur", "state": "Tamil Nadu", "highlights": [
+      { "name": "Roses", "fact": "Greenhouses around Hosur grow roses that are sent to flower shops in many countries." } ] },
+    { "name": "Sriperumbudur", "state": "Tamil Nadu", "highlights": [
+      { "name": "Ramanujacharya", "fact": "The great teacher Ramanujacharya was born here about 1,000 years ago." } ] },
+
+    { "name": "Cuttack", "state": "Odisha", "highlights": [
+      { "name": "Silver Filigree", "fact": "Artists twist fine silver wire into lace-like jewellery called tarakasi." } ] },
+    { "name": "Balasore", "state": "Odisha", "highlights": [
+      { "name": "Chandipur Beach", "fact": "At Chandipur the sea goes out up to 5 km at low tide, then comes back again." } ] },
+    { "name": "Brahmapur", "state": "Odisha", "highlights": [
+      { "name": "Silk City", "fact": "Weavers here make shiny Berhampuri silk saris with temple patterns." } ] },
+    { "name": "Sambalpur", "state": "Odisha", "highlights": [
+      { "name": "Sambalpuri Saris", "fact": "Saris with patterns dyed into the threads before weaving. Nearby is the long Hirakud Dam." } ] },
+    { "name": "Balugaon", "state": "Odisha", "highlights": [
+      { "name": "Chilika Lake", "fact": "Asia's biggest salty lake. Dolphins swim here and many birds come in winter." } ] },
+    { "name": "Koraput", "state": "Odisha", "highlights": [
+      { "name": "Koraput Coffee", "fact": "Coffee grows on the cool green hills of Koraput, home of many tribal communities." } ] },
+    { "name": "Bargarh", "state": "Odisha", "highlights": [
+      { "name": "Dhanu Jatra", "fact": "For 11 days the whole town becomes a stage for the story of Krishna and King Kansa." } ] },
+
+    { "name": "Jagdalpur", "state": "Chhattisgarh", "highlights": [
+      { "name": "Bastar Dussehra", "fact": "Bastar's Dussehra goes on for about 75 days, the longest festival of its kind." } ] },
+    { "name": "Durg", "state": "Chhattisgarh", "highlights": [
+      { "name": "Bhilai Steel", "fact": "Next to Durg, the Bhilai Steel Plant makes steel for India's railway tracks." } ] },
+    { "name": "Kondagaon", "state": "Chhattisgarh", "highlights": [
+      { "name": "Dhokra Art", "fact": "Artists here make little metal figures of animals and people with an ancient method using wax." } ] },
+    { "name": "Dhamtari", "state": "Chhattisgarh", "highlights": [
+      { "name": "Gangrel Dam", "fact": "A big dam on the Mahanadi makes a lake that waters the region's rice fields." } ] },
+
+    { "name": "Sasaram", "state": "Bihar", "highlights": [
+      { "name": "Sher Shah's Tomb", "fact": "Emperor Sher Shah Suri's tomb stands in the middle of a big square lake." } ] },
+    { "name": "Dehri", "state": "Bihar", "highlights": [
+      { "name": "Son River", "fact": "Dehri-on-Sone sits beside the wide Son River, crossed by long bridges." } ] },
+    { "name": "Aurangabad", "state": "Bihar", "highlights": [
+      { "name": "Deo Sun Temple", "fact": "An old Sun Temple that faces west, where thousands celebrate Chhath Puja." } ] },
+
+    { "name": "Dhanbad", "state": "Jharkhand", "highlights": [
+      { "name": "Coal Capital", "fact": "Dhanbad has so many coal mines that it is called the Coal Capital of India." } ] },
+    { "name": "Gomoh", "state": "Jharkhand", "highlights": [
+      { "name": "Netaji's Escape", "fact": "In 1941 Netaji Subhas Chandra Bose secretly caught a train here to escape the British." } ] },
+
+    { "name": "Kharagpur", "state": "West Bengal", "highlights": [
+      { "name": "First IIT", "fact": "India's first IIT opened here in 1951. Its railway platform is one of the longest in the world." } ] },
+    { "name": "Durgapur", "state": "West Bengal", "highlights": [
+      { "name": "Steel City", "fact": "A planned city built around a big steel plant." } ] },
+    { "name": "Asansol", "state": "West Bengal", "highlights": [
+      { "name": "Coal and Steel", "fact": "A busy city of coal mines, steel works and railways." } ] },
+    { "name": "Bardhaman", "state": "West Bengal", "highlights": [
+      { "name": "Sitabhog and Mihidana", "fact": "Two famous sweets: one looks like tiny white rice, the other like little golden pearls." } ] },
+    { "name": "Uluberia", "state": "West Bengal", "highlights": [
+      { "name": "Shuttlecocks", "fact": "Many of India's badminton shuttlecocks are made here from real feathers." } ] }
+  ]
+}

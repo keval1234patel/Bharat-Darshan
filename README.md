@@ -83,7 +83,8 @@ If anything looks wrong, run **Bharat Darshan → Build Game** from the top menu
 
 - **Look:** URP with HDR, soft shadows, ACES tone mapping, bloom, a golden-hour sky, distance haze and procedurally painted textures.
 - **Day and night:** while running, the golden day turns into an orange evening, a blue night (house windows glow, stars and a moon come out) and a pink dawn, then day again (about 3½ minutes in all; day is the longest part). It is never too dark to see the road. Built by `DayNightCycle`.
-- **City card:** "WELCOME TO" shows the city's fact and what it is famous for (its famous places and food), and the voice reads both.
+- **City card:** "WELCOME TO" shows the city's fact and what it is famous for (its famous places and food), and the voice reads both. Then its famous things follow one by one as "FAMOUS IN <CITY>" cards (2 per city, india_facts.json).
+- **Famous towns:** about 100 well-known towns on the roads (Surat, Anand, Mathura, Nashik, Guntur, Cuttack ...) show what they are famous for after their banner (Resources/Data/town_facts.json, read by Journey/TownFacts). Small villages have no card.
 - **Start-up:** no engine logo; the app opens on its own icon and name (GameUI.Splash), which fade into the start screen.
 - **Waiting at a split:** a runner still in the middle lane slows down and stands before the divider until the player swipes left or right, or taps a road's name on the "choose your road" panel; the voice asks "Which way?". No crash.
 - **Animals:** small herds (2 to 6, with a young one in bigger groups) of cows, peacocks, camels, elephants, spotted deer and langur monkeys stand in the fields beside the road (never in towns), picked by the countryside: camels in the desert, elephants in tropical and forest country, deer in forests. Passing one shows an "ANIMAL SPOTTED" card with a fact (once per kind per run) and adds it to MY INDIA.

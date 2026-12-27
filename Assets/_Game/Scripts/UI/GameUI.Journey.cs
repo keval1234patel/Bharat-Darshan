@@ -182,6 +182,10 @@ namespace InfiniteRoad.UI
                 if (newStamp) ShowBanner("NEW PASSPORT STAMP!", town.name + " is now in your passport (MY INDIA)", Primary);
                 return;
             }
+            // A well-known town (Surat, Anand, Mathura ...): what it is famous for follows its banner
+            CityHighlight[] townHighlights = TownFacts.Highlights(town.name, town.state);
+            if (townHighlights.Length > 0) QueueHighlights(town.name, townHighlights);
+
             if (newState)
             {
                 ShowBanner(town.name.ToUpperInvariant(), "Now entering " + town.state, Success);
@@ -218,7 +222,7 @@ namespace InfiniteRoad.UI
             string famous = IndiaFacts.CityFamous(town.name);
             cityCardFamous.text = famous != null ? "<b>FAMOUS FOR</b>   " + famous.Replace(", ", "  ·  ") : "";
             cityCardTimer = CityCardDuration;
-            QueueCityHighlights(town.name); // its famous things follow, one card each
+            QueueHighlights(town.name, IndiaFacts.CityHighlights(town.name)); // its famous things follow, one card each
             Speech.Speak("Welcome to " + town.name + "! " + cityCardFact.text +
                          (famous != null ? " It is famous for " + famous + "." : ""), Speech.CityTag);
             GameAudio.Play(Sfx.CityChime); // a happy chime for arriving in a big city

@@ -125,21 +125,24 @@ namespace InfiniteRoad.UI
             famousWaiting = null;
         }
 
-        // ---------- A city's famous things, shown one after another while passing through it ----------
+        // ---------- A city's or town's famous things, shown one after another while passing through it ----------
         private const float CityHighlightGap = 2f;          // seconds of free screen between two of them
         private const float CityHighlightTimeLimit = 90f;   // after this long (seconds of running) the rest are skipped
 
         private readonly Queue<CityHighlight> cityHighlightsWaiting = new Queue<CityHighlight>(); // still to show
-        private string cityHighlightsCity;          // the city they belong to ("JAIPUR")
+        private string cityHighlightsCity;          // the city or town they belong to ("JAIPUR")
+        private string cityHighlightsSpokenName;    // the same name as it is said ("Jaipur")
         private float cityHighlightsSince;          // run time when the city was reached
         private float cityHighlightLastShown;       // real time the last one went away (or was shown)
 
-        // A big city was reached: its famous things will follow the welcome card, one by one
-        private void QueueCityHighlights(string cityName)
+        // A city or town was reached: its famous things will follow its welcome card or banner, one by one
+        // (a place with none clears any still waiting from the place before)
+        private void QueueHighlights(string placeName, CityHighlight[] highlights)
         {
             cityHighlightsWaiting.Clear();
-            foreach (CityHighlight highlight in IndiaFacts.CityHighlights(cityName)) cityHighlightsWaiting.Enqueue(highlight);
-            cityHighlightsCity = cityName.ToUpperInvariant();
+            foreach (CityHighlight highlight in highlights) cityHighlightsWaiting.Enqueue(highlight);
+            cityHighlightsCity = placeName.ToUpperInvariant();
+            cityHighlightsSpokenName = placeName;
             GameManager game = GameManager.Instance;
             cityHighlightsSince = game != null ? game.RunTime : 0f;
             cityHighlightLastShown = Time.unscaledTime;
@@ -163,7 +166,8 @@ namespace InfiniteRoad.UI
 
             CityHighlight next = cityHighlightsWaiting.Dequeue();
             GameAudio.Play(Sfx.FamousChime);
-            ShowInfoCard("FAMOUS IN " + cityHighlightsCity, next.name, next.fact);
+            ShowInfoCard("FAMOUS IN " + cityHighlightsCity, next.name, next.fact,
+                cityHighlightsSpokenName + " is famous for " + next.name + ". " + next.fact);
             cityHighlightLastShown = Time.unscaledTime;
         }
 
