@@ -29,10 +29,16 @@ namespace InfiniteRoad.Audio
         // Saved settings keys (1 = on, 0 = off)
         private const string MusicKey = "music_on";
         private const string SoundKey = "sound_on";
+        private const string VoiceKey = "voice_on"; // spoken facts (the phone reads the cards aloud)
 
         // Music loudness on each screen
         private const float MenuMusicVolume = 0.3f;      // start screen: gentle
         private const float RunMusicVolume = 0.42f;      // running: a bit fuller
+
+        // While the voice reads a card, every game sound (music, effects, engines) drops to this share,
+        // so the child can hear the words clearly; it fades down and back up at this speed (share per second)
+        private const float VoiceDuckVolume = 0.3f;
+        private const float VoiceDuckFadePerSecond = 2.5f;
         private const float MusicFadePerSecond = 0.5f;   // how fast the music changes loudness
         private const float CrashFadePerSecond = 2f;     // after a crash the music stops quickly (about a quarter second)
 
@@ -55,6 +61,7 @@ namespace InfiniteRoad.Audio
         // Is the music / are sound effects switched on? (on by default)
         public static bool MusicOn => PlayerPrefs.GetInt(MusicKey, 1) == 1;
         public static bool SoundOn => PlayerPrefs.GetInt(SoundKey, 1) == 1;
+        public static bool VoiceOn => PlayerPrefs.GetInt(VoiceKey, 1) == 1;
 
         private AudioSource musicPlayer;                        // plays the looping music
         private AudioSource[] effectPlayers;                    // round-robin players for effects
@@ -88,6 +95,15 @@ namespace InfiniteRoad.Audio
         {
             PlayerPrefs.SetInt(MusicKey, on ? 1 : 0);
             PlayerPrefs.Save();
+            SettingsChanged?.Invoke();
+        }
+
+        // Switches the spoken facts on or off (off also stops what is being said now)
+        public static void SetVoiceOn(bool on)
+        {
+            PlayerPrefs.SetInt(VoiceKey, on ? 1 : 0);
+            PlayerPrefs.Save();
+            if (!on) Speech.Stop();
             SettingsChanged?.Invoke();
         }
 
@@ -267,6 +283,11 @@ namespace InfiniteRoad.Audio
         // Update: starts the music when it is ready, and fades it to the right loudness for the screen
         private void Update()
         {
+            // The voice: start the next waiting sentence, and keep the game quieter while it talks
+            Speech.Tick();
+            float duckTarget = Speech.IsSpeaking ? VoiceDuckVolume : 1f;
+            AudioListener.volume = Mathf.MoveTowards(AudioListener.volume, duckTarget, VoiceDuckFadePerSecond * Time.unscaledDeltaTime);
+
             StartMusicWhenReady();
             if (musicPlayer.clip == null) return;
 

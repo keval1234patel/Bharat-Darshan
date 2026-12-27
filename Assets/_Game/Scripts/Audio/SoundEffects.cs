@@ -22,7 +22,8 @@ namespace InfiniteRoad.Audio
         Buy,         // coins pouring out when something is bought
         Denied,      // a low "uh-uh" when there are not enough coins
         GameOver,    // a "disappointed" sad-trombone tune when the runner crashes ("wah-wah-wah-waaah")
-        Go           // a short rising tune when a run starts or continues
+        Go,          // a short rising tune when a run starts or continues
+        River        // flowing, bubbling water while crossing a river bridge (about 7 seconds)
     }
 
     // The three kinds of engine sound for vehicles on the road
@@ -72,6 +73,7 @@ namespace InfiniteRoad.Audio
                 case Sfx.Point: return 0.5f;
                 case Sfx.Crash: return 0.9f;
                 case Sfx.Denied: return 0.4f;   // a buzzy sound: kept soft so it never feels like a telling-off
+                case Sfx.River: return 0.55f;   // a background sound: under the music, not over it
                 default: return 0.65f;
             }
         }
@@ -206,6 +208,10 @@ namespace InfiniteRoad.Audio
                     SoundSynth.AddVibratoTone(sound, sadNotes.Length * sadGap, 329.63f, 0.55f, 1.1f, Horn, 0.03f, 6f, 0.08f, 0.5f, 0.94f);
                     break;
 
+                case Sfx.River:
+                    sound = BuildRiver(random);
+                    break;
+
                 default: // Sfx.Go
                     sound = SoundSynth.NewBuffer(0.8f);
                     AddArpeggio(sound, new[] { D5, Fs5, A5 }, 0.07f, 0.4f, 0.6f, 5f);
@@ -213,6 +219,38 @@ namespace InfiniteRoad.Audio
             }
 
             SoundSynth.Normalize(sound, EffectPeak);
+            return sound;
+        }
+
+        // ---------- River water ----------
+        private const float RiverSeconds = 7f;         // about as long as a bridge takes to cross
+        private const float RiverFadeInSeconds = 1f;   // swells in as the bridge starts
+        private const float RiverFadeOutSeconds = 2f;  // dies away after the bridge
+        private const int RiverBubbles = 55;           // little "blub" sounds over the whole length
+
+        // Flowing water: a deep steady rush, a brighter splashy layer, and little rising "blub" bubbles,
+        // fading in and out so it never starts or stops suddenly
+        private static float[] BuildRiver(System.Random random)
+        {
+            float[] sound = SoundSynth.NewBuffer(RiverSeconds);
+            SoundSynth.AddNoise(sound, 0f, RiverSeconds, 0.9f, 0f, 0.06f, 0f, random);    // the deep rush of the current
+            SoundSynth.AddNoise(sound, 0f, RiverSeconds, 0.35f, 0f, 0.45f, 0.35f, random); // splashing over stones
+            for (int i = 0; i < RiverBubbles; i++)
+            {
+                float start = (float)random.NextDouble() * (RiverSeconds - 0.2f);
+                float pitch = 300f + (float)random.NextDouble() * 500f;
+                SoundSynth.AddSweep(sound, start, pitch, pitch * 1.9f, 0.18f, 0.045f + (float)random.NextDouble() * 0.04f, Pure);
+            }
+
+            // Fade in and out (the rush also gently rises and falls, like moving water)
+            int fadeIn = SoundSynth.ToSamples(RiverFadeInSeconds);
+            int fadeOut = SoundSynth.ToSamples(RiverFadeOutSeconds);
+            for (int n = 0; n < sound.Length; n++)
+            {
+                float shape = Mathf.Min(1f, (float)n / fadeIn) * Mathf.Min(1f, (float)(sound.Length - n) / fadeOut);
+                float swell = 0.85f + 0.15f * Mathf.Sin(n * 2f * Mathf.PI / SoundSynth.SampleRate * 0.6f);
+                sound[n] *= shape * swell;
+            }
             return sound;
         }
 

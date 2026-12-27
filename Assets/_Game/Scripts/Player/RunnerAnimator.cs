@@ -144,7 +144,9 @@ namespace InfiniteRoad.Player
             bool isAirborne = player != null && !player.IsGrounded && !isCrashed;
             bool isSliding = player != null && player.IsSliding && !isCrashed;
 
-            runWeight = Mathf.Lerp(runWeight, isRunning || isCrashed ? 1f : 0f, blend * 0.5f);
+            // Standing still at a road split, waiting for the player to choose: the relaxed standing pose
+            bool waiting = game != null && game.WaitingAtFork && !isCrashed;
+            runWeight = Mathf.Lerp(runWeight, (isRunning && !waiting) || isCrashed ? 1f : 0f, blend * 0.5f);
             airWeight = Mathf.Lerp(airWeight, isAirborne ? 1f : 0f, blend);
             slideWeight = Mathf.Lerp(slideWeight, isSliding ? 1f : 0f, blend * 1.4f);
 

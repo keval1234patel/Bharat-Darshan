@@ -200,6 +200,9 @@ namespace InfiniteRoad.Journey
             GameManager game = GameManager.Instance;
             if (game == null || !HasNetwork || game.State != GameState.Running) return;
 
+            // A runner still in the middle lane stops before the divider and waits for a choice
+            UpdateForkStop(game);
+
             // The runner reached the split (or the end of the leg)
             if (game.Distance >= ForkRun)
             {
@@ -333,6 +336,18 @@ namespace InfiniteRoad.Journey
             bool firstIsLeft = firstTurn <= secondTurn;
             LeftOption = firstIsLeft ? first : second;
             RightOption = firstIsLeft ? second : first;
+        }
+
+        // Where a waiting runner stops: this far before the split point (the divider's front is 3 m before it)
+        private const float ForkStopBeforeMeters = 5f;
+
+        // Tells the game to stop the runner before the divider while they are in the middle lane at a split
+        // (no choice made yet), and to carry on as soon as they move to a side
+        private void UpdateForkStop(GameManager game)
+        {
+            PlayerController runner = PlayerController.Current;
+            bool undecided = ForkPending && runner != null && runner.CurrentLane == 1;
+            game.SetForkStop(undecided ? ForkRun - ForkStopBeforeMeters : (float?)null);
         }
 
         // The runner reached the split: the lane decides the road (left lane = left road, right lane = right road)

@@ -51,7 +51,8 @@ namespace InfiniteRoad.UI
         private GameObject gameOverPanel;        // the game over screen
         private Text distanceText;               // big distance counter
         private Text bestText;                   // best distance in the HUD
-        private Text tapToRunText;               // pulsing "tap to run" text
+        private Text tapToRunText;               // the label of the TAP TO RUN button
+        private RectTransform tapToRunButton;    // the TAP TO RUN button (the only way to start a run by touch)
         private Text gameOverDistanceText;       // distance on the game over screen
         private Text gameOverBestText;           // best on the game over screen
         private GameObject newBestBadge;         // "NEW BEST!" badge
@@ -84,7 +85,10 @@ namespace InfiniteRoad.UI
         private static readonly Color ExplorerColor = Hex(0xE37400);
 
         // The line on the start screen that says what the game is about (there is only one way to play now)
-        private const string ExploreIntroText = "No obstacles - just run and discover India!\nCatch each state's treasure for a SPEED RUSH!";
+        // The TAP TO RUN button: size (UI pixels) and how much it gently grows and shrinks to invite a tap
+        private const float TapToRunWidth = 640f;
+        private const float TapToRunHeight = 130f;
+        private const float TapToRunPulse = 0.04f;
 
         private Canvas canvas;                                                 // the canvas everything is drawn on
         private Text startBestText;                                            // best distance on the start screen
@@ -100,6 +104,7 @@ namespace InfiniteRoad.UI
         {
             EnsureEventSystem();
             BuildEverything();
+            BuildSplash(); // the app opens on its own icon and name, which then fade away
 
             if (input != null)
             {
@@ -133,6 +138,9 @@ namespace InfiniteRoad.UI
             SubscribeExplore(); // river bridges show their name
             SubscribeMissions(); // mission progress and "MISSION COMPLETE!" banners
             SubscribeTreasures(); // treasures caught on the road
+            SubscribeBadges(); // animals spotted, nights reached, badges earned
+
+            Speech.Prepare(); // the phone's voice takes a moment to wake up: start it now, before the first card
 
             ShowOnly(startPanel);
             hudRoot.SetActive(false);
@@ -162,11 +170,14 @@ namespace InfiniteRoad.UI
             UnsubscribeExplore();
             UnsubscribeMissions();
             UnsubscribeTreasures();
+            UnsubscribeBadges();
+            Speech.Stop();
         }
 
         // Update runs every frame: refresh counters and small animations
         private void Update()
         {
+            UpdateSplash();
             GameManager game = GameManager.Instance;
             if (game == null) return;
 
@@ -179,10 +190,12 @@ namespace InfiniteRoad.UI
             UpdateTownToast();
             UpdateCityCard();
             UpdateFamousPlaces(game);
+            UpdateCityHighlights(game);
             UpdateExplore(game, JourneyManager.Instance);
             UpdatePointPop();
             UpdateShopHud(game);
             UpdateAd();
+            UpdateBadgeCounters(game);
 
             // Make "tap to run" gently pulse
             if (startPanel.activeSelf)
@@ -190,8 +203,8 @@ namespace InfiniteRoad.UI
                 // Re-arrange if the window or phone was turned between wide and tall
                 ApplyStartLayout(Screen.width > Screen.height);
 
-                float pulse = 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 3.2f);
-                tapToRunText.color = new Color(Surface.r, Surface.g, Surface.b, pulse);
+                float pulse = 1f + TapToRunPulse * Mathf.Sin(Time.unscaledTime * 3.2f);
+                tapToRunButton.localScale = new Vector3(pulse, pulse, 1f);
             }
 
             // Show the game over screen after a short delay, then fade it in
@@ -215,13 +228,19 @@ namespace InfiniteRoad.UI
                 case GameState.Running:
                     ShowOnly(null);
                     hudRoot.SetActive(true);
-                    if (oldState == GameState.Ready) OnExploreRunStarted(); // a new run (not a continue or resume)
+                    if (oldState == GameState.Ready)
+                    {
+                        OnExploreRunStarted(); // a new run (not a continue or resume)
+                        OnBadgeRunStarted();
+                    }
                     gameOverShowTime = -1f; // a continued run: no crash screen pending
                     break;
                 case GameState.Paused:
                     ShowOnly(pausePanel);
+                    Speech.Stop(); // quiet while paused
                     break;
                 case GameState.GameOver:
+                    Speech.Stop();
                     ClearLaneAlerts();
                     HideTownToast();
                     hudRoot.SetActive(false);
@@ -238,7 +257,8 @@ namespace InfiniteRoad.UI
 
             switch (game.State)
             {
-                case GameState.Ready: game.StartRun(); break;
+                // On the start screen only the keyboard starts a run here; on a touch screen it is the TAP TO RUN button
+                case GameState.Ready: if (input == null || input.ConfirmFromKeyboard) game.StartRun(); break;
                 case GameState.Paused: game.Resume(); break;
                 case GameState.GameOver:
                     // Only once the crash screen is visible, so a panicked tap does not skip it,
@@ -476,39 +496,37 @@ namespace InfiniteRoad.UI
             Image shade = CreateImage("Shade", panel, new Color(0f, 0f, 0f, 0.45f), false);
             startShade = shade.rectTransform;
 
-            // From top to bottom: title, start point, difficulty buttons + description,
-            // direction buttons + route description, how to play, best, "tap to run", map credit.
-            // (Numbers are distances from the bottom of the screen, in UI pixels.)
+            // Only what matters, from top to bottom: title, tagline, "START FROM" + city picker + its roads,
+            // best trip, the TAP TO RUN button, map credit. (Numbers are distances from the bottom of the screen, in UI pixels.)
             Text title = CreateText("Title", panel, "BHARAT DARSHAN", 100, FontStyle.Bold, TextAnchor.MiddleCenter, Surface);
-            SetAnchors(title.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 695f), new Vector2(-40f, 815f));
+            SetAnchors(title.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 640f), new Vector2(-40f, 760f));
 
-            Text startPoint = CreateText("StartPoint", panel, "Run across India  ·  pick your road at every big city",
-                30, FontStyle.Normal, TextAnchor.MiddleCenter, Muted);
-            SetAnchors(startPoint.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 645f), new Vector2(-40f, 692f));
+            Text tagline = CreateText("Tagline", panel, "A journey across India", 34, FontStyle.Normal, TextAnchor.MiddleCenter, Muted);
+            SetAnchors(tagline.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 588f), new Vector2(-40f, 638f));
 
-            // Where the mode buttons used to be: what the game is about, in two friendly lines
-            Text intro = CreateText("ExploreIntro", panel, ExploreIntroText, 34, FontStyle.Bold, TextAnchor.MiddleCenter, Surface);
-            SetAnchors(intro.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 500f), new Vector2(-40f, 630f));
-            intro.resizeTextForBestFit = true; // narrow phones: shrink rather than spill
-            intro.resizeTextMinSize = 24;
-            intro.resizeTextMaxSize = 34;
+            Text startFrom = CreateText("StartFrom", panel, "START FROM", 28, FontStyle.Bold, TextAnchor.MiddleCenter, Surface);
+            SetAnchors(startFrom.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 495f), new Vector2(-40f, 540f));
 
             BuildCitySelector(panel);
             BuildShopButton(startPanel.GetComponent<RectTransform>()); // top-right corner, above the shade
-            // MUSIC and SOUND switches, top-left corner, one under the other (MUSIC level with the SHOP button)
+            // MUSIC, SOUND and VOICE switches, top-left corner, one under the other (MUSIC level with the SHOP button)
             BuildSoundSwitches(startPanel.GetComponent<RectTransform>(), new Vector2(0f, 1f), new Vector2(40f, -170f), true);
             BuildIndiaButton(startPanel.GetComponent<RectTransform>()); // "MY INDIA", under the SHOP button
             BuildMissionsButton(startPanel.GetComponent<RectTransform>()); // "MISSIONS", under MY INDIA
 
-            Text howTo = CreateText("HowTo", panel, HowToPlayText(), 28, FontStyle.Normal, TextAnchor.MiddleCenter, Muted);
-            SetAnchors(howTo.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 240f), new Vector2(-40f, 330f));
-
             startBestText = CreateText("StartBest", panel, BestLabel(), 34, FontStyle.Bold, TextAnchor.MiddleCenter, Warning);
-            SetAnchors(startBestText.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 175f), new Vector2(-40f, 232f));
+            SetAnchors(startBestText.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 255f), new Vector2(-40f, 320f));
 
-            tapToRunText = CreateText("TapToRun", panel, Application.isMobilePlatform ? "TAP TO RUN" : "TAP OR PRESS SPACE TO RUN",
-                48, FontStyle.Bold, TextAnchor.MiddleCenter, Surface);
-            SetAnchors(tapToRunText.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(40f, 80f), new Vector2(-40f, 168f));
+            // The big green button: the only way to start a run by touch (taps elsewhere do nothing)
+            Button tapToRun = CreateButton("TapToRun", panel, Application.isMobilePlatform ? "TAP TO RUN" : "TAP TO RUN  (OR SPACE)", Success, 52);
+            tapToRunButton = (RectTransform)tapToRun.transform;
+            SetAnchors(tapToRunButton, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
+                new Vector2(-TapToRunWidth * 0.5f, 95f), new Vector2(TapToRunWidth * 0.5f, 95f + TapToRunHeight));
+            tapToRun.onClick.AddListener(() => GameManager.Instance?.StartRun());
+            tapToRunText = tapToRun.GetComponentInChildren<Text>();
+            tapToRunText.resizeTextForBestFit = true;
+            tapToRunText.resizeTextMinSize = 30;
+            tapToRunText.resizeTextMaxSize = 52;
 
             // The map data licence asks for this credit wherever the data is shown
             Text credit = CreateText("MapCredit", panel, MapCreditText(), 22, FontStyle.Normal, TextAnchor.MiddleCenter, Muted);
@@ -531,9 +549,8 @@ namespace InfiniteRoad.UI
             SetAnchors((RectTransform)resume.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-260f, -140f), new Vector2(260f, -10f));
             resume.onClick.AddListener(() => GameManager.Instance?.Resume());
 
-            // MUSIC and SOUND switches under the resume button
-            float switchesWidth = SoundButtonWidth * 2f + SoundButtonGap;
-            BuildSoundSwitches(panel, new Vector2(0.5f, 0.5f), new Vector2(-switchesWidth * 0.5f, -290f), false);
+            // MUSIC, SOUND and VOICE switches under the resume button
+            BuildSoundSwitches(panel, new Vector2(0.5f, 0.5f), new Vector2(-SoundSwitchesRowWidth * 0.5f, -290f), false);
 
             // END TRIP: with no obstacles a run never ends by itself, so the player finishes it here.
             // It shows the trip summary (how far, which cities) and saves the best distance.

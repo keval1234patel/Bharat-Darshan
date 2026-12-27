@@ -4,6 +4,7 @@ using InfiniteRoad.Core;
 using InfiniteRoad.Input;
 using InfiniteRoad.Journey;
 using InfiniteRoad.Player;
+using InfiniteRoad.World;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -120,7 +121,7 @@ namespace InfiniteRoad.UI
         // Where the card sits (measured down from the top of the screen), its size, and how far above
         // its place it starts sliding from (UI pixels)
         private const float CityCardTop = 300f;
-        private const float CityCardHeight = 340f;
+        private const float CityCardHeight = 400f;
         private const float CityCardHalfWidth = 490f;
         private const float CityCardSlideDistance = 90f;
 
@@ -129,6 +130,7 @@ namespace InfiniteRoad.UI
         private Text cityCardName;          // "JAIPUR", very big
         private Text cityCardSubtitle;      // "Rajasthan" or "Now entering Rajasthan"
         private Text cityCardFact;          // one short, interesting fact about the city
+        private Text cityCardFamous;        // "FAMOUS FOR  Charminar · Golconda Fort · biryani"
         private float cityCardTimer;        // seconds the card has left on screen (0 = hidden)
 
         // A banner that arrived while the city card was showing: shown once the card has gone
@@ -213,7 +215,12 @@ namespace InfiniteRoad.UI
             string state = string.IsNullOrEmpty(town.state) ? "" : town.state;
             cityCardSubtitle.text = newState && state.Length > 0 ? "Now entering " + state : state;
             cityCardFact.text = IndiaFacts.CityFact(town.name) ?? "";
+            string famous = IndiaFacts.CityFamous(town.name);
+            cityCardFamous.text = famous != null ? "<b>FAMOUS FOR</b>   " + famous.Replace(", ", "  ·  ") : "";
             cityCardTimer = CityCardDuration;
+            QueueCityHighlights(town.name); // its famous things follow, one card each
+            Speech.Speak("Welcome to " + town.name + "! " + cityCardFact.text +
+                         (famous != null ? " It is famous for " + famous + "." : ""), Speech.CityTag);
             GameAudio.Play(Sfx.CityChime); // a happy chime for arriving in a big city
 
             // The small banner would sit on top of the card: hide it (its message is shown later if it was new)
@@ -371,7 +378,24 @@ namespace InfiniteRoad.UI
             }
         }
 
-        // Shows the "choose your road" panel while a split is close, lighting up the side the runner's lane will take
+        // Makes one half of the "choose your road" panel a button that moves the runner to its lane
+        private static void AddForkTap(Image half, int lane)
+        {
+            half.raycastTarget = true;
+            Button button = half.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.None; // the colour already shows the choice
+            button.onClick.AddListener(() =>
+            {
+                PlayerController runner = PlayerController.Current;
+                if (runner != null) runner.MoveToLane(lane);
+            });
+        }
+
+        // Which split the "which way?" voice was said for (so it is said once per split)
+        private float forkWaitSpokenAt = float.NaN;
+
+        // Shows the "choose your road" panel while a split is close, lighting up the side the runner's lane will take.
+        // A runner who has not picked a side stands still before the divider until the player swipes or taps a road.
         private void UpdateForkPrompt(JourneyManager journey, GameManager game)
         {
             bool show = journey.ForkPending && game.State == GameState.Running &&
@@ -388,8 +412,16 @@ namespace InfiniteRoad.UI
             bool left = lane == 0, right = lane == 2;
             forkLeftBox.color = WithAlpha(left ? Success : Dark, left || lane == 1 ? 0.92f : ForkUnchosenAlpha);
             forkRightBox.color = WithAlpha(right ? Success : Dark, right || lane == 1 ? 0.92f : ForkUnchosenAlpha);
-            forkHintText.text = lane == 1 ? "MOVE LEFT OR RIGHT!" : "CHOOSE YOUR ROAD";
+            bool waiting = game.WaitingAtFork;
+            forkHintText.text = waiting ? "SWIPE OR TAP A ROAD TO GO ON" : (lane == 1 ? "MOVE LEFT OR RIGHT!" : "CHOOSE YOUR ROAD");
             forkHintText.color = lane == 1 ? Warning : Surface;
+
+            // Standing at the split: ask once which way to go
+            if (waiting && !Mathf.Approximately(forkWaitSpokenAt, journey.ForkRun))
+            {
+                forkWaitSpokenAt = journey.ForkRun;
+                Speech.Speak("Which way? Swipe left for " + journey.LeftOption.to.name + ", or right for " + journey.RightOption.to.name + ".");
+            }
         }
 
         // A colour with a different transparency
@@ -511,14 +543,6 @@ namespace InfiniteRoad.UI
 
             string place = !string.IsNullOrEmpty(journey.BestPlace) ? journey.BestPlace.ToUpperInvariant() + ", " : "";
             return "BEST: " + place + bestKm.ToString("N0") + " km";
-        }
-
-        // How to play, worded for touch screens or keyboards
-        private static string HowToPlayText()
-        {
-            return Application.isMobilePlatform
-                ? "Tap the city (or swipe ← →) to pick where you start, then tap to run.\nSwipe to change lane. Where the road splits, run in the left or right lane to pick your road! Swipe a card up to close it."
-                : "Click the city (or ← →) to pick where you start, then press Space. ← → change lane  ·  ↑ jump  ·  ↓ slide\nWhere the road splits, run in the left or right lane to pick your road!";
         }
 
         // The credit the map data licence asks for
@@ -728,6 +752,10 @@ namespace InfiniteRoad.UI
             forkRightText = CreateText("Label", forkRightBox.rectTransform, "", 40, FontStyle.Bold, TextAnchor.MiddleCenter, Color.white);
             SetAnchors(forkRightText.rectTransform, Vector2.zero, Vector2.one, new Vector2(10f, 0f), new Vector2(-10f, 0f));
             forkRightText.resizeTextForBestFit = true;
+
+            // Tapping a road's name moves the runner to that side (as well as swiping)
+            AddForkTap(forkLeftBox, 0);
+            AddForkTap(forkRightBox, StreetLayout.LaneCount - 1);
             forkRightText.resizeTextMinSize = 22;
             forkRightText.resizeTextMaxSize = 40;
 
@@ -807,20 +835,28 @@ namespace InfiniteRoad.UI
             SetAnchors(welcome.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(20f, -58f), new Vector2(-20f, -14f));
 
             cityCardName = CreateText("CityName", cityCardRect, "", 96, FontStyle.Bold, TextAnchor.MiddleCenter, Color.white);
-            SetAnchors(cityCardName.rectTransform, new Vector2(0f, 0f), Vector2.one, new Vector2(24f, 156f), new Vector2(-24f, -56f));
+            SetAnchors(cityCardName.rectTransform, new Vector2(0f, 0f), Vector2.one, new Vector2(24f, 194f), new Vector2(-24f, -56f));
             cityCardName.resizeTextForBestFit = true; // "VISAKHAPATNAM" is long
             cityCardName.resizeTextMinSize = 50;
             cityCardName.resizeTextMaxSize = 96;
 
             cityCardSubtitle = CreateText("State", cityCardRect, "", 34, FontStyle.Bold, TextAnchor.MiddleCenter, Surface);
-            SetAnchors(cityCardSubtitle.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(20f, 108f), new Vector2(-20f, 156f));
+            SetAnchors(cityCardSubtitle.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(20f, 146f), new Vector2(-20f, 194f));
 
-            // The city's fact, on up to two lines at the bottom of the card
+            // The city's fact, on up to two lines
             cityCardFact = CreateText("Fact", cityCardRect, "", 30, FontStyle.Italic, TextAnchor.MiddleCenter, Color.white);
-            SetAnchors(cityCardFact.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(34f, 18f), new Vector2(-34f, 106f));
+            SetAnchors(cityCardFact.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(34f, 62f), new Vector2(-34f, 146f));
             cityCardFact.resizeTextForBestFit = true;
             cityCardFact.resizeTextMinSize = 20;
             cityCardFact.resizeTextMaxSize = 30;
+
+            // What the city is famous for, in yellow at the bottom of the card
+            cityCardFamous = CreateText("Famous", cityCardRect, "", 28, FontStyle.Normal, TextAnchor.MiddleCenter, Warning);
+            SetAnchors(cityCardFamous.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(30f, 16f), new Vector2(-30f, 60f));
+            cityCardFamous.supportRichText = true;
+            cityCardFamous.resizeTextForBestFit = true;
+            cityCardFamous.resizeTextMinSize = 18;
+            cityCardFamous.resizeTextMaxSize = 28;
             AddSwipeHandle(cityCardRect);
 
             cityCardGroup.gameObject.SetActive(false);

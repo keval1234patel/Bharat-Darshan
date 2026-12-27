@@ -112,6 +112,25 @@ namespace InfiniteRoad.Core
         // Fired when a speed rush starts (the UI shows "SPEED RUSH!")
         public event Action RushStarted;
 
+        // ---------- Waiting at a road split ----------
+        // A runner still in the middle lane at a split slows down and stops before the divider, and waits there
+        // until the player picks a road (then speeds up again smoothly).
+        private const float ForkBrakeRate = 9f;        // how hard the runner slows down (m/s every second)
+        private const float SpeedRecoverRate = 6f;     // how quickly speed comes back after a stop (m/s every second)
+        private const float StoppedSpeed = 0.3f;       // below this the runner counts as standing still (m/s)
+
+        private float? forkStopDistance;               // where to stop (run distance), or null when not waiting
+        private float speedLimit = float.PositiveInfinity; // the most speed allowed now (lowered by a stop, then grows back)
+
+        // True while the runner is told to stop at a split (they may still be slowing down)
+        public bool HoldingAtFork => forkStopDistance.HasValue;
+
+        // True while the runner stands still at a split, waiting for a choice
+        public bool WaitingAtFork => forkStopDistance.HasValue && CurrentSpeed < StoppedSpeed;
+
+        // Asks the runner to stop at a run distance (null = carry on). Called by the JourneyManager.
+        public void SetForkStop(float? stopDistance) { forkStopDistance = stopDistance; }
+
         // Speed settings, shared with the obstacle spawner so it can space obstacles fairly
         public float StartSpeed => Profile.startSpeed;
         public float MaxSpeed => Profile.maxSpeed;
@@ -209,10 +228,31 @@ namespace InfiniteRoad.Core
             // This "ease-out" curve feels natural: early game ramps up, late game stays intense but fair.
             DifficultyProfile profile = Profile;
             float progress = 1f - Mathf.Exp(-RunTime / Mathf.Max(profile.speedRampSeconds, 1f)); // never divide by zero
-            CurrentSpeed = Mathf.Lerp(profile.startSpeed, profile.maxSpeed, progress) * (1f + RushExtraSpeed * RushAmount());
+            float wantedSpeed = Mathf.Lerp(profile.startSpeed, profile.maxSpeed, progress) * (1f + RushExtraSpeed * RushAmount());
+            CurrentSpeed = Mathf.Min(wantedSpeed, SpeedLimitNow());
 
-            // Distance = speed x time
+            // Distance = speed x time. At a split the runner never steps over the stop point
+            // (and one who is already past it, just before the divider, simply stands still).
+            float previousDistance = Distance;
             Distance += CurrentSpeed * Time.deltaTime;
+            if (forkStopDistance.HasValue && Distance > forkStopDistance.Value)
+            {
+                Distance = Mathf.Max(forkStopDistance.Value, previousDistance);
+            }
+        }
+
+        // The most speed allowed this frame: it falls smoothly to 0 at a split's stop point
+        // (the speed from which the runner can still stop in the distance left), and grows back steadily afterwards.
+        private float SpeedLimitNow()
+        {
+            speedLimit = Mathf.Min(speedLimit + SpeedRecoverRate * Time.deltaTime, float.MaxValue);
+            if (forkStopDistance.HasValue)
+            {
+                float metersLeft = Mathf.Max(0f, forkStopDistance.Value - Distance);
+                float canStopFrom = Mathf.Sqrt(2f * ForkBrakeRate * metersLeft); // v = sqrt(2 a d)
+                speedLimit = Mathf.Min(speedLimit, canStopFrom);
+            }
+            return speedLimit;
         }
 
         // Starts a speed rush (a state's treasure was caught): faster for a few seconds, then back to normal.
@@ -271,6 +311,8 @@ namespace InfiniteRoad.Core
             MagnetActive = Shop.UseBoost(ShopBoost.Magnet);
             rushElapsed = -1f;
             TripEnded = false;
+            forkStopDistance = null;
+            speedLimit = float.PositiveInfinity;
             CurrentSpeed = StartSpeed;
             SetState(GameState.Running);
         }

@@ -17,6 +17,10 @@ namespace InfiniteRoad.Core
         private const string StatesKey = "india_states";
         private const string PlacesKey = "india_places";
         private const string TreasuresKey = "india_treasures";
+        private const string AnimalsKey = "india_animals";
+
+        // Counters (bridges crossed, right quiz answers, km travelled, nights) are saved as "india_count_<name>"
+        private const string CountKeyPrefix = "india_count_";
 
         // The character between saved items (never used in a name)
         private const char Separator = '|';
@@ -26,6 +30,7 @@ namespace InfiniteRoad.Core
         private static HashSet<string> states;
         private static HashSet<string> places;
         private static HashSet<string> treasures;
+        private static HashSet<string> animals;
 
         // Raised when something new is discovered (the My India screen refreshes)
         public static event Action Changed;
@@ -42,11 +47,15 @@ namespace InfiniteRoad.Core
         // Has the player caught this treasure (by its id, e.g. "kite")?
         public static bool HasTreasure(string treasureId) { return Treasures.Contains(Key(treasureId)); }
 
+        // True when this kind of animal (e.g. "peacock") has been seen beside the road
+        public static bool HasAnimal(string animalId) { return Animals.Contains(Key(animalId)); }
+
         // How many of each have been discovered
         public static int CityCount => Cities.Count;
         public static int StateCount => States.Count;
         public static int PlaceCount => Places.Count;
         public static int TreasureCount => Treasures.Count;
+        public static int AnimalCount => Animals.Count;
 
         // Records a city; returns true if it is a NEW stamp (first visit ever)
         public static bool AddCity(string cityId) { return Add(Cities, CitiesKey, cityId); }
@@ -60,11 +69,30 @@ namespace InfiniteRoad.Core
         // Records a caught treasure; returns true the first time (a new one for the collection)
         public static bool AddTreasure(string treasureId) { return Add(Treasures, TreasuresKey, treasureId); }
 
+        // Records a kind of animal seen; true if it was never seen before
+        public static bool AddAnimal(string animalId) { return Add(Animals, AnimalsKey, animalId); }
+
+        // The value of a counter, e.g. Count("bridges") (0 when it was never counted)
+        public static int Count(string counterName)
+        {
+            return PlayerPrefs.GetInt(CountKeyPrefix + counterName, 0);
+        }
+
+        // Adds to a counter and tells the listeners (badges check whether one was earned).
+        // It is not written to disk at once (km are counted very often); Shop.Save / PlayerPrefs.Save does that.
+        public static void AddCount(string counterName, int amount)
+        {
+            if (amount <= 0 || string.IsNullOrEmpty(counterName)) return;
+            PlayerPrefs.SetInt(CountKeyPrefix + counterName, Count(counterName) + amount);
+            Changed?.Invoke();
+        }
+
         // The lists, loaded on first use
         private static HashSet<string> Cities => cities ?? (cities = Load(CitiesKey));
         private static HashSet<string> States => states ?? (states = Load(StatesKey));
         private static HashSet<string> Places => places ?? (places = Load(PlacesKey));
         private static HashSet<string> Treasures => treasures ?? (treasures = Load(TreasuresKey));
+        private static HashSet<string> Animals => animals ?? (animals = Load(AnimalsKey));
 
         // Adds an item to a list and saves it; false if it was already there (or empty)
         private static bool Add(HashSet<string> set, string saveKey, string item)

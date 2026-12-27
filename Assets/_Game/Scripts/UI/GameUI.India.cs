@@ -7,11 +7,12 @@ using UnityEngine.UI;
 namespace InfiniteRoad.UI
 {
     // The "MY INDIA" book (the rest of GameUI is in GameUI.cs and the other GameUI.*.cs files):
-    // a green button on the start screen opens a card with four pages, filled by running:
+    // a green button on the start screen opens a card with five pages, filled by running:
     //  - MAP       : India with the game's highways; cities reached are green. Below: the states visited.
     //  - PASSPORT  : a stamp for every big city reached (grey "?" for the ones still to find)
     //  - POSTCARDS : every famous place passed, with its fact (a scrolling list; unfound ones are hidden)
     //  - TREASURES : every state's treasure (built in GameUI.Treasures.cs)
+    //  - BADGES    : the travel badges, earned and still to earn (built in GameUI.Badges.cs)
     public partial class GameUI
     {
         // Size of the card and the space below it (UI pixels); it shrinks on short screens
@@ -25,10 +26,11 @@ namespace InfiniteRoad.UI
         private const float IndiaPageWidth = 920f;
         private const float IndiaPageHeight = 1050f;
 
-        // Tabs: four across the page width
+        // Tabs: five across the page width (their labels shrink to fit)
         private const float IndiaTabHeight = 90f;
         private const int IndiaTabFontSize = 30;
-        private static readonly string[] IndiaTabNames = { "MAP", "PASSPORT", "POSTCARDS", "TREASURES" };
+        private const int IndiaTabMinFontSize = 18;
+        private static readonly string[] IndiaTabNames = { "MAP", "PASSPORT", "POSTCARDS", "TREASURES", "BADGES" };
         private const int TreasuresPage = 3; // the page number of TREASURES
 
         // Map page
@@ -103,6 +105,12 @@ namespace InfiniteRoad.UI
                 Button tab = CreateButton("Tab " + IndiaTabNames[i], indiaCard, IndiaTabNames[i], Primary, IndiaTabFontSize);
                 PlaceInCard((RectTransform)tab.transform, IndiaPageLeft + i * (tabWidth + TileGap), -180f, tabWidth, IndiaTabHeight);
                 tab.onClick.AddListener(() => ShowIndiaPage(page));
+                Text tabLabel = tab.GetComponentInChildren<Text>();
+                tabLabel.resizeTextForBestFit = true; // "TREASURES" in a fifth of the width
+                tabLabel.resizeTextMinSize = IndiaTabMinFontSize;
+                tabLabel.resizeTextMaxSize = IndiaTabFontSize;
+                tabLabel.rectTransform.offsetMin = new Vector2(6f, 0f);
+                tabLabel.rectTransform.offsetMax = new Vector2(-6f, 0f);
                 ColorBlock colors = tab.colors;
                 colors.normalColor = Color.white;
                 colors.selectedColor = Color.white;
@@ -226,6 +234,7 @@ namespace InfiniteRoad.UI
             BuildStamps(database);
             BuildPostcards();
             BuildTreasurePage(indiaPages[TreasuresPage]);
+            BuildBadgePage(indiaPages[BadgesPage]);
         }
 
         // The road network (from the journey, or read from the file in the editor)

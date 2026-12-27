@@ -249,7 +249,8 @@ namespace InfiniteRoad.EditorTools
             theme.bamboo = Lit("Bamboo", new Color(0.72f, 0.6f, 0.35f), 0.3f);
             theme.bannerCloth = Lit("BannerCloth", white, 0.2f, 0f, null, t.shopSign); // printed festival cloth
             theme.reflector = Lit("Reflector", new Color(1f, 0.45f, 0.05f), 0.8f, 0f, null, null, new Color(1f, 0.4f, 0.05f) * 0.8f);
-            theme.glass = Lit("Glass", new Color(0.06f, 0.08f, 0.1f), 0.95f, 0.2f);
+            // Glass gets a (black) glow so the day/night cycle can light the windows at night just by changing its colour
+            theme.glass = Lit("Glass", new Color(0.06f, 0.08f, 0.1f), 0.95f, 0.2f, null, null, Color.black);
             theme.rubber = Lit("Rubber", new Color(0.045f, 0.045f, 0.05f), 0.25f);
             theme.tailLight = Lit("TailLight", new Color(0.6f, 0.04f, 0.03f), 0.85f, 0f, null, null, new Color(1f, 0.05f, 0.02f) * 1.5f);
 
@@ -279,6 +280,7 @@ namespace InfiniteRoad.EditorTools
             theme.rock = Lit("GraniteRock", Color.white, 1f, 0f, t.rock);
             theme.mustard = Lit("FieldMustard", Color.white, 1f, 0f, t.mustard);
             theme.landmarkStone = Lit("MonumentStone", Color.white, 1f, 0f, t.stone);
+            theme.animalFur = Lit("AnimalFur", Color.white, 0.15f); // matte: fur and feathers do not shine
 
             // ---------- Runner ----------
             theme.skin = Lit("RunnerSkin", new Color(0.64f, 0.45f, 0.35f), 0.28f);
@@ -574,6 +576,12 @@ namespace InfiniteRoad.EditorTools
             sunObject.transform.rotation = Quaternion.LookRotation(-TextureGenerator.SunDirection); // shine away from the sun's position
             RenderSettings.sun = sun;
 
+            // ---------- Day and night ----------
+            // The light above is the "day" look; this turns it to evening, night (lit windows, stars, moon) and dawn while running
+            GameObject dayNightObject = new GameObject("Day Night Cycle");
+            DayNightCycle dayNight = dayNightObject.AddComponent<DayNightCycle>();
+            SetField(dayNight, "theme", theme);
+
             // ---------- Post-processing ----------
             GameObject volumeObject = new GameObject("Post Processing");
             Volume volume = volumeObject.AddComponent<Volume>();
@@ -791,6 +799,11 @@ namespace InfiniteRoad.EditorTools
             RenderMonumentPreviews(track, previewTheme, player, animator, cameraRig, camera);
             RenderRegionPreviews(track, animator, cameraRig, camera);
 
+            // 6e) Animals by the road and close up, then the town at evening and at night
+            Step("rendering animals and night");
+            RenderAnimalPreviews(track, previewTheme, player, animator, cameraRig, camera);
+            RenderDayNightPreviews(animator, cameraRig, camera);
+
             // 7) Start screen with the difficulty selector, landscape and portrait
             Step("building start screen");
             GameUI gameUI = Object.FindAnyObjectByType<GameUI>();
@@ -861,6 +874,17 @@ namespace InfiniteRoad.EditorTools
                 Render(camera, 720, 1280, "25_river_card.png");
                 gameUI.PreviewPause();
                 Render(camera, 720, 1280, "26_pause.png");
+
+                // Animals and badges: an animal's card in a run, and the BADGES page (some sample counts first)
+                gameUI.PreviewAnimalCard(AnimalKind.Peacock);
+                Render(camera, 720, 1280, "30_animal_card.png");
+                IndiaProgress.AddAnimal("cow");
+                IndiaProgress.AddAnimal("peacock");
+                IndiaProgress.AddCount(Badges.BridgesCounter, 2);
+                Badges.CheckAll(true);
+                cameraRig.SnapToIntroView();
+                gameUI.PreviewIndia(4);
+                Render(camera, 720, 1280, "31_badges_page.png");
             }
             else
             {
@@ -1036,6 +1060,82 @@ namespace InfiniteRoad.EditorTools
                 if (place.model == model) return place;
             }
             return new InfiniteRoad.Journey.FamousPlace { title = model, model = model, color = "D8C4A0", accent = "F4F1EA" };
+        }
+
+        // Animals stand this far ahead of the runner for the close-up row, and this far apart (meters)
+        private const float PreviewAnimalAhead = 600f;
+        private const float PreviewAnimalSpacing = 6f;
+
+        // Renders the animals beside a country road in the chase view, then all six in a row close up
+        private static void RenderAnimalPreviews(TrackManager track, WorldTheme theme, PlayerController player, RunnerAnimator animator,
+            CameraRig cameraRig, Camera camera)
+        {
+            if (theme == null) return;
+            float runnerZ = player.transform.position.z;
+            AnimalKind[] kinds = Animals.All;
+            System.Collections.Generic.List<GameObject> built = new System.Collections.Generic.List<GameObject>();
+
+            // Beside the road, where the game puts them (both sides, in the fields), facing different ways
+            TrackManager.PreviewSettlementOverride = 0f;
+            track.RebuildChunksForPreview();
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                float side = i % 2 == 0 ? 1f : -1f;
+                Vector3 spot = new Vector3(side * (12f + (i % 3) * 2f), -0.12f, runnerZ + 16f + i * 7f);
+                built.Add(AnimalBuilder.Create(track.transform, theme, kinds[i], spot, -side * 90f + 20f * i, 1.25f));
+            }
+            animator.PreviewRunPose(0.4f, 14f);
+            camera.aspect = 720f / 1280f;
+            cameraRig.SnapToChaseView();
+            Render(camera, 720, 1280, "29_animals_road.png");
+            foreach (GameObject item in built) Object.DestroyImmediate(item);
+            built.Clear();
+
+            // All six in a row, turned three-quarters to the camera, far out past the road
+            CurvedWorld.Apply(runnerZ, 0f);
+            float rowStart = -(kinds.Length - 1) * PreviewAnimalSpacing * 0.5f;
+            Bounds row = new Bounds();
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                Vector3 spot = new Vector3(rowStart + i * PreviewAnimalSpacing, 0f, runnerZ + PreviewAnimalAhead);
+                GameObject animal = AnimalBuilder.Create(track.transform, theme, kinds[i], spot, 210f, 1f);
+                built.Add(animal);
+                Bounds bounds = VertexBounds(animal);
+                if (i == 0) row = bounds;
+                else row.Encapsulate(bounds);
+            }
+            camera.transform.position = row.center + new Vector3(0f, 0.35f, -1f).normalized * row.extents.x * 2.3f;
+            camera.transform.LookAt(row.center);
+            camera.fieldOfView = 40f;
+            camera.aspect = 1280f / 720f;
+            Render(camera, 1280, 720, "29_animals_closeup.png");
+            foreach (GameObject item in built) Object.DestroyImmediate(item);
+
+            CurvedWorld.Apply(runnerZ, PreviewBend);
+            TrackManager.PreviewSettlementOverride = null;
+            track.RebuildChunksForPreview();
+        }
+
+        // Renders the starting town in the evening and at night (glowing windows, stars, moon), then gives the day back
+        private static void RenderDayNightPreviews(RunnerAnimator animator, CameraRig cameraRig, Camera camera)
+        {
+            DayNightCycle cycle = Object.FindAnyObjectByType<DayNightCycle>();
+            if (cycle == null)
+            {
+                Debug.LogWarning("Bharat Darshan: no day-night cycle in the scene, night previews skipped.");
+                return;
+            }
+            animator.PreviewRunPose(0.4f, 14f);
+            camera.aspect = 720f / 1280f;
+            cameraRig.SnapToChaseView();
+            cycle.PreviewLook(1);
+            Render(camera, 720, 1280, "28_evening.png");
+            cycle.PreviewLook(2);
+            Render(camera, 720, 1280, "28_night.png");
+            camera.aspect = 1280f / 720f;
+            cameraRig.SnapToChaseView();
+            Render(camera, 1280, 720, "28_night_landscape.png");
+            cycle.Restore(); // the window glass is a saved material: it must not keep glowing
         }
 
         // Builds the road again in each kind of countryside and renders it from the chase camera, then puts it back

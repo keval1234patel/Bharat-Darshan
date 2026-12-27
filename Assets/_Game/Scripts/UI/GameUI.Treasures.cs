@@ -66,7 +66,8 @@ namespace InfiniteRoad.UI
         {
             if (famousGroup == null) return; // HUD not built yet
             GameAudio.Play(Sfx.FamousChime);
-            ShowInfoCard("NEW TREASURE  ·  " + treasure.state.ToUpperInvariant(), treasure.name, treasure.fact);
+            ShowInfoCard("NEW TREASURE  ·  " + treasure.state.ToUpperInvariant(), treasure.name, treasure.fact,
+                "You found a treasure: " + treasure.name + "! " + treasure.fact);
         }
 
         // Starts / stops listening for treasures

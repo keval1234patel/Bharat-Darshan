@@ -82,6 +82,13 @@ If anything looks wrong, run **Bharat Darshan → Build Game** from the top menu
   | Sudden warnings | 35 % earlier | normal | 20 % later |
 
 - **Look:** URP with HDR, soft shadows, ACES tone mapping, bloom, a golden-hour sky, distance haze and procedurally painted textures.
+- **Day and night:** while running, the golden day turns into an orange evening, a blue night (house windows glow, stars and a moon come out) and a pink dawn, then day again (about 3½ minutes in all; day is the longest part). It is never too dark to see the road. Built by `DayNightCycle`.
+- **City card:** "WELCOME TO" shows the city's fact and what it is famous for (its famous places and food), and the voice reads both.
+- **Start-up:** no engine logo; the app opens on its own icon and name (GameUI.Splash), which fade into the start screen.
+- **Waiting at a split:** a runner still in the middle lane slows down and stands before the divider until the player swipes left or right, or taps a road's name on the "choose your road" panel; the voice asks "Which way?". No crash.
+- **Animals:** small herds (2 to 6, with a young one in bigger groups) of cows, peacocks, camels, elephants, spotted deer and langur monkeys stand in the fields beside the road (never in towns), picked by the countryside: camels in the desert, elephants in tropical and forest country, deer in forests. Passing one shows an "ANIMAL SPOTTED" card with a fact (once per kind per run) and adds it to MY INDIA.
+- **Spoken facts:** the phone reads the cards out loud (city, state, famous place, river, treasure, animal, quiz question and answer, new badge) with Android's own text-to-speech voice (Indian English). Sentences wait in a queue, so one card never cuts off another; swiping a card away skips only its words; pausing or ending the trip stops the voice. While the voice talks, the music and sounds drop to 30 %. Switch it with **VOICE ON/OFF** (start screen and pause screen). The editor and PC stay silent.
+- **Badges:** 14 travel badges (Explorer, City Hopper, River Crosser, Night Runner, Animal Spotter, Treasure Hunter, Quiz Star, Traveller, Postcard Collector, Wildlife Friend, Long Road (1000 km in all), Passport Pro, Treasure Master, Grand Tour). A new one shows a "NEW BADGE!" banner; the BADGES page of MY INDIA shows a gold star for each badge earned and "3/5" progress on the others. Saved on the phone (`Badges`).
 
 ## Route data (OpenStreetMap)
 
@@ -95,14 +102,16 @@ If anything looks wrong, run **Bharat Darshan → Build Game** from the top menu
 ```
 Assets/_Game/
   Scripts/Core/          GameManager (state, speed, modes), DifficultyMode, WorldShift (keeps positions precise), Shop (coins, looks, boosts),
-                         IndiaProgress (cities, states, postcards and treasures found, saved on the phone),
+                         IndiaProgress (cities, states, postcards, treasures, animals and counters, saved on the phone),
+                         Badges (the 14 travel badges and which are earned),
                          Missions (three active missions, rewards, saved on the phone)
   Scripts/Journey/       JourneyManager (legs, road splits, km, towns, best scores), RouteDatabase (reads the network file),
                          JourneyLeg (one road in driving order), RouteGeometry (road shape: map position, heading, turns),
                          FamousPlaces (famous place facts), IndiaFacts (state facts and city quiz questions),
                          Treasures (one treasure per state)
   Scripts/Input/         PlayerInputReader (keyboard, swipe, tap)
-  Scripts/Audio/         GameAudio (music, effects, settings), MusicComposer, SoundEffects, SoundSynth, VehicleSound (engines, horns)
+  Scripts/Audio/         GameAudio (music, effects, settings), MusicComposer, SoundEffects, SoundSynth, VehicleSound (engines, horns),
+                         Speech (reads facts out loud with Android text-to-speech)
   Scripts/Player/        PlayerController, RunnerRig (body), RunnerAnimator (procedural animation), RunnerOutfit (shop colours)
   Scripts/World/         TrackManager, TrackChunk, HighwayBuilder (road, fields, trees), IndianBuildings (houses, shops, dhabas),
                          IndianVehicles (auto, tempo, bikes), ObstacleSpawner, ObstacleFactory, WorldTheme,
@@ -111,12 +120,15 @@ Assets/_Game/
                          BridgeBuilder (river bridges: deck, railings, water, banks, piers, boats),
                          Treasure (floating treasure: 13 shapes built in code, caught like a coin),
                          ScenicRegion + HighwayBuilder.Regions (desert, tropical, forest, Deccan, plains countryside),
-                         LandmarkBuilder (3D famous places: Taj, fort, minar, temple, stupa, bridge ... built in code)
+                         LandmarkBuilder (3D famous places: Taj, fort, minar, temple, stupa, bridge ... built in code),
+                         AnimalBuilder (cows, peacocks, camels, elephants, deer, monkeys built in code; their names and facts),
+                         DayNightCycle (day, evening, night, dawn: light, sky, haze, glowing windows, stars and moon)
   Scripts/World/Sudden/  SuddenObstacle (base + timings), OncomingVehicle, PopUpBlocker, SwingGate, SuddenObstacleFactory
   Scripts/CameraSystem/  CameraRig (start close-up, chase view, speed FOV, shake)
   Scripts/UI/            GameUI (HUD, start, pause, crash card), GameUI.Journey (city picker, next town, split prompt, banners),
                          GameUI.Continue (continue button, placeholder ad), GameUI.Points (points counter, "+1"), GameUI.Famous (famous place cards),
-                         GameUI.Shop (shop panel, coin counter, boost chips), GameUI.Sound (music/sound switches),
+                         GameUI.Shop (shop panel, coin counter, boost chips), GameUI.Sound (music/sound/voice switches),
+                         GameUI.Badges (animal cards, badge banners, BADGES page),
                          GameUI.Explore (state cards, road quiz, river card), GameUI.Notifications (swipe up to close cards), GameUI.India (MY INDIA book: map, passport, postcards, treasures),
                          GameUI.Treasures (treasure card, TREASURES page), GameUI.Missions (missions button, card, banners),
                          RouteMapGraphic (mini-map), IndiaMapGraphic (India map in the book)
@@ -124,7 +136,8 @@ Assets/_Game/
   Resources/Data/        india_network.json (cities and roads), famous_places.json (famous place facts),
                          india_facts.json (state facts, city quiz questions and facts, river facts), treasures.json (one treasure per state)
   Editor/                GameBuilder (one-click setup), AndroidBuilder (phone build), TextureGenerator, AudioExporter (sounds to wav),
-                         IconGenerator (paints the app icon: Taj Mahal at sunset with the road; menu Bharat Darshan > Make App Icon)
+                         IconGenerator (paints the app icon: sunset over hills, birds, fields and the road; menu Bharat Darshan > Make App Icon),
+                         AndroidManifestPatch (lets the app find the phone's text-to-speech voice on Android 11+)
   Art/Icon/              AppIcon.png (normal icon) and AppIconAdaptive.png (Android adaptive icon), made by IconGenerator
   Shaders/               CurvedLit (URP Lit that bends), CurvedText (board lettering)
   Settings/              URP assets, post-processing, WorldTheme (all materials)
@@ -145,8 +158,8 @@ Most values have tooltips in the Inspector:
 
 ## Next steps
 
-- Next phase ideas: animals by region (peacocks, elephants, camels walking), day and night, weather (monsoon rain), Hindi names once the text can be shaped.
+- Next phase ideas: animals that walk and move, weather (monsoon rain), Hindi names once the text can be shaped.
 - Replace the placeholder ad with a real ad SDK (see the Ads note above).
 - Run `build_network.py` online again when the Overpass servers are quieter, to add more famous places to the north and east roads.
-- City badges, more treasures for the states that have none yet.
+- More treasures for the states that have none yet.
 - Then coins, the shop and power-ups, then sound, music and effects.

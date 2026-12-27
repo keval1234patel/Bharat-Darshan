@@ -90,6 +90,7 @@ namespace InfiniteRoad.World
         public Material rock;             // granite boulders (the Deccan)
         public Material mustard;          // yellow mustard fields (north Indian plains)
         public Material landmarkStone;    // carved stone of famous monuments (white; each monument tints it)
+        public Material animalFur;        // matte white coat of the roadside animals (each animal tints it)
 
         // ---------- Runner ----------
         [Header("Runner character")]

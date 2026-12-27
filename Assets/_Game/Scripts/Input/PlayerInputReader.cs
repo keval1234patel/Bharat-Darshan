@@ -37,6 +37,10 @@ namespace InfiniteRoad.Input
         // Fired on a tap or a "confirm" key (used to start the game)
         public event Action Confirmed;
 
+        // True when the last Confirmed came from the keyboard (Space / Enter), false when it was a tap on the screen.
+        // The start screen only starts a run from the keyboard or its TAP TO RUN button, not from a tap anywhere.
+        public bool ConfirmFromKeyboard { get; private set; }
+
         // Fired when the pause key is pressed
         public event Action PauseRequested;
 
@@ -77,7 +81,7 @@ namespace InfiniteRoad.Input
             if (keyboard.rightArrowKey.wasPressedThisFrame || keyboard.dKey.wasPressedThisFrame) Issue(RunnerCommand.Right);
             if (keyboard.upArrowKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame) Issue(RunnerCommand.Jump);
             if (keyboard.downArrowKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame) Issue(RunnerCommand.Slide);
-            if (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.rKey.wasPressedThisFrame) Confirmed?.Invoke();
+            if (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.rKey.wasPressedThisFrame) ConfirmByKeyboard();
             if (keyboard.escapeKey.wasPressedThisFrame || keyboard.pKey.wasPressedThisFrame) PauseRequested?.Invoke();
 #else
             // Old input system fallback
@@ -85,7 +89,7 @@ namespace InfiniteRoad.Input
             if (UnityEngine.Input.GetKeyDown(KeyCode.RightArrow) || UnityEngine.Input.GetKeyDown(KeyCode.D)) Issue(RunnerCommand.Right);
             if (UnityEngine.Input.GetKeyDown(KeyCode.UpArrow) || UnityEngine.Input.GetKeyDown(KeyCode.W) || UnityEngine.Input.GetKeyDown(KeyCode.Space)) Issue(RunnerCommand.Jump);
             if (UnityEngine.Input.GetKeyDown(KeyCode.DownArrow) || UnityEngine.Input.GetKeyDown(KeyCode.S)) Issue(RunnerCommand.Slide);
-            if (UnityEngine.Input.GetKeyDown(KeyCode.Space) || UnityEngine.Input.GetKeyDown(KeyCode.Return) || UnityEngine.Input.GetKeyDown(KeyCode.R)) Confirmed?.Invoke();
+            if (UnityEngine.Input.GetKeyDown(KeyCode.Space) || UnityEngine.Input.GetKeyDown(KeyCode.Return) || UnityEngine.Input.GetKeyDown(KeyCode.R)) ConfirmByKeyboard();
             if (UnityEngine.Input.GetKeyDown(KeyCode.Escape) || UnityEngine.Input.GetKeyDown(KeyCode.P)) PauseRequested?.Invoke();
 #endif
         }
@@ -144,9 +148,17 @@ namespace InfiniteRoad.Input
                 isPressing = false;
                 if (!swipeUsed && !pressStartedOnUI)
                 {
+                    ConfirmFromKeyboard = false;
                     Confirmed?.Invoke();
                 }
             }
+        }
+
+        // A confirm key was pressed (Space, Enter or R)
+        private void ConfirmByKeyboard()
+        {
+            ConfirmFromKeyboard = true;
+            Confirmed?.Invoke();
         }
 
         // Converts the swipe distance from inches to pixels for this screen

@@ -25,8 +25,8 @@ namespace InfiniteRoad.EditorTools
         public const string ApkPath = "Builds/Android/BharatDarshan.apk";
 
         // Version shown to players, and the internal number that must go up with every release
-        private const string VersionName = "0.7.0";   // renamed to Bharat Darshan, with its own icon
-        private const int VersionCode = 7;
+        private const string VersionName = "0.8.0";   // animals, day and night, voice, badges, waiting at splits
+        private const int VersionCode = 8;
 
         // Menu item: builds the Android app and shows the file
         [MenuItem("Bharat Darshan/Build Android APK", priority = 20)]
@@ -96,6 +96,12 @@ namespace InfiniteRoad.EditorTools
 
             PlayerSettings.productName = AppName;
             IconGenerator.Apply(); // the Bharat Darshan launcher icon (painted in code)
+
+            // No engine logo at start-up: the phone shows the app icon while it opens, then the game's own
+            // start-up screen shows the icon and the name (GameUI.Splash)
+            PlayerSettings.SplashScreen.show = false;
+            PlayerSettings.SplashScreen.showUnityLogo = false;
+            PlayerSettings.SplashScreen.backgroundColor = new Color32(0x20, 0x21, 0x24, 0xFF); // the game's dark colour
             PlayerSettings.SetApplicationIdentifier(android, ApplicationId);
             PlayerSettings.bundleVersion = VersionName;
             PlayerSettings.Android.bundleVersionCode = VersionCode;
@@ -113,6 +119,7 @@ namespace InfiniteRoad.EditorTools
             // The UI is created in code while the game runs, so no scene file refers to the UI shader
             // and Unity leaves it out of the build (the UI then shows up bright magenta). Force it in.
             EnsureShaderAlwaysIncluded("UI/Default");
+            EnsureShaderAlwaysIncluded("Sprites/Default"); // the stars and moon of the night sky (DayNightCycle)
         }
 
         // Adds a shader to "Always Included Shaders" (Project Settings > Graphics) if it is not there yet

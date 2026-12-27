@@ -65,7 +65,15 @@ namespace InfiniteRoad.UI
         // The label at the top of the box before the question is answered
         private const string QuizAskLabel = "QUIZ  ·  TAP THE ANSWER  ·  +20 ●";
 
+        // Once answered, the box slides up and fades out over this long (seconds), this far (UI pixels)
+        private const float QuizCloseSeconds = 0.4f;
+        private const float QuizCloseRise = 140f;
+        private const float QuizResultPopSeconds = 1.6f; // "RIGHT! +20" floats above the runner this long
+
         private GameObject quizBox;              // the yellow question box
+        private CanvasGroup quizGroup;           // fades the box out when it closes
+        private Vector2 quizBoxRestPosition;     // where the box sits when open
+        private float quizCloseElapsed = -1f;    // seconds since the box started closing (negative = not closing)
         private Text quizLabelText;              // "QUIZ · TAP THE ANSWER", then "RIGHT! +20 ●" or "GOOD TRY!"
         private Text quizQuestionText;           // "Where is the Taj Mahal?", then the answer sentence
         private string quizForkKey;              // which split the current question belongs to
@@ -138,6 +146,7 @@ namespace InfiniteRoad.UI
             if (forkPrompt != null && forkPrompt.activeSelf) return;
 
             FillStateCard(stateWaiting);
+            Speech.Speak("Welcome to " + stateWaiting.name + "! Here people say " + stateWaiting.greeting + " " + stateWaiting.fact, Speech.StateTag);
             stateWaiting = null;
             stateCardTimer = StateCardDuration;
             GameAudio.Play(Sfx.FamousChime);
@@ -260,16 +269,40 @@ namespace InfiniteRoad.UI
                     if (quizCurrent != null) SetUpQuizAnswers(journey.LeftOption.to, journey.RightOption.to);
                 }
             }
-            bool show = forkShowing && quizCurrent != null && game.State == GameState.Running;
+            bool show = forkShowing && quizCurrent != null && game.State == GameState.Running && !QuizClosed();
             if (quizBox.activeSelf != show) quizBox.SetActive(show);
+            if (show) AnimateQuizClose();
+        }
+
+        // True once the answered box has finished sliding away
+        private bool QuizClosed() { return quizCloseElapsed >= QuizCloseSeconds; }
+
+        // Slides the answered box up and fades it out (nothing to do while it is open)
+        private void AnimateQuizClose()
+        {
+            if (quizCloseElapsed < 0f) return;
+            quizCloseElapsed += Time.unscaledDeltaTime;
+            float amount = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(quizCloseElapsed / QuizCloseSeconds));
+            quizBox.GetComponent<RectTransform>().anchoredPosition = quizBoxRestPosition + new Vector2(0f, QuizCloseRise * amount);
+            quizGroup.alpha = 1f - amount;
+        }
+
+        // Puts the box back in place, fully visible (a new question)
+        private void ResetQuizBox()
+        {
+            quizCloseElapsed = -1f;
+            if (quizGroup != null) quizGroup.alpha = 1f;
+            if (quizBox != null) quizBox.GetComponent<RectTransform>().anchoredPosition = quizBoxRestPosition;
         }
 
         // Fills in a new question: the question text and the two city names on the buttons (left road, right road)
         private void SetUpQuizAnswers(CityData leftCity, CityData rightCity)
         {
             quizAnswered = false;
+            ResetQuizBox();
             quizLabelText.text = QuizAskLabel;
             quizQuestionText.text = quizCurrent.question;
+            Speech.Speak("Quiz time! " + quizCurrent.question + " " + leftCity.name + ", or " + rightCity.name + "?", Speech.QuizTag);
             CityData[] cities = { leftCity, rightCity };
             for (int i = 0; i < cities.Length; i++)
             {
@@ -294,16 +327,22 @@ namespace InfiniteRoad.UI
                 GameManager.Instance?.AddBonusCoins(QuizBonusCoins);
                 GameAudio.Play(Sfx.Buy);
                 Missions.AddProgress(MissionKind.QuizTotal);
+                IndiaProgress.AddCount(Badges.QuizCounter, 1); // towards the QUIZ STAR badge
                 quizLabelText.text = "RIGHT!  +" + QuizBonusCoins + " ●";
+                ShowPop("RIGHT!  +" + QuizBonusCoins + " ●", Success, QuizResultPopSeconds);
             }
             else
             {
                 GameAudio.Play(Sfx.Denied);
                 quizLabelText.text = "GOOD TRY!";
+                ShowPop("GOOD TRY!", Warning, QuizResultPopSeconds);
             }
+            quizCloseElapsed = 0f; // the box closes now (slides up); the answer is said out loud and shown on the next banner
             quizQuestionText.text = quizCurrent.answer;
+            Speech.Skip(Speech.QuizTag); // answered: the question need not be read (any more)
+            Speech.Speak((right ? "Right! " : "Good try! ") + quizCurrent.answer);
 
-            // The correct answer turns green; a wrong pick turns red; the one not picked fades
+            // The correct answer turns green; a wrong pick turns red; the one not picked fades (seen while the box slides away)
             for (int i = 0; i < quizAnswerBoxes.Length; i++)
             {
                 bool correct = quizAnswerIds[i] == quizCurrent.id;
@@ -314,8 +353,8 @@ namespace InfiniteRoad.UI
             }
         }
 
-        // A road was taken: the quiz is over. A question that was never answered shows its answer on the
-        // "HEADING TO" banner, so the player still learns it. Returns true when that banner was shown here.
+        // A road was taken: the quiz is over. The answer is shown on the "HEADING TO" banner (the box closed as soon
+        // as it was answered), so the player always sees it. Returns true when that banner was shown here.
         private bool TryShowQuizResult(JourneyLeg leg)
         {
             if (quizCurrent == null || leg == null || leg.to == null) return false;
@@ -323,7 +362,8 @@ namespace InfiniteRoad.UI
             bool answered = quizAnswered;
             quizCurrent = null;
             if (quizBox != null) quizBox.SetActive(false);
-            if (answered) return false; // the box already showed the answer: the usual "HEADING TO" banner follows
+            ResetQuizBox();
+            if (!answered) Speech.Speak(quiz.answer); // not answered: still say the answer
 
             ShowBanner("HEADING TO " + leg.to.name.ToUpperInvariant(), quiz.answer, Success);
             return true;
@@ -337,6 +377,8 @@ namespace InfiniteRoad.UI
             SetAnchors(box.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 new Vector2(-ForkPromptHalfWidth, -top - QuizBoxHeight), new Vector2(ForkPromptHalfWidth, -top));
             quizBox = box.gameObject;
+            quizBoxRestPosition = box.rectTransform.anchoredPosition;
+            quizGroup = quizBox.AddComponent<CanvasGroup>();
 
             quizLabelText = CreateText("Label", box.rectTransform, QuizAskLabel, 28, FontStyle.Bold, TextAnchor.MiddleCenter, Dark);
             SetAnchors(quizLabelText.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(16f, -50f), new Vector2(-16f, -8f));
@@ -387,6 +429,7 @@ namespace InfiniteRoad.UI
         private void OnBridgeReached(string riverName)
         {
             Missions.AddProgress(MissionKind.BridgesTotal); // "cross N river bridges"
+            IndiaProgress.AddCount(Badges.BridgesCounter, 1); // towards the RIVER CROSSER badge
             if (string.IsNullOrEmpty(riverName)) return;
 
             // A famous river (in famous_places.json) gets its postcard here, and no second card later at its board
@@ -399,7 +442,8 @@ namespace InfiniteRoad.UI
 
             string fact = IndiaFacts.RiverFactFor(riverName) ?? (place != null ? place.fact : null);
             GameAudio.Play(Sfx.FamousChime);
-            ShowInfoCard("RIVER CROSSING  ·  ON A BRIDGE", riverName, fact);
+            GameAudio.Play(Sfx.River); // the sound of the water under the bridge
+            ShowInfoCard("RIVER CROSSING  ·  ON A BRIDGE", riverName, fact, "We are crossing the " + riverName + "! " + (fact ?? ""));
         }
 
         // Starts / stops listening for bridges

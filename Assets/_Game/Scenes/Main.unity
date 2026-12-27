@@ -37,7 +37,7 @@ RenderSettings:
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 8900000, guid: 31f8fb8c03d9937459031fb1c22a185f, type: 3}
-  m_Sun: {fileID: 221497303}
+  m_Sun: {fileID: 757340708}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &221497302
+--- !u!1 &41684986
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,396 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 221497304}
-  - component: {fileID: 221497303}
+  - component: {fileID: 41684989}
+  - component: {fileID: 41684987}
+  - component: {fileID: 41684988}
+  m_Layer: 0
+  m_Name: Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &41684987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41684986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 110e2aa93af3067438881133cad5130b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Input.PlayerInputReader
+  swipeDistanceInches: 0.22
+--- !u!114 &41684988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41684986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11c1752c49a46e3418e8d5089af9cd5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Player.PlayerController
+  laneChangeSmoothTime: 0.075
+  jumpHeight: 1.45
+  gravity: 34
+  fastFallSpeed: 28
+  slideDuration: 0.75
+  jumpBufferTime: 0.15
+  stumbleCooldown: 0.5
+  bodyRadius: 0.28
+  standingHeight: 1.75
+  slidingHeight: 0.85
+--- !u!4 &41684989
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41684986}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 733224447}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &317205106
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 317205110}
+  - component: {fileID: 317205109}
+  - component: {fileID: 317205108}
+  - component: {fileID: 317205107}
+  m_Layer: 0
+  m_Name: Game
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &317205107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317205106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 206b696edaad8aa4e9196dd9edfbb528, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.World.CurvedWorld
+  runner: {fileID: 41684989}
+  maxBend: 0.0016
+  fullTurnDegrees: 35
+  lookAheadKm: 16
+  wanderStrength: 0.3
+  wanderPeriodKm: 28
+  smoothTime: 1.8
+--- !u!114 &317205108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317205106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dea413f7d8b39dc498bfdd6545df98b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Journey.JourneyManager
+  metersPerKm: 13
+  startForkMeters: 240
+  forkAlignMeters: 30
+--- !u!114 &317205109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317205106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ba49669bbf2f0a44af5c60a488c95a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Core.GameManager
+  easy:
+    startSpeed: 9
+    maxSpeed: 18
+    speedRampSeconds: 150
+    gapMultiplier: 1.3
+    multiLaneMultiplier: 0.55
+    suddenChanceMultiplier: 0.6
+    warningTimeMultiplier: 1.35
+    obstaclesOff: 0
+  normal:
+    startSpeed: 11
+    maxSpeed: 26
+    speedRampSeconds: 110
+    gapMultiplier: 1
+    multiLaneMultiplier: 1
+    suddenChanceMultiplier: 1
+    warningTimeMultiplier: 1
+    obstaclesOff: 0
+  hard:
+    startSpeed: 13
+    maxSpeed: 31
+    speedRampSeconds: 80
+    gapMultiplier: 0.88
+    multiLaneMultiplier: 1.3
+    suddenChanceMultiplier: 1.5
+    warningTimeMultiplier: 0.8
+    obstaclesOff: 0
+  explorer:
+    startSpeed: 10
+    maxSpeed: 17
+    speedRampSeconds: 160
+    gapMultiplier: 1
+    multiLaneMultiplier: 0
+    suddenChanceMultiplier: 0
+    warningTimeMultiplier: 1
+    obstaclesOff: 1
+  crashSlowMotionScale: 0.3
+  crashSlowMotionDuration: 0.6
+--- !u!4 &317205110
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317205106}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &600921604
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 600921606}
+  - component: {fileID: 600921605}
+  m_Layer: 0
+  m_Name: UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &600921605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600921604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e95fbc3ea4cd545b56af871e9f603f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.UI.GameUI
+  input: {fileID: 41684987}
+  gameOverDelay: 1.1
+--- !u!4 &600921606
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600921604}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &633234098
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 633234101}
+  - component: {fileID: 633234100}
+  - component: {fileID: 633234099}
+  m_Layer: 0
+  m_Name: Track
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &633234099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633234098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6322ff54bd9924b479b686911413f93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.World.TrackManager
+  theme: {fileID: 11400000, guid: d308a670b922c48489532cc23181b798, type: 2}
+  player: {fileID: 41684989}
+  obstacleSpawner: {fileID: 633234100}
+  chunkLength: 30
+  chunksAhead: 8
+  chunksBehind: 2
+  originShiftDistance: 300
+  seed: 0
+--- !u!114 &633234100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633234098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 640e0c98d69ec684bac6fcbd031b6ce4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.World.ObstacleSpawner
+  safeStartDistance: 80
+  gapSecondsAtStart: 1.6
+  gapSecondsAtMax: 0.95
+  minimumGapSeconds: 0.8
+  breatherChance: 0.1
+  twoLaneChance: {x: 0.32, y: 0.45}
+  jumpWeight: 0.36
+  slideWeight: 0.24
+  dodgeWeight: 0.4
+  suddenObstaclesEnabled: 1
+  suddenStartDistance: 150
+  suddenRowChance: {x: 0.12, y: 0.3}
+  minSecondsBetweenSudden: 3.5
+  suddenCompanionChance: {x: 0.1, y: 0.5}
+  vanWeight: 0.3
+  popUpWeight: 0.25
+  gateWeight: 0.2
+  suddenTimings:
+    vanAppearSeconds: 6
+    vanWarningSeconds: 3.2
+    vanSpeed: 11
+    popUpRaisedLead: 1
+    popUpRiseDuration: 0.3
+    popUpWarningSeconds: 1.1
+    gateClosedLead: 1.1
+    gateCloseDuration: 0.55
+    gateWarningSeconds: 1
+--- !u!4 &633234101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633234098}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &733224446
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 733224447}
+  - component: {fileID: 733224449}
+  - component: {fileID: 733224448}
+  m_Layer: 0
+  m_Name: Runner Model
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &733224447
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733224446}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 41684989}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &733224448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733224446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f65cfb704e9f54246bf95f2ce6983fe8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Player.RunnerAnimator
+  rig: {fileID: 733224449}
+  player: {fileID: 41684988}
+  baseCadence: 1.15
+  cadencePerSpeed: 0.085
+  blendSharpness: 14
+--- !u!114 &733224449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733224446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baf0f1465a8a1a14a97ece23bfd87f0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Player.RunnerRig
+  theme: {fileID: 11400000, guid: d308a670b922c48489532cc23181b798, type: 2}
+--- !u!1 &757340707
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 757340709}
+  - component: {fileID: 757340708}
   m_Layer: 0
   m_Name: Sun
   m_TagString: Untagged
@@ -136,13 +524,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!108 &221497303
+--- !u!108 &757340708
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 221497302}
+  m_GameObject: {fileID: 757340707}
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
@@ -201,13 +589,13 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!4 &221497304
+--- !u!4 &757340709
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 221497302}
+  m_GameObject: {fileID: 757340707}
   serializedVersion: 2
   m_LocalRotation: {x: 0.11494573, y: 0.4029126, z: -0.05108699, w: 0.9065534}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -216,7 +604,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &744501256
+--- !u!1 &1150640495
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -224,82 +612,39 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 744501259}
-  - component: {fileID: 744501258}
-  - component: {fileID: 744501257}
+  - component: {fileID: 1150640497}
+  - component: {fileID: 1150640496}
   m_Layer: 0
-  m_Name: Track
+  m_Name: Post Processing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &744501257
+--- !u!114 &1150640496
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 744501256}
+  m_GameObject: {fileID: 1150640495}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6322ff54bd9924b479b686911413f93d, type: 3}
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.World.TrackManager
-  theme: {fileID: 11400000, guid: d308a670b922c48489532cc23181b798, type: 2}
-  player: {fileID: 1919712243}
-  obstacleSpawner: {fileID: 744501258}
-  chunkLength: 30
-  chunksAhead: 8
-  chunksBehind: 2
-  originShiftDistance: 300
-  seed: 0
---- !u!114 &744501258
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 744501256}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 640e0c98d69ec684bac6fcbd031b6ce4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.World.ObstacleSpawner
-  safeStartDistance: 80
-  gapSecondsAtStart: 1.6
-  gapSecondsAtMax: 0.95
-  minimumGapSeconds: 0.8
-  breatherChance: 0.1
-  twoLaneChance: {x: 0.32, y: 0.45}
-  jumpWeight: 0.36
-  slideWeight: 0.24
-  dodgeWeight: 0.4
-  suddenObstaclesEnabled: 1
-  suddenStartDistance: 150
-  suddenRowChance: {x: 0.12, y: 0.3}
-  minSecondsBetweenSudden: 3.5
-  suddenCompanionChance: {x: 0.1, y: 0.5}
-  vanWeight: 0.3
-  popUpWeight: 0.25
-  gateWeight: 0.2
-  suddenTimings:
-    vanAppearSeconds: 6
-    vanWarningSeconds: 3.2
-    vanSpeed: 11
-    popUpRaisedLead: 1
-    popUpRiseDuration: 0.3
-    popUpWarningSeconds: 1.1
-    gateClosedLead: 1.1
-    gateCloseDuration: 0.55
-    gateWarningSeconds: 1
---- !u!4 &744501259
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: c1a5321c4f420814d9d77f9f9f256b5e, type: 2}
+--- !u!4 &1150640497
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 744501256}
+  m_GameObject: {fileID: 1150640495}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -308,7 +653,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1260073336
+--- !u!1 &1329979374
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -316,108 +661,35 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1260073340}
-  - component: {fileID: 1260073339}
-  - component: {fileID: 1260073338}
-  - component: {fileID: 1260073337}
+  - component: {fileID: 1329979376}
+  - component: {fileID: 1329979375}
   m_Layer: 0
-  m_Name: Game
+  m_Name: Day Night Cycle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1260073337
+--- !u!114 &1329979375
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1260073336}
+  m_GameObject: {fileID: 1329979374}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206b696edaad8aa4e9196dd9edfbb528, type: 3}
+  m_Script: {fileID: 11500000, guid: f42f2917bcbea3540b17adb27cc8228f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.World.CurvedWorld
-  runner: {fileID: 1919712243}
-  maxBend: 0.0016
-  fullTurnDegrees: 35
-  lookAheadKm: 16
-  wanderStrength: 0.3
-  wanderPeriodKm: 28
-  smoothTime: 1.8
---- !u!114 &1260073338
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1260073336}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dea413f7d8b39dc498bfdd6545df98b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Journey.JourneyManager
-  metersPerKm: 13
-  startForkMeters: 240
-  forkAlignMeters: 30
---- !u!114 &1260073339
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1260073336}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ba49669bbf2f0a44af5c60a488c95a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Core.GameManager
-  easy:
-    startSpeed: 9
-    maxSpeed: 18
-    speedRampSeconds: 150
-    gapMultiplier: 1.3
-    multiLaneMultiplier: 0.55
-    suddenChanceMultiplier: 0.6
-    warningTimeMultiplier: 1.35
-    obstaclesOff: 0
-  normal:
-    startSpeed: 11
-    maxSpeed: 26
-    speedRampSeconds: 110
-    gapMultiplier: 1
-    multiLaneMultiplier: 1
-    suddenChanceMultiplier: 1
-    warningTimeMultiplier: 1
-    obstaclesOff: 0
-  hard:
-    startSpeed: 13
-    maxSpeed: 31
-    speedRampSeconds: 80
-    gapMultiplier: 0.88
-    multiLaneMultiplier: 1.3
-    suddenChanceMultiplier: 1.5
-    warningTimeMultiplier: 0.8
-    obstaclesOff: 0
-  explorer:
-    startSpeed: 10
-    maxSpeed: 17
-    speedRampSeconds: 160
-    gapMultiplier: 1
-    multiLaneMultiplier: 0
-    suddenChanceMultiplier: 0
-    warningTimeMultiplier: 1
-    obstaclesOff: 1
-  crashSlowMotionScale: 0.3
-  crashSlowMotionDuration: 0.6
---- !u!4 &1260073340
+  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.World.DayNightCycle
+  theme: {fileID: 11400000, guid: d308a670b922c48489532cc23181b798, type: 2}
+--- !u!4 &1329979376
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1260073336}
+  m_GameObject: {fileID: 1329979374}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -426,7 +698,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1483107586
+--- !u!1 &1754202486
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -434,74 +706,11 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1483107587}
-  - component: {fileID: 1483107589}
-  - component: {fileID: 1483107588}
-  m_Layer: 0
-  m_Name: Runner Model
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1483107587
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1483107586}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1919712243}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1483107588
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1483107586}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f65cfb704e9f54246bf95f2ce6983fe8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Player.RunnerAnimator
-  rig: {fileID: 1483107589}
-  player: {fileID: 1919712242}
-  baseCadence: 1.15
-  cadencePerSpeed: 0.085
-  blendSharpness: 14
---- !u!114 &1483107589
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1483107586}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: baf0f1465a8a1a14a97ece23bfd87f0c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Player.RunnerRig
-  theme: {fileID: 11400000, guid: d308a670b922c48489532cc23181b798, type: 2}
---- !u!1 &1524392543
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1524392548}
-  - component: {fileID: 1524392547}
-  - component: {fileID: 1524392546}
-  - component: {fileID: 1524392545}
-  - component: {fileID: 1524392544}
+  - component: {fileID: 1754202491}
+  - component: {fileID: 1754202490}
+  - component: {fileID: 1754202489}
+  - component: {fileID: 1754202488}
+  - component: {fileID: 1754202487}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -509,19 +718,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1524392544
+--- !u!114 &1754202487
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1524392543}
+  m_GameObject: {fileID: 1754202486}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c0b3226b5916f24c8a52014182f935f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.CameraSystem.CameraRig
-  target: {fileID: 1919712242}
+  target: {fileID: 41684988}
   chaseOffset: {x: 0, y: 3, z: -6}
   chaseLookOffset: {x: 0, y: 1.2, z: 8}
   laneFollowAmount: 0.75
@@ -533,13 +742,13 @@ MonoBehaviour:
   horizontalFov: 75
   verticalFovLimits: {x: 52, y: 88}
   speedFovBoost: 9
---- !u!114 &1524392545
+--- !u!114 &1754202488
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1524392543}
+  m_GameObject: {fileID: 1754202486}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
@@ -577,21 +786,21 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &1524392546
+--- !u!81 &1754202489
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1524392543}
+  m_GameObject: {fileID: 1754202486}
   m_Enabled: 1
---- !u!20 &1524392547
+--- !u!20 &1754202490
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1524392543}
+  m_GameObject: {fileID: 1754202486}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
@@ -636,180 +845,16 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &1524392548
+--- !u!4 &1754202491
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1524392543}
+  m_GameObject: {fileID: 1754202486}
   serializedVersion: 2
   m_LocalRotation: {x: -0.011926501, y: 0.9610591, z: -0.042005412, w: -0.27287135}
   m_LocalPosition: {x: 2.3, y: 1.45, z: 3.4}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1716955235
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1716955237}
-  - component: {fileID: 1716955236}
-  m_Layer: 0
-  m_Name: Post Processing
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1716955236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1716955235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
-  m_IsGlobal: 1
-  priority: 0
-  blendDistance: 0
-  weight: 1
-  sharedProfile: {fileID: 11400000, guid: c1a5321c4f420814d9d77f9f9f256b5e, type: 2}
---- !u!4 &1716955237
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1716955235}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1919712240
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1919712243}
-  - component: {fileID: 1919712241}
-  - component: {fileID: 1919712242}
-  m_Layer: 0
-  m_Name: Player
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1919712241
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1919712240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 110e2aa93af3067438881133cad5130b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Input.PlayerInputReader
-  swipeDistanceInches: 0.22
---- !u!114 &1919712242
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1919712240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 11c1752c49a46e3418e8d5089af9cd5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.Player.PlayerController
-  laneChangeSmoothTime: 0.075
-  jumpHeight: 1.45
-  gravity: 34
-  fastFallSpeed: 28
-  slideDuration: 0.75
-  jumpBufferTime: 0.15
-  stumbleCooldown: 0.5
-  bodyRadius: 0.28
-  standingHeight: 1.75
-  slidingHeight: 0.85
---- !u!4 &1919712243
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1919712240}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1483107587}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2139792707
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2139792709}
-  - component: {fileID: 2139792708}
-  m_Layer: 0
-  m_Name: UI
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2139792708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2139792707}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5e95fbc3ea4cd545b56af871e9f603f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InfiniteRoad.UI.GameUI
-  input: {fileID: 1919712241}
-  gameOverDelay: 1.1
---- !u!4 &2139792709
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2139792707}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -819,10 +864,11 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 221497304}
-  - {fileID: 1716955237}
-  - {fileID: 1260073340}
-  - {fileID: 1919712243}
-  - {fileID: 744501259}
-  - {fileID: 1524392548}
-  - {fileID: 2139792709}
+  - {fileID: 757340709}
+  - {fileID: 1329979376}
+  - {fileID: 1150640497}
+  - {fileID: 317205110}
+  - {fileID: 41684989}
+  - {fileID: 633234101}
+  - {fileID: 1754202491}
+  - {fileID: 600921606}

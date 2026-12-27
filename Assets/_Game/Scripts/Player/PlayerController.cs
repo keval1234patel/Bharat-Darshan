@@ -181,6 +181,14 @@ namespace InfiniteRoad.Player
             }
         }
 
+        // Moves to a lane (0 = left, 2 = right), one step at a time. Used when the player taps a road's name at a split.
+        public void MoveToLane(int lane)
+        {
+            if (game == null || game.State != GameState.Running || IsCrashed) return;
+            int wanted = Mathf.Clamp(lane, 0, StreetLayout.LaneCount - 1);
+            while (targetLane != wanted) ChangeLane(wanted > targetLane ? 1 : -1);
+        }
+
         // Moves one lane to the left (-1) or right (+1), if there is a lane there
         private void ChangeLane(int direction)
         {

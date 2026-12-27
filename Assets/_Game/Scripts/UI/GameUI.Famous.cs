@@ -125,6 +125,48 @@ namespace InfiniteRoad.UI
             famousWaiting = null;
         }
 
+        // ---------- A city's famous things, shown one after another while passing through it ----------
+        private const float CityHighlightGap = 2f;          // seconds of free screen between two of them
+        private const float CityHighlightTimeLimit = 90f;   // after this long (seconds of running) the rest are skipped
+
+        private readonly Queue<CityHighlight> cityHighlightsWaiting = new Queue<CityHighlight>(); // still to show
+        private string cityHighlightsCity;          // the city they belong to ("JAIPUR")
+        private float cityHighlightsSince;          // run time when the city was reached
+        private float cityHighlightLastShown;       // real time the last one went away (or was shown)
+
+        // A big city was reached: its famous things will follow the welcome card, one by one
+        private void QueueCityHighlights(string cityName)
+        {
+            cityHighlightsWaiting.Clear();
+            foreach (CityHighlight highlight in IndiaFacts.CityHighlights(cityName)) cityHighlightsWaiting.Enqueue(highlight);
+            cityHighlightsCity = cityName.ToUpperInvariant();
+            GameManager game = GameManager.Instance;
+            cityHighlightsSince = game != null ? game.RunTime : 0f;
+            cityHighlightLastShown = Time.unscaledTime;
+        }
+
+        // Every frame: shows the next famous thing of the city when the screen is free
+        private void UpdateCityHighlights(GameManager game)
+        {
+            if (cityHighlightsWaiting.Count == 0 || game.State != GameState.Running) return;
+            if (game.RunTime - cityHighlightsSince > CityHighlightTimeLimit)
+            {
+                cityHighlightsWaiting.Clear(); // the city is far behind now
+                return;
+            }
+            if (FamousScreenBusy())
+            {
+                cityHighlightLastShown = Time.unscaledTime; // the gap counts from when the screen became free
+                return;
+            }
+            if (Time.unscaledTime - cityHighlightLastShown < CityHighlightGap) return;
+
+            CityHighlight next = cityHighlightsWaiting.Dequeue();
+            GameAudio.Play(Sfx.FamousChime);
+            ShowInfoCard("FAMOUS IN " + cityHighlightsCity, next.name, next.fact);
+            cityHighlightLastShown = Time.unscaledTime;
+        }
+
         // True while something more important is on screen: the road choice, the city card, a banner or a lane warning
         private bool FamousScreenBusy()
         {
@@ -155,8 +197,9 @@ namespace InfiniteRoad.UI
         }
 
         // Shows the dark card with a small yellow kind line, a big title and a short fact.
-        // Used for famous places, rivers being crossed and new treasures.
-        private void ShowInfoCard(string kind, string title, string fact)
+        // Used for famous places, rivers being crossed, new treasures and animals.
+        // The voice reads it out: "spoken" if given, otherwise the title and the fact.
+        private void ShowInfoCard(string kind, string title, string fact, string spoken = null)
         {
             if (famousGroup == null) return; // HUD not built yet
             famousKindText.text = kind;
@@ -164,6 +207,7 @@ namespace InfiniteRoad.UI
             famousFactText.text = fact ?? "";
             famousTimer = FamousCardDuration;
             toastTimer = 0f; // the small banner would sit on top of the card
+            Speech.Speak(spoken ?? (title + ". " + (fact ?? "")), Speech.InfoTag);
         }
 
         // Slides the card in, holds it, slides it out. A big city card or the road choice push it away at once.

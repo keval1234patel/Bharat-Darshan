@@ -81,6 +81,7 @@ MonoBehaviour:
   rock: {fileID: 2100000, guid: d5330170e539b2a4692928f56f423558, type: 2}
   mustard: {fileID: 2100000, guid: db5cf9d2e578197488b5f8f9b147be83, type: 2}
   landmarkStone: {fileID: 2100000, guid: b59e6c90d1b2f2d4e84d9d3997a5e540, type: 2}
+  animalFur: {fileID: 2100000, guid: 5b560df592b54a843a5225a265fa3c13, type: 2}
   skin: {fileID: 2100000, guid: 85e11eb8d6bd8a34baec079e4905e86a, type: 2}
   shirt: {fileID: 2100000, guid: 544a38ad0b5c4c841b9b68558bb8b8e5, type: 2}
   shorts: {fileID: 2100000, guid: f81550e7c798e5b44ba1fa6e765e8fe9, type: 2}

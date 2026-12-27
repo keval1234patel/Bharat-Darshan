@@ -26,6 +26,16 @@ namespace InfiniteRoad.Journey
         public string question;   // the question, e.g. "Where is the Taj Mahal?"
         public string answer;     // the answer sentence shown afterwards, e.g. "The Taj Mahal is in Agra."
         public string fact;       // one short, interesting fact, shown on the "WELCOME TO" card
+        public string famous;     // what the city is famous for, e.g. "Charminar, Golconda Fort, biryani"
+        public CityHighlight[] highlights; // a few of those famous things, each with a short fact (shown while passing through)
+    }
+
+    // One famous thing of a city, e.g. "Hawa Mahal" with a one-line fact
+    [Serializable]
+    public class CityHighlight
+    {
+        public string name;   // "Hawa Mahal"
+        public string fact;   // "The Palace of Winds has 953 small windows..."
     }
 
     // A short fact about a river, shown when the runner crosses it on a bridge
@@ -84,6 +94,20 @@ namespace InfiniteRoad.Journey
         {
             CityQuiz entry = Quiz(cityIdOrName);
             return entry != null && !string.IsNullOrEmpty(entry.fact) ? entry.fact : null;
+        }
+
+        // A city's famous things with their facts (an empty array if the file has none)
+        public static CityHighlight[] CityHighlights(string cityIdOrName)
+        {
+            CityQuiz entry = Quiz(cityIdOrName);
+            return entry != null && entry.highlights != null ? entry.highlights : new CityHighlight[0];
+        }
+
+        // What a city is famous for (its famous places and foods), or null if the file has nothing for it
+        public static string CityFamous(string cityIdOrName)
+        {
+            CityQuiz entry = Quiz(cityIdOrName);
+            return entry != null && !string.IsNullOrEmpty(entry.famous) ? entry.famous : null;
         }
 
         // A fact about a river from its map name ("Narmada River"). Small rivers without their own fact get one of

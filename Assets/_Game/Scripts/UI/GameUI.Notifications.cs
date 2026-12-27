@@ -1,3 +1,4 @@
+using InfiniteRoad.Audio;
 using InfiniteRoad.Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -44,16 +45,19 @@ namespace InfiniteRoad.UI
             if (CardUnderPoint(famousGroup, famousRect, famousTimer, FamousCardSlideTime, screenPoint))
             {
                 famousTimer = FamousCardSlideTime; // the normal slide-out plays from here
+                Speech.Skip(Speech.InfoTag); // the card is gone: skip its words (the others still follow)
                 return true;
             }
             if (CardUnderPoint(stateCardGroup, stateCardRect, stateCardTimer, StateCardSlideTime, screenPoint))
             {
                 stateCardTimer = StateCardSlideTime;
+                Speech.Skip(Speech.StateTag);
                 return true;
             }
             if (CardUnderPoint(cityCardGroup, cityCardRect, cityCardTimer, CityCardSlideTime, screenPoint))
             {
                 cityCardTimer = CityCardSlideTime;
+                Speech.Skip(Speech.CityTag);
                 return true;
             }
             RectTransform toastRect = toastBackground != null ? toastBackground.rectTransform : null;

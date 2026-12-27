@@ -105,9 +105,13 @@ namespace InfiniteRoad.World
         // ---------- Treasures ----------
 
         // The first treasure comes this far into a run, then one every this many game meters
-        // (about every 25 seconds of running): often enough to look forward to, rare enough to stay special
-        private const float FirstTreasureRun = 160f;
-        private const float TreasureEveryMeters = 420f;
+        // (about once a minute of running): rare enough to stay special, and the speed rush does not take over the trip
+        private const float FirstTreasureRun = 400f;
+        private const float TreasureEveryMeters = 1100f;
+
+        // No treasure this close before a river (game meters): its speed rush (about 200 m) would rush the runner
+        // over the bridge, and the river's card and water sound would be over too quickly
+        private const float TreasureRiverClearMeters = 400f;
 
         // Run distance where the next treasure is due
         private float nextTreasureRun;
@@ -131,6 +135,34 @@ namespace InfiniteRoad.World
 
         // Re-used list of the boards near a chunk, to look for monuments
         private readonly List<RoadSign> monumentSigns = new List<RoadSign>();
+
+        // ---------- Animals beside the road ----------
+
+        // Chance that a chunk of open countryside has a group of animals in its fields
+        private const float AnimalChance = 0.22f;
+
+        // Animals stand in the fields this far from the road centre (meters): close enough to see well,
+        // clear of the road, the shoulder and the roadside trees
+        private const float AnimalMinX = 11f;
+        private const float AnimalMaxX = 15f;
+
+        // Animals are only placed where the roadside is mostly fields (settlement below this)
+        private const float AnimalMaxSettlement = 0.3f;
+
+        // How a group stands together (the spacing itself depends on the kind: Animals.GroupSpacing), and how far inside the chunk
+        private const float AnimalGroupStepShare = 0.75f;   // along the road, each animal is this share of the spacing past the one before
+        private const float AnimalGroupRowShare = 0.8f;     // the second row stands this share of the spacing further from the road
+        private const float AnimalBabyScale = 0.62f;        // a young animal's size compared with the grown-ups
+        private const float AnimalEdgeMargin = 4f;
+
+        // Animals are drawn a little bigger than life, so children can see them well from the road
+        private const float AnimalScale = 1.25f;
+
+        // Raised when the runner passes a group of animals (the HUD may show a card about them)
+        public static event System.Action<AnimalKind> AnimalPassed;
+
+        // Where animal groups stand (world Z) and their kind, until the runner passes them
+        private readonly List<KeyValuePair<float, AnimalKind>> animalSightings = new List<KeyValuePair<float, AnimalKind>>();
 
         // Raised when the runner reaches the start of a bridge, with the river's name ("Narmada River")
         public static event System.Action<string> BridgeReached;
@@ -389,6 +421,7 @@ namespace InfiniteRoad.World
             nextChunkRunDistance = -chunkLength * chunksBehind; // the runner starts the run at distance 0
             bridgeChunksLeft = 0;
             bridgeStarts.Clear();
+            animalSightings.Clear();
             nextTreasureRun = FirstTreasureRun;
             GameManager game = GameManager.Instance;
             obstacleSpawner.Initialize(runSeed, PlayerZ(), game != null ? game.Profile : null);
@@ -402,6 +435,7 @@ namespace InfiniteRoad.World
             if (turnPivot != null) UpdateTurn();
             FillAhead(MaxChunksPerFrame);
             CheckBridgesReached();
+            CheckAnimalsPassed();
             RemoveBehind();
             if (turnPivot == null) CheckOriginShift(); // never shift the world in the middle of a turn
         }
@@ -501,6 +535,7 @@ namespace InfiniteRoad.World
                 SettlementAt(chunkMiddleDistance), RegionAt(chunkMiddleDistance), MonumentSideNear(nextChunkRunDistance));
             PlaceRoadSigns(chunk, nextChunkRunDistance);
             PrepareForSplit(chunk, nextChunkRunDistance);
+            PlaceAnimals(chunk, chunkMiddleDistance);
 
             // Plan obstacle gaps for the speed the runner will have when reaching this chunk
             GameManager game = GameManager.Instance;
@@ -516,6 +551,8 @@ namespace InfiniteRoad.World
         {
             JourneyManager journey = JourneyManager.Instance;
             if (journey == null || run < nextTreasureRun || obstacleSpawner.TreasurePending) return;
+            // A river is coming up: wait until it is behind (the next chunks ask again)
+            if (journey.RiverCrossingBetween(run, run + TreasureRiverClearMeters, out _, out _)) return;
             nextTreasureRun = run + TreasureEveryMeters;
             TreasureInfo treasure = Treasures.ForState(journey.StateAtRun(run));
             if (treasure != null) obstacleSpawner.RequestTreasure(treasure);
@@ -605,9 +642,70 @@ namespace InfiniteRoad.World
             }
         }
 
+        // Sometimes puts a small group of animals in the fields of this chunk: the kind depends on the region
+        // (camels in the desert, elephants in the south, deer in the forests ...). Never in towns, never on the
+        // side of a famous monument, and not at a road split.
+        private void PlaceAnimals(TrackChunk chunk, float chunkMiddleRun)
+        {
+            if (SettlementAt(chunkMiddleRun) > AnimalMaxSettlement) return;
+            JourneyManager journey = JourneyManager.Instance;
+            if (journey != null && journey.ForkPending && Mathf.Abs(journey.ForkRun - chunkMiddleRun) < chunkLength * 2f) return;
+
+            System.Random random = new System.Random(runSeed + chunkCounter * 104729 + 17); // its own numbers, so the scenery does not change
+            if (random.NextDouble() > AnimalChance) return;
+
+            // A side without a monument (the monument's land stays open)
+            float monumentSide = MonumentSideNear(nextChunkRunDistance);
+            float side = random.NextDouble() < 0.5 ? -1f : 1f;
+            if (side == monumentSide) side = -side;
+
+            AnimalKind kind = Animals.PickForRegion(RegionAt(chunkMiddleRun), random);
+            Vector2Int groupSize = Animals.GroupSize(kind);
+            int count = random.Next(groupSize.x, groupSize.y + 1);
+
+            // A close little herd in two staggered rows (one near the road, one a step further out),
+            // all facing roughly the same way, so it reads clearly as a group
+            float spacing = Animals.GroupSpacing(kind) * AnimalScale;
+            float stepZ = spacing * AnimalGroupStepShare;
+            float groupLength = stepZ * (count - 1);
+            float firstZ = (float)(AnimalEdgeMargin + random.NextDouble() * Mathf.Max(0f, chunkLength - AnimalEdgeMargin * 2f - groupLength));
+            float baseX = side * (float)(AnimalMinX + random.NextDouble() * (AnimalMaxX - AnimalMinX));
+            float herdYaw = (float)(random.NextDouble() * 360f);
+            int babyIndex = count >= 3 ? random.Next(1, count) : -1; // bigger groups have one young animal
+            for (int i = 0; i < count; i++)
+            {
+                float rowOffset = i % 2 == 0 ? 0f : spacing * AnimalGroupRowShare;
+                Vector3 position = new Vector3(baseX + side * (rowOffset + (float)(random.NextDouble() * 0.6f)), FieldGroundY,
+                    firstZ + i * stepZ + (float)(random.NextDouble() * 0.6f - 0.3f));
+                // Peacocks turn their fanned tail towards the road; the others face about the same way, like a herd
+                float yaw = kind == AnimalKind.Peacock
+                    ? -side * 90f + (float)(random.NextDouble() * 30f - 15f)
+                    : herdYaw + (float)(random.NextDouble() * 50f - 25f);
+                float scale = AnimalScale * (i == babyIndex ? AnimalBabyScale : (float)(0.9 + random.NextDouble() * 0.15));
+                AnimalBuilder.Create(chunk.transform, theme, kind, position, yaw, scale);
+            }
+            animalSightings.Add(new KeyValuePair<float, AnimalKind>(nextChunkZ + firstZ, kind));
+        }
+
+        // Tells the game when the runner passes a group of animals
+        private void CheckAnimalsPassed()
+        {
+            float runnerZ = PlayerZ();
+            while (animalSightings.Count > 0 && animalSightings[0].Key <= runnerZ)
+            {
+                AnimalKind kind = animalSightings[0].Value;
+                animalSightings.RemoveAt(0);
+                AnimalPassed?.Invoke(kind);
+            }
+        }
+
         // Called by WorldShift: move every chunk and the planning bookmarks by the same amount
         private void OnWorldShifted(Vector3 offset)
         {
+            for (int i = 0; i < animalSightings.Count; i++)
+            {
+                animalSightings[i] = new KeyValuePair<float, AnimalKind>(animalSightings[i].Key + offset.z, animalSightings[i].Value);
+            }
             for (int i = 0; i < bridgeStarts.Count; i++)
             {
                 bridgeStarts[i] = new KeyValuePair<float, string>(bridgeStarts[i].Key + offset.z, bridgeStarts[i].Value);
