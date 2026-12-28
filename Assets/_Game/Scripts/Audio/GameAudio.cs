@@ -32,8 +32,8 @@ namespace InfiniteRoad.Audio
         private const string VoiceKey = "voice_on"; // spoken facts (the phone reads the cards aloud)
 
         // Music loudness on each screen
-        private const float MenuMusicVolume = 0.3f;      // start screen: gentle
-        private const float RunMusicVolume = 0.42f;      // running: a bit fuller
+        private const float MenuMusicVolume = 0.24f;     // start screen: gentle (lowered a little: players found the music too loud)
+        private const float RunMusicVolume = 0.32f;      // running: a bit fuller (lowered a little: players found the music too loud)
 
         // While the voice reads a card, every game sound (music, effects, engines) drops to this share,
         // so the child can hear the words clearly; it fades down and back up at this speed (share per second)

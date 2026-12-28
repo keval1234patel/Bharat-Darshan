@@ -1,0 +1,2252 @@
+{
+  "states": [
+    {
+      "name": "Andhra Pradesh",
+      "greeting": "Namaskaram!",
+      "language": "Telugu",
+      "capital": "Amaravati",
+      "food": "Pesarattu and spicy Andhra meals",
+      "dance": "Kuchipudi",
+      "festival": "Sankranti",
+      "fact": "The Tirumala temple near Tirupati is visited by tens of thousands of people every day."
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "greeting": "Jai Hind!",
+      "language": "English, Hindi and many tribal languages",
+      "capital": "Itanagar",
+      "food": "Thukpa and bamboo-shoot dishes",
+      "dance": "The Yak Dance",
+      "festival": "Losar and Solung",
+      "fact": "The 'land of the rising sun': India's first sunrise is seen at Dong village here."
+    },
+    {
+      "name": "Assam",
+      "greeting": "Nomoskar!",
+      "language": "Assamese",
+      "capital": "Dispur",
+      "food": "Assam tea and pitha (rice cakes)",
+      "dance": "Bihu",
+      "festival": "Bihu",
+      "fact": "Kaziranga National Park in Assam is home to about two-thirds of all the one-horned rhinos in the world."
+    },
+    {
+      "name": "Bihar",
+      "greeting": "Pranam!",
+      "language": "Hindi, Bhojpuri and Maithili",
+      "capital": "Patna",
+      "food": "Litti chokha",
+      "dance": "Jat-Jatin",
+      "festival": "Chhath Puja",
+      "fact": "Nalanda in Bihar was one of the world's first great universities, over 1,500 years ago."
+    },
+    {
+      "name": "Chandigarh",
+      "greeting": "Sat Sri Akal!",
+      "language": "Punjabi, Hindi and English",
+      "capital": "Chandigarh (it is the capital of Punjab and Haryana too)",
+      "food": "Chole bhature",
+      "dance": "Bhangra",
+      "festival": "Baisakhi",
+      "fact": "One of India's first planned cities. Its Rock Garden was built by Nek Chand from broken bangles, tiles and scrap."
+    },
+    {
+      "name": "Chhattisgarh",
+      "greeting": "Jai Johar!",
+      "language": "Chhattisgarhi and Hindi",
+      "capital": "Raipur",
+      "food": "Chila and fara",
+      "dance": "Panthi",
+      "festival": "Bastar Dussehra, which lasts 75 days",
+      "fact": "Chitrakote Falls on the Indravati river is called the Niagara of India."
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "greeting": "Kem cho!",
+      "language": "Gujarati and Hindi",
+      "capital": "Daman",
+      "food": "Fish curry and Gujarati thali",
+      "dance": "Tarpa, a dance of the Warli people",
+      "festival": "Navratri and Diwali",
+      "fact": "Daman was a Portuguese town for about 400 years; its old fort walls still stand by the sea."
+    },
+    {
+      "name": "Delhi",
+      "greeting": "Namaste!",
+      "language": "Hindi",
+      "capital": "New Delhi, the capital of India",
+      "food": "Chole bhature and parathas",
+      "dance": "Kathak shows from all over India",
+      "festival": "The Republic Day parade on 26 January",
+      "fact": "The Qutub Minar in Delhi is about 73 metres tall: the tallest brick minaret in the world."
+    },
+    {
+      "name": "Goa",
+      "greeting": "Namaskar!",
+      "language": "Konkani",
+      "capital": "Panaji",
+      "food": "Fish curry rice and bebinca (a layered cake)",
+      "dance": "Dekhni and Fugdi",
+      "festival": "Goa Carnival and Shigmo",
+      "fact": "India's smallest state by area. Its old Portuguese churches are World Heritage Sites."
+    },
+    {
+      "name": "Gujarat",
+      "greeting": "Kem cho!",
+      "language": "Gujarati",
+      "capital": "Gandhinagar",
+      "food": "Dhokla and thepla",
+      "dance": "Garba",
+      "festival": "Navratri and the Uttarayan kite festival",
+      "fact": "Gir forest is the only place in the world where wild Asiatic lions live."
+    },
+    {
+      "name": "Haryana",
+      "greeting": "Ram Ram!",
+      "language": "Haryanvi and Hindi",
+      "capital": "Chandigarh",
+      "food": "Bajra roti with white butter, and lassi",
+      "dance": "Phag",
+      "festival": "Teej",
+      "fact": "Kurukshetra in Haryana is where the Bhagavad Gita was told, in the Mahabharata."
+    },
+    {
+      "name": "Himachal Pradesh",
+      "greeting": "Namaste!",
+      "language": "Hindi and Pahari",
+      "capital": "Shimla",
+      "food": "Siddu (steamed bread) and Himachali dham",
+      "dance": "Nati",
+      "festival": "Kullu Dussehra",
+      "fact": "The Atal Tunnel near Manali is over 9 km long, the longest highway tunnel this high up in the world."
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "greeting": "Assalam-o-Alaikum!",
+      "language": "Kashmiri, Dogri and Urdu",
+      "capital": "Srinagar in summer, Jammu in winter",
+      "food": "Kahwa (saffron tea) and Kashmiri pulao",
+      "dance": "Rouf",
+      "festival": "Eid, Lohri and the spring Tulip Festival",
+      "fact": "Saffron, the costliest spice in the world, grows in the purple fields of Pampore near Srinagar."
+    },
+    {
+      "name": "Jharkhand",
+      "greeting": "Johar!",
+      "language": "Hindi and Santali",
+      "capital": "Ranchi",
+      "food": "Dhuska",
+      "dance": "Chhau",
+      "festival": "Sarhul, the spring flower festival",
+      "fact": "Jharkhand means land of forests, and it is rich in coal and iron."
+    },
+    {
+      "name": "Karnataka",
+      "greeting": "Namaskara!",
+      "language": "Kannada",
+      "capital": "Bengaluru",
+      "food": "Masala dosa and Mysore pak",
+      "dance": "Yakshagana",
+      "festival": "Mysuru Dasara",
+      "fact": "Hampi in Karnataka was the capital of the great Vijayanagara empire."
+    },
+    {
+      "name": "Kerala",
+      "greeting": "Namaskaram!",
+      "language": "Malayalam",
+      "capital": "Thiruvananthapuram",
+      "food": "Appam with stew, and sadya served on a banana leaf",
+      "dance": "Kathakali and Mohiniyattam",
+      "festival": "Onam, with its snake-boat races",
+      "fact": "Kerala's backwaters are a maze of lakes and canals, travelled by houseboats called kettuvallams."
+    },
+    {
+      "name": "Ladakh",
+      "greeting": "Julley!",
+      "language": "Ladakhi",
+      "capital": "Leh",
+      "food": "Thukpa (noodle soup) and butter tea",
+      "dance": "Cham, the masked dance of the monasteries",
+      "festival": "Hemis Festival and Losar",
+      "fact": "Ladakh is a cold desert high behind the Himalaya, with some of the highest roads in the world."
+    },
+    {
+      "name": "Madhya Pradesh",
+      "greeting": "Namaste!",
+      "language": "Hindi",
+      "capital": "Bhopal",
+      "food": "Poha and jalebi",
+      "dance": "Matki",
+      "festival": "Diwali and the Khajuraho Dance Festival",
+      "fact": "Called the Heart of India, it has more tigers than any other state."
+    },
+    {
+      "name": "Maharashtra",
+      "greeting": "Namaskar!",
+      "language": "Marathi",
+      "capital": "Mumbai",
+      "food": "Vada pav and puran poli",
+      "dance": "Lavani",
+      "festival": "Ganesh Chaturthi",
+      "fact": "The Ajanta and Ellora caves were carved out of solid rock by hand."
+    },
+    {
+      "name": "Manipur",
+      "greeting": "Khurumjari!",
+      "language": "Manipuri (Meitei)",
+      "capital": "Imphal",
+      "food": "Eromba and chak-hao (black rice) kheer",
+      "dance": "Manipuri Ras Lila",
+      "festival": "Yaoshang and Lai Haraoba",
+      "fact": "Loktak Lake has floating islands called phumdis, and the world's only floating national park."
+    },
+    {
+      "name": "Meghalaya",
+      "greeting": "Khublei!",
+      "language": "Khasi, Garo and English",
+      "capital": "Shillong",
+      "food": "Jadoh and pukhlein (sweet rice cakes)",
+      "dance": "Shad Suk Mynsiem",
+      "festival": "Wangala",
+      "fact": "Among the wettest places on Earth. People here grow bridges out of living tree roots!"
+    },
+    {
+      "name": "Mizoram",
+      "greeting": "Chibai!",
+      "language": "Mizo",
+      "capital": "Aizawl",
+      "food": "Bai, a vegetable stew",
+      "dance": "Cheraw, the bamboo dance",
+      "festival": "Chapchar Kut",
+      "fact": "Bamboo forests cover a large part of Mizoram, one of India's greenest states."
+    },
+    {
+      "name": "Nagaland",
+      "greeting": "Kuknalim!",
+      "language": "English, Nagamese and many Naga languages",
+      "capital": "Kohima",
+      "food": "Galho (rice porridge) and bamboo-shoot dishes",
+      "dance": "Naga warrior dances",
+      "festival": "Hornbill Festival",
+      "fact": "Every December all the Naga tribes meet at the Hornbill Festival near Kohima."
+    },
+    {
+      "name": "Odisha",
+      "greeting": "Namaskar!",
+      "language": "Odia",
+      "capital": "Bhubaneswar",
+      "food": "Pakhala bhata and rasagola",
+      "dance": "Odissi",
+      "festival": "Rath Yatra at Puri",
+      "fact": "The Sun Temple at Konark is shaped like a giant chariot with 24 stone wheels."
+    },
+    {
+      "name": "Puducherry",
+      "greeting": "Vanakkam! Bonjour!",
+      "language": "Tamil (French is still known)",
+      "capital": "Puducherry",
+      "food": "Idli, dosa and fresh French bread",
+      "dance": "Bharatanatyam",
+      "festival": "Pongal",
+      "fact": "A French town until 1954: its streets still have French names and yellow colonial houses."
+    },
+    {
+      "name": "Punjab",
+      "greeting": "Sat Sri Akal!",
+      "language": "Punjabi",
+      "capital": "Chandigarh",
+      "food": "Makki di roti and sarson da saag",
+      "dance": "Bhangra and Giddha",
+      "festival": "Baisakhi",
+      "fact": "The free kitchen (langar) of the Golden Temple in Amritsar serves meals to tens of thousands of people every day."
+    },
+    {
+      "name": "Rajasthan",
+      "greeting": "Khamma Ghani!",
+      "language": "Rajasthani and Hindi",
+      "capital": "Jaipur",
+      "food": "Dal baati churma",
+      "dance": "Ghoomar",
+      "festival": "Teej and the Pushkar camel fair",
+      "fact": "Rajasthan is India's largest state, and the Thar desert covers much of it."
+    },
+    {
+      "name": "Sikkim",
+      "greeting": "Namaste!",
+      "language": "Nepali, Bhutia and Lepcha",
+      "capital": "Gangtok",
+      "food": "Momos and thukpa",
+      "dance": "Singhi Chham, the snow lion dance",
+      "festival": "Losar and Saga Dawa",
+      "fact": "India's first fully organic state. Kangchenjunga, the world's third-highest mountain, stands on its border."
+    },
+    {
+      "name": "Tamil Nadu",
+      "greeting": "Vanakkam!",
+      "language": "Tamil",
+      "capital": "Chennai",
+      "food": "Idli, dosa and sambar",
+      "dance": "Bharatanatyam",
+      "festival": "Pongal",
+      "fact": "Tamil is one of the oldest languages in the world that people still speak."
+    },
+    {
+      "name": "Telangana",
+      "greeting": "Namaskaram!",
+      "language": "Telugu and Urdu",
+      "capital": "Hyderabad",
+      "food": "Hyderabadi biryani",
+      "dance": "Perini Sivatandavam",
+      "festival": "Bathukamma, the festival of flowers",
+      "fact": "Telangana became India's newest state in 2014."
+    },
+    {
+      "name": "Tripura",
+      "greeting": "Khulumkha!",
+      "language": "Bengali and Kokborok",
+      "capital": "Agartala",
+      "food": "Chakhwi (bamboo shoot stew) and Bengali sweets",
+      "dance": "Hojagiri",
+      "festival": "Kharchi Puja",
+      "fact": "The white Ujjayanta Palace in Agartala was once the home of Tripura's kings."
+    },
+    {
+      "name": "Uttar Pradesh",
+      "greeting": "Namaste!",
+      "language": "Hindi and Urdu",
+      "capital": "Lucknow",
+      "food": "Lucknowi kebabs and Agra's petha",
+      "dance": "Kathak",
+      "festival": "Holi in Mathura and the Kumbh Mela",
+      "fact": "More people live in Uttar Pradesh than in any other state of India."
+    },
+    {
+      "name": "Uttarakhand",
+      "greeting": "Namaste!",
+      "language": "Hindi, Garhwali and Kumaoni",
+      "capital": "Dehradun",
+      "food": "Aloo ke gutke and bal mithai",
+      "dance": "Chholiya, a sword dance",
+      "festival": "Kumbh Mela at Haridwar",
+      "fact": "The Ganga starts at the Gangotri glacier in Uttarakhand and enters the plains at Haridwar."
+    },
+    {
+      "name": "West Bengal",
+      "greeting": "Nomoshkar!",
+      "language": "Bengali",
+      "capital": "Kolkata",
+      "food": "Fish curry with rice, and rosogolla",
+      "dance": "Chhau and Rabindra Nritya",
+      "festival": "Durga Puja",
+      "fact": "The Sundarbans mangrove forest is the home of the Royal Bengal tiger."
+    }
+  ],
+  "cities": [
+    {
+      "id": "delhi",
+      "question": "Where are the Red Fort and India Gate?",
+      "answer": "The Red Fort and India Gate are in Delhi.",
+      "fact": "India's capital. The President lives here in Rashtrapati Bhavan, a palace with 340 rooms.",
+      "famous": "Red Fort, India Gate, Qutub Minar, Lotus Temple",
+      "highlights": [
+        {
+          "name": "Red Fort",
+          "fact": "A huge fort of red sandstone. The Prime Minister raises India's flag here every Independence Day."
+        },
+        {
+          "name": "Qutub Minar",
+          "fact": "A 73-metre tower of red and buff stone, built more than 800 years ago."
+        }
+      ]
+    },
+    {
+      "id": "jaipur",
+      "question": "Which city is called the Pink City?",
+      "answer": "Jaipur is the Pink City.",
+      "fact": "The old city was painted pink in 1876 to welcome a visiting prince, and it is still pink today.",
+      "famous": "Hawa Mahal, Amber Fort, Jantar Mantar",
+      "highlights": [
+        {
+          "name": "Hawa Mahal",
+          "fact": "The Palace of Winds has 953 small windows, so royal ladies could watch the street without being seen."
+        },
+        {
+          "name": "Amber Fort",
+          "fact": "A hilltop fort of yellow and pink stone, with a Hall of Mirrors that sparkles like stars."
+        }
+      ]
+    },
+    {
+      "id": "agra",
+      "question": "Where is the Taj Mahal?",
+      "answer": "The Taj Mahal is in Agra.",
+      "fact": "Emperor Shah Jahan built the Taj Mahal here in memory of his wife Mumtaz Mahal.",
+      "famous": "Taj Mahal, Agra Fort, petha sweets",
+      "highlights": [
+        {
+          "name": "Taj Mahal",
+          "fact": "A white marble tomb that changes colour with the light: pink at dawn, white at noon, golden at sunset."
+        },
+        {
+          "name": "Petha",
+          "fact": "A soft, sweet candy made from ash gourd. Agra has made it for hundreds of years."
+        }
+      ]
+    },
+    {
+      "id": "lucknow",
+      "question": "Which city is called the City of Nawabs?",
+      "answer": "Lucknow is the City of Nawabs.",
+      "fact": "The City of Nawabs is famous for soft kebabs, fine embroidery called chikankari and polite manners.",
+      "famous": "Bara Imambara, Rumi Darwaza, kebabs, chikankari",
+      "highlights": [
+        {
+          "name": "Bara Imambara",
+          "fact": "Its great hall has no pillars, and a maze of more than 1,000 passages called the Bhool Bhulaiya."
+        },
+        {
+          "name": "Chikankari",
+          "fact": "Delicate white embroidery on light cloth, stitched by hand in Lucknow for about 400 years."
+        }
+      ]
+    },
+    {
+      "id": "jhansi",
+      "question": "Which city's brave queen, Rani Lakshmibai, fought in 1857?",
+      "answer": "Rani Lakshmibai was the Queen of Jhansi.",
+      "fact": "Rani Lakshmibai, the brave queen of Jhansi, fought the British army here in 1857 and 1858.",
+      "famous": "Jhansi Fort, Rani Mahal",
+      "highlights": [
+        {
+          "name": "Jhansi Fort",
+          "fact": "Rani Lakshmibai's fort on a rocky hill. Legend says she jumped from its walls on her horse."
+        },
+        {
+          "name": "Rani Mahal",
+          "fact": "The queen's palace, with painted walls, is now a museum of old sculptures."
+        }
+      ]
+    },
+    {
+      "id": "varanasi",
+      "question": "Which holy city has its famous ghats on the Ganga?",
+      "answer": "Varanasi's ghats are on the Ganga.",
+      "fact": "One of the oldest living cities in the world, with more than 80 ghats (steps) down to the Ganga.",
+      "famous": "Ganga ghats, Kashi Vishwanath Temple, evening aarti, silk saris",
+      "highlights": [
+        {
+          "name": "Ganga Aarti",
+          "fact": "Every evening priests wave big brass lamps by the river while bells ring and songs are sung."
+        },
+        {
+          "name": "Banarasi Silk",
+          "fact": "Shiny silk saris woven with gold and silver threads, worn at weddings all over India."
+        }
+      ]
+    },
+    {
+      "id": "ahmedabad",
+      "question": "Where is Mahatma Gandhi's Sabarmati Ashram?",
+      "answer": "Sabarmati Ashram is in Ahmedabad.",
+      "fact": "India's first World Heritage City. Mahatma Gandhi lived at the Sabarmati Ashram here.",
+      "famous": "Sabarmati Ashram, kite festival, dhokla",
+      "highlights": [
+        {
+          "name": "Kite Festival",
+          "fact": "On Uttarayan in January the whole sky fills with colourful kites from every rooftop."
+        },
+        {
+          "name": "Dhokla",
+          "fact": "A soft, spongy steamed snack made from gram flour, a favourite all over Gujarat."
+        }
+      ]
+    },
+    {
+      "id": "mumbai",
+      "question": "Where is the Gateway of India?",
+      "answer": "The Gateway of India is in Mumbai.",
+      "fact": "India's biggest city and the home of Bollywood films. The Gateway of India looks out over the sea.",
+      "famous": "Gateway of India, Marine Drive, vada pav",
+      "highlights": [
+        {
+          "name": "Gateway of India",
+          "fact": "A grand stone arch by the sea, built to welcome King George V in 1911."
+        },
+        {
+          "name": "Vada Pav",
+          "fact": "A spicy potato fritter in a soft bun: Mumbai's favourite quick snack."
+        }
+      ]
+    },
+    {
+      "id": "pune",
+      "question": "Which city has the Shaniwar Wada fort?",
+      "answer": "Shaniwar Wada is in Pune.",
+      "fact": "Shaniwar Wada was the palace of the Peshwas. Pune is also called the Oxford of the East for its colleges.",
+      "famous": "Shaniwar Wada, Aga Khan Palace, Sinhagad Fort",
+      "highlights": [
+        {
+          "name": "Shaniwar Wada",
+          "fact": "The fort-palace of the Peshwas. Only its strong walls and big spiked gates still stand."
+        },
+        {
+          "name": "Sinhagad Fort",
+          "fact": "The Lion's Fort on a steep hill, famous for a brave night climb by Tanaji Malusare."
+        }
+      ]
+    },
+    {
+      "id": "indore",
+      "question": "Which city has been voted India's cleanest city many times?",
+      "answer": "Indore is India's cleanest city.",
+      "fact": "Indore has been voted India's cleanest city again and again. Its night food market is famous too.",
+      "famous": "Rajwada Palace, Sarafa night market, poha",
+      "highlights": [
+        {
+          "name": "Sarafa Bazaar",
+          "fact": "A jewellery street by day that turns into a busy food market every night."
+        },
+        {
+          "name": "Poha",
+          "fact": "Flattened rice cooked with onions and spices, topped with sev: Indore's breakfast."
+        }
+      ]
+    },
+    {
+      "id": "bhopal",
+      "question": "Which city is called the City of Lakes?",
+      "answer": "Bhopal is the City of Lakes.",
+      "fact": "The City of Lakes. Its Upper Lake was made by King Bhoj almost 1,000 years ago.",
+      "famous": "Upper Lake, Taj-ul-Masajid, Bhimbetka rock caves",
+      "highlights": [
+        {
+          "name": "Upper Lake",
+          "fact": "A huge lake made about 1,000 years ago by King Bhoj. Boats sail on it every day."
+        },
+        {
+          "name": "Bhimbetka",
+          "fact": "Caves near Bhopal with rock paintings of animals and hunters, made thousands of years ago."
+        }
+      ]
+    },
+    {
+      "id": "nagpur",
+      "question": "Which Orange City has the Zero Mile stone at India's centre?",
+      "answer": "Nagpur is the Orange City with the Zero Mile.",
+      "fact": "The Orange City sits near the centre of India. The Zero Mile Stone here marks the middle of the old map.",
+      "famous": "Zero Mile Stone, oranges, Deekshabhoomi",
+      "highlights": [
+        {
+          "name": "Oranges",
+          "fact": "Nagpur's sweet, juicy oranges are sent all over India. That is why it is called the Orange City."
+        },
+        {
+          "name": "Zero Mile Stone",
+          "fact": "A pillar the British used as the centre point for measuring distances across India."
+        }
+      ]
+    },
+    {
+      "id": "raipur",
+      "question": "Which city is the capital of Chhattisgarh?",
+      "answer": "Raipur is the capital of Chhattisgarh.",
+      "fact": "The capital of Chhattisgarh, a state of rice fields and forests often called the rice bowl of India.",
+      "famous": "Purkhauti Muktangan, rice fields, Chitrakote Falls nearby",
+      "highlights": [
+        {
+          "name": "Rice Bowl",
+          "fact": "Chhattisgarh grows so many kinds of rice that it is called the rice bowl of India."
+        },
+        {
+          "name": "Chitrakote Falls",
+          "fact": "A wide waterfall on the Indravati River, often called the Niagara of India."
+        }
+      ]
+    },
+    {
+      "id": "hyderabad",
+      "question": "Where is the Charminar?",
+      "answer": "The Charminar is in Hyderabad.",
+      "fact": "The Charminar was built in 1591. Hyderabad is famous for biryani and for pearls.",
+      "famous": "Charminar, Golconda Fort, biryani, pearls",
+      "highlights": [
+        {
+          "name": "Charminar",
+          "fact": "A grand arch with four tall minarets, built in 1591 in the heart of the old city."
+        },
+        {
+          "name": "Golconda Fort",
+          "fact": "Clap at its gate and the sound can be heard at the very top of the fort!"
+        }
+      ]
+    },
+    {
+      "id": "bengaluru",
+      "question": "Which city is called the Silicon Valley of India?",
+      "answer": "Bengaluru is India's Silicon Valley.",
+      "fact": "India's Silicon Valley, full of computer companies, and a garden city with the big Lalbagh park.",
+      "famous": "Lalbagh, Bangalore Palace, Cubbon Park",
+      "highlights": [
+        {
+          "name": "Lalbagh",
+          "fact": "A big botanical garden with a glass house, where a famous flower show is held."
+        },
+        {
+          "name": "Bangalore Palace",
+          "fact": "A palace that looks like an English castle, with towers and wooden carvings."
+        }
+      ]
+    },
+    {
+      "id": "chennai",
+      "question": "Which city has Marina Beach, one of the longest city beaches in the world?",
+      "answer": "Marina Beach is in Chennai.",
+      "fact": "Marina Beach in Chennai is one of the longest city beaches in the world.",
+      "famous": "Marina Beach, Kapaleeshwarar Temple, idli and dosa",
+      "highlights": [
+        {
+          "name": "Marina Beach",
+          "fact": "A sandy beach about 13 km long: one of the longest city beaches in the world."
+        },
+        {
+          "name": "Idli and Dosa",
+          "fact": "Soft steamed rice cakes and crispy rice pancakes, served with sambar and chutney."
+        }
+      ]
+    },
+    {
+      "id": "vijayawada",
+      "question": "Which city on the Krishna river has the Kanaka Durga temple?",
+      "answer": "The Kanaka Durga temple is in Vijayawada.",
+      "fact": "It stands on the Krishna River, beside the Prakasam Barrage, with the Kanaka Durga temple on a hill.",
+      "famous": "Kanaka Durga Temple, Prakasam Barrage, Undavalli Caves",
+      "highlights": [
+        {
+          "name": "Kanaka Durga Temple",
+          "fact": "A temple of Goddess Durga on Indrakeeladri hill, above the Krishna River."
+        },
+        {
+          "name": "Prakasam Barrage",
+          "fact": "A long dam across the Krishna River that waters the green fields around the city."
+        }
+      ]
+    },
+    {
+      "id": "visakhapatnam",
+      "question": "Which port city has a real submarine as a museum on its beach?",
+      "answer": "The submarine museum is in Visakhapatnam.",
+      "fact": "A port city between green hills and the sea. A real submarine is a museum on its beach!",
+      "famous": "Submarine Museum, RK Beach, Kailasagiri hill",
+      "highlights": [
+        {
+          "name": "Submarine Museum",
+          "fact": "INS Kursura, a real navy submarine, now rests on the beach. You can walk inside it!"
+        },
+        {
+          "name": "Kailasagiri",
+          "fact": "A green hilltop park with a ropeway and big statues of Shiva and Parvati."
+        }
+      ]
+    },
+    {
+      "id": "bhubaneswar",
+      "question": "Which city is called the Temple City of India?",
+      "answer": "Bhubaneswar is the Temple City of India.",
+      "fact": "The Temple City of India: hundreds of old stone temples still stand here.",
+      "famous": "Lingaraj Temple, Udayagiri Caves, Konark Sun Temple nearby",
+      "highlights": [
+        {
+          "name": "Lingaraj Temple",
+          "fact": "A 1,000-year-old temple whose tower is 55 metres tall, carved all over."
+        },
+        {
+          "name": "Konark Sun Temple",
+          "fact": "Nearby, a stone temple built like the Sun God's chariot, with 24 carved wheels."
+        }
+      ]
+    },
+    {
+      "id": "kolkata",
+      "question": "Where is the Howrah Bridge?",
+      "answer": "The Howrah Bridge is in Kolkata.",
+      "fact": "India's capital until 1911. It has the Howrah Bridge and India's first metro railway, opened in 1984.",
+      "famous": "Howrah Bridge, Victoria Memorial, rasgulla",
+      "highlights": [
+        {
+          "name": "Howrah Bridge",
+          "fact": "A giant steel bridge over the Hooghly River, built without a single nut or bolt."
+        },
+        {
+          "name": "Rasgulla",
+          "fact": "Soft, spongy balls of cheese soaked in sugar syrup: Bengal's favourite sweet."
+        }
+      ]
+    },
+    {
+      "id": "chandigarh",
+      "question": "Which city has a Rock Garden made from broken pots and scrap?",
+      "answer": "The Rock Garden is in Chandigarh.",
+      "fact": "A planned city of neat sectors, designed by Le Corbusier. It is the capital of both Punjab and Haryana.",
+      "famous": "Rock Garden, Sukhna Lake, Capitol Complex",
+      "highlights": [
+        {
+          "name": "Rock Garden",
+          "fact": "Nek Chand secretly built it from broken bangles, tiles and pots. Now thousands visit it every day."
+        },
+        {
+          "name": "Sukhna Lake",
+          "fact": "A calm lake at the foot of the Shivalik hills, loved for boating and morning walks."
+        },
+        {
+          "name": "Capitol Complex",
+          "fact": "Le Corbusier's buildings, with the giant Open Hand monument, are a World Heritage Site."
+        }
+      ]
+    },
+    {
+      "id": "panipat",
+      "question": "Which Haryana city saw three great battles that changed India's history?",
+      "answer": "The three Battles of Panipat were fought in 1526, 1556 and 1761.",
+      "fact": "A busy Haryana city on the old Grand Trunk Road, known as the City of Weavers.",
+      "famous": "Battlefields of Panipat, Kala Amb, Panipat Museum",
+      "highlights": [
+        {
+          "name": "Battles of Panipat",
+          "fact": "In 1526 Babur won here and the Mughal Empire began. Two more big battles followed in 1556 and 1761."
+        },
+        {
+          "name": "Kala Amb",
+          "fact": "A memorial marks the spot of the 1761 battle, where a black mango tree once stood."
+        },
+        {
+          "name": "City of Weavers",
+          "fact": "Panipat turns old cloth into new blankets, rugs and carpets that are sold all over the world."
+        }
+      ]
+    },
+    {
+      "id": "amritsar",
+      "question": "Where is the Golden Temple?",
+      "answer": "The Golden Temple is in Amritsar.",
+      "fact": "The holiest city of the Sikhs, home of the Golden Temple, Sri Harmandir Sahib.",
+      "famous": "Golden Temple, Wagah border, Jallianwala Bagh, Amritsari kulcha",
+      "highlights": [
+        {
+          "name": "Golden Temple",
+          "fact": "Its upper floors are covered in real gold, and its free kitchen feeds everyone who comes."
+        },
+        {
+          "name": "Wagah Border",
+          "fact": "Every evening soldiers of India and Pakistan hold a loud, colourful flag-lowering ceremony here."
+        },
+        {
+          "name": "Amritsari Kulcha",
+          "fact": "A crisp stuffed bread baked in a clay tandoor, eaten with chole and butter."
+        }
+      ]
+    },
+    {
+      "id": "jammu",
+      "question": "Which city is called the City of Temples?",
+      "answer": "Jammu is the City of Temples.",
+      "fact": "The winter capital of Jammu and Kashmir, on the Tawi river, and the gateway to Vaishno Devi.",
+      "famous": "Raghunath Temple, Bahu Fort, Vaishno Devi nearby",
+      "highlights": [
+        {
+          "name": "Raghunath Temple",
+          "fact": "A big temple complex with golden spires, dedicated to Lord Rama."
+        },
+        {
+          "name": "Vaishno Devi",
+          "fact": "Millions of pilgrims walk about 12 km up the hills near Katra to this cave shrine every year."
+        }
+      ]
+    },
+    {
+      "id": "srinagar",
+      "question": "Where can you ride a shikara boat on Dal Lake?",
+      "answer": "Dal Lake is in Srinagar.",
+      "fact": "The summer capital of Jammu and Kashmir, famous for Dal Lake, houseboats and Mughal gardens.",
+      "famous": "Dal Lake, shikaras, Mughal gardens, saffron",
+      "highlights": [
+        {
+          "name": "Dal Lake",
+          "fact": "Shikara boats carry flowers, fruit and people across the lake. It even has a floating vegetable market!"
+        },
+        {
+          "name": "Mughal Gardens",
+          "fact": "Shalimar and Nishat gardens step down the hillside in terraces with fountains."
+        },
+        {
+          "name": "Pashmina",
+          "fact": "Soft pashmina shawls are woven from the fine wool of Himalayan goats."
+        }
+      ]
+    },
+    {
+      "id": "leh",
+      "question": "Which town in Ladakh has an old palace of nine storeys?",
+      "answer": "Leh Palace is in Leh.",
+      "fact": "Leh lies about 3,500 metres up. Visitors rest for a day first, because the air is thin!",
+      "famous": "Leh Palace, Shanti Stupa, Thiksey Monastery, Pangong Lake",
+      "highlights": [
+        {
+          "name": "Leh Palace",
+          "fact": "A nine-storey palace of mud and stone, built about 400 years ago, looking over the town."
+        },
+        {
+          "name": "Shanti Stupa",
+          "fact": "A white peace stupa on a hilltop, with views of the valley and the snowy peaks."
+        },
+        {
+          "name": "Pangong Lake",
+          "fact": "A long, high lake whose water changes from blue to green; part of it lies in Tibet."
+        }
+      ]
+    },
+    {
+      "id": "manali",
+      "question": "Which hill town is the start of the high road to Leh?",
+      "answer": "The road to Leh starts at Manali.",
+      "fact": "A mountain town on the Beas river, surrounded by deodar forests and snowy peaks.",
+      "famous": "Hadimba Temple, Solang Valley, apples, Atal Tunnel",
+      "highlights": [
+        {
+          "name": "Hadimba Temple",
+          "fact": "A wooden temple from 1553 in a cedar forest, with a tall roof like a pagoda."
+        },
+        {
+          "name": "Solang Valley",
+          "fact": "Snow in winter and paragliding in summer: the fun valley above Manali."
+        },
+        {
+          "name": "Apples",
+          "fact": "The hills around Manali and Kullu are full of apple orchards."
+        }
+      ]
+    },
+    {
+      "id": "dehradun",
+      "question": "Which city is home to the Forest Research Institute?",
+      "answer": "The Forest Research Institute is in Dehradun.",
+      "fact": "The capital of Uttarakhand, in the green Doon valley between the Himalaya and the Shivalik hills.",
+      "famous": "Forest Research Institute, Robber's Cave, basmati rice",
+      "highlights": [
+        {
+          "name": "Forest Research Institute",
+          "fact": "A huge red-brick building in big gardens, where India's forests have been studied since 1906."
+        },
+        {
+          "name": "Robber's Cave",
+          "fact": "A narrow cave with a cool stream running through it: you walk in the water!"
+        }
+      ]
+    },
+    {
+      "id": "patna",
+      "question": "Which city was once Pataliputra, Emperor Ashoka's capital?",
+      "answer": "Patna was once Pataliputra.",
+      "fact": "One of the oldest cities in the world, on the river Ganga, and the capital of Bihar.",
+      "famous": "Golghar, Takht Sri Patna Sahib, litti chokha",
+      "highlights": [
+        {
+          "name": "Golghar",
+          "fact": "A giant beehive-shaped grain store from 1786. Steps wind round the outside up to the top."
+        },
+        {
+          "name": "Takht Sri Patna Sahib",
+          "fact": "Guru Gobind Singh, the tenth Sikh Guru, was born here."
+        },
+        {
+          "name": "Mahatma Gandhi Setu",
+          "fact": "One of India's longest river bridges, almost 6 km long over the Ganga."
+        }
+      ]
+    },
+    {
+      "id": "ranchi",
+      "question": "Which city is called the City of Waterfalls?",
+      "answer": "Ranchi is the City of Waterfalls.",
+      "fact": "The capital of Jharkhand, on a green plateau with waterfalls all around it.",
+      "famous": "Hundru Falls, Jagannath Temple, MS Dhoni's home town",
+      "highlights": [
+        {
+          "name": "Hundru Falls",
+          "fact": "The Subarnarekha river drops about 98 metres here, one of the highest falls in Jharkhand."
+        },
+        {
+          "name": "MS Dhoni",
+          "fact": "India's famous cricket captain MS Dhoni grew up in Ranchi."
+        }
+      ]
+    },
+    {
+      "id": "siliguri",
+      "question": "Which city is the gateway to Darjeeling, Sikkim and the northeast?",
+      "answer": "Siliguri is the gateway.",
+      "fact": "Siliguri sits on the 'Chicken's Neck', the narrow strip of land joining the northeast to the rest of India.",
+      "famous": "Gateway to the hills, tea gardens, the Mahananda river",
+      "highlights": [
+        {
+          "name": "Chicken's Neck",
+          "fact": "Here the strip of Indian land between Nepal and Bangladesh is only about 22 km wide!"
+        },
+        {
+          "name": "Tea Gardens",
+          "fact": "Rows of tea bushes cover the land around Siliguri, all the way up to Darjeeling."
+        }
+      ]
+    },
+    {
+      "id": "darjeeling",
+      "question": "Where does the little blue 'toy train' climb into the hills?",
+      "answer": "The toy train climbs to Darjeeling.",
+      "fact": "A hill town of tea gardens, with views of Kangchenjunga at sunrise from Tiger Hill.",
+      "famous": "Toy train, Darjeeling tea, Tiger Hill",
+      "highlights": [
+        {
+          "name": "Toy Train",
+          "fact": "A tiny railway from 1881, now a World Heritage Site. It loops and zig-zags up the hills."
+        },
+        {
+          "name": "Darjeeling Tea",
+          "fact": "Called the 'champagne of teas', it grows on steep slopes in the cool mountain air."
+        },
+        {
+          "name": "Tiger Hill",
+          "fact": "At sunrise the snowy peak of Kangchenjunga turns pink, then gold."
+        }
+      ]
+    },
+    {
+      "id": "gangtok",
+      "question": "Which city is the capital of Sikkim?",
+      "answer": "Gangtok is the capital of Sikkim.",
+      "fact": "A clean hill capital with prayer flags, monasteries and views of Kangchenjunga.",
+      "famous": "MG Marg, Rumtek Monastery, Tsomgo Lake, momos",
+      "highlights": [
+        {
+          "name": "MG Marg",
+          "fact": "A walking street with no cars and no litter, the heart of Gangtok."
+        },
+        {
+          "name": "Rumtek Monastery",
+          "fact": "A big, colourful Buddhist monastery on the hill across the valley."
+        },
+        {
+          "name": "Tsomgo Lake",
+          "fact": "A glacier lake high up on the road to Nathu La, frozen in winter."
+        }
+      ]
+    },
+    {
+      "id": "guwahati",
+      "question": "Which city on the Brahmaputra is the gateway to the northeast?",
+      "answer": "Guwahati is the gateway to the northeast.",
+      "fact": "The biggest city of the northeast, on the banks of the mighty Brahmaputra.",
+      "famous": "Kamakhya Temple, Brahmaputra river, Assam tea",
+      "highlights": [
+        {
+          "name": "Kamakhya Temple",
+          "fact": "An ancient temple on Nilachal hill, with a dome shaped like a beehive."
+        },
+        {
+          "name": "Umananda Island",
+          "fact": "A tiny island in the middle of the Brahmaputra, with a temple on it."
+        },
+        {
+          "name": "Assam Tea",
+          "fact": "Assam grows more tea than any other state in India."
+        }
+      ]
+    },
+    {
+      "id": "shillong",
+      "question": "Which hill city is called the 'Scotland of the East'?",
+      "answer": "Shillong is the Scotland of the East.",
+      "fact": "The capital of Meghalaya, with pine hills, waterfalls and lots of music.",
+      "famous": "Ward's Lake, Elephant Falls, Umiam Lake",
+      "highlights": [
+        {
+          "name": "Elephant Falls",
+          "fact": "A waterfall in three steps, named after a rock that looked like an elephant."
+        },
+        {
+          "name": "Umiam Lake",
+          "fact": "A big blue lake surrounded by pine hills, right beside the road from Guwahati."
+        }
+      ]
+    },
+    {
+      "id": "silchar",
+      "question": "Which city on the Barak river leads to Mizoram, Manipur and Tripura?",
+      "answer": "Silchar does.",
+      "fact": "The main city of Assam's Barak valley, surrounded by tea gardens.",
+      "famous": "Barak river, tea gardens",
+      "highlights": [
+        {
+          "name": "Barak River",
+          "fact": "The Barak comes down from the hills of Manipur and flows past Silchar into Bangladesh."
+        },
+        {
+          "name": "Tea Gardens",
+          "fact": "Green tea gardens cover the low hills all around the Barak valley."
+        }
+      ]
+    },
+    {
+      "id": "aizawl",
+      "question": "Which capital city is built along steep hill ridges?",
+      "answer": "Aizawl, the capital of Mizoram.",
+      "fact": "Houses cling to the steep ridges, and drivers wait patiently in line and rarely honk.",
+      "famous": "Hill-top views, Cheraw dance, Durtlang hills",
+      "highlights": [
+        {
+          "name": "Cheraw Dance",
+          "fact": "Dancers hop in and out between bamboo poles that are clapped together in rhythm."
+        },
+        {
+          "name": "Durtlang Hills",
+          "fact": "Hills north of the city, with views over Aizawl's houses climbing the ridges."
+        }
+      ]
+    },
+    {
+      "id": "agartala",
+      "question": "Where is the white Ujjayanta Palace?",
+      "answer": "Ujjayanta Palace is in Agartala.",
+      "fact": "The capital of Tripura, close to the Bangladesh border, with palaces of the old kings.",
+      "famous": "Ujjayanta Palace, Neermahal, Queen pineapple",
+      "highlights": [
+        {
+          "name": "Ujjayanta Palace",
+          "fact": "Built in 1901 by the kings of Tripura; Rabindranath Tagore gave it its name."
+        },
+        {
+          "name": "Neermahal",
+          "fact": "A palace in the middle of Rudrasagar lake, reached by boat."
+        }
+      ]
+    },
+    {
+      "id": "imphal",
+      "question": "Which city has a market run only by women?",
+      "answer": "Ima Keithel is in Imphal.",
+      "fact": "The capital of Manipur, in a round valley ringed by hills. Modern polo was first played here!",
+      "famous": "Ima Keithel, Kangla Fort, Loktak Lake",
+      "highlights": [
+        {
+          "name": "Ima Keithel",
+          "fact": "A huge market run only by women: thousands of mothers sell fish, vegetables and cloth."
+        },
+        {
+          "name": "Kangla Fort",
+          "fact": "The old seat of Manipur's kings, by the Imphal river."
+        },
+        {
+          "name": "Loktak Lake",
+          "fact": "Floating islands drift on the lake; the rare sangai deer lives on them."
+        }
+      ]
+    },
+    {
+      "id": "kohima",
+      "question": "Near which city is the Hornbill Festival held?",
+      "answer": "The Hornbill Festival is held near Kohima.",
+      "fact": "The hill capital of Nagaland. A great battle of the Second World War was fought here in 1944.",
+      "famous": "Hornbill Festival, War Cemetery, Naga villages",
+      "highlights": [
+        {
+          "name": "War Cemetery",
+          "fact": "A peaceful garden on the hill where the battle of 1944 was fought, even across a tennis court."
+        },
+        {
+          "name": "Hornbill Festival",
+          "fact": "Each December the Naga tribes show their dances, songs, games and food at Kisama village."
+        }
+      ]
+    },
+    {
+      "id": "itanagar",
+      "question": "Which city is the capital of Arunachal Pradesh?",
+      "answer": "Itanagar is the capital of Arunachal Pradesh.",
+      "fact": "A capital in green hills at the foot of the eastern Himalaya, in the land of the rising sun.",
+      "famous": "Ita Fort, Ganga Lake, monasteries",
+      "highlights": [
+        {
+          "name": "Ita Fort",
+          "fact": "An old brick fort that gave the city its name: 'ita' means bricks."
+        },
+        {
+          "name": "Ganga Lake",
+          "fact": "A quiet green lake in the forest, ringed by tall trees and orchids."
+        }
+      ]
+    },
+    {
+      "id": "panaji",
+      "question": "Which city is the capital of Goa?",
+      "answer": "Panaji is the capital of Goa.",
+      "fact": "A small, colourful capital on the Mandovi river, with old Portuguese houses in Fontainhas.",
+      "famous": "Fontainhas, Old Goa churches, beaches",
+      "highlights": [
+        {
+          "name": "Fontainhas",
+          "fact": "Narrow lanes of yellow, blue and red houses from Portuguese times."
+        },
+        {
+          "name": "Bom Jesus",
+          "fact": "This old church in Old Goa holds the remains of St Francis Xavier; it is a World Heritage Site."
+        },
+        {
+          "name": "Beaches",
+          "fact": "Goa has dozens of golden beaches lined with coconut palms."
+        }
+      ]
+    },
+    {
+      "id": "mangaluru",
+      "question": "Which port city gave its name to red clay roof tiles?",
+      "answer": "Mangalore tiles come from Mangaluru.",
+      "fact": "A port between the sea and the Western Ghats, famous for its red-tiled roofs.",
+      "famous": "Mangalore tiles, Yakshagana, beaches, Mangalore buns",
+      "highlights": [
+        {
+          "name": "Mangalore Tiles",
+          "fact": "Red clay tiles made here since the 1860s cover roofs all along the west coast."
+        },
+        {
+          "name": "Yakshagana",
+          "fact": "A colourful dance drama with huge, shining headdresses, played all night long."
+        },
+        {
+          "name": "Mangalore Buns",
+          "fact": "Soft, sweet puris made with ripe bananas."
+        }
+      ]
+    },
+    {
+      "id": "kochi",
+      "question": "Where do giant Chinese fishing nets stand by the sea?",
+      "answer": "The Chinese fishing nets are in Kochi.",
+      "fact": "The 'Queen of the Arabian Sea', a spice port for more than 600 years.",
+      "famous": "Chinese fishing nets, Fort Kochi, spices, Kathakali",
+      "highlights": [
+        {
+          "name": "Chinese Fishing Nets",
+          "fact": "Huge nets on wooden frames, lowered into the sea by teams of fishermen."
+        },
+        {
+          "name": "Spices",
+          "fact": "Traders came here from across the world for pepper, cardamom and cinnamon."
+        },
+        {
+          "name": "Kathakali",
+          "fact": "Dancers with painted green faces tell old stories without a single word."
+        }
+      ]
+    },
+    {
+      "id": "thiruvananthapuram",
+      "question": "Which city has the Padmanabhaswamy Temple?",
+      "answer": "It is in Thiruvananthapuram.",
+      "fact": "Kerala's capital, near the southern tip of India, with beaches like Kovalam.",
+      "famous": "Padmanabhaswamy Temple, Kovalam beach, Napier Museum",
+      "highlights": [
+        {
+          "name": "Padmanabhaswamy Temple",
+          "fact": "Inside, Lord Vishnu lies resting on a giant serpent."
+        },
+        {
+          "name": "Kovalam",
+          "fact": "A curved beach with a red-and-white striped lighthouse."
+        }
+      ]
+    },
+    {
+      "id": "madurai",
+      "question": "Where is the Meenakshi Temple with its colourful towers?",
+      "answer": "The Meenakshi Temple is in Madurai.",
+      "fact": "One of India's oldest cities, more than 2,500 years old, on the Vaigai river.",
+      "famous": "Meenakshi Temple, jasmine, jigarthanda",
+      "highlights": [
+        {
+          "name": "Meenakshi Temple",
+          "fact": "Its 14 gateway towers are covered in thousands of painted statues."
+        },
+        {
+          "name": "Jigarthanda",
+          "fact": "A cool drink of milk, ice cream and almond gum; its name means 'cool heart'."
+        },
+        {
+          "name": "Madurai Jasmine",
+          "fact": "Madurai's jasmine flowers are famous for their sweet smell."
+        }
+      ]
+    },
+    {
+      "id": "puducherry",
+      "question": "Which seaside town has French streets?",
+      "answer": "Puducherry has French streets.",
+      "fact": "A former French town by the Bay of Bengal, with yellow houses and bougainvillea.",
+      "famous": "Promenade Beach, French Quarter, Auroville",
+      "highlights": [
+        {
+          "name": "Promenade Beach",
+          "fact": "A long seaside walk with a statue of Gandhi and an old lighthouse."
+        },
+        {
+          "name": "Auroville",
+          "fact": "A township where people from many countries live together; its golden Matrimandir looks like a giant ball."
+        }
+      ]
+    }
+  ],
+  "rivers": [
+    {
+      "key": "ganges",
+      "name": "Ganga",
+      "fact": "India's holiest river. It flows about 2,500 km from the Himalayas to the Bay of Bengal.",
+      "more": [
+        "It begins at the Gangotri glacier high in the Himalayas, where it is called the Bhagirathi.",
+        "The Ganga river dolphin, India's national aquatic animal, lives in it. It is almost blind and finds its food with sound!",
+        "Varanasi, one of the oldest cities in the world where people still live, stands on its bank.",
+        "Near the sea, the Ganga and the Brahmaputra make the Sundarbans, the biggest mangrove forest in the world, home of tigers."
+      ],
+      "aliases": [
+        "ganga"
+      ]
+    },
+    {
+      "key": "yamuna",
+      "name": "Yamuna",
+      "fact": "The Taj Mahal stands on its bank in Agra. It joins the Ganga at Prayagraj.",
+      "more": [
+        "It begins at the Yamunotri glacier in Uttarakhand.",
+        "Delhi, India's capital, is built on its banks.",
+        "Mathura and Vrindavan, the towns of Lord Krishna's childhood stories, stand on its banks."
+      ]
+    },
+    {
+      "key": "narmada",
+      "name": "Narmada",
+      "fact": "One of the few big Indian rivers that flows west, all the way to the Arabian Sea.",
+      "more": [
+        "It begins at Amarkantak, high in the hills of Madhya Pradesh.",
+        "Near Jabalpur it flows between shining white Marble Rocks at Bhedaghat.",
+        "The Statue of Unity, the tallest statue in the world, stands beside it in Gujarat."
+      ]
+    },
+    {
+      "key": "chambal",
+      "name": "Chambal",
+      "fact": "Its clean water is home to gharials, rare crocodiles with long, thin snouts.",
+      "more": [
+        "Its deep, twisting ravines were cut into the soft soil by the river over thousands of years.",
+        "River dolphins and many birds live in the National Chambal Sanctuary along it."
+      ]
+    },
+    {
+      "key": "krishna",
+      "name": "Krishna",
+      "fact": "One of South India's longest rivers. It starts in the hills of Maharashtra and reaches the Bay of Bengal.",
+      "more": [
+        "The huge Nagarjuna Sagar dam on it is one of the biggest stone dams in the world.",
+        "Vijayawada, a big city of Andhra Pradesh, stands on its bank."
+      ]
+    },
+    {
+      "key": "mahanadi",
+      "name": "Mahanadi",
+      "fact": "Its name means 'great river'. The long Hirakud Dam holds back its water in Odisha.",
+      "more": [
+        "It begins in the hills of Chhattisgarh and reaches the sea in Odisha.",
+        "The old city of Cuttack stands where the Mahanadi splits into branches."
+      ]
+    },
+    {
+      "key": "mahi",
+      "name": "Mahi",
+      "fact": "A special river: it crosses the Tropic of Cancer twice on its way to the sea!"
+    },
+    {
+      "key": "betwa",
+      "name": "Betwa",
+      "fact": "The old palaces and temples of Orchha stand right on its banks.",
+      "more": [
+        "It joins the Yamuna in Uttar Pradesh after flowing through Bundelkhand."
+      ]
+    },
+    {
+      "key": "gomti",
+      "name": "Gomti",
+      "fact": "Lucknow, the capital of Uttar Pradesh, is built on the banks of this river.",
+      "more": [
+        "It begins at a small lake near Pilibhit and later joins the Ganga."
+      ]
+    },
+    {
+      "key": "damodar",
+      "name": "Damodar",
+      "fact": "It was once called the Sorrow of Bengal because of its floods. Dams now keep it calm.",
+      "more": [
+        "India's first big river valley project, the Damodar Valley Corporation, built dams on it."
+      ]
+    },
+    {
+      "key": "wainganga",
+      "name": "Wainganga",
+      "fact": "This river flows through the forests that inspired The Jungle Book, the story of Mowgli.",
+      "more": [
+        "The Pench Tiger Reserve lies along this river."
+      ]
+    },
+    {
+      "key": "tawa",
+      "name": "Tawa",
+      "fact": "The longest river that flows into the Narmada. The Satpura hills rise around it."
+    },
+    {
+      "key": "musi",
+      "name": "Musi",
+      "fact": "This river flows through the middle of Hyderabad, close to the Charminar.",
+      "more": [
+        "The Musi starts in the Ananthagiri Hills near Vikarabad and joins the Krishna."
+      ]
+    },
+    {
+      "key": "wardha",
+      "name": "Wardha",
+      "fact": "It joins the Wainganga River, and together they form the Pranhita River."
+    },
+    {
+      "key": "bhima",
+      "name": "Bhima",
+      "fact": "Pilgrims walk to the famous Vithoba temple at Pandharpur, on the bank of this river.",
+      "more": [
+        "It starts at Bhimashankar in the Sahyadri hills, home of the giant Indian squirrel."
+      ]
+    },
+    {
+      "key": "indravati",
+      "name": "Indravati",
+      "fact": "It makes the wide Chitrakote Falls, sometimes called the Niagara of India.",
+      "more": [
+        "It flows through the Bastar forests of Chhattisgarh and joins the Godavari."
+      ]
+    },
+    {
+      "key": "kharun",
+      "name": "Kharun",
+      "fact": "This river gives water to Raipur, the capital of Chhattisgarh."
+    },
+    {
+      "key": "sindh",
+      "name": "Sindh",
+      "fact": "A river of Madhya Pradesh that flows north and joins the Yamuna."
+    },
+    {
+      "key": "palar",
+      "name": "Palar",
+      "fact": "It flows through Vellore in Tamil Nadu, home to a big old fort with a moat."
+    },
+    {
+      "key": "penna",
+      "name": "Penna",
+      "fact": "Also called the Pennar. It flows across Andhra Pradesh into the Bay of Bengal near Nellore."
+    },
+    {
+      "key": "barakar",
+      "name": "Barakar",
+      "fact": "It joins the Damodar River. The Maithon Dam stands where the two meet."
+    },
+    {
+      "key": "punpun",
+      "name": "Punpun",
+      "fact": "A river of Bihar that joins the mighty Ganga near Patna."
+    },
+    {
+      "key": "niranjana",
+      "name": "Niranjana",
+      "fact": "The Buddha meditated near this river at Bodh Gaya, under the Bodhi tree."
+    },
+    {
+      "key": "nag",
+      "name": "Nag",
+      "fact": "Nagpur, the Orange City, is named after this little river!"
+    },
+    {
+      "key": "swarnamukhi",
+      "name": "Swarnamukhi",
+      "fact": "The temple town of Srikalahasti stands on its bank. Its name means 'golden face'."
+    },
+    {
+      "key": "rushikulya",
+      "name": "Rushikulya",
+      "fact": "Where it meets the sea, thousands of Olive Ridley sea turtles come to lay their eggs."
+    },
+    {
+      "key": "kangsabati",
+      "name": "Kangsabati",
+      "fact": "Also called the Kasai. It flows through the red soil country of West Bengal."
+    },
+    {
+      "key": "beas",
+      "name": "Beas",
+      "fact": "The Beas flows past Manali and Kullu; it is named after the sage Vyasa.",
+      "more": [
+        "It starts at Beas Kund, close to the Rohtang Pass.",
+        "Rafting on its fast water near Kullu is a favourite adventure."
+      ]
+    },
+    {
+      "key": "sutlej",
+      "name": "Sutlej",
+      "fact": "The longest of Punjab's five rivers. The Bhakra dam on it is one of India's highest.",
+      "more": [
+        "It starts in Tibet and enters India at Shipki La, a mountain pass in Himachal Pradesh.",
+        "The Bhakra Dam on it made the big Gobind Sagar lake."
+      ]
+    },
+    {
+      "key": "ravi",
+      "name": "Ravi",
+      "fact": "One of the five rivers that give Punjab its name: 'the land of five waters'.",
+      "more": [
+        "It flows past Chamba, an old town in the mountains of Himachal Pradesh."
+      ]
+    },
+    {
+      "key": "chenab",
+      "name": "Chenab",
+      "fact": "The Chenab Rail Bridge over this river is the highest railway bridge in the world.",
+      "more": [
+        "It is born where two rivers, the Chandra and the Bhaga, meet at Tandi in Lahaul.",
+        "It carries more water than any other river of Jammu and Kashmir."
+      ]
+    },
+    {
+      "key": "jhelum",
+      "name": "Jhelum",
+      "fact": "The Jhelum flows right through the middle of Srinagar.",
+      "more": [
+        "It flows through Wular Lake, one of the biggest freshwater lakes in Asia.",
+        "Shikara boats and old wooden bridges are part of its life in Srinagar."
+      ]
+    },
+    {
+      "key": "tawi",
+      "name": "Tawi",
+      "fact": "The Tawi flows through Jammu, the city of temples.",
+      "more": [
+        "It comes down from the mountains and joins the Chenab."
+      ]
+    },
+    {
+      "key": "indus",
+      "name": "Indus",
+      "fact": "India's name comes from this river, called Sindhu in Sanskrit. It flows past Leh.",
+      "more": [
+        "It begins in Tibet, near holy Mount Kailash.",
+        "At Nimmu near Leh, the blue Zanskar river joins it, and you can see two colours of water side by side!",
+        "Every June, the Sindhu Darshan festival is held on its bank near Leh."
+      ]
+    },
+    {
+      "key": "teesta",
+      "name": "Teesta",
+      "fact": "The river of Sikkim, rushing down from the glaciers with bright green water.",
+      "more": [
+        "Rafting on its fast, rocky water is a favourite adventure in Sikkim and Bengal.",
+        "It starts near the Tso Lhamo lake, high in North Sikkim."
+      ]
+    },
+    {
+      "key": "brahmaputra",
+      "name": "Brahmaputra",
+      "fact": "One of the biggest rivers in the world. Majuli, a huge river island in it, has whole villages on it.",
+      "more": [
+        "In Tibet it is called the Yarlung Tsangpo, and in Arunachal Pradesh the Siang.",
+        "Kaziranga National Park, home of the one-horned rhino, lies on its southern bank.",
+        "In the monsoon it can be many kilometres wide, like a moving sea!"
+      ],
+      "aliases": [
+        "jamuna"
+      ]
+    },
+    {
+      "key": "barak",
+      "name": "Barak",
+      "fact": "The Barak comes from the hills of Manipur and flows past Silchar into Bangladesh.",
+      "more": [
+        "It is the second biggest river of the North-East, after the Brahmaputra."
+      ]
+    },
+    {
+      "key": "periyar",
+      "name": "Periyar",
+      "fact": "Kerala's longest river, reaching the sea near Kochi.",
+      "more": [
+        "The Periyar Tiger Reserve, with elephants and tigers, is named after it.",
+        "The Idukki Dam, built between two tall granite hills, holds back its water."
+      ]
+    },
+    {
+      "key": "kaveri",
+      "name": "Kaveri",
+      "fact": "The 'Ganga of the south'. Its water grows the rice of the Thanjavur delta.",
+      "more": [
+        "It starts at Talakaveri, a holy spring in the Kodagu hills of Karnataka.",
+        "It flows around the island town of Srirangam, with one of the biggest working temples in the world.",
+        "The Grand Anicut, a dam built on it about 2,000 years ago, is still in use today!"
+      ],
+      "aliases": [
+        "kaveripakkam"
+      ]
+    },
+    {
+      "key": "cauvery",
+      "name": "Kaveri",
+      "fact": "The 'Ganga of the south'. Its water grows the rice of the Thanjavur delta.",
+      "more": [
+        "It starts at Talakaveri, a holy spring in the Kodagu hills of Karnataka.",
+        "The Grand Anicut, a dam built on it about 2,000 years ago, is still in use today!"
+      ]
+    },
+    {
+      "key": "mandovi",
+      "name": "Mandovi",
+      "fact": "The Mandovi flows past Panaji, Goa's capital, into the Arabian Sea.",
+      "more": [
+        "Big river cruises with music and dance sail on it in the evening at Panaji."
+      ]
+    },
+    {
+      "key": "zuari",
+      "name": "Zuari",
+      "fact": "Goa's biggest river. With the Mandovi it makes Goa's capital an island.",
+      "more": [
+        "Iron ore from Goa's mines was carried on barges down this river to the port."
+      ]
+    },
+    {
+      "key": "netravati",
+      "name": "Netravati",
+      "fact": "The Netravati meets the Arabian Sea at Mangaluru.",
+      "more": [
+        "Its name means 'river of the eyes'. It begins in the Western Ghats of Karnataka."
+      ]
+    },
+    {
+      "key": "kosi",
+      "name": "Kosi",
+      "fact": "Called the 'sorrow of Bihar', because it often changed its course and flooded villages.",
+      "more": [
+        "It comes down from Mount Everest's side of the Himalayas in Nepal."
+      ],
+      "aliases": [
+        "koshi"
+      ]
+    },
+    {
+      "key": "gandak",
+      "name": "Gandak",
+      "fact": "The Gandak comes down from Nepal and joins the Ganga opposite Patna.",
+      "more": [
+        "It is called the Narayani in Nepal. Valmiki Tiger Reserve lies along it in Bihar."
+      ]
+    },
+    {
+      "key": "subarnarekha",
+      "name": "Subarnarekha",
+      "fact": "Its name means 'streak of gold': people once found gold dust in its sand.",
+      "more": [
+        "It flows past Ranchi and Jamshedpur and reaches the sea in Odisha."
+      ]
+    },
+    {
+      "key": "hooghly",
+      "name": "Hooghly",
+      "fact": "A branch of the Ganga. Kolkata's famous Howrah Bridge crosses it.",
+      "more": [
+        "Ships sail up it from the sea to the port of Kolkata."
+      ]
+    },
+    {
+      "key": "vaigai",
+      "name": "Vaigai",
+      "fact": "The Vaigai flows through Madurai, the temple city.",
+      "more": [
+        "Madurai's great Meenakshi temple stands close to its bank."
+      ]
+    },
+    {
+      "key": "mahananda",
+      "name": "Mahananda",
+      "fact": "The Mahananda comes down from the Darjeeling hills and flows past Siliguri."
+    },
+    {
+      "key": "thamirabarani",
+      "name": "Thamirabarani",
+      "fact": "It rises and reaches the sea inside Tamil Nadu, flowing past Tirunelveli.",
+      "more": [
+        "It starts in the Agasthyamalai hills and is one of the few rivers in Tamil Nadu that flows all year."
+      ],
+      "aliases": [
+        "thamirabharani",
+        "tamirabarani"
+      ]
+    },
+    {
+      "key": "godavari",
+      "name": "Godavari",
+      "fact": "India's second-longest river, after the Ganga. It is called the 'Dakshin Ganga', the Ganga of the south.",
+      "aliases": [],
+      "more": [
+        "It starts at Trimbakeshwar near Nashik, only about 80 km from the Arabian Sea, yet flows all the way east to the Bay of Bengal!",
+        "A Kumbh Mela is held on its bank at Nashik every 12 years.",
+        "Near the sea its delta grows so much rice that it is called the rice bowl of Andhra Pradesh."
+      ]
+    },
+    {
+      "key": "tapi",
+      "name": "Tapi",
+      "fact": "Like its neighbour the Narmada, it flows west into the Arabian Sea.",
+      "aliases": [
+        "tapti"
+      ],
+      "more": [
+        "Surat, the city famous for diamonds and cloth, stands on its bank.",
+        "It begins at Multai in the Satpura hills of Madhya Pradesh."
+      ]
+    },
+    {
+      "key": "sabarmati",
+      "name": "Sabarmati",
+      "fact": "Mahatma Gandhi's Sabarmati Ashram stands on its bank in Ahmedabad.",
+      "aliases": [],
+      "more": [
+        "A long riverfront walkway runs along both its banks in Ahmedabad.",
+        "It starts in the Aravalli hills of Rajasthan."
+      ]
+    },
+    {
+      "key": "tungabhadra",
+      "name": "Tungabhadra",
+      "fact": "The ruins of Hampi, a World Heritage Site, stand on its rocky banks.",
+      "aliases": [],
+      "more": [
+        "It is made by two rivers, the Tunga and the Bhadra, that meet in Karnataka.",
+        "People cross it at Hampi in round basket boats called coracles."
+      ]
+    },
+    {
+      "key": "son",
+      "name": "Son",
+      "fact": "One of the biggest rivers that join the Ganga from the south. 'Son' means gold, for the golden sand in its wide bed.",
+      "aliases": [],
+      "more": [
+        "It begins at Amarkantak, close to where the Narmada starts."
+      ]
+    },
+    {
+      "key": "sipra",
+      "name": "Shipra",
+      "fact": "The holy city of Ujjain stands on its bank. A Kumbh Mela, the Simhastha, is held there every 12 years.",
+      "aliases": [
+        "shipra",
+        "kshipra"
+      ],
+      "more": [
+        "Ujjain's ghats light up with lamps on its banks during festivals."
+      ]
+    },
+    {
+      "key": "banas",
+      "name": "Banas",
+      "fact": "A river that flows only inside Rajasthan. Its name is said to mean 'hope of the forest'.",
+      "aliases": [],
+      "more": [
+        "The big Bisalpur Dam on it gives drinking water to Jaipur and Ajmer."
+      ]
+    },
+    {
+      "key": "ghaggar",
+      "name": "Ghaggar",
+      "fact": "In many places it flows only in the monsoon. Some people think it is the old Saraswati river of the stories.",
+      "aliases": [
+        "ghagar"
+      ],
+      "more": [
+        "It starts in the Shivalik hills of Himachal Pradesh and flows past Chandigarh's neighbour, Panchkula."
+      ]
+    },
+    {
+      "key": "hindon",
+      "name": "Hindon",
+      "fact": "A river of western Uttar Pradesh that flows past Ghaziabad and joins the Yamuna.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "uhl",
+      "name": "Uhl",
+      "fact": "Its water runs one of India's first big hydroelectric plants, at Shanan near Jogindernagar, built about 90 years ago.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "bhaga",
+      "name": "Bhaga",
+      "fact": "It starts near the Baralacha La pass and meets the Chandra at Tandi to make the Chenab.",
+      "aliases": [],
+      "more": [
+        "Keylong, the main town of Lahaul, stands above its valley."
+      ]
+    },
+    {
+      "key": "chandra",
+      "name": "Chandra",
+      "fact": "It starts near the Baralacha La pass. The beautiful moon-shaped lake Chandratal lies close to it.",
+      "aliases": [],
+      "more": [
+        "It joins the Bhaga at Tandi to make the Chenab."
+      ]
+    },
+    {
+      "key": "dras",
+      "name": "Dras",
+      "fact": "It flows past Dras, one of the coldest places in India where people live.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "rangit",
+      "name": "Rangit",
+      "fact": "It joins the Teesta in Sikkim, where you can see the waters of two colours meet.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "torsa",
+      "name": "Torsa",
+      "fact": "It flows past Jaldapara National Park in North Bengal, home of one-horned rhinos.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "sankosh",
+      "name": "Sankosh",
+      "fact": "It comes down from Bhutan and makes part of the border between Assam and West Bengal.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "umngot",
+      "name": "Umngot",
+      "fact": "Near Dawki its water is so clear that boats seem to float in the air!",
+      "aliases": [],
+      "more": [
+        "It flows from Meghalaya into Bangladesh."
+      ]
+    },
+    {
+      "key": "myntdu",
+      "name": "Myntdu",
+      "fact": "It flows past Jowai in the Jaintia Hills of Meghalaya.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "kameng",
+      "name": "Kameng",
+      "fact": "It comes down from Arunachal Pradesh. Pakke Tiger Reserve and Nameri National Park lie along it.",
+      "aliases": [],
+      "more": [
+        "In Assam it is called the Jia Bharali, and it is famous for river rafting and fishing."
+      ]
+    },
+    {
+      "key": "subansiri",
+      "name": "Subansiri",
+      "fact": "The biggest river that flows into the Brahmaputra. Long ago people collected gold dust from its sand!",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "imphal",
+      "name": "Imphal",
+      "fact": "It flows through Imphal, the capital of Manipur, and on south into Myanmar.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "tlawng",
+      "name": "Tlawng",
+      "fact": "Also called the Dhaleswari. It is one of the longest rivers in Mizoram.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "manu",
+      "name": "Manu",
+      "fact": "One of the longest rivers of Tripura. It flows north into Bangladesh.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "haora",
+      "name": "Haora",
+      "fact": "Agartala, the capital of Tripura, stands on its bank.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "dhansiri",
+      "name": "Dhansiri",
+      "fact": "It flows past Dimapur in Nagaland and joins the Brahmaputra in Assam.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "dihing",
+      "name": "Burhi Dihing",
+      "fact": "Its valley in upper Assam is full of tea gardens, oil wells and rainforest.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "kolong",
+      "name": "Kolong",
+      "fact": "A branch of the Brahmaputra that flows past the town of Nagaon in Assam.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "balasan",
+      "name": "Balasan",
+      "fact": "It rushes down from the Darjeeling hills through green tea gardens.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "mithi",
+      "name": "Mithi",
+      "fact": "A small river that flows right through Mumbai, past the airport, to the sea at Mahim.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "vishwamitri",
+      "name": "Vishwamitri",
+      "fact": "Wild crocodiles live in this river, right inside the city of Vadodara!",
+      "aliases": [
+        "vishwamitry"
+      ],
+      "more": []
+    },
+    {
+      "key": "kharkai",
+      "name": "Kharkai",
+      "fact": "It joins the Subarnarekha at Jamshedpur, India's first planned steel city.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "phalgu",
+      "name": "Phalgu",
+      "fact": "The holy river of Gaya. For most of the year it looks like a wide bed of sand, with water flowing under it.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "bharathapuzha",
+      "name": "Bharathapuzha",
+      "fact": "Also called the Nila. It is Kerala's second-longest river, and many poets wrote about it.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "kollidam",
+      "name": "Kollidam",
+      "fact": "A branch of the Kaveri. Together they make the temple island of Srirangam.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "vennar",
+      "name": "Vennar",
+      "fact": "A branch of the Kaveri that waters the rice fields of the Thanjavur delta.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "ponnaiyar",
+      "name": "Ponnaiyar",
+      "fact": "Also called the Thenpennai. It starts in Karnataka and reaches the sea near Cuddalore.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "chitravati",
+      "name": "Chitravati",
+      "fact": "The town of Puttaparthi in Andhra Pradesh stands on its bank.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "vamsadhara",
+      "name": "Vamsadhara",
+      "fact": "It flows from the hills of Odisha into Andhra Pradesh and reaches the Bay of Bengal.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "sabari",
+      "name": "Sabari",
+      "fact": "It flows through the forests of Odisha and Chhattisgarh and joins the Godavari.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "penganga",
+      "name": "Penganga",
+      "fact": "It makes part of the border between Maharashtra and Telangana.",
+      "aliases": [
+        "painganga"
+      ],
+      "more": []
+    },
+    {
+      "key": "ghataprabha",
+      "name": "Ghataprabha",
+      "fact": "Its water tumbles over the wide Gokak Falls in Karnataka.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "savitri",
+      "name": "Savitri",
+      "fact": "It flows past Mahad, close to Raigad Fort, the capital of Chhatrapati Shivaji Maharaj.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "terekhol",
+      "name": "Terekhol",
+      "fact": "It makes part of the border between Goa and Maharashtra. An old fort guards its mouth.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "aghanashini",
+      "name": "Aghanashini",
+      "fact": "It flows freely from the Western Ghats to the sea, with no big dam on it.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "kanhan",
+      "name": "Kanhan",
+      "fact": "It gives drinking water to Nagpur and joins the Wainganga.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "bhagirathi",
+      "name": "Bhagirathi",
+      "fact": "It is named after King Bhagiratha, who in the old stories brought the Ganga down from heaven.",
+      "aliases": [],
+      "more": [
+        "In West Bengal the Ganga's branch is called the Bhagirathi, and further down the Hooghly."
+      ]
+    },
+    {
+      "key": "kali",
+      "name": "Kali",
+      "fact": "There are two Kali rivers on India's roads: one in the Himalayas on the Nepal border, and one in Karnataka near the sea.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "purna",
+      "name": "Purna",
+      "fact": "Several rivers of Maharashtra and Gujarat are called Purna; the name means 'full'.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "sahibi",
+      "name": "Sahibi",
+      "fact": "It flows from Rajasthan into Haryana and reaches Delhi as the Najafgarh drain.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "markanda",
+      "name": "Markanda",
+      "fact": "It comes down from the Shivalik hills of Himachal Pradesh into Haryana.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "ambika",
+      "name": "Ambika",
+      "fact": "It flows from the Saputara hills of Gujarat to the Arabian Sea.",
+      "aliases": [],
+      "more": []
+    },
+    {
+      "key": "auranga",
+      "name": "Auranga",
+      "fact": "It flows past Valsad in south Gujarat into the Arabian Sea.",
+      "aliases": [],
+      "more": []
+    }
+  ],
+  "riverFallbacks": [
+    "Rivers bring water to farms, so villages and towns grow up along their banks.",
+    "Most Indian rivers fill up in the monsoon rains, from June to September.",
+    "In Hindi, a river is called a 'nadi'. India has hundreds of them!",
+    "Many rivers in India are thought of as holy, and people celebrate festivals on their banks.",
+    "Rivers carry soft soil called silt, which makes the fields along them very rich.",
+    "Many rivers start as tiny streams from springs, snow or rain in the hills.",
+    "A place where two rivers meet is called a 'sangam', and it is often thought of as holy.",
+    "Kingfishers, herons and egrets hunt for fish along India's riverbanks.",
+    "Rain falls, rivers carry it to the sea, and the sun lifts it up again as clouds: that is the water cycle!",
+    "Ghats are steps going down to a river, where people bathe, pray and wash.",
+    "Small rivers that join a bigger one are called tributaries.",
+    "Dams on rivers store water for farms and cities, and can make electricity.",
+    "Fish like rohu and catla, which many Indian families eat, live in rivers and ponds."
+  ],
+  "riverStates": [
+    {
+      "state": "Gujarat",
+      "facts": [
+        "Gujarat has the longest coastline of any Indian state, so many of its rivers reach the sea quickly.",
+        "Many rivers of north Gujarat start in the Aravalli hills, some of the oldest mountains in the world."
+      ]
+    },
+    {
+      "state": "Maharashtra",
+      "facts": [
+        "Most rivers of Maharashtra start in the Sahyadri hills and flow east to the Bay of Bengal.",
+        "Short, fast rivers rush down from the Sahyadri hills to the Konkan coast."
+      ]
+    },
+    {
+      "state": "Madhya Pradesh",
+      "facts": [
+        "Rivers of Madhya Pradesh flow both north to the Ganga and west to the Arabian Sea.",
+        "Many big rivers, like the Narmada and the Son, start in the hills of Madhya Pradesh."
+      ]
+    },
+    {
+      "state": "Uttar Pradesh",
+      "facts": [
+        "Almost every river in Uttar Pradesh ends up in the Ganga.",
+        "The flat land of Uttar Pradesh was made by soil that its rivers carried down from the Himalayas."
+      ]
+    },
+    {
+      "state": "Bihar",
+      "facts": [
+        "Many rivers flow into Bihar from the Himalayas of Nepal and join the Ganga.",
+        "Bihar's rivers make its soil rich, so farmers grow rice, wheat, maize and litchis."
+      ]
+    },
+    {
+      "state": "West Bengal",
+      "facts": [
+        "Near the sea, West Bengal's rivers split into many channels around the Sundarbans.",
+        "Rivers from the Himalayas cross North Bengal, past tea gardens and forests with elephants."
+      ]
+    },
+    {
+      "state": "Odisha",
+      "facts": [
+        "Odisha's rivers made big, flat deltas along the coast, where rice grows well.",
+        "Olive Ridley sea turtles lay their eggs on beaches where Odisha's rivers meet the sea."
+      ]
+    },
+    {
+      "state": "Andhra Pradesh",
+      "facts": [
+        "The deltas of the Godavari and the Krishna in Andhra Pradesh grow huge amounts of rice.",
+        "Andhra Pradesh's rivers flow east into the Bay of Bengal."
+      ]
+    },
+    {
+      "state": "Telangana",
+      "facts": [
+        "Telangana's rivers fill thousands of old lakes and tanks built by kings long ago.",
+        "Most of Telangana's rivers end up in the Godavari or the Krishna."
+      ]
+    },
+    {
+      "state": "Karnataka",
+      "facts": [
+        "Rivers of Karnataka fall over the cliffs of the Western Ghats as waterfalls, like Jog Falls.",
+        "Most of Karnataka's rivers flow east, but short ones rush west to the Arabian Sea."
+      ]
+    },
+    {
+      "state": "Kerala",
+      "facts": [
+        "Kerala has 44 rivers, and most of them flow west into the Arabian Sea.",
+        "Near the sea, Kerala's rivers fill the backwaters, where houseboats float."
+      ]
+    },
+    {
+      "state": "Tamil Nadu",
+      "facts": [
+        "Tamil Nadu has few big rivers, so people built tanks and dams long ago to save the rain.",
+        "The Kaveri delta is called the rice bowl of Tamil Nadu."
+      ]
+    },
+    {
+      "state": "Goa",
+      "facts": [
+        "Goa's rivers are short, but ferries carry people across them every day.",
+        "Mangroves grow along the salty edges of Goa's rivers, where crabs and fish live."
+      ]
+    },
+    {
+      "state": "Rajasthan",
+      "facts": [
+        "Rajasthan is dry, so many of its rivers flow only after the monsoon rains.",
+        "People in Rajasthan built stepwells and lakes long ago to save every drop of rain."
+      ]
+    },
+    {
+      "state": "Punjab",
+      "facts": [
+        "'Punjab' means 'land of five waters', for the Sutlej, Beas, Ravi, Chenab and Jhelum.",
+        "Canals from Punjab's rivers water so many fields that Punjab is called India's food bowl."
+      ]
+    },
+    {
+      "state": "Haryana",
+      "facts": [
+        "Canals from the Yamuna water the wheat and rice fields of Haryana.",
+        "Small streams come down to Haryana from the Shivalik hills in the north."
+      ]
+    },
+    {
+      "state": "Chandigarh",
+      "facts": [
+        "Chandigarh's Sukhna Lake was made by building a dam across a stream from the Shivalik hills."
+      ]
+    },
+    {
+      "state": "Delhi",
+      "facts": [
+        "The Yamuna is the only big river that flows through Delhi."
+      ]
+    },
+    {
+      "state": "Himachal Pradesh",
+      "facts": [
+        "Himachal's rivers are fed by melting snow, so they are fullest in summer.",
+        "The rivers of Himachal make electricity in many power stations along their valleys."
+      ]
+    },
+    {
+      "state": "Uttarakhand",
+      "facts": [
+        "Both the Ganga and the Yamuna begin in the glaciers of Uttarakhand.",
+        "At Devprayag, two rivers, the Bhagirathi and the Alaknanda, meet and become the Ganga."
+      ]
+    },
+    {
+      "state": "Jammu and Kashmir",
+      "facts": [
+        "Its mountain streams come from snow and glaciers, and are icy cold even in summer.",
+        "Trout, fish that love cold, clean water, live in the streams of Kashmir."
+      ]
+    },
+    {
+      "state": "Ladakh",
+      "facts": [
+        "Ladakh's rivers come from glaciers; in the coldest winters some of them freeze solid!",
+        "In winter people walk on the frozen Zanskar river: it is called the Chadar trek."
+      ]
+    },
+    {
+      "state": "Assam",
+      "facts": [
+        "Almost every river in Assam ends up in the mighty Brahmaputra.",
+        "Assam's rivers flood its fields in the monsoon, which makes the soil very rich."
+      ]
+    },
+    {
+      "state": "Arunachal Pradesh",
+      "facts": [
+        "Arunachal's rivers rush down steep, forested valleys from the high Himalayas.",
+        "Arunachal Pradesh gets so much rain that its rivers are full almost all year."
+      ]
+    },
+    {
+      "state": "Meghalaya",
+      "facts": [
+        "Meghalaya means 'abode of the clouds'. It is one of the rainiest places on Earth, so its rivers are full.",
+        "People in Meghalaya grow living bridges over rivers from the roots of rubber trees!"
+      ]
+    },
+    {
+      "state": "Nagaland",
+      "facts": [
+        "Nagaland's rivers flow through green hills, some west to the Brahmaputra and some east towards Myanmar."
+      ]
+    },
+    {
+      "state": "Manipur",
+      "facts": [
+        "Manipur's rivers fill Loktak Lake, famous for its floating islands called phumdis."
+      ]
+    },
+    {
+      "state": "Mizoram",
+      "facts": [
+        "Mizoram's rivers run through deep, steep valleys between long hill ridges."
+      ]
+    },
+    {
+      "state": "Tripura",
+      "facts": [
+        "Most of Tripura's rivers flow out into Bangladesh."
+      ]
+    },
+    {
+      "state": "Sikkim",
+      "facts": [
+        "Almost every river in Sikkim flows into the Teesta.",
+        "Sikkim's rivers come from glaciers near Kangchenjunga, the third-highest mountain in the world."
+      ]
+    },
+    {
+      "state": "Jharkhand",
+      "facts": [
+        "Jharkhand's rivers flow over rocky plateaus and make waterfalls like Hundru and Dassam."
+      ]
+    },
+    {
+      "state": "Chhattisgarh",
+      "facts": [
+        "Chhattisgarh's rivers flow through thick forests; the Mahanadi starts here."
+      ]
+    },
+    {
+      "state": "Puducherry",
+      "facts": [
+        "Puducherry's small rivers reach the Bay of Bengal right next to the town."
+      ]
+    },
+    {
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "facts": [
+        "The Damanganga river divides the town of Daman into two parts."
+      ]
+    }
+  ]
+}

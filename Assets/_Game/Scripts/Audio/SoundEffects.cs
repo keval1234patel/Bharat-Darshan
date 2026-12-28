@@ -79,7 +79,7 @@ namespace InfiniteRoad.Audio
                 case Sfx.Lane: return 0.3f;
                 case Sfx.Click: return 0.45f;
                 case Sfx.Slide: return 0.5f;
-                case Sfx.Coin: return 0.45f;
+                case Sfx.Coin: return 0.32f;    // softer: coins come often, so a quieter ding is less tiring
                 case Sfx.Point: return 0.5f;
                 case Sfx.Crash: return 0.9f;
                 case Sfx.Denied: return 0.4f;   // a buzzy sound: kept soft so it never feels like a telling-off

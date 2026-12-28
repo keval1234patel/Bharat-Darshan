@@ -1104,8 +1104,8 @@ namespace InfiniteRoad.EditorTools
 
         // States whose famous thing is shown in the showcase screenshots (a building, a golden temple and an animal)
         private static readonly string[] PreviewShowcaseStates = { "Uttar Pradesh", "Punjab", "Assam", "Ladakh", "Mizoram" };
-        // Famous places whose fly-in is shown too (a zoo's tiger, a mountain tunnel, a waterfall and a snowy pass)
-        private static readonly string[] PreviewShowcasePlaces = { "Nandankanan Zoo", "Atal Tunnel", "Sissu Waterfall", "Zoji La" };
+        // Famous places whose fly-in is shown too (a waterfall, a statue, a desert fort, a rhino park and a tomb)
+        private static readonly string[] PreviewShowcasePlaces = { "Sissu Waterfall", "Statue of Unity", "Jaisalmer Fort", "Kaziranga National Park", "Bibi ka Maqbara" };
         // Moments of the show captured for each state: half-way down, and floating in front of the runner (seconds)
         private static readonly float[] PreviewShowcaseTimes = { 1.2f, 3.8f };
 

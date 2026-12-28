@@ -58,32 +58,32 @@ PLACES = [
          fact="At 9 km long, it is the world's longest highway tunnel above 10,000 feet. It goes right under the Rohtang Pass, so the road stays open even in snowy winter!"),
     dict(osm="Lower Jogini Falls", road="leh-manali", title="Jogini Falls", type="Waterfall", model="Waterfall",
          fact="A waterfall above Vashisht village near Manali. People walk up through apple orchards and pine forest to see it."),
-    # --- Srinagar - Leh highway ---
-    dict(osm="Zoji La", road="srinagar-leh", title="Zoji La", type="Mountain Pass", model="Pass",
+    # --- Srinagar - Kargil - Leh highway ---
+    dict(osm="Zoji La", road="srinagar-kargil", title="Zoji La", type="Mountain Pass", model="Pass",
          fact="About 3,500 metres high, it is the gateway from green Kashmir to cold, dry Ladakh. Snow closes it for months every winter."),
-    dict(osm="Namika- La", road="srinagar-leh", title="Namika La", type="Mountain Pass", model="Pass",
+    dict(osm="Namika- La", road="kargil-leh", title="Namika La", type="Mountain Pass", model="Pass",
          fact="Its name means 'pillar of the sky', after a tall rock peak that looks like it holds up the sky above the pass."),
-    dict(osm="Fotu La", road="srinagar-leh", title="Fotu La", type="Mountain Pass", model="Pass",
+    dict(osm="Fotu La", road="kargil-leh", title="Fotu La", type="Mountain Pass", model="Pass",
          fact="At about 4,100 metres, this is the highest point on the road from Srinagar to Leh. Prayer flags flutter in the wind at the top."),
-    # --- Jammu - Srinagar highway ---
-    dict(osm="Dr. Syama Prasad Mookerjee Tunnel", road="jammu-srinagar", title="Chenani-Nashri Tunnel", type="Tunnel", model="Tunnel",
+    # --- Jammu - Udhampur - Srinagar highway ---
+    dict(osm="Dr. Syama Prasad Mookerjee Tunnel", road="udhampur-srinagar", title="Chenani-Nashri Tunnel", type="Tunnel", model="Tunnel",
          existing="Chenani- Nashri (patnitop) Tunnel",
          fact="Over 9 km long, it opened in 2017 as India's longest road tunnel. It saves about 30 km of twisty, snowy mountain road."),
-    dict(osm="Banihal Qazigund Tunnel", road="jammu-srinagar", title="Banihal-Qazigund Tunnel", type="Tunnel", model="Tunnel",
+    dict(osm="Banihal Qazigund Tunnel", road="udhampur-srinagar", title="Banihal-Qazigund Tunnel", type="Tunnel", model="Tunnel",
          fact="This 8.5 km tunnel goes under the Pir Panjal mountains. Opened in 2021, it links Jammu with the Kashmir valley all year round."),
     # --- Western Ghats ---
     dict(osm="Bhor Ghat Pass", road="mumbai-pune", title="Bhor Ghat", type="Mountain Pass", model="Pass",
          fact="Here the road climbs the steep Sahyadri hills near Khandala. In the monsoon, dozens of little waterfalls stream down the green cliffs."),
-    dict(osm="Thull Ghat", road="mumbai-nagpur", title="Thal Ghat", type="Mountain Pass", model="Pass",
+    dict(osm="Thull Ghat", road="mumbai-sambhajinagar", title="Thal Ghat", type="Mountain Pass", model="Pass",
          fact="Also called Kasara Ghat. The hills are so steep that trains climbing here once needed extra engines to push them up!"),
-    dict(osm="Thull Ghat", road="mumbai-indore", title="Thal Ghat", type="Mountain Pass", model="Pass",
+    dict(osm="Thull Ghat", road="mumbai-nashik", title="Thal Ghat", type="Mountain Pass", model="Pass",
          fact="Also called Kasara Ghat. The hills are so steep that trains climbing here once needed extra engines to push them up!"),
-    dict(osm="Khambatki Ghat Tunnel", road="pune-bengaluru", title="Khambatki Tunnel", type="Tunnel", model="Tunnel",
+    dict(osm="Khambatki Ghat Tunnel", road="pune-hubballi", title="Khambatki Tunnel", type="Tunnel", model="Tunnel",
          fact="This tunnel through the Sahyadri hills lets cars skip the steep, twisty Khambatki ghat road on the way south from Pune."),
     dict(osm="Apsarakonda Falls", road="panaji-mangaluru", title="Apsarakonda Falls", type="Waterfall", model="Waterfall",
          fact="'Apsara' means a heavenly dancer. An old story says the apsaras came down from the sky to bathe in this pool near Honnavar."),
     # --- North-east ---
-    dict(osm="Sweet Falls", road="shillong-silchar", title="Sweet Falls", type="Waterfall", model="Waterfall",
+    dict(osm="Sweet Falls", road="shillong-jowai", title="Sweet Falls", type="Waterfall", model="Waterfall",
          fact="A tall, thin ribbon of white water near Shillong, falling down a deep rocky gorge in the green Meghalaya hills."),
 ]
 

@@ -390,7 +390,14 @@ def build_route(route, places, ref_lat):
             continue
         chosen.append(town)
 
-    # The destination is the last stop, exactly at the road distance
+    # The destination is the last stop, exactly at the road distance.
+    # Some famous destinations (Kaziranga, Hampi, Ooty ...) are villages, not in the town list: then the
+    # last town found is somewhere along the road, so the destination itself is added as the last stop
+    # (id 0 = "not an OpenStreetMap town"; the network builder fills in its real name and state)
+    end_name, end_lat, end_lon = route["waypoints"][-1]
+    if not chosen or chosen[-1]["km"] < route["roadKm"] - MIN_SPACING_KM:
+        chosen.append({"id": 0, "name": end_name, "nameHi": "", "lat": end_lat, "lon": end_lon,
+                       "km": route["roadKm"], "isCity": True, "population": 0, "keep": True})
     chosen[-1]["km"] = route["roadKm"]
 
     fill_gaps_with_villages(route, chosen, line, line_latlon, road_factor, ref_lat)

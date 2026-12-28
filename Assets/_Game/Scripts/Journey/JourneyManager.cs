@@ -56,6 +56,10 @@ namespace InfiniteRoad.Journey
         // gantry stands 150 m before that split (TrackManager.GantryAheadMeters): 360 m is the least that fits.
         private const float FollowUpSplitMeters = 360f;
 
+        // Run distance of the last junction reached (where the current leg was chosen); the next split
+        // is planned at least FollowUpSplitMeters after it
+        private float lastSplitRun;
+
         // Saved choice of starting city, and the prefixes of the saved best km and place
         private const string StartCityKey = "InfiniteWorld.StartCity";
         private const string BestKmKeyPrefix = "InfiniteWorld.BestKm.";
@@ -280,6 +284,7 @@ namespace InfiniteRoad.Journey
             NextLeg = null;
             ClearChoices();
             ForkRun = startForkMeters;
+            lastSplitRun = 0f; // a new trip: no junction reached yet
 
             List<JourneyLeg> options = OptionsFrom(StartCity.id, null);
             if (options.Count == 0) return; // a city without roads (bad data): no journey, the run still works
@@ -305,7 +310,13 @@ namespace InfiniteRoad.Journey
             // The junction is placed exactly on a chunk boundary, so the road builder can put the split there
             float align = Mathf.Max(forkAlignMeters, 1f);
             float rawRun = leg.startRun + leg.TotalKm * metersPerKm;
-            ForkRun = Mathf.Ceil(rawRun / align) * align;
+
+            // The next split never comes sooner than the gap one split needs after the last one: the branch
+            // just run on, and the next split's sign, need that much road. A split planned closer (a very short
+            // road) would lie on road that is already built, or even behind the runner, and the road builder
+            // would never get to show it.
+            float earliestRun = lastSplitRun + FollowUpSplitMeters;
+            ForkRun = Mathf.Ceil(Mathf.Max(rawRun, earliestRun) / align) * align;
 
             List<JourneyLeg> options = OptionsFrom(leg.to.id, leg.road.id);
             if (options.Count == 0)
@@ -439,8 +450,12 @@ namespace InfiniteRoad.Journey
                 return;
             }
 
-            // The very first leg counts from the start city itself (run 0); later legs start at the split
-            float startRun = CurrentLeg == null ? 0f : ForkRun;
+            // The very first leg counts from the start city itself: normally run 0. When the start city had
+            // follow-up splits (a side with several roads), the runner is already further out, so the leg's
+            // km 0 moves on by those extra metres too. Otherwise a short first road (Haridwar - Rishikesh, 27 km)
+            // would be "over" before it began, and its next split would lie behind the runner.
+            // Later legs start at the split.
+            float startRun = CurrentLeg == null ? Mathf.Max(0f, ForkRun - startForkMeters) : ForkRun;
             BeginLeg(chosen[0], startRun, side);
         }
 
@@ -463,6 +478,7 @@ namespace InfiniteRoad.Journey
         //   side     - which road was chosen at the split (-1 left, +1 right, 0 no choice)
         private void BeginLeg(JourneyLeg leg, float startRun, int side)
         {
+            lastSplitRun = ForkRun; // the junction just reached (a split, or a city with one road on)
             leg.startRun = startRun;
             CurrentLeg = leg;
             legs.Add(leg);

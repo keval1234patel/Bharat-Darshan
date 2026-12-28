@@ -50,9 +50,16 @@ namespace InfiniteRoad.UI
         private const int MaxSingleColumnCities = 10;
         private const float TwoColumnListWidth = 1000f;
         private const float CityColumnGap = 16f;
-        // The tallest the dropdown card may be (UI pixels; the screen is 1920 tall). With a city in every state the
-        // list is long, so the rows get shorter to fit instead of running off the screen.
+        // The tallest the dropdown card may be (UI pixels; the screen is 1920 tall). A longer list scrolls inside it.
         private const float MaxCityListHeight = 1450f;
+        // Rows may shrink to fit a short list on the card, but never below this (UI pixels): a smaller row
+        // is hard for a child's finger to tap, so a long list scrolls instead
+        private const float MinCityRowHeight = 92f;
+        // Sizing a city's name to fit its row on one line: the row's side padding (UI pixels), how wide one
+        // capital letter is compared with the font size, and the smallest font a name may get
+        private const float CityNameSidePadding = 60f;
+        private const float CityNameCharWidthShare = 0.68f;
+        private const int MinCityNameFontSize = 22;
         // The card starts this far below the top of the screen, under the MUSIC / SHOP / MY INDIA buttons
         // (they are drawn on top of the start screen, so a taller card would hide its first rows behind them)
         private const float CityListTopGap = 430f;
@@ -63,6 +70,9 @@ namespace InfiniteRoad.UI
         private readonly List<Text> cityRowNames = new List<Text>();     // the city name in each row
         private readonly List<Text> cityRowStates = new List<Text>();    // the state in each row
         private readonly List<CityData> cityRowCities = new List<CityData>(); // the city each row stands for
+        private RectTransform cityListContent;             // the part of the card that scrolls (holds the rows)
+        private float cityListRowStep;                     // height of one row plus the gap (for scrolling to a row)
+        private int cityListRowsPerColumn;                 // rows in each column (to find a city's row)
 
         // ---------- HUD ----------
 
@@ -342,6 +352,21 @@ namespace InfiniteRoad.UI
             cityListPanel.SetAsLastSibling(); // drawn on top of everything else on the start screen
             cityListPanel.gameObject.SetActive(true);
             RefreshCityList();
+            ScrollCityListToStart();
+        }
+
+        // Scrolls the dropdown so the current starting city's row is in view (a little below the top)
+        private void ScrollCityListToStart()
+        {
+            CityData chosen = CurrentStartCity();
+            if (cityListContent == null || chosen == null) return;
+            int index = cityRowCities.FindIndex(c => c.id == chosen.id);
+            if (index < 0 || cityListRowsPerColumn <= 0) return; // not a starting city: leave the list at the top
+            const int RowsShownAbove = 2; // show a couple of rows above it, so the child sees where they are
+            int rowIndex = Mathf.Max(0, index % cityListRowsPerColumn - RowsShownAbove);
+            RectTransform viewport = (RectTransform)cityListContent.parent;
+            float maxScroll = Mathf.Max(0f, cityListContent.sizeDelta.y - viewport.rect.height);
+            cityListContent.anchoredPosition = new Vector2(0f, Mathf.Min(rowIndex * cityListRowStep, maxScroll));
         }
 
         // Closes the dropdown list
@@ -733,14 +758,23 @@ namespace InfiniteRoad.UI
             float listWidth = twoColumns ? TwoColumnListWidth : CityListWidth;
             float rowWidth = (listWidth - CityListPadding * 2f - CityColumnGap * (columns - 1)) / columns;
 
-            // Rows are as tall as usual, or shorter when that is needed to fit the whole list on the screen
+            // Rows are as tall as usual, or shorter to fit the whole list on the card - but never too small to
+            // tap: then the card stays at its tallest and the list scrolls
             float roomForRows = MaxCityListHeight - CityListTitleHeight - CityListPadding;
-            float rowHeight = Mathf.Min(CityRowHeight, (roomForRows + CityRowGap) / rowsPerColumn - CityRowGap);
+            float rowHeight = Mathf.Clamp((roomForRows + CityRowGap) / rowsPerColumn - CityRowGap, MinCityRowHeight, CityRowHeight);
             float rowsHeight = rowsPerColumn * rowHeight + (rowsPerColumn - 1) * CityRowGap;
-            float cardHeight = CityListTitleHeight + rowsHeight + CityListPadding;
+            float cardHeight = Mathf.Min(CityListTitleHeight + rowsHeight + CityListPadding, MaxCityListHeight);
             float halfWidth = listWidth * 0.5f;
             SetAnchors(cityListCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 new Vector2(-halfWidth, -CityListTopGap - cardHeight), new Vector2(halfWidth, -CityListTopGap));
+
+            // The rows live in a scrolling area under the title (it only moves when the list is longer than the card)
+            RectTransform viewport = CreateRect("Rows", cityListCard, Vector2.zero, Vector2.one,
+                new Vector2(0f, CityListPadding * 0.5f), new Vector2(0f, -CityListTitleHeight));
+            cityListContent = BuildPageScroller(viewport);
+            cityListContent.sizeDelta = new Vector2(0f, rowsHeight + CityListPadding * 0.5f);
+            cityListRowStep = rowHeight + CityRowGap;
+            cityListRowsPerColumn = rowsPerColumn;
 
             Text title = CreateText("Title", cityListCard, "WHERE DO YOU START?", 44, FontStyle.Bold, TextAnchor.MiddleCenter, Dark);
             SetAnchors(title.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -CityListTitleHeight), Vector2.zero);
@@ -752,10 +786,10 @@ namespace InfiniteRoad.UI
                 CityData city = cities[i]; // a copy for the click handler below
                 int column = i / rowsPerColumn;      // the first half of the cities fills the left column
                 int rowIndex = i % rowsPerColumn;
-                float top = -CityListTitleHeight - rowIndex * (rowHeight + CityRowGap);
+                float top = -rowIndex * (rowHeight + CityRowGap); // from the top of the scrolling rows
                 float left = CityListPadding + column * (rowWidth + CityColumnGap);
 
-                Button row = CreateButton("City " + city.name, cityListCard, "", Dark, 40);
+                Button row = CreateButton("City " + city.name, cityListContent, "", Dark, 40);
                 SetAnchors((RectTransform)row.transform, new Vector2(0f, 1f), new Vector2(0f, 1f),
                     new Vector2(left, top - rowHeight), new Vector2(left + rowWidth, top));
                 row.onClick.AddListener(() => PickCityFromList(city));
@@ -767,9 +801,13 @@ namespace InfiniteRoad.UI
                 name.alignment = twoColumns ? TextAnchor.LowerLeft : TextAnchor.MiddleLeft;
                 SetAnchors(name.rectTransform, twoColumns ? new Vector2(0f, 0.42f) : Vector2.zero, Vector2.one,
                     new Vector2(30f, 0f), new Vector2(-24f, twoColumns ? -8f : 0f));
-                name.resizeTextForBestFit = true; // a long name shrinks instead of running out of the row
-                name.resizeTextMinSize = 24;
-                name.resizeTextMaxSize = twoColumns ? 36 : 40;
+                // Always one line: a long name ("CHHATRAPATI SAMBHAJINAGAR") gets a smaller font instead of
+                // wrapping onto a second line over the state's name
+                name.resizeTextForBestFit = false;
+                name.horizontalOverflow = HorizontalWrapMode.Overflow;
+                int largest = twoColumns ? 36 : 40;
+                int fitting = Mathf.FloorToInt((rowWidth - CityNameSidePadding) / (CityNameCharWidthShare * Mathf.Max(1, name.text.Length)));
+                name.fontSize = Mathf.Clamp(fitting, MinCityNameFontSize, largest);
 
                 Text state = CreateText("State", row.transform, city.state, twoColumns ? 24 : 28, FontStyle.Normal,
                     twoColumns ? TextAnchor.UpperLeft : TextAnchor.MiddleRight, Muted);

@@ -65,14 +65,14 @@ namespace InfiniteRoad.World
             switch (kind)
             {
                 // Groups are big enough to stay in view for a few seconds while the runner goes by
-                case AnimalKind.Deer: return new Vector2Int(6, 9);     // deer live in herds
-                case AnimalKind.Monkey: return new Vector2Int(4, 7);   // a troop of langurs
-                case AnimalKind.Cow: return new Vector2Int(4, 6);
-                case AnimalKind.Camel: return new Vector2Int(4, 6);    // a little caravan
-                case AnimalKind.Yak: return new Vector2Int(5, 7);      // yaks graze together
-                case AnimalKind.Rhino: return new Vector2Int(3, 4);    // mothers and calves in the tall grass
-                case AnimalKind.Peacock: return new Vector2Int(3, 5);
-                default: return new Vector2Int(3, 5);                  // elephants: mothers, aunts and calves
+                case AnimalKind.Deer: return new Vector2Int(5, 8);     // deer live in herds
+                case AnimalKind.Monkey: return new Vector2Int(3, 6);   // a troop of langurs
+                case AnimalKind.Cow: return new Vector2Int(3, 5);
+                case AnimalKind.Camel: return new Vector2Int(3, 5);    // a little caravan
+                case AnimalKind.Yak: return new Vector2Int(4, 6);      // yaks graze together
+                case AnimalKind.Rhino: return new Vector2Int(2, 4);    // mothers and calves in the tall grass
+                case AnimalKind.Peacock: return new Vector2Int(3, 4);
+                default: return new Vector2Int(3, 4);                  // elephants: mothers, aunts and calves
             }
         }
 

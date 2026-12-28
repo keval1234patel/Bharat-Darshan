@@ -53,7 +53,8 @@ namespace InfiniteRoad.World
         };
 
         // Parts of a state whose land is different from the rest of it (a box of latitude and longitude):
-        // the Darjeeling hills of West Bengal, the plains around Jammu, and the forested Western Ghats of Coorg
+        // the Darjeeling hills of West Bengal, the plains around Jammu, the forested Western Ghats of Coorg,
+        // the Nilgiris and Munnar, and the Kumaon hills around Nainital
         private struct RegionPatch
         {
             public string state;                       // lower case
@@ -76,7 +77,12 @@ namespace InfiniteRoad.World
         {
             new RegionPatch("west bengal", 26.8f, 27.4f, 87.9f, 88.9f, ScenicRegion.Mountain),         // Darjeeling and Kurseong
             new RegionPatch("jammu and kashmir", 32.3f, 32.85f, 74.6f, 75.7f, ScenicRegion.Plains),     // Kathua, Samba, Jammu
-            new RegionPatch("karnataka", 12.2f, 12.85f, 75.15f, 76.05f, ScenicRegion.Forest)           // Coorg (Madikeri, Sullia)
+            new RegionPatch("karnataka", 12.2f, 12.85f, 75.15f, 76.05f, ScenicRegion.Forest),          // Coorg (Madikeri, Sullia)
+            // Hill roads added with the famous cities of every state
+            new RegionPatch("karnataka", 11.6f, 11.95f, 76.4f, 76.8f, ScenicRegion.Forest),            // Bandipur tiger forest
+            new RegionPatch("tamil nadu", 11.25f, 11.75f, 76.4f, 76.95f, ScenicRegion.Forest),         // the Nilgiris: Mudumalai, Ooty
+            new RegionPatch("kerala", 9.95f, 10.25f, 76.75f, 77.3f, ScenicRegion.Forest),              // Munnar's tea and forest hills
+            new RegionPatch("uttarakhand", 29.25f, 29.6f, 79.2f, 79.7f, ScenicRegion.Mountain)         // Nainital in the Kumaon hills
         };
 
         // The countryside of a place: its state's, unless the place lies in one of the special patches
