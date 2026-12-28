@@ -312,6 +312,11 @@ namespace InfiniteRoad.UI
         // Closes the pop-up that is on top, if any. Returns true when one was closed.
         private bool CloseTopPopup()
         {
+            if (DetailsOpen)
+            {
+                CloseDetails(); // the details card sits on top of the "My India" book
+                return true;
+            }
             if (MapPopupOpen)
             {
                 CloseMapPopup(); // also resumes the run if opening the map paused it

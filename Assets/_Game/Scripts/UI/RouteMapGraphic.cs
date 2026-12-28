@@ -235,8 +235,8 @@ namespace InfiniteRoad.UI
             if (journey.CurrentLeg != null) Include(journey.CurrentLeg.to);
             if (journey.ForkPending)
             {
-                Include(journey.LeftOption.to);
-                Include(journey.RightOption.to);
+                foreach (JourneyLeg option in journey.LeftChoices) Include(option.to);
+                foreach (JourneyLeg option in journey.RightChoices) Include(option.to);
             }
 
             // Grow the box to keep a margin and the minimum size, and to match the shape of the map box
@@ -373,11 +373,11 @@ namespace InfiniteRoad.UI
             // 1b) The big map: every road covered in earlier runs, light blue with a white edge
             if (ShowHistory) AddRoadsCovered(vertexHelper, s);
 
-            // 2) The two roads offered at the next split
+            // 2) Every road offered at the next split (a side may lead to several roads)
             if (journey.ForkPending)
             {
-                AddLeg(vertexHelper, journey.LeftOption, float.MaxValue, OptionColor, OptionThickness * s);
-                AddLeg(vertexHelper, journey.RightOption, float.MaxValue, OptionColor, OptionThickness * s);
+                foreach (JourneyLeg option in journey.LeftChoices) AddLeg(vertexHelper, option, float.MaxValue, OptionColor, OptionThickness * s);
+                foreach (JourneyLeg option in journey.RightChoices) AddLeg(vertexHelper, option, float.MaxValue, OptionColor, OptionThickness * s);
             }
 
             // 3) The roads travelled: a white outline first, then blue on top.
@@ -404,8 +404,8 @@ namespace InfiniteRoad.UI
             }
             if (journey.ForkPending)
             {
-                AddDot(vertexHelper, CityPoint(journey.LeftOption.to), SpecialDotRadius * s, OptionColor);
-                AddDot(vertexHelper, CityPoint(journey.RightOption.to), SpecialDotRadius * s, OptionColor);
+                foreach (JourneyLeg option in journey.LeftChoices) AddDot(vertexHelper, CityPoint(option.to), SpecialDotRadius * s, OptionColor);
+                foreach (JourneyLeg option in journey.RightChoices) AddDot(vertexHelper, CityPoint(option.to), SpecialDotRadius * s, OptionColor);
             }
             if (journey.StartCity != null) AddDot(vertexHelper, CityPoint(journey.StartCity), SpecialDotRadius * s, StartColor);
             if (journey.CurrentLeg != null) AddDot(vertexHelper, CityPoint(journey.CurrentLeg.to), SpecialDotRadius * s, TargetColor);
@@ -649,6 +649,9 @@ namespace InfiniteRoad.UI
             }
         }
 
+        // The ids of the cities on offer at the next split (filled by PlaceCityLabels; kept to avoid garbage every frame)
+        private readonly HashSet<string> optionIds = new HashSet<string>();
+
         // Moves every name next to its dot and colours the special ones
         private void PlaceCityLabels()
         {
@@ -657,8 +660,13 @@ namespace InfiniteRoad.UI
 
             string startId = journey.StartCity != null ? journey.StartCity.id : "";
             string targetId = journey.CurrentLeg != null ? journey.CurrentLeg.to.id : "";
-            string leftId = journey.ForkPending ? journey.LeftOption.to.id : "";
-            string rightId = journey.ForkPending ? journey.RightOption.to.id : "";
+            // The cities on offer at the next split (all of them, on both sides)
+            optionIds.Clear();
+            if (journey.ForkPending)
+            {
+                foreach (JourneyLeg option in journey.LeftChoices) optionIds.Add(option.to.id);
+                foreach (JourneyLeg option in journey.RightChoices) optionIds.Add(option.to.id);
+            }
 
             labelPriority.Clear();
             for (int i = 0; i < cityLabels.Count; i++)
@@ -668,7 +676,7 @@ namespace InfiniteRoad.UI
                 label.rectTransform.anchoredPosition = CityPoint(city) + LabelOffset;
 
                 // Colour: a city on offer is yellow, the city ahead white, the start city green, the rest grey
-                bool option = city.id == leftId || city.id == rightId;
+                bool option = optionIds.Contains(city.id);
                 bool target = city.id == targetId;
                 bool start = city.id == startId;
                 bool reached = ShowHistory && IndiaProgress.HasCity(city.id); // the big map: cities reached are green

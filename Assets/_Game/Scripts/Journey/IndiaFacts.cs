@@ -45,6 +45,16 @@ namespace InfiniteRoad.Journey
         public string key;        // a lower-case word to look for in the river's map name, e.g. "narmada"
         public string name;       // the name to show, e.g. "Narmada"
         public string fact;       // one short, true fact
+        public string[] aliases;  // other spellings of the key word, e.g. "ganga" for "ganges" (may be empty)
+        public string[] more;     // more facts: each crossing of the same river shows the next one (may be empty)
+    }
+
+    // General facts about the rivers of one state, for its small rivers that have no fact of their own
+    [Serializable]
+    public class StateRiverFacts
+    {
+        public string state;      // the state's name, as in the road data, e.g. "Kerala"
+        public string[] facts;    // short, true facts about that state's rivers
     }
 
     // IndiaFacts reads Resources/Data/india_facts.json once: facts for every state on the roads,
@@ -62,6 +72,7 @@ namespace InfiniteRoad.Journey
             public CityQuiz[] cities;
             public RiverFact[] rivers;
             public string[] riverFallbacks; // general river facts for small rivers that have none of their own
+            public StateRiverFacts[] riverStates; // facts about each state's rivers (also for small rivers)
         }
 
         // Filled the first time something is asked (lower-case names / ids as keys)
@@ -70,6 +81,11 @@ namespace InfiniteRoad.Journey
         private static List<string> stateNames;
         private static List<RiverFact> rivers;
         private static string[] riverFallbacks;
+        private static Dictionary<string, string[]> riverFactsByState;
+
+        // How many times each river's fact has been shown in this game session (river name in lower case -> count),
+        // so crossing the same river again tells something new instead of repeating the same sentence
+        private static readonly Dictionary<string, int> riverFactsShown = new Dictionary<string, int>();
 
         // The facts for a state, or null if the file has none for it
         public static StateFacts State(string stateName)
@@ -110,23 +126,61 @@ namespace InfiniteRoad.Journey
             return entry != null && !string.IsNullOrEmpty(entry.famous) ? entry.famous : null;
         }
 
-        // A fact about a river from its map name ("Narmada River"). Small rivers without their own fact get one of
-        // the general river facts (always the same one for the same river). Null when the file has none at all.
-        public static string RiverFactFor(string riverName)
+        // A fact about a river from its map name ("Narmada River").
+        //   - a known river gives its own facts, the next one each time it is crossed again
+        //   - a small river without its own facts gives a fact about the rivers of its state, or a general river
+        //     fact (a different one for different rivers, and the next one on the next crossing)
+        // Null when the file has no river facts at all.
+        //   stateName - the state where the bridge is (may be empty)
+        public static string RiverFactFor(string riverName, string stateName = null)
         {
             if (string.IsNullOrEmpty(riverName)) return null;
             if (rivers == null) Load();
 
-            // Look at each word of the name, so "Nag River" matches "nag" but "Nagara Halla River" does not
+            List<string> choices = new List<string>();
+            RiverFact known = FindRiver(riverName);
+            if (known != null)
+            {
+                choices.Add(known.fact);
+                if (known.more != null) choices.AddRange(known.more);
+            }
+            else
+            {
+                // A small river: its state's river facts first, then the general ones
+                if (!string.IsNullOrEmpty(stateName) &&
+                    riverFactsByState.TryGetValue(stateName.Trim().ToLowerInvariant(), out string[] stateFacts))
+                {
+                    choices.AddRange(stateFacts);
+                }
+                if (riverFallbacks != null) choices.AddRange(riverFallbacks);
+            }
+            choices.RemoveAll(string.IsNullOrEmpty);
+            if (choices.Count == 0) return null;
+
+            // Start at a place picked from the river's name (so different rivers start differently),
+            // then move one step on every crossing in this session
+            string countKey = riverName.Trim().ToLowerInvariant();
+            riverFactsShown.TryGetValue(countKey, out int shown);
+            riverFactsShown[countKey] = shown + 1;
+            int start = known != null ? 0 : Mathf.Abs(StableHash(riverName));
+            return choices[(start + shown) % choices.Count];
+        }
+
+        // The river whose key word (or another spelling of it) is one of the words of the map name, or null.
+        // Whole words only, so "Nag River" matches "nag" but "Nagara Halla River" does not.
+        private static RiverFact FindRiver(string riverName)
+        {
             string[] words = riverName.ToLowerInvariant().Split(' ', '-');
             foreach (RiverFact river in rivers)
             {
-                if (System.Array.IndexOf(words, river.key) >= 0) return river.fact;
+                if (System.Array.IndexOf(words, river.key) >= 0) return river;
+                if (river.aliases == null) continue;
+                foreach (string alias in river.aliases)
+                {
+                    if (!string.IsNullOrEmpty(alias) && System.Array.IndexOf(words, alias) >= 0) return river;
+                }
             }
-
-            if (riverFallbacks == null || riverFallbacks.Length == 0) return null;
-            int pick = Mathf.Abs(StableHash(riverName)) % riverFallbacks.Length;
-            return riverFallbacks[pick];
+            return null;
         }
 
         // A hash of a text that is the same on every device and every run (string.GetHashCode is not)
@@ -155,6 +209,7 @@ namespace InfiniteRoad.Journey
             stateNames = new List<string>();
             rivers = new List<RiverFact>();
             riverFallbacks = new string[0];
+            riverFactsByState = new Dictionary<string, string[]>();
 
             TextAsset file = Resources.Load<TextAsset>(ResourcePath);
             if (file == null)
@@ -194,6 +249,14 @@ namespace InfiniteRoad.Journey
                     }
                 }
                 if (data.riverFallbacks != null) riverFallbacks = data.riverFallbacks;
+                if (data.riverStates != null)
+                {
+                    foreach (StateRiverFacts entry in data.riverStates)
+                    {
+                        if (entry == null || string.IsNullOrEmpty(entry.state) || entry.facts == null) continue; // a broken entry
+                        riverFactsByState[entry.state.Trim().ToLowerInvariant()] = entry.facts;
+                    }
+                }
             }
             catch (Exception error)
             {

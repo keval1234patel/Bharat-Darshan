@@ -9,9 +9,10 @@ namespace InfiniteRoad.UI
 {
     // Coins and the shop (the rest of GameUI is in GameUI.cs and the other GameUI.*.cs files):
     //  - start screen: a yellow "SHOP · ● 1,240" button in the top-right corner
-    //  - the shop: runner looks (bought once with coins, then worn for free) and boosts for the next run
-    //    (Shield: survive one crash, Coin Magnet: coins from every lane fly to the runner).
+    //  - the shop: runner looks (bought once with coins, then worn for free).
     //    The runner stays visible above the shop, so a new look can be seen straight away.
+    //    (The Shield and Coin Magnet boosts were taken out: the explore-only trip has no crashes to survive,
+    //    and a calm trip does not need coins pulled from other lanes.)
     //  - during a run: the coins of this run under the points, and small chips for an active shield or magnet
     //  - "SHIELD SAVED YOU!" when a shield takes a crash
     // There is no real money anywhere: coins are only collected by running.
@@ -24,7 +25,7 @@ namespace InfiniteRoad.UI
 
         // Size of the shop card and the space kept below it
         private const float ShopCardWidth = 1000f;
-        private const float ShopCardHeight = 1190f;
+        private const float ShopCardHeight = 954f; // runner looks only (the boosts row was taken out)
         private const float ShopCardBottom = 40f;
 
         // Outfit tiles: 3 across, and the gap between tiles
@@ -32,10 +33,6 @@ namespace InfiniteRoad.UI
         private const float OutfitTileWidth = 300f;
         private const float OutfitTileHeight = 230f;
         private const float TileGap = 25f;
-
-        // Boost tiles: 2 across
-        private const float BoostTileWidth = 462f;
-        private const float BoostTileHeight = 170f;
 
         // A darker grey for small text on the light card (the HUD grey is too light there)
         private static readonly Color CardMuted = Hex(0x5F6368);
@@ -48,7 +45,6 @@ namespace InfiniteRoad.UI
         // One entry per outfit tile and per boost tile, to refresh their texts
         private readonly List<Image> outfitTileBoxes = new List<Image>();
         private readonly List<Text> outfitTileStatus = new List<Text>();
-        private readonly List<Text> boostTileCounts = new List<Text>();
 
         // ---------- HUD ----------
         private Text coinsText;             // "● 34": coins of this run
@@ -176,21 +172,7 @@ namespace InfiniteRoad.UI
             ShowShopMessage(owned ? "Now wearing " + outfit.name : "New look: " + outfit.name + "!", Success);
         }
 
-        // A boost tile was tapped: buy one more (if there are enough coins)
-        private void OnBoostTapped(ShopBoost boost)
-        {
-            int price = Shop.BoostPrice(boost);
-            if (!Shop.TryBuy(boost))
-            {
-                ShowShopMessage("Need " + (price - Shop.Coins).ToString("N0") + " more coins", Danger);
-                GameAudio.Play(Sfx.Denied);
-                return;
-            }
-            ShowShopMessage(Shop.BoostName(boost) + " ready for your next run!", Success);
-            GameAudio.Play(Sfx.Buy);
-        }
-
-        // Shows a short message under the boosts
+        // Shows a short message under the runner looks
         private void ShowShopMessage(string message, Color color)
         {
             shopMessageText.text = message;
@@ -214,12 +196,6 @@ namespace InfiniteRoad.UI
                 outfitTileBoxes[i].color = worn ? Success : WithAlpha(Dark, owned ? 0.95f : 0.85f);
             }
 
-            ShopBoost[] boosts = { ShopBoost.Shield, ShopBoost.Magnet };
-            for (int i = 0; i < boostTileCounts.Count; i++)
-            {
-                int count = Shop.BoostCount(boosts[i]);
-                boostTileCounts[i].text = count > 0 ? "You have " + count : "";
-            }
         }
 
         // ------------------------------------------------------------------
@@ -285,15 +261,6 @@ namespace InfiniteRoad.UI
             int rows = (Shop.Outfits.Length + OutfitColumns - 1) / OutfitColumns;
             y -= rows * OutfitTileHeight + (rows - 1) * TileGap + 30f;
 
-            // Boosts
-            Text boostsLabel = CardText("BoostsLabel", "BOOSTS  ·  USED ON YOUR NEXT RUN", 30, FontStyle.Bold, TextAnchor.MiddleLeft, CardMuted, 40f, y, 900f, 44f);
-            NoShadow(boostsLabel);
-            y -= 52f;
-            float boostLeft = (ShopCardWidth - (2f * BoostTileWidth + TileGap)) * 0.5f;
-            BuildBoostTile(ShopBoost.Shield, boostLeft, y);
-            BuildBoostTile(ShopBoost.Magnet, boostLeft + BoostTileWidth + TileGap, y);
-            y -= BoostTileHeight + 14f;
-
             // Message line and the close button
             shopMessageText = CardText("Message", "", 32, FontStyle.Bold, TextAnchor.MiddleCenter, Success, 40f, y, ShopCardWidth - 80f, 56f);
             NoShadow(shopMessageText);
@@ -336,29 +303,6 @@ namespace InfiniteRoad.UI
 
             outfitTileBoxes.Add(tile.GetComponent<Image>());
             outfitTileStatus.Add(status);
-        }
-
-        // One boost: its name, what it does, its price and how many are waiting
-        private void BuildBoostTile(ShopBoost boost, float left, float top)
-        {
-            Button tile = CreateButton("Boost " + boost, shopCard, "", Dark, 20);
-            RectTransform rect = (RectTransform)tile.transform;
-            PlaceInCard(rect, left, top, BoostTileWidth, BoostTileHeight);
-            tile.onClick.AddListener(() => OnBoostTapped(boost));
-
-            Text name = CreateText("Name", rect, Shop.BoostName(boost).ToUpperInvariant(), 36, FontStyle.Bold, TextAnchor.UpperLeft,
-                boost == ShopBoost.Shield ? Hex(0x8AB4F8) : Warning); // light blue shield, gold magnet
-            SetAnchors(name.rectTransform, Vector2.zero, Vector2.one, new Vector2(24f, 0f), new Vector2(-20f, -16f));
-
-            Text description = CreateText("Description", rect, Shop.BoostDescription(boost), 26, FontStyle.Normal, TextAnchor.UpperLeft, Muted);
-            SetAnchors(description.rectTransform, Vector2.zero, Vector2.one, new Vector2(24f, 0f), new Vector2(-20f, -62f));
-
-            Text price = CreateText("Price", rect, CoinsLabel(Shop.BoostPrice(boost)), 30, FontStyle.Bold, TextAnchor.LowerLeft, Warning);
-            SetAnchors(price.rectTransform, Vector2.zero, Vector2.one, new Vector2(24f, 16f), new Vector2(-20f, 0f));
-
-            Text count = CreateText("Count", rect, "", 26, FontStyle.Bold, TextAnchor.LowerRight, Surface);
-            SetAnchors(count.rectTransform, Vector2.zero, Vector2.one, new Vector2(20f, 16f), new Vector2(-22f, 0f));
-            boostTileCounts.Add(count);
         }
 
         // The HUD part: the run's coins under the points, and the boost chips at the bottom right

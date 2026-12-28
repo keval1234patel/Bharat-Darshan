@@ -28,8 +28,22 @@ namespace InfiniteRoad.World
         private const int TreeLeavesDeep = 6, TreeLeavesOlive = 7, TreeLeavesFresh = 8, TreeFlowerRed = 9,
             TreeFlowerYellow = 10, TreeLeavesDry = 11, TreeBarkPale = 12;
 
+        // See-through leaf cards on the outside of crowns: a fresh green, a deep green (mango, sal) and a dusty olive (neem)
+        private const int TreeLeafCards = 14, TreeLeafCardsDeep = 15, TreeLeafCardsOlive = 16;
+
         // Number of material slots of a tree mesh (see TreeMaterials)
-        internal const int TreeSlotCount = 14; // slot 13 is the prayer-flag blue (HighwayBuilder.Mountains.cs)
+        internal const int TreeSlotCount = 17; // slot 13 is the prayer-flag blue (HighwayBuilder.Mountains.cs)
+
+        // Colours of the deep and olive leaf cards (multiplied with the leaf picture)
+        private static readonly Color DeepCardTint = new Color(0.62f, 0.8f, 0.66f);
+        private static readonly Color OliveCardTint = new Color(1.05f, 1f, 0.62f);
+
+        // ---------- Leaf cards and soft crown light ----------
+        private const float CrownSoftness = 0.72f;      // how much a crown lights like one round shape (0..1)
+        private const float CardsPerClump = 2.6f;       // leaf cards per leaf clump on near trees
+        private const float FarCardShare = 0.35f;       // far trees get this share of the cards
+        private const float CardSizeShare = 1.15f;      // a card's half-size compared with one clump
+        private const float CardOutwardTilt = 0.55f;    // 0 = cards lie flat on the crown, 1 = they stick straight out
 
         // Colours of the extra leaf shades: multiplied with the leaf texture, so the leafy pattern stays
         private static readonly Color DeepLeafTint = new Color(0.55f, 0.72f, 0.6f);
@@ -70,6 +84,12 @@ namespace InfiniteRoad.World
             materials[TreeLeavesDry] = TintedCopy(theme.leavesLight, DryLeafColor, "LeavesDry", true);
             materials[TreeBarkPale] = TintedCopy(theme.bark, PaleBarkColor, "BarkPale", true);
             materials[TreeFlagBlue] = TintedCopy(theme.leavesLight, FlagBlueColor, "FlagBlue", true);
+
+            // Leaf cards: older themes without the card material use the plain light leaves (still fine, just solid)
+            Material cards = theme.leafCards != null ? theme.leafCards : theme.leavesLight;
+            materials[TreeLeafCards] = cards;
+            materials[TreeLeafCardsDeep] = theme.leafCards != null ? TintedCopy(cards, DeepCardTint, "LeafCardsDeep", false) : theme.leavesDark;
+            materials[TreeLeafCardsOlive] = theme.leafCards != null ? TintedCopy(cards, OliveCardTint, "LeafCardsOlive", false) : cards;
 
             treePaletteTheme = theme;
             treePalette = materials;
@@ -283,6 +303,7 @@ namespace InfiniteRoad.World
             AddTreeTrunk(builder, random, basePosition, height * 0.85f, radius, radius * 0.4f, TreeBark, painted, far, 1.5f);
 
             // Rings of clumps up the column, getting smaller towards the pointed top
+            int firstVertex = builder.VertexCount;
             int levels = far ? 5 : 7;
             int clumpsPerLevel = far ? 2 : 3;
             float firstLevel = 1.1f * scale;
@@ -303,6 +324,13 @@ namespace InfiniteRoad.World
             }
             AddClump(builder, random, basePosition + Vector3.up * (height - 0.3f * scale), new Vector3(0.45f, 0.7f, 0.45f) * scale,
                 TreeLeavesLight, far);
+
+            // Light the whole column as one soft shape, and give it leafy edges
+            Vector3 columnMiddle = basePosition + Vector3.up * (height * 0.5f);
+            Vector3 columnRadii = new Vector3(baseRadius, height * 0.5f, baseRadius);
+            builder.SoftenNormals(firstVertex, columnMiddle, CrownSoftness, columnRadii.y / columnRadii.x);
+            int cards = Mathf.RoundToInt(levels * clumpsPerLevel * CardsPerClump * (far ? FarCardShare : 1f));
+            AddLeafCards(builder, random, columnMiddle, columnRadii * 0.85f, cards, baseRadius * 0.6f, TreeLeafCardsDeep);
         }
 
         // Eucalyptus: a tall, pale, thin trunk that bends a little, and a light, sparse crown high up
@@ -506,6 +534,8 @@ namespace InfiniteRoad.World
             const float shadeBelow = -0.25f;     // clumps lower than this (direction height) are in shadow
             const float sunAbove = 0.35f;        // clumps higher than this catch the sun
 
+            int firstVertex = builder.VertexCount; // the crown's vertices start here (to soften their light at the end)
+
             // A dark core first, so the sky never shows through between the clumps
             AddClump(builder, random, center, radii * CrownCoreShare, shadowSlot, far);
 
@@ -531,6 +561,65 @@ namespace InfiniteRoad.World
                     AddFlowerClusters(builder, random, position, direction, size, flatten, flowerSlot, far);
                 }
             }
+
+            // Light the crown as one soft, round shape (not a pile of shiny balls), then cover it in leafy cards
+            builder.SoftenNormals(firstVertex, center, CrownSoftness, radii.y / Mathf.Max(0.01f, radii.x));
+            int cards = Mathf.RoundToInt(count * CardsPerClump * (far ? FarCardShare : 1f));
+            AddLeafCards(builder, random, center, radii, cards, clumpSize * CardSizeShare, CardSlotFor(mainSlot));
+        }
+
+        // The leaf-card colour that goes with a crown's main leaf colour
+        private static int CardSlotFor(int leafSlot)
+        {
+            if (leafSlot == TreeLeavesDeep || leafSlot == TreeLeavesDark) return TreeLeafCardsDeep;
+            if (leafSlot == TreeLeavesOlive) return TreeLeafCardsOlive;
+            return TreeLeafCards;
+        }
+
+        // Covers the outside of a crown with see-through leaf cards: small squares with a picture of a spray
+        // of leaves. They stick out at different angles, so the crown's edge is ragged and leafy like a real tree.
+        // Their light comes from the crown's middle outwards, so they shade softly with the crown.
+        //   center, radii - the crown's middle and size; count - how many cards; halfSize - half a card's width
+        private static void AddLeafCards(MeshBuilder builder, System.Random random, Vector3 center, Vector3 radii, int count,
+            float halfSize, int slot)
+        {
+            const float upperBias = 0.3f;          // more cards on the sunny top than underneath
+            const float minReach = 0.8f, maxReach = 1.02f; // cards sit on the crown's surface, a few just outside it
+            for (int i = 0; i < count; i++)
+            {
+                // A direction from the crown's middle (evenly over a sphere, nudged upwards)
+                float y = RandomRange(random, -1f, 1f);
+                float angle = RandomRange(random, 0f, Mathf.PI * 2f);
+                float ring = Mathf.Sqrt(1f - y * y);
+                y = Mathf.Lerp(y, Mathf.Abs(y), upperBias);
+                Vector3 outward = new Vector3(Mathf.Cos(angle) * ring, y, Mathf.Sin(angle) * ring).normalized;
+                Vector3 position = center + Vector3.Scale(outward * RandomRange(random, minReach, maxReach), radii);
+
+                // The card's face: partly facing out, partly turned sideways, so some cards stick out of the edge
+                Vector3 sideways = Vector3.Cross(outward, RandomDirection(random));
+                if (sideways.sqrMagnitude < 0.0001f) sideways = Vector3.Cross(outward, Vector3.forward);
+                Vector3 face = Vector3.Lerp(outward, sideways.normalized, CardOutwardTilt).normalized;
+                Vector3 across = Vector3.Cross(face, RandomDirection(random));
+                if (across.sqrMagnitude < 0.0001f) across = Vector3.Cross(face, Vector3.up);
+                across = across.normalized;
+                Vector3 along = Vector3.Cross(face, across).normalized;
+
+                float size = halfSize * RandomRange(random, 0.8f, 1.2f);
+                Vector3 a = position - across * size - along * size;
+                Vector3 b = position + across * size - along * size;
+                Vector3 c = position + across * size + along * size;
+                Vector3 d = position - across * size + along * size;
+                builder.AddQuad(a, b, c, d, outward, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f), slot);
+            }
+        }
+
+        // A random direction (any way at all)
+        private static Vector3 RandomDirection(System.Random random)
+        {
+            float y = RandomRange(random, -1f, 1f);
+            float angle = RandomRange(random, 0f, Mathf.PI * 2f);
+            float ring = Mathf.Sqrt(1f - y * y);
+            return new Vector3(Mathf.Cos(angle) * ring, y, Mathf.Sin(angle) * ring);
         }
 
         // Dots a few small flower clusters over the outer side of a leaf clump
@@ -752,6 +841,7 @@ namespace InfiniteRoad.World
                 float size = RandomRange(random, 0.45f, 1.05f);
                 int mounds = random.Next(2, 5);
                 int shade = shades[random.Next(shades.Length)];
+                int firstVertex = builder.VertexCount; // this bush's vertices start here
                 for (int m = 0; m < mounds; m++)
                 {
                     float moundSize = size * RandomRange(random, 0.6f, 1f);
@@ -761,6 +851,12 @@ namespace InfiniteRoad.World
                     builder.AddEllipsoid(ground + offset, new Vector3(moundSize * 1.2f, moundSize * 0.75f, moundSize * 1.1f),
                         FarClumpRings, ClumpSegments, slot, ClumpLumpiness, random.Next(), LeafUvTile);
                 }
+
+                // One soft, round light over the whole bush, and a few leafy cards so its edge is not smooth
+                Vector3 bushMiddle = ground + Vector3.up * (size * 0.35f);
+                Vector3 bushRadii = new Vector3(size * 1.5f, size * 0.75f, size * 1.5f);
+                builder.SoftenNormals(firstVertex, bushMiddle, CrownSoftness, bushRadii.y / bushRadii.x);
+                AddLeafCards(builder, random, bushMiddle, bushRadii, mounds * 2, size * 0.7f, CardSlotFor(shade));
             }
         }
 

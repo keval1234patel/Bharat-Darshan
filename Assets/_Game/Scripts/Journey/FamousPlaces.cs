@@ -16,9 +16,13 @@ namespace InfiniteRoad.Journey
         public string model;    // which 3D model stands beside the road, e.g. "Taj" or "Fort" (empty = none)
         public string color;    // the model's main colour as hex, e.g. "F4F1EA" (white marble)
         public string accent;   // its second colour (domes, trims)
+        public string animal;   // for zoos and wildlife parks: the AnimalKind that flies in, e.g. "Tiger" (empty = none)
 
         // True when this place has a 3D model beside the road
         public bool HasModel => !string.IsNullOrEmpty(model);
+
+        // True when an animal flies in for this place (zoos, national parks and sanctuaries)
+        public bool HasAnimal => !string.IsNullOrEmpty(animal);
 
         // The two colours as Unity colours (light stone if the hex text is missing or broken)
         public Color MainColor => ParseHex(color);

@@ -97,6 +97,19 @@ namespace InfiniteRoad.World
         // Editor screenshots only: when set, every chunk uses this countryside instead of its state's
         public static ScenicRegion? PreviewOverride;
 
+        // Editor screenshots: forces snowy land on (true) or off (false); null = decided by the state
+        public static bool? PreviewSnowOverride;
+
+        // The states where the mountains are covered in snow and ice: Jammu and Kashmir and Ladakh
+        private static readonly HashSet<string> SnowyStates = new HashSet<string> { "jammu and kashmir", "ladakh" };
+
+        // True where the land is snowy (snow on every peak, snow banks by the road, frozen ponds)
+        public static bool IsSnowy(string stateName)
+        {
+            if (PreviewSnowOverride.HasValue) return PreviewSnowOverride.Value;
+            return !string.IsNullOrEmpty(stateName) && SnowyStates.Contains(stateName.Trim().ToLowerInvariant());
+        }
+
         // The countryside of a state (plains when the state is unknown)
         public static ScenicRegion ForState(string stateName)
         {

@@ -153,12 +153,16 @@ namespace InfiniteRoad.World
         // ---------- Animals beside the road ----------
 
         // Chance that a chunk of open countryside has a group of animals in its fields
-        private const float AnimalChance = 0.22f;
+        private const float AnimalChance = 0.3f; // a bit more often, so each state's animals are really seen
 
         // Animals stand in the fields this far from the road centre (meters): close enough to see well,
         // clear of the road, the shoulder and the roadside trees
-        private const float AnimalMinX = 11f;
-        private const float AnimalMaxX = 15f;
+        private const float AnimalMinX = 10f;
+        private const float AnimalMaxX = 13.5f;
+
+        // The animals call out (and their card shows) when the runner is still this far before the group (meters),
+        // so the player hears them while they are in front, in plain view - not after running past them
+        private const float AnimalCallAheadMeters = 60f;
 
         // Animals are only placed where the roadside is mostly fields (settlement below this)
         private const float AnimalMaxSettlement = 0.3f;
@@ -172,7 +176,8 @@ namespace InfiniteRoad.World
         // Animals are drawn a little bigger than life, so children can see them well from the road
         private const float AnimalScale = 1.25f;
 
-        // Raised when the runner passes a group of animals (the HUD may show a card about them)
+        // Raised when a group of animals comes into view just ahead of the runner (the animal's call plays and the
+        // HUD shows a card about them, while the animals are still in front of the runner)
         public static event System.Action<AnimalKind> AnimalPassed;
 
         // Where animal groups stand (world Z) and their kind, until the runner passes them
@@ -511,10 +516,9 @@ namespace InfiniteRoad.World
             float gantryRun = forkRun - GantryAheadMeters;
             if (gantryRun >= chunkStartDistance && gantryRun < chunkEndDistance)
             {
-                JourneyLeg left = journey.LeftOption, right = journey.RightOption;
                 ForkScenery.CreateGantry(chunk.transform, theme, gantryRun - chunkStartDistance,
-                    "← " + left.to.name.ToUpperInvariant(), left.Highway + "  ·  " + left.TotalKm.ToString("N0") + " km",
-                    right.to.name.ToUpperInvariant() + " →", right.Highway + "  ·  " + right.TotalKm.ToString("N0") + " km",
+                    "← " + JourneyManager.ChoiceNames(journey.LeftChoices).ToUpperInvariant(), GantrySubtitle(journey.LeftChoices),
+                    JourneyManager.ChoiceNames(journey.RightChoices).ToUpperInvariant() + " →", GantrySubtitle(journey.RightChoices),
                     chunk.OwnedMeshes);
             }
 
@@ -523,6 +527,14 @@ namespace InfiniteRoad.World
             {
                 ForkScenery.CreateDivider(chunk.transform, theme, chunkLength - DividerGap - 1.3f, chunk.OwnedMeshes);
             }
+        }
+
+        // The small line under a side of the split gantry: "NH44  ·  340 km" for one road,
+        // "2 ROADS  ·  SPLIT AHEAD" when that side leads to another split
+        private static string GantrySubtitle(IReadOnlyList<JourneyLeg> choices)
+        {
+            if (choices.Count != 1) return choices.Count + " ROADS  ·  SPLIT AHEAD";
+            return choices[0].Highway + "  ·  " + choices[0].TotalKm.ToString("N0") + " km";
         }
 
         // Creates one new chunk at the end of the road
@@ -547,6 +559,7 @@ namespace InfiniteRoad.World
             float chunkMiddleDistance = nextChunkRunDistance + chunkLength * 0.5f;
             // Boards are planned first, so the scenery can leave out the tree that would stand in front of each
             PlanRoadSigns(nextChunkRunDistance);
+            HighwayBuilder.SnowyLand = SnowyAt(chunkMiddleDistance); // Jammu and Kashmir and Ladakh: snow and ice
             chunk.Build(theme, chunkLength, runSeed + chunkCounter * 7919, // 7919 is a prime number: seeds don't repeat in patterns
                 SettlementAt(chunkMiddleDistance), RegionAt(chunkMiddleDistance), MonumentSideNear(nextChunkRunDistance), signClearings);
             PlaceRoadSigns(chunk);
@@ -703,11 +716,11 @@ namespace InfiniteRoad.World
             animalSightings.Add(new KeyValuePair<float, AnimalKind>(nextChunkZ + firstZ, kind));
         }
 
-        // Tells the game when the runner passes a group of animals
+        // Tells the game when a group of animals is just ahead of the runner (AnimalCallAheadMeters before the first animal)
         private void CheckAnimalsPassed()
         {
             float runnerZ = PlayerZ();
-            while (animalSightings.Count > 0 && animalSightings[0].Key <= runnerZ)
+            while (animalSightings.Count > 0 && animalSightings[0].Key - AnimalCallAheadMeters <= runnerZ)
             {
                 AnimalKind kind = animalSightings[0].Value;
                 animalSightings.RemoveAt(0);
@@ -813,6 +826,13 @@ namespace InfiniteRoad.World
             if (journey == null) return ScenicRegions.ForState(null);
             Vector2 place = journey.MapPositionAtRun(run); // some parts of a state look different (the Darjeeling hills)
             return ScenicRegions.ForPlace(journey.StateAtRun(run), place.x, place.y);
+        }
+
+        // True where the land is snowy (Jammu and Kashmir and Ladakh), from the state the road is in there
+        private static bool SnowyAt(float run)
+        {
+            JourneyManager journey = JourneyManager.Instance;
+            return ScenicRegions.IsSnowy(journey != null ? journey.StateAtRun(run) : null);
         }
 
         // The side (-1 left, +1 right) of a famous monument standing near the chunk that starts at a run distance; 0 = none

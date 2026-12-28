@@ -227,7 +227,35 @@ namespace InfiniteRoad.World
         // the world is not ready, or a show is already on.
         public static bool Play(string stateName)
         {
-            StateShowcaseEntry entry = For(stateName);
+            return PlayEntry(For(stateName));
+        }
+
+        // Starts the same show for a famous place the runner is passing: its monument (a monastery, a fort, a zoo's
+        // animal ...) flies down, floats in front of the runner and shrinks away. Returns false when the place has
+        // nothing to show (rivers, lakes) or another show is still on.
+        public static bool PlayPlace(FamousPlace place)
+        {
+            return PlayEntry(EntryFor(place));
+        }
+
+        // Turns a famous place into a show entry (null when it has neither a model nor an animal, or is a river)
+        public static StateShowcaseEntry EntryFor(FamousPlace place)
+        {
+            if (place == null || place.river || (!place.HasModel && !place.HasAnimal)) return null;
+            return new StateShowcaseEntry
+            {
+                state = "",
+                title = place.title,
+                model = place.model,
+                color = place.color,
+                accent = place.accent,
+                animal = place.animal
+            };
+        }
+
+        // Starts a show for any entry (false when there is none, a show is on, or the world is not ready)
+        private static bool PlayEntry(StateShowcaseEntry entry)
+        {
             if (entry == null || Playing) return false;
 
             if (instance == null) instance = new GameObject("StateShowcase").AddComponent<StateShowcase>();
@@ -251,6 +279,12 @@ namespace InfiniteRoad.World
             model = BuildModel(transform, track.Theme, entry, out fullScale, out facingYaw);
             if (model == null) return false;
             elapsed = 0f;
+
+            // An animal calls out as it flies in (the rhino snorts, the tiger roars); the game sounds go quieter meanwhile
+            if (!string.IsNullOrEmpty(entry.animal) && Enum.TryParse(entry.animal, out AnimalKind kind))
+            {
+                InfiniteRoad.Audio.GameAudio.Play(InfiniteRoad.Audio.GameAudio.AnimalCall(kind));
+            }
             Pose(model.transform, AnchorNow(), 0f, fullScale, facingYaw);
             return true;
         }

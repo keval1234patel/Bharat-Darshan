@@ -94,7 +94,8 @@
    "title": "Keoladeo National Park",
    "kind": "World Heritage Site",
    "fact": "A famous bird park: thousands of birds fly here every winter, some from far-away countries.",
-   "river": false
+   "river": false,
+   "animal": "Peacock"
   },
   {
    "names": [
@@ -159,7 +160,8 @@
   },
   {
    "names": [
-    "great stupa"
+    "great stupa",
+    "buddhist monuments at sanchi"
    ],
    "title": "Great Stupa, Sanchi",
    "kind": "World Heritage Site",
@@ -273,7 +275,8 @@
    "title": "Nandankanan Zoo",
    "kind": "Zoo",
    "fact": "Famous for its white tigers, which you can see on a safari.",
-   "river": false
+   "river": false,
+   "animal": "Tiger"
   },
   {
    "names": [
@@ -483,9 +486,9 @@
    "kind": "Monastery",
    "fact": "Its white and red buildings climb a whole hill, like the Potala Palace in Tibet.",
    "river": false,
-   "model": "Palace",
-   "color": "F5F2EA",
-   "accent": "A3302A"
+   "model": "Monastery",
+   "color": "F4F1EA",
+   "accent": "8E2A2A"
   },
   {
    "names": [
@@ -495,9 +498,9 @@
    "kind": "Monastery",
    "fact": "Ladakh's biggest monastery. Every summer monks dance here in colourful masks.",
    "river": false,
-   "model": "Stupa",
-   "color": "F2EEE4",
-   "accent": "C9A227"
+   "model": "Monastery",
+   "color": "F4F1EA",
+   "accent": "8E2A2A"
   },
   {
    "names": [
@@ -519,18 +522,9 @@
    "kind": "Monastery",
    "fact": "A monastery on a rocky hill beside the Indus, watching over the airport of Leh.",
    "river": false,
-   "model": "Stupa",
-   "color": "F2EEE4",
-   "accent": "B71C1C"
-  },
-  {
-   "names": [
-    "baralacha pass"
-   ],
-   "title": "Baralacha Pass",
-   "kind": "Mountain Pass",
-   "fact": "A pass about 4,900 metres high, where the Bhaga and Chandra rivers begin.",
-   "river": false
+   "model": "Monastery",
+   "color": "F4F1EA",
+   "accent": "8E2A2A"
   },
   {
    "names": [
@@ -572,7 +566,10 @@
    "title": "Dassam Falls",
    "kind": "Waterfall",
    "fact": "The Kanchi river tumbles about 44 metres over the rocks here.",
-   "river": false
+   "river": false,
+   "model": "Waterfall",
+   "color": "948A80",
+   "accent": "E8F4FA"
   },
   {
    "names": [
@@ -650,7 +647,8 @@
    "title": "Orang National Park",
    "kind": "National Park",
    "fact": "Called 'mini Kaziranga', it is home to one-horned rhinos and tigers.",
-   "river": false
+   "river": false,
+   "animal": "Rhino"
   },
   {
    "names": [
@@ -719,7 +717,10 @@
    "title": "Churches of Old Goa",
    "kind": "World Heritage Site",
    "fact": "Old Goa's grand churches, like Bom Jesus, were built by the Portuguese more than 400 years ago.",
-   "river": false
+   "river": false,
+   "model": "Church",
+   "color": "B5653E",
+   "accent": "8C4A2F"
   },
   {
    "names": [
@@ -1030,6 +1031,556 @@
    "kind": "River",
    "fact": "The river that flows through the middle of Srinagar.",
    "river": true
+  },
+  {
+   "names": [
+    "lamayuru meditation center",
+    "lamayuru monastery"
+   ],
+   "title": "Lamayuru Monastery",
+   "kind": "Monastery",
+   "fact": "One of the oldest monasteries in Ladakh. The rocks around it look so much like the Moon that people call it Moonland!",
+   "model": "Monastery",
+   "color": "F4F1EA",
+   "accent": "8E2A2A",
+   "river": false
+  },
+  {
+   "names": [
+    "phyang monastery"
+   ],
+   "title": "Phyang Monastery",
+   "kind": "Monastery",
+   "fact": "Built about 500 years ago. Every summer, monks dance here in colourful masks at a big festival.",
+   "model": "Monastery",
+   "color": "F4F1EA",
+   "accent": "8E2A2A",
+   "river": false
+  },
+  {
+   "names": [
+    "rizong monastery"
+   ],
+   "title": "Rizong Monastery",
+   "kind": "Monastery",
+   "fact": "Built high on a rocky slope, it is a quiet place where monks study and meditate.",
+   "model": "Monastery",
+   "color": "F4F1EA",
+   "accent": "8E2A2A",
+   "river": false
+  },
+  {
+   "names": [
+    "mulbekh monastery"
+   ],
+   "title": "Mulbekh Monastery",
+   "kind": "Monastery",
+   "fact": "Close to it, a giant Buddha about 9 metres tall was carved straight into a rock more than 1,000 years ago!",
+   "model": "Monastery",
+   "color": "F4F1EA",
+   "accent": "8E2A2A",
+   "river": false
+  },
+  {
+   "names": [
+    "kardang gompa"
+   ],
+   "title": "Kardang Monastery",
+   "kind": "Monastery",
+   "fact": "The biggest monastery in the Lahaul valley, on a mountain slope across the river from Keylong.",
+   "model": "Monastery",
+   "color": "F4F1EA",
+   "accent": "8E2A2A",
+   "river": false
+  },
+  {
+   "names": [
+    "stok palace"
+   ],
+   "title": "Stok Palace",
+   "kind": "Palace",
+   "fact": "The home of Ladakh's royal family for about 200 years. Part of it is now a museum of royal treasures.",
+   "model": "Palace",
+   "color": "E9E2D0",
+   "accent": "8E2A2A",
+   "river": false
+  },
+  {
+   "names": [
+    "thotlakonda buddhist complex"
+   ],
+   "title": "Thotlakonda",
+   "kind": "Buddhist Site",
+   "fact": "About 2,000 years ago, Buddhist monks lived in a monastery on this hill by the sea.",
+   "model": "Stupa",
+   "color": "C9B58F",
+   "accent": "A08A66",
+   "river": false
+  },
+  {
+   "names": [
+    "dr. bhimrao ambedkar janmsthali"
+   ],
+   "title": "Ambedkar's Birthplace",
+   "kind": "Memorial",
+   "fact": "Dr B. R. Ambedkar, who led the writing of India's Constitution, was born here in Mhow in 1891.",
+   "model": "Stupa",
+   "color": "F4F1EA",
+   "accent": "D9C9A8",
+   "river": false
+  },
+  {
+   "names": [
+    "rock shelters of bhimbetka"
+   ],
+   "title": "Bhimbetka Rock Shelters",
+   "kind": "World Heritage Site",
+   "fact": "People painted animals and dancers on these rocks thousands of years ago. Some paintings are about 10,000 years old!",
+   "model": "Caves",
+   "color": "B07A55",
+   "accent": "8C5A3C",
+   "river": false
+  },
+  {
+   "names": [
+    "chittorgarh fort"
+   ],
+   "title": "Chittorgarh Fort",
+   "kind": "World Heritage Site",
+   "fact": "One of the biggest forts in India, on a hill about 180 metres high. Brave Rani Padmini and the poet-saint Meera Bai lived here.",
+   "model": "Fort",
+   "color": "C9A27E",
+   "accent": "A07F5C",
+   "river": false
+  },
+  {
+   "names": [
+    "daulatabad fort"
+   ],
+   "title": "Daulatabad Fort",
+   "kind": "Fort",
+   "fact": "Built on a cone-shaped hill. Its dark, twisting tunnel was made to confuse enemies.",
+   "model": "Fort",
+   "color": "8F8577",
+   "accent": "B5A58C",
+   "river": false
+  },
+  {
+   "names": [
+    "lohagad fort"
+   ],
+   "title": "Lohagad Fort",
+   "kind": "Fort",
+   "fact": "Lohagad means 'iron fort'. It sits on a hill over 1,000 metres high near Lonavala.",
+   "model": "Fort",
+   "color": "7F7A70",
+   "accent": "A39C8C",
+   "river": false
+  },
+  {
+   "names": [
+    "kondapalli fort"
+   ],
+   "title": "Kondapalli Fort",
+   "kind": "Fort",
+   "fact": "The village below it is famous for colourful Kondapalli toys, carved from light wood.",
+   "model": "Fort",
+   "color": "A8957A",
+   "accent": "C9B58F",
+   "river": false
+  },
+  {
+   "names": [
+    "bangalore fort"
+   ],
+   "title": "Bangalore Fort",
+   "kind": "Fort",
+   "fact": "Kempe Gowda, who founded Bengaluru, first built a mud fort here in 1537.",
+   "model": "Fort",
+   "color": "B79A72",
+   "accent": "D9C7A6",
+   "river": false
+  },
+  {
+   "names": [
+    "barabati fort"
+   ],
+   "title": "Barabati Fort",
+   "kind": "Fort",
+   "fact": "Built about 800 years ago by kings of the Ganga dynasty, beside the Mahanadi river in Cuttack.",
+   "model": "Fort",
+   "color": "A8957A",
+   "accent": "C9B58F",
+   "river": false
+  },
+  {
+   "names": [
+    "lukshmi villas palace",
+    "laxmi vilas palace",
+    "lakshmi vilas palace"
+   ],
+   "title": "Laxmi Vilas Palace",
+   "kind": "Palace",
+   "fact": "Built in 1890 for the Gaekwad kings of Vadodara. It is about four times as big as Buckingham Palace in London!",
+   "model": "Palace",
+   "color": "D9A07A",
+   "accent": "F4F1EA",
+   "river": false
+  },
+  {
+   "names": [
+    "akshardham temple complex",
+    "akshardham-mandir temple"
+   ],
+   "title": "Akshardham, Gandhinagar",
+   "kind": "Temple",
+   "fact": "A huge temple carved from about 6,000 tonnes of pink sandstone, with beautiful gardens around it.",
+   "model": "Temple",
+   "color": "E8B9A0",
+   "accent": "F4E1D2",
+   "river": false
+  },
+  {
+   "names": [
+    "shikharji"
+   ],
+   "title": "Shikharji",
+   "kind": "Jain Temple",
+   "fact": "The holiest place for Jains. It stands on Parasnath, the highest hill in Jharkhand.",
+   "model": "Temple",
+   "color": "F4F1EA",
+   "accent": "D9C9A8",
+   "river": false
+  },
+  {
+   "names": [
+    "gurudwara paonta sahib"
+   ],
+   "title": "Paonta Sahib",
+   "kind": "Gurdwara",
+   "fact": "Guru Gobind Singh lived here beside the Yamuna river for about four years and wrote poems here.",
+   "model": "Gurdwara",
+   "color": "F4F1EA",
+   "accent": "E8B923",
+   "river": false
+  },
+  {
+   "names": [
+    "nada sahib"
+   ],
+   "title": "Nada Sahib",
+   "kind": "Gurdwara",
+   "fact": "Guru Gobind Singh stopped here in 1688 on his way back from the Battle of Bhangani.",
+   "model": "Gurdwara",
+   "color": "F4F1EA",
+   "accent": "E8B923",
+   "river": false
+  },
+  {
+   "names": [
+    "gurdwara pathar sahib"
+   ],
+   "title": "Pathar Sahib",
+   "kind": "Gurdwara",
+   "fact": "A Gurdwara high in Ladakh, remembering Guru Nanak. Soldiers of the Indian Army look after it.",
+   "model": "Gurdwara",
+   "color": "F4F1EA",
+   "accent": "E8B923",
+   "river": false
+  },
+  {
+   "names": [
+    "basilica of our lady of graces"
+   ],
+   "title": "Sardhana Church",
+   "kind": "Church",
+   "fact": "Begum Samru, a queen who ruled Sardhana, built this big church about 200 years ago.",
+   "model": "Church",
+   "color": "F2E6C8",
+   "accent": "C9A66B",
+   "river": false
+  },
+  {
+   "names": [
+    "basilica of the holy rosary"
+   ],
+   "title": "Bandel Church",
+   "kind": "Church",
+   "fact": "Built by the Portuguese in 1599, it is one of the oldest churches in West Bengal.",
+   "model": "Church",
+   "color": "F4F1EA",
+   "accent": "B5553C",
+   "river": false
+  },
+  {
+   "names": [
+    "guwahati planetarium"
+   ],
+   "title": "Guwahati Planetarium",
+   "kind": "Planetarium",
+   "fact": "Under its big round dome you can see the stars and planets, even in the daytime!",
+   "model": "Dome",
+   "color": "F4F4F0",
+   "accent": "4A7FC1",
+   "river": false
+  },
+  {
+   "names": [
+    "pushpa gujral science city"
+   ],
+   "title": "Science City, Kapurthala",
+   "kind": "Science Park",
+   "fact": "A huge science park with a dome theatre about space and a park full of life-size dinosaurs.",
+   "model": "Dome",
+   "color": "E6E8EA",
+   "accent": "5F7C8A",
+   "river": false
+  },
+  {
+   "names": [
+    "sanjay gandhi jaivik udyan"
+   ],
+   "title": "Patna Zoo",
+   "kind": "Zoo",
+   "fact": "Patna's big zoo is famous for its one-horned rhinos. Many rhino calves have been born here!",
+   "model": "",
+   "color": "",
+   "accent": "",
+   "river": false,
+   "animal": "Rhino"
+  },
+  {
+   "names": [
+    "ratapani wildlife sanctuary"
+   ],
+   "title": "Ratapani Tiger Reserve",
+   "kind": "Tiger Reserve",
+   "fact": "Tigers live in this forest near Bhopal, and the painted rocks of Bhimbetka are inside it too.",
+   "model": "",
+   "color": "",
+   "accent": "",
+   "river": false,
+   "animal": "Tiger"
+  },
+  {
+   "names": [
+    "mahananda sanctuary"
+   ],
+   "title": "Mahananda Sanctuary",
+   "kind": "Wildlife Sanctuary",
+   "fact": "A forest at the foot of the Himalaya where wild elephants and Indian bison live.",
+   "model": "",
+   "color": "",
+   "accent": "",
+   "river": false,
+   "animal": "Elephant"
+  },
+  {
+   "names": [
+    "sultanpur national park"
+   ],
+   "title": "Sultanpur National Park",
+   "kind": "Bird Park",
+   "fact": "A lake for birds near Gurugram. In winter, thousands of birds fly here from far-away countries.",
+   "model": "",
+   "color": "",
+   "accent": "",
+   "river": false,
+   "animal": "Peacock"
+  },
+  {
+   "names": [
+    "tanglang la"
+   ],
+   "title": "Tanglang La",
+   "kind": "Mountain Pass",
+   "fact": "At about 5,300 metres, this is one of the highest roads in the world. The air is so thin that walking feels like running!",
+   "model": "Pass",
+   "color": "948A80",
+   "accent": "F4F7FA",
+   "river": false
+  },
+  {
+   "names": [
+    "lachalung la"
+   ],
+   "title": "Lachalung La",
+   "kind": "Mountain Pass",
+   "fact": "A pass over 5,000 metres high. Just before it, the road climbs the famous Gata Loops: 21 hairpin bends, one after another!",
+   "model": "Pass",
+   "color": "948A80",
+   "accent": "F4F7FA",
+   "river": false
+  },
+  {
+   "names": [
+    "baralacha la",
+    "baralacha pass"
+   ],
+   "title": "Baralacha La",
+   "kind": "Mountain Pass",
+   "fact": "A snowy pass about 4,900 metres high. The Bhaga and Chandra rivers start near here and later join to make the Chenab.",
+   "model": "Pass",
+   "color": "948A80",
+   "accent": "F4F7FA",
+   "river": false
+  },
+  {
+   "names": [
+    "sissu waterfall"
+   ],
+   "title": "Sissu Waterfall",
+   "kind": "Waterfall",
+   "fact": "Melting snow and glaciers pour down this tall cliff in Lahaul. It is one of the first sights after you come out of the Atal Tunnel.",
+   "model": "Waterfall",
+   "color": "948A80",
+   "accent": "E8F4FA",
+   "river": false
+  },
+  {
+   "names": [
+    "atal tunnel"
+   ],
+   "title": "Atal Tunnel",
+   "kind": "Tunnel",
+   "fact": "At 9 km long, it is the world's longest highway tunnel above 10,000 feet. It goes right under the Rohtang Pass, so the road stays open even in snowy winter!",
+   "model": "Tunnel",
+   "color": "948A80",
+   "accent": "CFCAC2",
+   "river": false
+  },
+  {
+   "names": [
+    "jogini falls"
+   ],
+   "title": "Jogini Falls",
+   "kind": "Waterfall",
+   "fact": "A waterfall above Vashisht village near Manali. People walk up through apple orchards and pine forest to see it.",
+   "model": "Waterfall",
+   "color": "948A80",
+   "accent": "E8F4FA",
+   "river": false
+  },
+  {
+   "names": [
+    "zoji la"
+   ],
+   "title": "Zoji La",
+   "kind": "Mountain Pass",
+   "fact": "About 3,500 metres high, it is the gateway from green Kashmir to cold, dry Ladakh. Snow closes it for months every winter.",
+   "model": "Pass",
+   "color": "948A80",
+   "accent": "F4F7FA",
+   "river": false
+  },
+  {
+   "names": [
+    "namika la"
+   ],
+   "title": "Namika La",
+   "kind": "Mountain Pass",
+   "fact": "Its name means 'pillar of the sky', after a tall rock peak that looks like it holds up the sky above the pass.",
+   "model": "Pass",
+   "color": "948A80",
+   "accent": "F4F7FA",
+   "river": false
+  },
+  {
+   "names": [
+    "fotu la"
+   ],
+   "title": "Fotu La",
+   "kind": "Mountain Pass",
+   "fact": "At about 4,100 metres, this is the highest point on the road from Srinagar to Leh. Prayer flags flutter in the wind at the top.",
+   "model": "Pass",
+   "color": "948A80",
+   "accent": "F4F7FA",
+   "river": false
+  },
+  {
+   "names": [
+    "chenani-nashri tunnel",
+    "chenani- nashri (patnitop) tunnel"
+   ],
+   "title": "Chenani-Nashri Tunnel",
+   "kind": "Tunnel",
+   "fact": "Over 9 km long, it opened in 2017 as India's longest road tunnel. It saves about 30 km of twisty, snowy mountain road.",
+   "model": "Tunnel",
+   "color": "948A80",
+   "accent": "CFCAC2",
+   "river": false
+  },
+  {
+   "names": [
+    "banihal-qazigund tunnel"
+   ],
+   "title": "Banihal-Qazigund Tunnel",
+   "kind": "Tunnel",
+   "fact": "This 8.5 km tunnel goes under the Pir Panjal mountains. Opened in 2021, it links Jammu with the Kashmir valley all year round.",
+   "model": "Tunnel",
+   "color": "948A80",
+   "accent": "CFCAC2",
+   "river": false
+  },
+  {
+   "names": [
+    "bhor ghat"
+   ],
+   "title": "Bhor Ghat",
+   "kind": "Mountain Pass",
+   "fact": "Here the road climbs the steep Sahyadri hills near Khandala. In the monsoon, dozens of little waterfalls stream down the green cliffs.",
+   "model": "Pass",
+   "color": "948A80",
+   "accent": "F4F7FA",
+   "river": false
+  },
+  {
+   "names": [
+    "thal ghat"
+   ],
+   "title": "Thal Ghat",
+   "kind": "Mountain Pass",
+   "fact": "Also called Kasara Ghat. The hills are so steep that trains climbing here once needed extra engines to push them up!",
+   "model": "Pass",
+   "color": "948A80",
+   "accent": "F4F7FA",
+   "river": false
+  },
+  {
+   "names": [
+    "khambatki tunnel"
+   ],
+   "title": "Khambatki Tunnel",
+   "kind": "Tunnel",
+   "fact": "This tunnel through the Sahyadri hills lets cars skip the steep, twisty Khambatki ghat road on the way south from Pune.",
+   "model": "Tunnel",
+   "color": "948A80",
+   "accent": "CFCAC2",
+   "river": false
+  },
+  {
+   "names": [
+    "apsarakonda falls"
+   ],
+   "title": "Apsarakonda Falls",
+   "kind": "Waterfall",
+   "fact": "'Apsara' means a heavenly dancer. An old story says the apsaras came down from the sky to bathe in this pool near Honnavar.",
+   "model": "Waterfall",
+   "color": "948A80",
+   "accent": "E8F4FA",
+   "river": false
+  },
+  {
+   "names": [
+    "sweet falls"
+   ],
+   "title": "Sweet Falls",
+   "kind": "Waterfall",
+   "fact": "A tall, thin ribbon of white water near Shillong, falling down a deep rocky gorge in the green Meghalaya hills.",
+   "model": "Waterfall",
+   "color": "948A80",
+   "accent": "E8F4FA",
+   "river": false
   }
  ]
 }

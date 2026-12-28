@@ -14,6 +14,9 @@ namespace InfiniteRoad.Journey
     //  - Each highway between two cities is one "leg" (see JourneyLeg). When the runner reaches the city
     //    at the end of a leg, the road splits again with two new highways to choose from - and so on, forever.
     //    If a city has only one other road, the trip simply carries on along it.
+    //  - A city with three or more other roads (Agra: Jaipur, Jhansi, Lucknow) gets splits one after another:
+    //    first "JAIPUR" or "JHANSI / LUCKNOW", and if the group was taken, a second split a little further
+    //    on between Jhansi and Lucknow. So every road out of a city can be chosen.
     //  - When the runner passes a town it tells the UI ("Welcome to Jhansi"), with a special note for a new state.
     //  - The furthest km is saved for every starting city and difficulty mode.
     //  - It knows the real shape of each highway (RouteGeometry) for the road's turns and the mini-map,
@@ -48,6 +51,11 @@ namespace InfiniteRoad.Journey
         // The road's heading this many km before a junction counts as "the direction the runner arrives from"
         private const float ArrivalHeadingKm = 15f;
 
+        // Game meters from one split to the next one when a side with several roads was taken.
+        // The branch of the first split is 210 m long (ForkScenery.BranchLength) and the next split's sign
+        // gantry stands 150 m before that split (TrackManager.GantryAheadMeters): 360 m is the least that fits.
+        private const float FollowUpSplitMeters = 360f;
+
         // Saved choice of starting city, and the prefixes of the saved best km and place
         private const string StartCityKey = "InfiniteWorld.StartCity";
         private const string BestKmKeyPrefix = "InfiniteWorld.BestKm.";
@@ -77,9 +85,20 @@ namespace InfiniteRoad.Journey
         public IReadOnlyList<JourneyLeg> Legs => legs;
         private readonly List<JourneyLeg> legs = new List<JourneyLeg>();
 
-        // The two roads offered at the next split (both null when no choice is waiting)
+        // The road offered on each side of the next split (both null when no choice is waiting).
+        // When a side leads to several roads (another split follows), this is the first of them.
         public JourneyLeg LeftOption { get; private set; }
         public JourneyLeg RightOption { get; private set; }
+
+        // Every road reached through the left / right side of the next split, from left to right.
+        // One road: taking that side starts it. Two or more: taking that side leads to another split between them.
+        public IReadOnlyList<JourneyLeg> LeftChoices => leftChoices;
+        public IReadOnlyList<JourneyLeg> RightChoices => rightChoices;
+        private readonly List<JourneyLeg> leftChoices = new List<JourneyLeg>();
+        private readonly List<JourneyLeg> rightChoices = new List<JourneyLeg>();
+
+        // The compass heading the runner "arrives" with at the current city (used again for a follow-up split)
+        private float junctionHeading;
 
         // True while the runner is heading towards a split where a road must be chosen
         public bool ForkPending => LeftOption != null && RightOption != null;
@@ -144,11 +163,10 @@ namespace InfiniteRoad.Journey
         // The player picked a different starting city on the start screen
         public event Action<CityData> StartCityChanged;
 
-        // A new leg began: (the leg, -1 = the left road was chosen, +1 = the right one, 0 = no choice was needed)
+        // A side was taken at a split, or a new leg began without one:
+        // (the leg, -1 = the left road was chosen, +1 = the right one, 0 = no choice was needed).
+        // The leg is null when the side taken leads to several roads: another split follows (see LeftChoices).
         public event Action<JourneyLeg, int> RoadChosen;
-
-        // Picks the two roads at each split (a fresh mix every run)
-        private System.Random random;
 
         // Awake: become the one instance, load the network and plan the first split
         private void Awake()
@@ -160,7 +178,6 @@ namespace InfiniteRoad.Journey
             }
             Instance = this;
 
-            random = new System.Random(Environment.TickCount);
             Database = NetworkDatabase.Load();
             if (Database != null)
             {
@@ -261,7 +278,7 @@ namespace InfiniteRoad.Journey
             CurrentLeg = null;
             LastReachedIndex = -1;
             NextLeg = null;
-            LeftOption = RightOption = null;
+            ClearChoices();
             ForkRun = startForkMeters;
 
             List<JourneyLeg> options = OptionsFrom(StartCity.id, null);
@@ -274,17 +291,15 @@ namespace InfiniteRoad.Journey
                 return;
             }
 
-            // No road arrives at the start: "straight ahead" is half-way between the two roads
-            JourneyLeg first = options[0], second = options[1];
-            float a = first.StartBearing() * Mathf.Deg2Rad, b = second.StartBearing() * Mathf.Deg2Rad;
-            float middle = Mathf.Atan2(Mathf.Sin(a) + Mathf.Sin(b), Mathf.Cos(a) + Mathf.Cos(b)) * Mathf.Rad2Deg;
-            AssignSides(first, second, middle);
+            // No road arrives at the start: "straight ahead" points away from the widest stretch without roads
+            junctionHeading = StartHeading(options);
+            AssignSides(options, junctionHeading);
         }
 
-        // Plans what happens at the end of a leg: a split with two roads, or one road to carry on along
+        // Plans what happens at the end of a leg: a split between its roads, or one road to carry on along
         private void PlanJunction(JourneyLeg leg)
         {
-            LeftOption = RightOption = null;
+            ClearChoices();
             NextLeg = null;
 
             // The junction is placed exactly on a chunk boundary, so the road builder can put the split there
@@ -305,37 +320,88 @@ namespace InfiniteRoad.Journey
                 return;
             }
 
-            float arrivalHeading = leg.geometry.HeadingAtKm(Mathf.Max(0f, leg.TotalKm - ArrivalHeadingKm));
-            AssignSides(options[0], options[1], arrivalHeading);
+            junctionHeading = leg.geometry.HeadingAtKm(Mathf.Max(0f, leg.TotalKm - ArrivalHeadingKm));
+            AssignSides(options, junctionHeading);
         }
 
-        // Every road leaving a city except the one the runner arrives on, best choices first:
-        // roads to cities not yet visited in this run come first, in a random order
+        // Every road leaving a city except the one the runner arrives on
+        // (all of them are offered: AssignSides puts them in order from left to right)
         private List<JourneyLeg> OptionsFrom(string cityId, string arrivingRoadId)
         {
-            List<JourneyLeg> fresh = new List<JourneyLeg>();
-            List<JourneyLeg> visited = new List<JourneyLeg>();
+            List<JourneyLeg> options = new List<JourneyLeg>();
             foreach (RoadData road in Database.RoadsAt(cityId))
             {
                 if (road.id == arrivingRoadId) continue;
                 JourneyLeg leg = new JourneyLeg(Database, road, cityId);
                 if (leg.from == null || leg.to == null) continue; // a road to an unknown city (bad data): skip it
-                (citiesVisited.Contains(leg.to) ? visited : fresh).Add(leg);
+                options.Add(leg);
             }
-            Shuffle(fresh);
-            Shuffle(visited);
-            fresh.AddRange(visited);
-            return fresh;
+            return options;
         }
 
-        // Decides which of two roads is the left one, seen by a runner heading "heading" (compass degrees)
-        private void AssignSides(JourneyLeg first, JourneyLeg second, float heading)
+        // No split is waiting any more
+        private void ClearChoices()
         {
-            float firstTurn = Mathf.DeltaAngle(heading, first.StartBearing());   // negative = to the left
-            float secondTurn = Mathf.DeltaAngle(heading, second.StartBearing());
-            bool firstIsLeft = firstTurn <= secondTurn;
-            LeftOption = firstIsLeft ? first : second;
-            RightOption = firstIsLeft ? second : first;
+            LeftOption = RightOption = null;
+            leftChoices.Clear();
+            rightChoices.Clear();
+        }
+
+        // The "straight ahead" direction at the start city, where no road arrives: the opposite of the middle
+        // of the widest gap between the roads (for two roads that is exactly half-way between them)
+        private static float StartHeading(List<JourneyLeg> options)
+        {
+            List<float> bearings = new List<float>();
+            foreach (JourneyLeg option in options) bearings.Add(option.StartBearing());
+            bearings.Sort();
+
+            float widestGap = -1f, gapMiddle = 0f;
+            for (int i = 0; i < bearings.Count; i++)
+            {
+                // The gap from this road to the next one clockwise (the last one wraps round to the first)
+                float next = i + 1 < bearings.Count ? bearings[i + 1] : bearings[0] + 360f;
+                float gap = next - bearings[i];
+                if (gap > widestGap)
+                {
+                    widestGap = gap;
+                    gapMiddle = bearings[i] + gap * 0.5f;
+                }
+            }
+            return Mathf.Repeat(gapMiddle + 180f, 360f);
+        }
+
+        // Shares roads out between the two sides of a split, seen by a runner heading "heading" (compass degrees).
+        // The roads are put in order from the sharpest left turn to the sharpest right turn, and cut in two
+        // where the angle between neighbouring roads is widest, so each side holds roads that really lie that way.
+        // A side with one road starts it; a side with several leads to another split (see ResolveFork).
+        private void AssignSides(List<JourneyLeg> options, float heading)
+        {
+            ClearChoices();
+
+            // Each road with its turn: negative = to the left, positive = to the right
+            List<KeyValuePair<float, JourneyLeg>> turns = new List<KeyValuePair<float, JourneyLeg>>();
+            foreach (JourneyLeg option in options)
+            {
+                turns.Add(new KeyValuePair<float, JourneyLeg>(Mathf.DeltaAngle(heading, option.StartBearing()), option));
+            }
+            turns.Sort((a, b) => a.Key.CompareTo(b.Key));
+
+            // Where to cut: after the road with the widest gap to its right-hand neighbour
+            int cut = 1;
+            float widestGap = -1f;
+            for (int i = 1; i < turns.Count; i++)
+            {
+                float gap = turns[i].Key - turns[i - 1].Key;
+                if (gap > widestGap)
+                {
+                    widestGap = gap;
+                    cut = i;
+                }
+            }
+
+            for (int i = 0; i < turns.Count; i++) (i < cut ? leftChoices : rightChoices).Add(turns[i].Value);
+            LeftOption = leftChoices[0];
+            RightOption = rightChoices[0];
         }
 
         // Where a waiting runner stops: this far before the split point (the divider's front is 3 m before it)
@@ -350,7 +416,8 @@ namespace InfiniteRoad.Journey
             game.SetForkStop(undecided ? ForkRun - ForkStopBeforeMeters : (float?)null);
         }
 
-        // The runner reached the split: the lane decides the road (left lane = left road, right lane = right road)
+        // The runner reached the split: the lane decides the side (left lane = left side, right lane = right side).
+        // A side with one road starts that road; a side with several roads leads to another split a little further on.
         private void ResolveFork()
         {
             PlayerController runner = PlayerController.Current;
@@ -358,9 +425,37 @@ namespace InfiniteRoad.Journey
             // The middle lane is blocked by the divider at the split; if the runner got through anyway
             // (after a continue), the left road is taken
             bool right = lane > 1;
+            int side = right ? 1 : -1;
+            List<JourneyLeg> chosen = new List<JourneyLeg>(right ? rightChoices : leftChoices);
+
+            if (chosen.Count > 1)
+            {
+                // Several roads that way: the next split, between just those roads, comes after the branch.
+                // Still the same city, so the current leg (or the start city) carries on until then.
+                float align = Mathf.Max(forkAlignMeters, 1f);
+                ForkRun += Mathf.Ceil(FollowUpSplitMeters / align) * align;
+                AssignSides(chosen, junctionHeading);
+                RoadChosen?.Invoke(null, side);
+                return;
+            }
+
             // The very first leg counts from the start city itself (run 0); later legs start at the split
             float startRun = CurrentLeg == null ? 0f : ForkRun;
-            BeginLeg(right ? RightOption : LeftOption, startRun, right ? 1 : -1);
+            BeginLeg(chosen[0], startRun, side);
+        }
+
+        // The names of the cities a side of a split leads to, e.g. "Jhansi / Lucknow"
+        //   separator - put between two names (" / " for signs, " or " for speech)
+        public static string ChoiceNames(IReadOnlyList<JourneyLeg> choices, string separator = " / ")
+        {
+            if (choices == null) return "";
+            System.Text.StringBuilder names = new System.Text.StringBuilder();
+            for (int i = 0; i < choices.Count; i++)
+            {
+                if (i > 0) names.Append(separator);
+                names.Append(choices[i].to.name);
+            }
+            return names.ToString();
         }
 
         // Starts driving a leg and plans the junction at its end.
@@ -575,16 +670,6 @@ namespace InfiniteRoad.Journey
             float peak = town.isCity ? 1f : TownPeakDensity;
             float closeness = 1f - Mathf.Abs(town.km - km) / radius; // 1 at the town, 0 at the edge
             return Mathf.Clamp01(closeness) * peak;
-        }
-
-        // Mixes a list into a random order
-        private void Shuffle(List<JourneyLeg> list)
-        {
-            for (int i = list.Count - 1; i > 0; i--)
-            {
-                int j = random.Next(i + 1);
-                (list[i], list[j]) = (list[j], list[i]);
-            }
         }
 
         // ------------------------------------------------------------------

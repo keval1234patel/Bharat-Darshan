@@ -14,7 +14,8 @@ namespace InfiniteRoad.World
         Deer,      // chital, the spotted deer of the forests
         Monkey,    // grey langur, sitting by the road
         Yak,       // the shaggy yak of Ladakh and the high Himalaya
-        Rhino      // the great one-horned rhinoceros of Assam (Kaziranga)
+        Rhino,     // the great one-horned rhinoceros of Assam (Kaziranga)
+        Tiger      // the Bengal tiger, India's national animal: only flies in for tiger reserves and zoos, never stands by the road
     }
 
     // Facts and names of the animals, and which animals live in which kind of countryside
@@ -35,6 +36,7 @@ namespace InfiniteRoad.World
                 case AnimalKind.Deer: return "Spotted Deer";
                 case AnimalKind.Monkey: return "Langur Monkey";
                 case AnimalKind.Rhino: return "One-horned Rhino";
+                case AnimalKind.Tiger: return "Bengal Tiger";
                 default: return kind.ToString();
             }
         }
@@ -50,6 +52,7 @@ namespace InfiniteRoad.World
                 case AnimalKind.Elephant: return "The elephant is India's national heritage animal. A grown-up elephant can eat over 100 kg of food a day!";
                 case AnimalKind.Deer: return "This is a chital, or spotted deer. Unlike most deer, it keeps its white spots all its life.";
                 case AnimalKind.Rhino: return "The one-horned rhino lives in Assam. Kaziranga National Park is home to about two out of every three of these rhinos in the whole world!";
+                case AnimalKind.Tiger: return "The Bengal tiger is India's national animal. No two tigers have the same stripes!";
                 case AnimalKind.Yak: return "The yak lives high in the Himalaya. Its long, shaggy coat keeps it warm in the snow, and its milk makes butter and cheese.";
                 default: return "This is a grey langur. It has a black face and a tail longer than its body, and leaps from tree to tree.";
             }
@@ -61,14 +64,15 @@ namespace InfiniteRoad.World
         {
             switch (kind)
             {
-                case AnimalKind.Deer: return new Vector2Int(4, 6);     // deer live in herds
-                case AnimalKind.Monkey: return new Vector2Int(3, 5);   // a troop of langurs
-                case AnimalKind.Cow: return new Vector2Int(3, 4);
-                case AnimalKind.Camel: return new Vector2Int(3, 4);    // a little caravan
-                case AnimalKind.Yak: return new Vector2Int(3, 5);      // yaks graze together
-                case AnimalKind.Rhino: return new Vector2Int(2, 3);    // a mother and calf, or a small group in the grass
-                case AnimalKind.Peacock: return new Vector2Int(2, 4);
-                default: return new Vector2Int(2, 3);                  // elephants: a mother, an aunt and a calf
+                // Groups are big enough to stay in view for a few seconds while the runner goes by
+                case AnimalKind.Deer: return new Vector2Int(6, 9);     // deer live in herds
+                case AnimalKind.Monkey: return new Vector2Int(4, 7);   // a troop of langurs
+                case AnimalKind.Cow: return new Vector2Int(4, 6);
+                case AnimalKind.Camel: return new Vector2Int(4, 6);    // a little caravan
+                case AnimalKind.Yak: return new Vector2Int(5, 7);      // yaks graze together
+                case AnimalKind.Rhino: return new Vector2Int(3, 4);    // mothers and calves in the tall grass
+                case AnimalKind.Peacock: return new Vector2Int(3, 5);
+                default: return new Vector2Int(3, 5);                  // elephants: mothers, aunts and calves
             }
         }
 
@@ -169,10 +173,11 @@ namespace InfiniteRoad.World
         private const int Light = 3;   // light details (spots, tusks, feather rings)
         private const int SlotCount = 4;
 
-        // Rounded shapes: smooth enough beside the road, light enough for phones
-        private const int Rings = 6;
-        private const int Segments = 10;
-        private const int LimbSides = 7;
+        // Rounded shapes: smooth enough to look natural (not faceted) up close and in the showcase, still light for
+        // phones because only a few animals are ever on screen
+        private const int Rings = 8;
+        private const int Segments = 14;
+        private const int LimbSides = 9;
 
         // Limbs get thinner towards their end: the end radius is this share of the start radius
         private const float LimbTaper = 0.78f;
@@ -269,6 +274,7 @@ namespace InfiniteRoad.World
                 case AnimalKind.Elephant: return new[] { Rgb(0.42f, 0.41f, 0.42f), Rgb(0.5f, 0.44f, 0.45f), Rgb(0.12f, 0.12f, 0.12f), Rgb(0.93f, 0.9f, 0.82f) };
                 case AnimalKind.Deer: return new[] { Rgb(0.7f, 0.41f, 0.2f), Rgb(0.56f, 0.42f, 0.28f), Rgb(0.15f, 0.1f, 0.08f), Rgb(0.95f, 0.93f, 0.88f) };
                 case AnimalKind.Rhino: return new[] { Rgb(0.5f, 0.47f, 0.45f), Rgb(0.6f, 0.53f, 0.47f), Rgb(0.13f, 0.12f, 0.11f), Rgb(0.42f, 0.39f, 0.37f) };
+                case AnimalKind.Tiger: return new[] { Rgb(0.88f, 0.47f, 0.13f), Rgb(0.96f, 0.94f, 0.89f), Rgb(0.07f, 0.06f, 0.05f), Rgb(0.96f, 0.94f, 0.89f) };
                 case AnimalKind.Yak: return new[] { Rgb(0.2f, 0.16f, 0.13f), Rgb(0.82f, 0.8f, 0.74f), Rgb(0.08f, 0.07f, 0.06f), Rgb(0.9f, 0.88f, 0.84f) };
                 default: return new[] { Rgb(0.72f, 0.71f, 0.68f), Rgb(0.58f, 0.57f, 0.55f), Rgb(0.08f, 0.08f, 0.08f), Rgb(0.88f, 0.88f, 0.86f) };
             }
@@ -298,6 +304,7 @@ namespace InfiniteRoad.World
                 case AnimalKind.Deer: BuildDeer(b, grazing); break;
                 case AnimalKind.Yak: BuildYak(b, grazing); break;
                 case AnimalKind.Rhino: BuildRhino(b, grazing); break;
+                case AnimalKind.Tiger: BuildTiger(b); break;
                 default: BuildMonkey(b); break;
             }
             Mesh mesh = b.Build("Animal " + kind + (grazing ? " grazing" : ""));
@@ -724,6 +731,72 @@ namespace InfiniteRoad.World
             }
             Limb(b, new Vector3(0f, 1.05f, -0.8f), new Vector3(0f, 0.62f, -0.88f), 0.035f, Body, 0.6f); // thin tail
             Blob(b, new Vector3(0f, 0.58f, -0.88f), new Vector3(0.03f, 0.06f, 0.03f), Dark);        // tail tuft
+        }
+
+        // A Bengal tiger standing with its head up: a long, strong orange body with black stripes down its sides
+        // and over its back, a white belly, a round head with white cheeks and small round ears, padded paws
+        // and a long striped tail curving up at the end.
+        // Body = orange coat, Accent and Light = the white belly and face, Dark = the stripes, nose and eyes.
+        private static void BuildTiger(MeshBuilder b)
+        {
+            const float bodyY = 0.85f;                                  // the middle of the body (meters up)
+            Vector3 bodyRadii = new Vector3(0.24f, 0.26f, 0.7f);       // half the body's width, height and length
+            const int sideStripes = 8;                                  // stripes down each side
+            const int backStripes = 6;                                  // stripes over the back
+            const int tailRings = 5;                                    // black rings around the tail
+
+            FourLegs(b, 0.17f, 0.5f, 0.6f, 0.07f, Body, false);
+            Blob(b, new Vector3(0f, bodyY, 0f), bodyRadii, Body);                                 // body
+            Blob(b, new Vector3(0f, bodyY + 0.05f, 0.42f), new Vector3(0.24f, 0.25f, 0.28f), Body); // strong shoulders
+            Blob(b, new Vector3(0f, bodyY - 0.14f, 0.02f), new Vector3(0.18f, 0.13f, 0.55f), Accent); // white belly
+
+            // Black stripes down both sides, following the curve of the body so they lie on the fur
+            for (int side = -1; side <= 1; side += 2)
+            {
+                for (int i = 0; i < sideStripes; i++)
+                {
+                    float z = Mathf.Lerp(-0.55f, 0.5f, i / (sideStripes - 1f));
+                    float along = z / bodyRadii.z;
+                    float surfaceX = bodyRadii.x * Mathf.Sqrt(Mathf.Max(0f, 1f - along * along));
+                    TurnedBlob(b, new Vector3(side * surfaceX * 0.97f, bodyY + 0.04f, z), new Vector3(0.025f, 0.17f, 0.03f),
+                        Quaternion.Euler(0f, 0f, side * -18f), Dark);
+                }
+            }
+            for (int i = 0; i < backStripes; i++)
+            {
+                float z = Mathf.Lerp(-0.5f, 0.45f, i / (backStripes - 1f));
+                float along = z / bodyRadii.z;
+                float surfaceY = bodyY + bodyRadii.y * Mathf.Sqrt(Mathf.Max(0f, 1f - along * along));
+                Blob(b, new Vector3(0f, surfaceY - 0.02f, z), new Vector3(0.15f, 0.025f, 0.03f), Dark); // across the back
+            }
+
+            Blob(b, new Vector3(0f, bodyY + 0.08f, 0.62f), new Vector3(0.17f, 0.19f, 0.18f), Body);  // neck
+            PlaceHead(new Vector3(0f, bodyY + 0.2f, 0.8f), 0f);
+            HeadBlob(b, Vector3.zero, new Vector3(0.17f, 0.16f, 0.17f), Body);                        // round head
+            HeadBlob(b, new Vector3(0f, -0.05f, 0.14f), new Vector3(0.1f, 0.07f, 0.08f), Light);      // white muzzle
+            HeadBlob(b, new Vector3(0f, -0.01f, 0.21f), new Vector3(0.035f, 0.025f, 0.02f), Dark);    // nose
+            for (int side = -1; side <= 1; side += 2)
+            {
+                HeadBlob(b, new Vector3(side * 0.13f, -0.05f, 0.05f), new Vector3(0.07f, 0.08f, 0.08f), Light); // white cheek ruff
+                HeadBlob(b, new Vector3(side * 0.12f, 0.14f, -0.03f), new Vector3(0.05f, 0.05f, 0.025f), Body); // round ear
+                HeadBlob(b, new Vector3(side * 0.12f, 0.14f, -0.015f), new Vector3(0.03f, 0.03f, 0.015f), Light); // white inside the ear
+                HeadBlob(b, new Vector3(side * 0.065f, 0.04f, 0.14f), new Vector3(0.022f, 0.018f, 0.015f), Dark); // eye
+                HeadBlob(b, new Vector3(side * 0.06f, 0.12f, 0.1f), new Vector3(0.012f, 0.04f, 0.04f), Dark);      // stripe above the eye
+            }
+
+            // The long tail: down from the rump, then curving up, with black rings and a black tip
+            Vector3 root = new Vector3(0f, bodyY + 0.1f, -0.68f);
+            Vector3 bend = new Vector3(0f, 0.5f, -1.0f);
+            Vector3 tip = new Vector3(0f, 0.72f, -1.32f);
+            Limb(b, root, bend, 0.045f, Body, 0.85f);
+            Limb(b, bend, tip, 0.038f, Body, 0.8f);
+            for (int i = 1; i <= tailRings; i++)
+            {
+                float t = i / (tailRings + 1f);
+                Vector3 ring = t < 0.5f ? Vector3.Lerp(root, bend, t * 2f) : Vector3.Lerp(bend, tip, (t - 0.5f) * 2f);
+                Blob(b, ring, new Vector3(0.05f, 0.03f, 0.05f), Dark);
+            }
+            Blob(b, tip, new Vector3(0.04f, 0.05f, 0.04f), Dark); // black tip
         }
 
         // A colour from 0..1 values

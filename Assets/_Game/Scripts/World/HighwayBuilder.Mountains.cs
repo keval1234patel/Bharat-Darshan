@@ -51,6 +51,29 @@ namespace InfiniteRoad.World
 
         // Snow covers the top part of a peak: this share of its height
         private const float SnowLineShare = 0.32f;
+        // In snowy land (Jammu and Kashmir, Ladakh) the snow comes much further down the peaks
+        private const float SnowySnowLineShare = 0.55f;
+
+        // ---------- Snowy land (Jammu and Kashmir, Ladakh) ----------
+
+        // Set by TrackManager before each piece of road is built: true in Jammu and Kashmir and Ladakh
+        public static bool SnowyLand;
+        // Snow banks along the road: pushed-aside snow just outside the parapet (meters from the road centre)
+        private const float SnowBankMinX = 8.4f, SnowBankMaxX = 10.5f;
+        private const double SnowBankChance = 0.75;     // chance a side has snow banks
+        private const float SnowBankSpacing = 2.6f;     // one heap every few meters
+        // Snowfields and frozen ponds out in the fields (each side of a piece of road)
+        private const int SnowPatchesMin = 2, SnowPatchesMax = 5;
+        private const float SnowPatchMinX = 16f, SnowPatchMaxX = 60f;
+        private const double FrozenPondChance = 0.3;    // chance of a frozen pond on a side
+        // Snow on the tops of the nearer ridges and bare mountains: how much of each hump's height it covers
+        private const float RidgeSnowShare = 0.3f;
+
+        // ---------- Valley slopes (all hills) ----------
+
+        // A forested (or, in Ladakh, rocky) slope rising close to the road, so it feels like a valley
+        private const double ValleySlopeChance = 0.55;
+        private const float ValleySlopeMinX = 42f, ValleySlopeMaxX = 62f;
 
         // ---------- Trees in the hills ----------
 
@@ -93,6 +116,7 @@ namespace InfiniteRoad.World
 
             int tiers = far ? 4 : 6;
             int segments = far ? 7 : 9;
+            int firstVertex = builder.VertexCount; // the leafy tiers start here (to soften their light at the end)
             float firstTier = RandomRange(random, 1.4f, 2f) * scale;   // the lowest branches start this high
             float widest = RandomRange(random, 2.2f, 2.8f) * scale;    // radius of the lowest tier
             float tierHeight = (height - firstTier) / tiers * 1.35f;    // tiers overlap, so no trunk shows between them
@@ -108,9 +132,17 @@ namespace InfiniteRoad.World
                 // A slightly lumpy, flat underside closes the tier, so it looks solid from below
                 builder.AddEllipsoid(tierBase + Vector3.up * 0.05f, new Vector3(tierRadius * 0.98f, tierHeight * 0.18f, tierRadius * 0.98f),
                     3, segments, TreeLeavesDeep, ClumpLumpiness, random.Next(), LeafUvTile);
+
+                // Leafy cards around the tier's drooping edge, so it is ragged like real branches, not a smooth cone
+                Vector3 rimCenter = tierBase + Vector3.up * (tierHeight * 0.25f);
+                Vector3 rimRadii = new Vector3(tierRadius * 0.8f, tierHeight * 0.3f, tierRadius * 0.8f);
+                AddLeafCards(builder, random, rimCenter, rimRadii, far ? 2 : 7, tierRadius * 0.35f, TreeLeafCardsDeep);
             }
             // The soft leading shoot at the very top, bending a little as on real deodars
             AddClump(builder, random, basePosition + Vector3.up * (height + 0.1f * scale), new Vector3(0.25f, 0.6f, 0.25f) * scale, TreeLeavesLight, far);
+
+            // Light the whole tree as one soft cone instead of hard-edged rings
+            builder.SoftenNormals(firstVertex, basePosition + Vector3.up * (height * 0.5f), CrownSoftness * 0.8f, height * 0.5f / widest);
         }
 
         // Pine (chir and blue pine): a tall, bare, reddish trunk with whorls of short branches,
@@ -136,7 +168,13 @@ namespace InfiniteRoad.World
                     Vector3 tip = AddLimb(builder, start, direction, reach, radius * 0.3f, TreeBark, BranchSegments);
                     float clump = RandomRange(random, 1.0f, 1.35f) * scale;
                     int slot = random.NextDouble() < 0.5 ? TreeLeavesDark : TreeLeavesDeep;
-                    AddClump(builder, random, tip + Vector3.up * (0.1f * scale), new Vector3(clump, clump * 0.38f, clump * 0.85f), slot, far);
+                    int padVertex = builder.VertexCount;
+                    Vector3 padCenter = tip + Vector3.up * (0.1f * scale);
+                    Vector3 padRadii = new Vector3(clump, clump * 0.38f, clump * 0.85f);
+                    AddClump(builder, random, padCenter, padRadii, slot, far);
+                    // The pad lights as one soft cushion of needles, with ragged, leafy edges
+                    builder.SoftenNormals(padVertex, padCenter - Vector3.up * (clump * 0.2f), CrownSoftness);
+                    AddLeafCards(builder, random, padCenter, padRadii, far ? 1 : 4, clump * 0.5f, TreeLeafCardsDeep);
                     // A second, smaller clump half-way along the branch fills the gap to the trunk
                     Vector3 middle = Vector3.Lerp(start, tip, 0.5f) + Vector3.up * (0.15f * scale);
                     AddClump(builder, random, middle, new Vector3(clump * 0.7f, clump * 0.3f, clump * 0.7f), TreeLeavesDark, far);
@@ -154,6 +192,7 @@ namespace InfiniteRoad.World
             AddTreeTrunk(builder, random, basePosition, height * 0.8f, radius, radius * 0.4f, TreeBarkPale, false, far, 1.5f);
 
             // A narrow column of small clumps, thickest a third of the way up, pointed at the top
+            int firstVertex = builder.VertexCount;
             int levels = far ? 5 : 8;
             for (int level = 0; level < levels; level++)
             {
@@ -164,6 +203,13 @@ namespace InfiniteRoad.World
                 Vector3 offset = new Vector3(RandomRange(random, -0.12f, 0.12f), 0f, RandomRange(random, -0.12f, 0.12f)) * scale;
                 AddClump(builder, random, basePosition + Vector3.up * y + offset, new Vector3(width, 1.7f * scale, width), slot, far);
             }
+
+            // One soft column of light, with leafy edges
+            float columnBottom = 2.4f * scale - 1.7f * scale;
+            Vector3 columnMiddle = basePosition + Vector3.up * ((columnBottom + height) * 0.5f);
+            Vector3 columnRadii = new Vector3(0.9f * scale, (height - columnBottom) * 0.5f, 0.9f * scale);
+            builder.SoftenNormals(firstVertex, columnMiddle, CrownSoftness, columnRadii.y / columnRadii.x);
+            AddLeafCards(builder, random, columnMiddle, columnRadii, far ? 5 : 16, 0.55f * scale, TreeLeafCards);
         }
 
         // A clump of bamboo, as on the hillsides of the northeast: many thin green canes leaning out
@@ -213,6 +259,7 @@ namespace InfiniteRoad.World
                 Vector3 radii = new Vector3(RandomRange(random, 28f, 45f), RandomRange(random, 22f, 40f), RandomRange(random, 24f, 38f));
                 Vector3 center = new Vector3(basePosition.x + RandomRange(random, -10f, 10f), basePosition.y - radii.y * 0.25f, z);
                 builder.AddEllipsoid(center, radii, 6, 12, random.NextDouble() < 0.7 ? PropLeavesDark : PropLeavesLight, 0.1f, random.Next(), 8f);
+                if (SnowyLand) AddSnowTop(builder, random, center, radii);
                 if (random.NextDouble() < 0.4)
                 {
                     // A grey cliff of bare rock on the slope
@@ -241,8 +288,9 @@ namespace InfiniteRoad.World
             }
 
             // The snowcap: a slightly bigger, lumpy cap on the top part, so the snow edge is ragged like real snow
-            float capHeight = height * SnowLineShare;
-            float capShare = Mathf.Sqrt(1f - Mathf.Pow(1f - SnowLineShare, 2f)); // the peak's width at the snow line
+            float snowLine = SnowyLand ? SnowySnowLineShare : SnowLineShare;
+            float capHeight = height * snowLine;
+            float capShare = Mathf.Sqrt(1f - Mathf.Pow(1f - snowLine, 2f)); // the peak's width at the snow line
             Vector3 capRadii = new Vector3(radii.x * capShare * 0.9f, capHeight * 1.05f, radii.z * capShare * 0.9f);
             builder.AddEllipsoid(center + Vector3.up * (height - capHeight * 0.95f), capRadii, 5, 12, PropSnow, 0.18f, random.Next(), 6f);
         }
@@ -324,6 +372,11 @@ namespace InfiniteRoad.World
         {
             if (!IsHillRegion(region)) return;
             if (random.NextDouble() < ParapetChance) AddParapet(trees, random, side, length);
+            if (SnowyLand)
+            {
+                if (random.NextDouble() < SnowBankChance) AddSnowBanks(props, random, side, length);
+                AddSnowPatches(props, random, side, length);
+            }
             double flagChance = region == ScenicRegion.ColdDesert ? ColdDesertFlagChance : MountainFlagChance;
             if (random.NextDouble() < flagChance) AddPrayerFlags(trees, random, side, length);
             if (region == ScenicRegion.ColdDesert && random.NextDouble() < ChortenChance)
@@ -371,7 +424,11 @@ namespace InfiniteRoad.World
                 // Bare land, a few poplars near the fields, and big bare mountains with snow on top
                 AddFarTreeLine(trees, random, side, length, minX, minX + 30f, 2, 0, 0.9f, 1.2f, false, ScenicRegion.ColdDesert);
                 AddMountainBare(props, random, new Vector3(side * RandomRange(random, RidgeMinX, RidgeMaxX), FieldTop, RandomRange(random, 0f, length)));
-                if (random.NextDouble() < ColdDesertPeakChance)
+                if (random.NextDouble() < ValleySlopeChance)
+                {
+                    AddValleySlope(props, random, new Vector3(side * RandomRange(random, ValleySlopeMinX, ValleySlopeMaxX), FieldTop, RandomRange(random, 0f, length)), true);
+                }
+                if (SnowyLand || random.NextDouble() < ColdDesertPeakChance)
                 {
                     AddSnowPeak(props, random, new Vector3(side * RandomRange(random, PeakMinX, PeakMaxX), FieldTop, RandomRange(random, 0f, length)), true);
                 }
@@ -385,9 +442,69 @@ namespace InfiniteRoad.World
             {
                 AddMountainRidge(props, random, new Vector3(side * RandomRange(random, RidgeMinX, RidgeMaxX), FieldTop, RandomRange(random, 0f, length)));
             }
-            if (random.NextDouble() < SnowPeakChance)
+            if (random.NextDouble() < ValleySlopeChance)
+            {
+                AddValleySlope(props, random, new Vector3(side * RandomRange(random, ValleySlopeMinX, ValleySlopeMaxX), FieldTop, RandomRange(random, 0f, length)), false);
+            }
+            if (SnowyLand || random.NextDouble() < SnowPeakChance)
             {
                 AddSnowPeak(props, random, new Vector3(side * RandomRange(random, PeakMinX, PeakMaxX), FieldTop, RandomRange(random, 0f, length)), false);
+            }
+        }
+
+        // A slope rising close to the road (a valley wall): forest in the green hills, rock and scree in Ladakh,
+        // with snow on top in snowy land
+        private static void AddValleySlope(MeshBuilder builder, System.Random random, Vector3 basePosition, bool bare)
+        {
+            Vector3 radii = new Vector3(RandomRange(random, 18f, 28f), RandomRange(random, 14f, 24f), RandomRange(random, 22f, 34f));
+            Vector3 center = basePosition + Vector3.down * (radii.y * 0.3f);
+            int slot = bare ? (random.NextDouble() < 0.5 ? PropRockWarm : PropRock) : (random.NextDouble() < 0.7 ? PropLeavesDark : PropLeavesLight);
+            builder.AddEllipsoid(center, radii, 6, 12, slot, 0.14f, random.Next(), 7f);
+            if (!bare && random.NextDouble() < 0.5)
+            {
+                // A grey rock face showing through the forest
+                Vector3 cliff = center + new Vector3(-Mathf.Sign(basePosition.x) * radii.x * 0.45f, radii.y * 0.5f, RandomRange(random, -0.3f, 0.3f) * radii.z);
+                AddRock(builder, random, cliff, RandomRange(random, 3f, 6f), PropRockDark);
+            }
+            if (SnowyLand) AddSnowTop(builder, random, center, radii);
+        }
+
+        // A lumpy cap of snow on the top part of a hump (ridges, slopes, bare mountains in snowy land)
+        private static void AddSnowTop(MeshBuilder builder, System.Random random, Vector3 center, Vector3 radii)
+        {
+            float capHeight = radii.y * RidgeSnowShare;
+            float capShare = Mathf.Sqrt(1f - Mathf.Pow(1f - RidgeSnowShare, 2f)); // the hump's width where the snow starts
+            Vector3 capRadii = new Vector3(radii.x * capShare * 0.95f, capHeight * 1.1f, radii.z * capShare * 0.95f);
+            builder.AddEllipsoid(center + Vector3.up * (radii.y - capHeight * 0.9f), capRadii, 5, 12, PropSnow, 0.2f, random.Next(), 5f);
+        }
+
+        // Heaps of snow pushed to the side of the road, just outside the parapet, in a long uneven bank
+        private static void AddSnowBanks(MeshBuilder props, System.Random random, float side, float length)
+        {
+            for (float z = SnowBankSpacing * 0.5f; z < length; z += SnowBankSpacing * RandomRange(random, 0.7f, 1.3f))
+            {
+                if (HidesSign(side, z)) continue; // never in front of a road sign
+                Vector3 heap = new Vector3(side * RandomRange(random, SnowBankMinX, SnowBankMaxX), VergeTop, z);
+                Vector3 radii = new Vector3(RandomRange(random, 0.7f, 1.3f), RandomRange(random, 0.35f, 0.7f), RandomRange(random, 1.2f, 2f));
+                props.AddEllipsoid(heap, radii, 4, 10, PropSnow, 0.25f, random.Next(), 3f);
+            }
+        }
+
+        // Snowfields lying in the fields, and now and then a frozen pond (flat, smooth and shiny-white)
+        private static void AddSnowPatches(MeshBuilder props, System.Random random, float side, float length)
+        {
+            int patches = random.Next(SnowPatchesMin, SnowPatchesMax + 1);
+            for (int i = 0; i < patches; i++)
+            {
+                Vector3 spot = new Vector3(side * RandomRange(random, SnowPatchMinX, SnowPatchMaxX), FieldTop, RandomRange(random, 0f, length));
+                Vector3 radii = new Vector3(RandomRange(random, 3f, 8f), RandomRange(random, 0.25f, 0.6f), RandomRange(random, 3f, 9f));
+                props.AddEllipsoid(spot, radii, 4, 12, PropSnow, 0.3f, random.Next(), 4f); // lumpy, like drifted snow
+            }
+            if (random.NextDouble() < FrozenPondChance)
+            {
+                // A frozen pond: flat and perfectly round-edged (no lumps), lying just on the ground
+                Vector3 pond = new Vector3(side * RandomRange(random, SnowPatchMinX + 6f, SnowPatchMaxX), FieldTop + 0.02f, RandomRange(random, 4f, length - 4f));
+                props.AddEllipsoid(pond, new Vector3(RandomRange(random, 4f, 7f), 0.08f, RandomRange(random, 5f, 9f)), 3, 16, PropSnow);
             }
         }
 
@@ -403,6 +520,7 @@ namespace InfiniteRoad.World
                 double roll = random.NextDouble();
                 int slot = roll < 0.45 ? PropRockWarm : (roll < 0.8 ? PropSand : PropRock);
                 builder.AddEllipsoid(center, radii, 6, 12, slot, 0.16f, random.Next(), 8f);
+                if (SnowyLand) AddSnowTop(builder, random, center, radii);
                 z += radii.z * RandomRange(random, 0.9f, 1.3f);
             }
         }

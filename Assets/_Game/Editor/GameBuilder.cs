@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using InfiniteRoad.CameraSystem;
 using InfiniteRoad.Core;
@@ -194,6 +195,7 @@ namespace InfiniteRoad.EditorTools
             theme.bark = Lit("Bark", white, 1f, 0f, t.bark);
             theme.leavesDark = Lit("LeavesDark", new Color(0.78f, 0.86f, 0.72f), 1f, 0f, t.leaves);
             theme.leavesLight = Lit("LeavesLight", new Color(1f, 1f, 0.82f), 1f, 0f, t.leaves);
+            theme.leafCards = LeafCardMaterial("LeafCards", new Color(0.95f, 1f, 0.88f), t.leafCard);
             theme.trunkPaintRed = Lit("TrunkPaintRed", new Color(0.7f, 0.08f, 0.06f), 0.15f);
 
             // ---------- Indian buildings ----------
@@ -331,6 +333,26 @@ namespace InfiniteRoad.EditorTools
             return material;
         }
 
+        // Leaf cards are matt (leaves are not shiny)
+        private const float LeafCardSmoothness = 0.08f;
+
+        // A see-through material for leaf cards: pixels whose alpha is below the cut-off are not drawn at all
+        // (alpha clipping, cheap on phones), and both sides of each card are drawn, so a crown looks full from
+        // every angle. Its shadows have the leaf shapes too.
+        private static Material LeafCardMaterial(string name, Color color, Texture2D picture)
+        {
+            Material material = Lit(name, color, LeafCardSmoothness, 0f, null, picture);
+            material.SetFloat("_AlphaClip", 1f);
+            material.SetFloat("_Cutoff", TextureGenerator.LeafCardCutoff);
+            material.EnableKeyword("_ALPHATEST_ON");
+            material.SetFloat("_Cull", (float)CullMode.Off); // draw both sides of the card
+            material.SetOverrideTag("RenderType", "TransparentCutout");
+            material.renderQueue = (int)RenderQueue.AlphaTest;
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        // Makes (or updates) a lit material asset in the curved-world shader, with an optional texture set
         private static Material Lit(string name, Color color, float smoothness, float metallic = 0f,
             TextureGenerator.SurfaceMaps maps = null, Texture2D albedo = null, Color? emission = null)
         {
@@ -1081,7 +1103,9 @@ namespace InfiniteRoad.EditorTools
         private const float PreviewAnimalSpacing = 4f;
 
         // States whose famous thing is shown in the showcase screenshots (a building, a golden temple and an animal)
-        private static readonly string[] PreviewShowcaseStates = { "Uttar Pradesh", "Punjab", "Assam" };
+        private static readonly string[] PreviewShowcaseStates = { "Uttar Pradesh", "Punjab", "Assam", "Ladakh", "Mizoram" };
+        // Famous places whose fly-in is shown too (a zoo's tiger, a mountain tunnel, a waterfall and a snowy pass)
+        private static readonly string[] PreviewShowcasePlaces = { "Nandankanan Zoo", "Atal Tunnel", "Sissu Waterfall", "Zoji La" };
         // Moments of the show captured for each state: half-way down, and floating in front of the runner (seconds)
         private static readonly float[] PreviewShowcaseTimes = { 1.2f, 3.8f };
 
@@ -1094,9 +1118,19 @@ namespace InfiniteRoad.EditorTools
             camera.aspect = 720f / 1280f;
             cameraRig.SnapToChaseView();
             Vector3 anchor = new Vector3(player.transform.position.x * 0.75f, 0f, player.transform.position.z);
-            foreach (string state in PreviewShowcaseStates)
+            List<KeyValuePair<string, StateShowcaseEntry>> shows = new List<KeyValuePair<string, StateShowcaseEntry>>();
+            foreach (string state in PreviewShowcaseStates) shows.Add(new KeyValuePair<string, StateShowcaseEntry>(state, StateShowcase.For(state)));
+            foreach (InfiniteRoad.Journey.FamousPlace place in InfiniteRoad.Journey.FamousPlaces.All)
             {
-                StateShowcaseEntry entry = StateShowcase.For(state);
+                if (System.Array.IndexOf(PreviewShowcasePlaces, place.title) >= 0)
+                {
+                    shows.Add(new KeyValuePair<string, StateShowcaseEntry>(place.title, StateShowcase.EntryFor(place)));
+                }
+            }
+            foreach (KeyValuePair<string, StateShowcaseEntry> show in shows)
+            {
+                string state = show.Key;
+                StateShowcaseEntry entry = show.Value;
                 GameObject model = StateShowcase.BuildModel(track.transform, theme, entry, out float fitScale, out float yaw);
                 if (model == null)
                 {
@@ -1197,6 +1231,18 @@ namespace InfiniteRoad.EditorTools
                 cameraRig.SnapToChaseView();
                 Render(camera, 1280, 720, "24_region_" + region.ToString().ToLowerInvariant() + ".png");
             }
+
+            // The hills again as they look in Jammu and Kashmir and Ladakh: snow and ice
+            ScenicRegions.PreviewSnowOverride = true;
+            foreach (ScenicRegion region in new[] { ScenicRegion.Mountain, ScenicRegion.ColdDesert })
+            {
+                ScenicRegions.PreviewOverride = region;
+                track.RebuildChunksForPreview();
+                animator.PreviewRunPose(0.4f, 14f);
+                cameraRig.SnapToChaseView();
+                Render(camera, 1280, 720, "24_region_" + region.ToString().ToLowerInvariant() + "_snow.png");
+            }
+            ScenicRegions.PreviewSnowOverride = null;
             ScenicRegions.PreviewOverride = null;
             TrackManager.PreviewSettlementOverride = null;
             track.RebuildChunksForPreview();

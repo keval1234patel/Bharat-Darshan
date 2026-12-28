@@ -306,9 +306,9 @@ namespace InfiniteRoad.Core
             Distance = 0f;
             Points = 0;
             Coins = 0;
-            // Boosts bought in the shop are used up by the run that starts now
-            ShieldsLeft = Shop.UseBoost(ShopBoost.Shield) ? 1 : 0;
-            MagnetActive = Shop.UseBoost(ShopBoost.Magnet);
+            // No boosts: the shop no longer sells them (the explore-only trip has no crashes and needs no magnet)
+            ShieldsLeft = 0;
+            MagnetActive = false;
             rushElapsed = -1f;
             TripEnded = false;
             forkStopDistance = null;

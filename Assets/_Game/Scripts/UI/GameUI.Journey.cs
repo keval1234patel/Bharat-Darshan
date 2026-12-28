@@ -50,6 +50,12 @@ namespace InfiniteRoad.UI
         private const int MaxSingleColumnCities = 10;
         private const float TwoColumnListWidth = 1000f;
         private const float CityColumnGap = 16f;
+        // The tallest the dropdown card may be (UI pixels; the screen is 1920 tall). With a city in every state the
+        // list is long, so the rows get shorter to fit instead of running off the screen.
+        private const float MaxCityListHeight = 1450f;
+        // The card starts this far below the top of the screen, under the MUSIC / SHOP / MY INDIA buttons
+        // (they are drawn on top of the start screen, so a taller card would hide its first rows behind them)
+        private const float CityListTopGap = 430f;
 
         private RectTransform cityListPanel;               // the whole dropdown (dim background + card)
         private RectTransform cityListCard;                // the card holding the rows
@@ -212,17 +218,33 @@ namespace InfiniteRoad.UI
             }
         }
 
-        // A new road was taken: say where it goes, and update the progress bar labels
+        // A new road was taken: say where it goes, and update the progress bar labels.
+        // leg is null when the side taken leads to several roads: one more split follows, between just those.
         private void OnRoadChosen(JourneyLeg leg, int side)
         {
+            string title, subtitle;
+            if (leg != null)
+            {
+                title = "HEADING TO " + leg.to.name.ToUpperInvariant();
+                subtitle = leg.Highway + "  ·  " + leg.TotalKm.ToString("N0") + " km";
+            }
+            else
+            {
+                // e.g. "ONE MORE SPLIT AHEAD" - "Jhansi or Lucknow"
+                JourneyManager journey = JourneyManager.Instance;
+                title = "ONE MORE SPLIT AHEAD";
+                subtitle = journey != null
+                    ? JourneyManager.ChoiceNames(journey.LeftChoices, " or ") + " or " + JourneyManager.ChoiceNames(journey.RightChoices, " or ")
+                    : "";
+            }
+
             // At a split with a quiz question, the answer is shown instead
-            if (side != 0 && TryShowQuizResult(leg))
+            if (side != 0 && TryShowQuizResult(title))
             {
                 RefreshProgressLabels();
                 return;
             }
-            ShowBanner("HEADING TO " + leg.to.name.ToUpperInvariant(),
-                leg.Highway + "  ·  " + leg.TotalKm.ToString("N0") + " km", Success);
+            ShowBanner(title, subtitle, Success);
             RefreshProgressLabels();
         }
 
@@ -430,8 +452,9 @@ namespace InfiniteRoad.UI
             if (forkPrompt.activeSelf != show) forkPrompt.SetActive(show);
             if (!show) return;
 
-            forkLeftText.text = "← " + journey.LeftOption.to.name.ToUpperInvariant();
-            forkRightText.text = journey.RightOption.to.name.ToUpperInvariant() + " →";
+            // A side leading to several roads shows them all, e.g. "JHANSI / LUCKNOW →" (another split follows)
+            forkLeftText.text = "← " + JourneyManager.ChoiceNames(journey.LeftChoices).ToUpperInvariant();
+            forkRightText.text = JourneyManager.ChoiceNames(journey.RightChoices).ToUpperInvariant() + " →";
 
             // Lane 0 takes the left road, lane 2 the right one; the middle lane is blocked at the split
             PlayerController runner = PlayerController.Current;
@@ -447,7 +470,8 @@ namespace InfiniteRoad.UI
             if (waiting && !Mathf.Approximately(forkWaitSpokenAt, journey.ForkRun))
             {
                 forkWaitSpokenAt = journey.ForkRun;
-                Speech.Speak("Which way? Swipe left for " + journey.LeftOption.to.name + ", or right for " + journey.RightOption.to.name + ".");
+                Speech.Speak("Which way? Swipe left for " + JourneyManager.ChoiceNames(journey.LeftChoices, " or ") +
+                             ", or right for " + JourneyManager.ChoiceNames(journey.RightChoices, " or ") + ".");
             }
         }
 
@@ -699,17 +723,24 @@ namespace InfiniteRoad.UI
         // Adds one row per starting city to the dropdown card, and sizes the card to fit them
         private void BuildCityRows(List<CityData> cities)
         {
+            // A to Z, so a child can find their city (the list fills the left column first, then the right)
+            cities = new List<CityData>(cities);
+            cities.Sort((a, b) => string.Compare(a.name, b.name, System.StringComparison.OrdinalIgnoreCase));
+
             bool twoColumns = cities.Count > MaxSingleColumnCities;
             int columns = twoColumns ? 2 : 1;
             int rowsPerColumn = (cities.Count + columns - 1) / columns;
             float listWidth = twoColumns ? TwoColumnListWidth : CityListWidth;
             float rowWidth = (listWidth - CityListPadding * 2f - CityColumnGap * (columns - 1)) / columns;
 
-            float rowsHeight = rowsPerColumn * CityRowHeight + (rowsPerColumn - 1) * CityRowGap;
+            // Rows are as tall as usual, or shorter when that is needed to fit the whole list on the screen
+            float roomForRows = MaxCityListHeight - CityListTitleHeight - CityListPadding;
+            float rowHeight = Mathf.Min(CityRowHeight, (roomForRows + CityRowGap) / rowsPerColumn - CityRowGap);
+            float rowsHeight = rowsPerColumn * rowHeight + (rowsPerColumn - 1) * CityRowGap;
             float cardHeight = CityListTitleHeight + rowsHeight + CityListPadding;
             float halfWidth = listWidth * 0.5f;
-            SetAnchors(cityListCard, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(-halfWidth, -cardHeight * 0.5f), new Vector2(halfWidth, cardHeight * 0.5f));
+            SetAnchors(cityListCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(-halfWidth, -CityListTopGap - cardHeight), new Vector2(halfWidth, -CityListTopGap));
 
             Text title = CreateText("Title", cityListCard, "WHERE DO YOU START?", 44, FontStyle.Bold, TextAnchor.MiddleCenter, Dark);
             SetAnchors(title.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -CityListTitleHeight), Vector2.zero);
@@ -721,12 +752,12 @@ namespace InfiniteRoad.UI
                 CityData city = cities[i]; // a copy for the click handler below
                 int column = i / rowsPerColumn;      // the first half of the cities fills the left column
                 int rowIndex = i % rowsPerColumn;
-                float top = -CityListTitleHeight - rowIndex * (CityRowHeight + CityRowGap);
+                float top = -CityListTitleHeight - rowIndex * (rowHeight + CityRowGap);
                 float left = CityListPadding + column * (rowWidth + CityColumnGap);
 
                 Button row = CreateButton("City " + city.name, cityListCard, "", Dark, 40);
                 SetAnchors((RectTransform)row.transform, new Vector2(0f, 1f), new Vector2(0f, 1f),
-                    new Vector2(left, top - CityRowHeight), new Vector2(left + rowWidth, top));
+                    new Vector2(left, top - rowHeight), new Vector2(left + rowWidth, top));
                 row.onClick.AddListener(() => PickCityFromList(city));
 
                 // One column: city name on the left, its state on the right.
@@ -744,6 +775,9 @@ namespace InfiniteRoad.UI
                     twoColumns ? TextAnchor.UpperLeft : TextAnchor.MiddleRight, Muted);
                 SetAnchors(state.rectTransform, Vector2.zero, twoColumns ? new Vector2(1f, 0.42f) : Vector2.one,
                     new Vector2(30f, twoColumns ? 6f : 0f), new Vector2(-24f, 0f));
+                state.resizeTextForBestFit = true; // shorter rows: the state line shrinks to fit
+                state.resizeTextMinSize = 16;
+                state.resizeTextMaxSize = twoColumns ? 24 : 28;
 
                 cityRowBoxes.Add(row.GetComponent<Image>());
                 cityRowNames.Add(name);

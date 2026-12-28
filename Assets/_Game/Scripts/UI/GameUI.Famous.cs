@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using InfiniteRoad.Audio;
 using InfiniteRoad.Core;
 using InfiniteRoad.Journey;
+using InfiniteRoad.World;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -175,6 +176,7 @@ namespace InfiniteRoad.UI
         private bool FamousScreenBusy()
         {
             if (famousTimer > 0f) return true;
+            if (StateShowcase.Playing) return true; // a famous thing is flying in: let it finish first
             if (stateCardTimer > 0f || stateWaiting != null) return true; // a state card is showing or about to
             if (forkPrompt != null && forkPrompt.activeSelf) return true;
             if (cityCardTimer > 0f || toastTimer > 0f) return true;
@@ -198,6 +200,9 @@ namespace InfiniteRoad.UI
                 kind += "  ·  " + landmark.offKm + " km " + (landmark.side == "R" ? "→" : "←");
             }
             ShowInfoCard(kind, place.title, place.fact);
+            // Its model (or animal) flies down and floats in front of the runner, unless a road split is about to
+            // ask "choose your road": that box and the quiz would hide it, so then only the card is shown
+            if (!ForkPromptDueDuringShowcase()) StateShowcase.PlayPlace(place);
         }
 
         // Shows the dark card with a small yellow kind line, a big title and a short fact.

@@ -48,6 +48,7 @@ namespace InfiniteRoad.EditorTools
             public SurfaceMaps sand, rock, mustard;                                          // regional scenery
             public SurfaceMaps stone;                                                        // famous monuments
             public Texture2D stripesRedWhite, hazardStripes, shopSign;
+            public Texture2D leafCard;                                                       // see-through spray of leaves for tree crowns
             public Cubemap sky;
         }
 
@@ -79,6 +80,7 @@ namespace InfiniteRoad.EditorTools
                 shopSign = SaveAlbedoOnly("ShopSign", 512, 128, PaintShopSign),
                 stripesRedWhite = SaveAlbedoOnly("StripesRedWhite", 256, 256, (u, v) => DiagonalStripes(u, v, new Color(0.78f, 0.07f, 0.05f), new Color(0.93f, 0.93f, 0.91f))),
                 hazardStripes = SaveAlbedoOnly("HazardStripes", 256, 256, (u, v) => DiagonalStripes(u, v, new Color(0.96f, 0.74f, 0.04f), new Color(0.06f, 0.06f, 0.06f))),
+                leafCard = SaveLeafCard("LeafCard"),
                 sky = SaveSky("SkyGoldenHour")
             };
             return results;
@@ -176,7 +178,8 @@ namespace InfiniteRoad.EditorTools
             float grain = Fbm(u, v, 64, 3, 12);         // fine gritty texture
             float stone = Hash((int)(u * Size), (int)(v * Size), 13); // individual stones
 
-            Color baseColor = new Color(0.24f, 0.24f, 0.25f);
+            // A sun-bleached, slightly dusty mid grey, like a real Indian highway in daylight (not near-black)
+            Color baseColor = new Color(0.34f, 0.335f, 0.33f);
             float brightness = 0.82f + (large - 0.5f) * 0.35f + (grain - 0.5f) * 0.35f;
             float height = grain * 0.7f;
 
@@ -192,7 +195,7 @@ namespace InfiniteRoad.EditorTools
             {
                 color = Shade(baseColor, brightness),
                 height = height,
-                smoothness = 0.16f + stain * 0.18f + grain * 0.05f
+                smoothness = 0.1f + stain * 0.16f + grain * 0.04f // dry and matt; only the oil stains shine a little
             };
         }
 
@@ -335,8 +338,9 @@ namespace InfiniteRoad.EditorTools
             float clusters = Fbm(u, v, 16, 3, 151);
             float leaf = Fbm(u, v, 64, 2, 152);
             float value = clusters * 0.65f + leaf * 0.35f;
-            Color leafColor = Color.Lerp(new Color(0.07f, 0.13f, 0.05f), new Color(0.34f, 0.5f, 0.2f), Mathf.SmoothStep(0.3f, 0.7f, value));
-            return new SurfacePixel { color = leafColor, height = value, smoothness = 0.25f };
+            // Leaves in shade are dark, sunlit leaves a fresh mid green: brighter than before, so crowns look alive, not black
+            Color leafColor = Color.Lerp(new Color(0.1f, 0.18f, 0.06f), new Color(0.42f, 0.6f, 0.24f), Mathf.SmoothStep(0.3f, 0.7f, value));
+            return new SurfacePixel { color = leafColor, height = value, smoothness = 0.1f }; // leaves are matt, never plastic-shiny
         }
 
         // ------------------------------------------------------------------
@@ -757,7 +761,9 @@ namespace InfiniteRoad.EditorTools
             importer.generateCubemap = TextureImporterGenerateCubemap.Cylindrical;
             importer.mipmapEnabled = true;
             importer.sRGBTexture = false;
-            importer.textureCompression = TextureImporterCompression.CompressedHQ;
+            // Not compressed: compression turns the smooth sky gradient into visible stripes (colour bands).
+            // The sky is only one small cubemap, so the extra memory is small (about 4 MB).
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.SaveAndReimport();
             return AssetDatabase.LoadAssetAtPath<Cubemap>(path);
         }
@@ -891,13 +897,104 @@ namespace InfiniteRoad.EditorTools
             return normals;
         }
 
-        // What a texture is used for; decides its import settings
-        private enum TextureKind { Color, Data, Normal }
+        // What a texture is used for; decides its import settings.
+        // ColorCutout = a colour texture whose alpha says where it is see-through (leaf cards)
+        private enum TextureKind { Color, Data, Normal, ColorCutout }
+
+        // ---------- Leaf card ----------
+        private const int LeafCardSize = 256;            // pixels on each side
+        private const int LeafCardLeaves = 200;          // single leaves painted on the card
+        private const float LeafCardSpread = 0.44f;      // the leaves fill a circle this big (share of the card)
+        private const float LeafMinLength = 0.075f;       // leaf length, as a share of the card
+        private const float LeafMaxLength = 0.12f;
+        private const float LeafWidthShare = 0.36f;      // a leaf is this wide compared with its length
+        private const int LeafCardSeed = 171;
+        public const float LeafCardCutoff = 0.45f;       // alpha below this is see-through (also used by the material)
+
+        // One painted leaf: where it is, which way it points, its size and shade
+        private struct CardLeaf
+        {
+            public Vector2 start;      // the stalk end
+            public Vector2 direction;  // unit vector from stalk to tip
+            public float length, width;
+            public Color color;
+        }
+
+        // A spray of single pointed leaves on a see-through background. Tree crowns are covered in small
+        // cards with this picture, so their edges look leafy and natural instead of like smooth balls
+        // (the way leaves are made in most good-looking mobile games).
+        private static Texture2D SaveLeafCard(string fileName)
+        {
+            System.Random random = new System.Random(LeafCardSeed);
+            CardLeaf[] leaves = new CardLeaf[LeafCardLeaves];
+            for (int i = 0; i < leaves.Length; i++)
+            {
+                // Somewhere in the circle (more leaves towards the middle), pointing roughly outwards
+                float angle = (float)random.NextDouble() * Mathf.PI * 2f;
+                float reach = Mathf.Sqrt((float)random.NextDouble()) * LeafCardSpread;
+                Vector2 spot = new Vector2(0.5f + Mathf.Cos(angle) * reach, 0.5f + Mathf.Sin(angle) * reach);
+                float turn = angle + ((float)random.NextDouble() - 0.5f) * 1.6f;
+                float length = Mathf.Lerp(LeafMinLength, LeafMaxLength, (float)random.NextDouble());
+
+                // Upper leaves catch more sun; every leaf is a slightly different green
+                float sun = Mathf.Clamp01(0.35f + spot.y * 0.6f + ((float)random.NextDouble() - 0.5f) * 0.35f);
+                Color shade = Color.Lerp(new Color(0.16f, 0.3f, 0.08f), new Color(0.52f, 0.7f, 0.26f), sun);
+                leaves[i] = new CardLeaf
+                {
+                    start = spot,
+                    direction = new Vector2(Mathf.Cos(turn), Mathf.Sin(turn)),
+                    length = length,
+                    width = length * LeafWidthShare,
+                    color = shade
+                };
+            }
+
+            // The average leaf colour fills the see-through pixels, so their edges never show a dark or white rim
+            Color background = new Color(0.3f, 0.45f, 0.16f, 0f);
+            Color[] pixels = new Color[LeafCardSize * LeafCardSize];
+            for (int y = 0; y < LeafCardSize; y++)
+            {
+                for (int x = 0; x < LeafCardSize; x++)
+                {
+                    Vector2 point = new Vector2((x + 0.5f) / LeafCardSize, (y + 0.5f) / LeafCardSize);
+                    Color color = background;
+                    // The last leaf painted is on top, so look from the last one back
+                    for (int i = leaves.Length - 1; i >= 0; i--)
+                    {
+                        if (LeafPixel(leaves[i], point, out Color leafColor))
+                        {
+                            color = leafColor;
+                            break;
+                        }
+                    }
+                    pixels[y * LeafCardSize + x] = color;
+                }
+            }
+            return WriteTexture(fileName, pixels, LeafCardSize, LeafCardSize, TextureKind.ColorCutout);
+        }
+
+        // True when a point is on a leaf; gives the leaf's colour there (a darker midrib down the middle,
+        // the edges a little darker than the middle)
+        private static bool LeafPixel(CardLeaf leaf, Vector2 point, out Color color)
+        {
+            color = Color.clear;
+            Vector2 offset = point - leaf.start;
+            float along = Vector2.Dot(offset, leaf.direction) / leaf.length;           // 0 at the stalk, 1 at the tip
+            if (along < 0f || along > 1f) return false;
+            float across = Vector2.Dot(offset, new Vector2(-leaf.direction.y, leaf.direction.x));
+            float halfWidth = leaf.width * 0.5f * Mathf.Pow(Mathf.Sin(along * Mathf.PI), 0.75f); // pointed at both ends
+            if (Mathf.Abs(across) > halfWidth) return false;
+
+            float side = halfWidth > 0f ? Mathf.Abs(across) / halfWidth : 1f;         // 0 on the midrib, 1 at the edge
+            float shade = side < 0.12f ? 0.78f : Mathf.Lerp(1.08f, 0.86f, side);
+            color = new Color(leaf.color.r * shade, leaf.color.g * shade, leaf.color.b * shade, 1f);
+            return true;
+        }
 
         // Saves pixels as a PNG in the project and imports it with the right settings
         private static Texture2D WriteTexture(string fileName, Color[] pixels, int width, int height, TextureKind kind)
         {
-            Texture2D texture = new Texture2D(width, height, TextureFormat.RGBA32, false, kind != TextureKind.Color);
+            Texture2D texture = new Texture2D(width, height, TextureFormat.RGBA32, false, kind != TextureKind.Color && kind != TextureKind.ColorCutout);
             texture.SetPixels(pixels);
             texture.Apply();
 
@@ -908,10 +1005,19 @@ namespace InfiniteRoad.EditorTools
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
             TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.textureType = kind == TextureKind.Normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
-            importer.sRGBTexture = kind == TextureKind.Color;          // colour textures are in sRGB, data is linear
-            importer.alphaSource = kind == TextureKind.Data ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
+            bool keepsAlpha = kind == TextureKind.Data || kind == TextureKind.ColorCutout;
+            importer.alphaSource = keepsAlpha ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
+            importer.sRGBTexture = kind == TextureKind.Color || kind == TextureKind.ColorCutout; // colour textures are in sRGB, data is linear
+            if (kind == TextureKind.ColorCutout)
+            {
+                // Leaf cards: keep the leaves just as full when the picture gets small far away (mipmaps),
+                // and never repeat the picture at the card's edges
+                importer.alphaIsTransparency = true;
+                importer.mipMapsPreserveCoverage = true;
+                importer.alphaTestReferenceValue = LeafCardCutoff;
+            }
             importer.mipmapEnabled = true;
-            importer.wrapMode = TextureWrapMode.Repeat;                 // textures repeat along the street
+            importer.wrapMode = kind == TextureKind.ColorCutout ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; // textures repeat along the street
             importer.anisoLevel = 8;                                    // keeps the road sharp at low viewing angles
             importer.filterMode = FilterMode.Trilinear;
             importer.textureCompression = TextureImporterCompression.CompressedHQ;

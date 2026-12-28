@@ -62,7 +62,8 @@ namespace InfiniteRoad.World
         public static readonly string[] ModelNames =
         {
             "Taj", "Tomb", "Fort", "Minar", "Charminar", "Temple", "Stupa", "Palace",
-            "Stadium", "Statue", "Dam", "Caves", "Observatory", "Stepwell", "Gate", "Truss"
+            "Stadium", "Statue", "Dam", "Caves", "Observatory", "Stepwell", "Gate", "Truss",
+            "Monastery", "Gurdwara", "Church", "Dome", "Waterfall", "Tunnel", "Pass"
         };
 
         // Colours one material slot
@@ -98,6 +99,13 @@ namespace InfiniteRoad.World
                 case "Stepwell": BuildStepwell(builder); break;
                 case "Gate": BuildGate(builder); break;
                 case "Truss": BuildTruss(builder); break;
+                case "Monastery": BuildMonastery(builder); break;
+                case "Gurdwara": BuildGurdwara(builder); break;
+                case "Church": BuildChurch(builder); break;
+                case "Dome": BuildDome(builder); break;
+                case "Waterfall": BuildWaterfall(builder); break;
+                case "Tunnel": BuildTunnel(builder); break;
+                case "Pass": BuildPass(builder); break;
                 default:
                     Debug.LogWarning("Bharat Darshan: unknown monument model '" + model + "' in famous_places.json.");
                     return null;
@@ -389,24 +397,52 @@ namespace InfiniteRoad.World
                 Block(b, 0f, 8f + i * 1.3f, -7f, size, 1.3f, size * 0.85f, Main);
             }
 
-            // The sanctum and its tower: octagonal rings narrowing in a gentle curve, then the round
-            // stone (amalaka) and the gold pot (kalasha) on top
+            // The sanctum and its tower (shikhara): one smooth, curving spire with eight ribbed sides, narrowing
+            // towards the top like a bud, with thin bands of the second colour where the stone courses are.
+            // Four smaller spires (urushringas) lean against its lower part, as on real Nagara-style temples.
+            // On top sit the round ribbed stone (amalaka) and the gold pot (kalasha).
             Block(b, 0f, 2f, 5f, 11f, 7f, 11f, Main);
-            const int rings = 10;
-            const float towerBase = 9f, ringHeight = 2f, baseRadius = 6.5f;
-            for (int i = 0; i < rings; i++)
+            float top = AddShikhara(b, new Vector3(0f, 9f, 5f), 6.5f, 20f, 8);
+            const float miniHeight = 9f, miniRadius = 2.4f, miniOffset = 4.6f;
+            foreach (Vector2 corner in new[] { new Vector2(-1f, -1f), new Vector2(1f, -1f), new Vector2(-1f, 1f), new Vector2(1f, 1f) })
             {
-                float t = i / (float)rings;
-                float radius = baseRadius * (1f - Mathf.Pow(t, 1.8f) * 0.75f);
-                b.AddCylinder(new Vector3(0f, towerBase + i * ringHeight, 5f), radius, ringHeight + 0.05f, 8, i % 2 == 0 ? Main : Accent);
+                Vector3 miniBase = new Vector3(corner.x * miniOffset, 9f, 5f + corner.y * miniOffset);
+                float miniTop = AddShikhara(b, miniBase, miniRadius, miniHeight, 6);
+                b.AddEllipsoid(new Vector3(miniBase.x, miniTop + 0.3f, miniBase.z), new Vector3(0.9f, 0.35f, 0.9f), 5, 10, Accent);
             }
-            float top = towerBase + rings * ringHeight;
             b.AddEllipsoid(new Vector3(0f, top + 0.6f, 5f), new Vector3(2.4f, 0.9f, 2.4f), 6, 12, Accent);
             Finial(b, new Vector3(0f, top + 1.3f, 5f), 3f);
 
             // A flag on a thin pole
             b.AddCylinder(new Vector3(0.4f, top + 1.3f, 5f), 0.08f, 5f, 6, Main);
             Block(b, 1.4f, top + 4.8f, 5f, 2f, 1.2f, 0.1f, Accent);
+        }
+
+        // One curved temple spire (shikhara) standing on "basePoint". It is made of short sections whose radius
+        // follows a bud-like curve, each section's top matching the next one's bottom, so the outline is one
+        // smooth line instead of a stack of rings. "sides" gives the ribbed look of carved stone (8 = octagonal).
+        // Returns the height where the spire ends (for the amalaka on top).
+        private static float AddShikhara(MeshBuilder b, Vector3 basePoint, float baseRadius, float height, int sides)
+        {
+            const int sections = 12;         // more sections = a smoother curve
+            const float topShare = 0.25f;    // the top is this share of the base width
+            const float curvePower = 1.8f;   // >1: straight-sided low down, curving in near the top
+            const int bandEvery = 3;         // a thin band in the second colour every few sections
+            float sectionHeight = height / sections;
+            for (int i = 0; i < sections; i++)
+            {
+                float t0 = i / (float)sections, t1 = (i + 1) / (float)sections;
+                float r0 = baseRadius * (1f - Mathf.Pow(t0, curvePower) * (1f - topShare));
+                float r1 = baseRadius * (1f - Mathf.Pow(t1, curvePower) * (1f - topShare));
+                Vector3 sectionBase = basePoint + Vector3.up * (i * sectionHeight);
+                b.AddTaperedCylinder(sectionBase, r0, r1, sectionHeight, sides, Main);
+                if (i % bandEvery == bandEvery - 1)
+                {
+                    // A thin, slightly wider band of the second colour (a stone course)
+                    b.AddCylinder(sectionBase + Vector3.up * (sectionHeight - 0.2f), r1 * 1.04f, 0.25f, sides, Accent);
+                }
+            }
+            return basePoint.y + height;
         }
 
         // The Great Stupa at Sanchi: a big stone hemisphere on a round base, a railing all around,
@@ -440,6 +476,266 @@ namespace InfiniteRoad.World
             const float gateZ = -railRadius - 1.5f;
             foreach (float x in new[] { -2.8f, 2.8f }) Block(b, x, 0f, gateZ, 0.9f, 8.5f, 0.9f, Main);
             for (int i = 0; i < 3; i++) Block(b, 0f, 6f + i * 1.3f, gateZ, 8.5f, 0.55f, 0.6f, Main);
+        }
+
+        // A Himalayan Buddhist monastery (gompa), like Thiksey or Tawang: white buildings climbing up a hillside in
+        // terraces, each with a deep red band under its flat roof and rows of small dark windows, a red prayer hall
+        // on top with a golden roof, and a row of white chortens (small stupas) in front.
+        // Main = the white walls, Accent = the deep red bands and hall.
+        private static void BuildMonastery(MeshBuilder b)
+        {
+            const int tiers = 4;                 // terraces climbing up the hill
+            const float tierHeight = 4.5f;       // how tall each terrace is
+            const float tierDepth = 9f;          // how deep each terrace is, front to back
+            const float firstWidth = 36f;        // the widest, lowest terrace
+            const float widthStep = 7f;          // each terrace up is this much narrower
+            const float tierStepBack = 4f;       // and this much further back (so the roofs below show as steps)
+            const float bandHeight = 0.9f;       // the red band under each roof
+            const float windowSpacing = 3f;      // the gap between windows
+            for (int i = 0; i < tiers; i++)
+            {
+                float width = firstWidth - i * widthStep;
+                float bottom = i * tierHeight;
+                float z = i * tierStepBack;
+                Block(b, 0f, bottom, z, width, tierHeight, tierDepth, Main);
+                Block(b, 0f, bottom + tierHeight - bandHeight, z, width + 0.4f, bandHeight, tierDepth + 0.4f, Accent);
+                float front = z - tierDepth * 0.5f - 0.1f; // just in front of the wall
+                for (float x = -width * 0.5f + 2.5f; x <= width * 0.5f - 2.5f; x += windowSpacing)
+                {
+                    Block(b, x, bottom + 1.2f, front, 1f, 1.6f, 0.3f, Dark); // a small dark window
+                }
+            }
+
+            // The prayer hall on the very top: deep red walls and a golden roof
+            float hallBottom = tiers * tierHeight - 0.01f;
+            float hallZ = (tiers - 1) * tierStepBack;
+            Block(b, 0f, hallBottom, hallZ, 10f, 5f, 7f, Accent);
+            ArchFront(b, 0f, hallBottom, hallZ - 3.6f, 2.2f, 3.2f);
+            Block(b, 0f, hallBottom + 5f, hallZ, 11.5f, 0.6f, 8.5f, Gold);
+            for (int i = 0; i < 3; i++)
+            {
+                float size = 7f - i * 2.2f;
+                Block(b, 0f, hallBottom + 5.6f + i * 0.9f, hallZ, size, 0.9f, size * 0.8f, Gold); // the golden roof, step by step
+            }
+            Finial(b, new Vector3(0f, hallBottom + 8.3f, hallZ), 2.5f);
+
+            // White chortens in a row in front: a round base, a round body and a gold spire
+            const int chortens = 5;
+            const float chortenGap = 7f, chortenZ = -8f;
+            for (int i = 0; i < chortens; i++)
+            {
+                float x = (i - (chortens - 1) * 0.5f) * chortenGap;
+                b.AddCylinder(new Vector3(x, 0f, chortenZ), 1.4f, 1.5f, 12, Main);
+                b.AddEllipsoid(new Vector3(x, 2.4f, chortenZ), new Vector3(1.2f, 1.1f, 1.2f), 6, 12, Main);
+                b.AddCylinder(new Vector3(x, 3.3f, chortenZ), 0.3f, 1.8f, 6, Gold);
+                Finial(b, new Vector3(x, 5f, chortenZ), 1f);
+            }
+        }
+
+        // A Gurdwara like the Golden Temple (Harmandir Sahib): a two-storey temple of white marble below and gold
+        // above, with a big golden dome and four small domed pavilions, standing in a square pool of water with a
+        // causeway leading to it, and the tall Nishan Sahib flag pole beside it.
+        // Main = the white marble, Accent = the gold-coloured upper storey and the flag.
+        private static void BuildGurdwara(MeshBuilder b)
+        {
+            const float poolSize = 26f, poolDepth = 0.25f, walkWidth = 2.5f, walkHeight = 0.5f;
+            Block(b, 0f, 0f, 0f, poolSize, poolDepth, poolSize, Dark); // the dark water of the pool
+            float edge = poolSize * 0.5f;
+            Block(b, 0f, 0f, -edge, poolSize + walkWidth * 2f, walkHeight, walkWidth, Main); // marble walkway around the pool
+            Block(b, 0f, 0f, edge, poolSize + walkWidth * 2f, walkHeight, walkWidth, Main);
+            Block(b, -edge, 0f, 0f, walkWidth, walkHeight, poolSize, Main);
+            Block(b, edge, 0f, 0f, walkWidth, walkHeight, poolSize, Main);
+            Block(b, 0f, 0f, -edge * 0.5f - 2.2f, 2.5f, 0.6f, edge - 4.4f, Main); // the causeway to the temple
+
+            // The temple: white below, gold above, with arched doorways
+            const float lowerHeight = 5f, upperHeight = 4f, templeSize = 9f;
+            Block(b, 0f, poolDepth, 0f, templeSize, lowerHeight, templeSize, Main);
+            ArchesAllRound(b, templeSize * 0.5f, poolDepth, 2.2f, 3.6f);
+            float upperBottom = poolDepth + lowerHeight;
+            Block(b, 0f, upperBottom, 0f, templeSize - 1f, upperHeight, templeSize - 1f, Accent);
+            float roof = upperBottom + upperHeight;
+            Block(b, 0f, roof, 0f, templeSize, 0.5f, templeSize, Gold); // the gold parapet
+            OnionDome(b, new Vector3(0f, roof + 0.5f, 0f), 2.8f, Gold); // the big golden dome
+            float corner = templeSize * 0.5f - 0.8f;
+            foreach (Vector2 spot in new[] { new Vector2(-corner, -corner), new Vector2(corner, -corner), new Vector2(-corner, corner), new Vector2(corner, corner) })
+            {
+                Chhatri(b, new Vector3(spot.x, roof + 0.5f, spot.y), 1.6f, Accent, Gold);
+            }
+
+            // The Nishan Sahib: a tall pole with a triangular flag near the top
+            const float poleHeight = 16f;
+            Vector3 poleBase = new Vector3(edge + walkWidth, 0f, -edge);
+            b.AddCylinder(poleBase, 0.18f, poleHeight, 6, Main);
+            Block(b, poleBase.x + 1.3f, poleHeight - 2.6f, poleBase.z, 2.6f, 1.8f, 0.1f, Accent);
+            Finial(b, poleBase + Vector3.up * poleHeight, 1.2f);
+        }
+
+        // A big old church, like the Basilica of Bom Jesus in Goa: a tall front wall with a stepped gable and a
+        // cross, an arched door and windows, two square bell towers and a long hall (nave) behind with a sloping roof.
+        // Main = the walls, Accent = the roof and tower tops.
+        private static void BuildChurch(MeshBuilder b)
+        {
+            const float naveWidth = 12f, naveHeight = 10f, naveLength = 22f, naveZ = 6f;
+            Block(b, 0f, 0f, naveZ, naveWidth, naveHeight, naveLength, Main);
+            for (int i = 0; i < 4; i++)
+            {
+                // The sloping roof, made of slabs that get narrower towards the ridge
+                Block(b, 0f, naveHeight + i * 0.8f, naveZ, naveWidth + 0.6f - i * 3.2f, 0.8f, naveLength + 0.4f, Accent);
+            }
+
+            // The front wall with its stepped gable and the cross on top
+            const float frontZ = -5.5f, frontWidth = 16f, frontHeight = 15f, frontDepth = 1.5f;
+            Block(b, 0f, 0f, frontZ, frontWidth, frontHeight, frontDepth, Main);
+            Block(b, 0f, frontHeight, frontZ, 9f, 3f, frontDepth, Main);
+            Block(b, 0f, frontHeight + 3f, frontZ, 4f, 2f, frontDepth, Main);
+            float crossBottom = frontHeight + 5f;
+            Block(b, 0f, crossBottom, frontZ, 0.4f, 3f, 0.4f, Gold);
+            Block(b, 0f, crossBottom + 1.8f, frontZ, 1.8f, 0.4f, 0.4f, Gold);
+
+            float face = frontZ - frontDepth * 0.5f;
+            ArchFront(b, 0f, 0f, face, 3.5f, 6f); // the great door
+            foreach (float x in new[] { -5f, 5f }) ArchFront(b, x, 1.5f, face, 1.8f, 3.6f);
+            foreach (float x in new[] { -3.5f, 0f, 3.5f }) ArchFront(b, x, 8.5f, face, 1.5f, 3f);
+            ArchFront(b, 0f, frontHeight + 0.6f, face, 1.4f, 2f);
+
+            // Two bell towers at the front corners, with pointed tops
+            const float towerSize = 4f, towerHeight = 18f;
+            foreach (float x in new[] { -9.5f, 9.5f })
+            {
+                Block(b, x, 0f, frontZ + 1f, towerSize, towerHeight, towerSize, Main);
+                ArchFront(b, x, towerHeight - 4f, frontZ + 1f - towerSize * 0.5f, 1.4f, 2.6f); // the bell opening
+                for (int i = 0; i < 3; i++)
+                {
+                    float size = towerSize + 0.4f - i * 1.4f;
+                    Block(b, x, towerHeight + i * 1f, frontZ + 1f, size, 1f, size, Accent);
+                }
+                Finial(b, new Vector3(x, towerHeight + 3f, frontZ + 1f), 1.5f);
+            }
+        }
+
+        // A planetarium or science centre: a big white dome on a round base, with an entrance hall in front
+        // Main = the dome, Accent = the base, the band and the entrance.
+        private static void BuildDome(MeshBuilder b)
+        {
+            const float radius = 10f, baseHeight = 5f;
+            b.AddCylinder(Vector3.zero, radius, baseHeight, 24, Accent);
+            b.AddEllipsoid(new Vector3(0f, baseHeight, 0f), new Vector3(radius, radius * 0.9f, radius), 10, 24, Main);
+            b.AddCylinder(new Vector3(0f, baseHeight - 0.3f, 0f), radius + 0.3f, 0.6f, 24, Accent); // the band where the dome sits
+            Block(b, 0f, 0f, -radius, 7f, 4f, 5f, Accent);                                         // the entrance hall
+            ArchFront(b, 0f, 0f, -radius - 2.5f, 3f, 3.2f);
+            Block(b, 0f, 4f, -radius, 7.6f, 0.5f, 5.6f, Main);                                     // its flat roof
+        }
+
+        // A waterfall: a tall, rough rock cliff with white water pouring down its front in two falls, a round
+        // pool at the bottom with spray rising from it, and boulders around the pool.
+        // Main = the rock, Accent = the water and spray.
+        private static void BuildWaterfall(MeshBuilder b)
+        {
+            const float cliffHeight = 24f, cliffWidth = 30f, cliffDepth = 12f;
+            const float rockLumps = 0.18f;             // how rough the rock is
+            const int rockSeed = 31;
+            // How far in front of the cliff the falling water hangs, so the rock never hides it
+            const float WaterFrontZ = -3.4f;
+            // The cliff: a few big, rough rock masses side by side, the middle one tallest
+            b.AddEllipsoid(new Vector3(0f, cliffHeight * 0.5f, 4f), new Vector3(cliffWidth * 0.32f, cliffHeight * 0.55f, cliffDepth * 0.5f), 8, 14, Main, rockLumps, rockSeed);
+            b.AddEllipsoid(new Vector3(-10f, cliffHeight * 0.38f, 5f), new Vector3(9f, cliffHeight * 0.42f, cliffDepth * 0.55f), 8, 14, Main, rockLumps, rockSeed + 1);
+            b.AddEllipsoid(new Vector3(10f, cliffHeight * 0.4f, 5f), new Vector3(9f, cliffHeight * 0.44f, cliffDepth * 0.55f), 8, 14, Main, rockLumps, rockSeed + 2);
+
+            // The falling water: a tall, thin sheet down the cliff front, wider at the bottom, and a smaller second fall
+            for (int i = 0; i < 6; i++)
+            {
+                float y = cliffHeight * (1f - i / 6f);
+                float width = 3.2f + i * 0.45f;
+                Block(b, 0f, y - cliffHeight / 6f, WaterFrontZ + i * 0.05f, width, cliffHeight / 6f + 0.2f, 0.6f, Accent);
+            }
+            Block(b, -7f, 2f, WaterFrontZ + 0.8f, 1.6f, 11f, 0.5f, Accent);
+
+            // The pool and the white spray where the water lands
+            b.AddEllipsoid(new Vector3(0f, 0.1f, -5f), new Vector3(11f, 0.4f, 6f), 5, 18, Accent);
+            for (int i = 0; i < 5; i++)
+            {
+                float x = (i - 2) * 1.6f;
+                b.AddEllipsoid(new Vector3(x, 1.2f + (i % 2) * 0.6f, WaterFrontZ - 1f), new Vector3(1.6f, 1.3f, 1.2f), 5, 10, Accent, 0.2f, 40 + i);
+            }
+
+            // Boulders around the pool
+            Vector3[] boulders = { new Vector3(-9f, 0.8f, -9f), new Vector3(8f, 1f, -10f), new Vector3(-12f, 1.2f, -4f), new Vector3(12f, 0.9f, -5f) };
+            for (int i = 0; i < boulders.Length; i++)
+            {
+                b.AddEllipsoid(boulders[i], new Vector3(1.8f, 1.2f, 1.5f), 5, 10, Main, 0.2f, 50 + i);
+            }
+        }
+
+        // A mountain road tunnel, like the Atal Tunnel: a big, rough mountainside with a concrete portal in front,
+        // its dark arched opening, the road running into it and lamps over the entrance.
+        // Main = the mountain rock, Accent = the concrete portal.
+        private static void BuildTunnel(MeshBuilder b)
+        {
+            // The mountain behind and above the entrance
+            b.AddEllipsoid(new Vector3(0f, 6f, 14f), new Vector3(26f, 20f, 16f), 10, 18, Main, 0.15f, 61);
+            b.AddEllipsoid(new Vector3(-16f, 4f, 10f), new Vector3(12f, 12f, 10f), 8, 14, Main, 0.15f, 62);
+            b.AddEllipsoid(new Vector3(16f, 4f, 10f), new Vector3(12f, 13f, 10f), 8, 14, Main, 0.15f, 63);
+
+            // The portal: a thick concrete front wall with a hood over the opening
+            const float portalWidth = 18f, portalHeight = 11f, portalZ = -1f;
+            Block(b, 0f, 0f, portalZ, portalWidth, portalHeight, 3f, Accent);
+            Block(b, 0f, portalHeight, portalZ - 0.5f, portalWidth + 1f, 1.2f, 4f, Accent);         // the hood
+            ArchFront(b, 0f, 0f, portalZ - 1.5f, 10f, 8.5f);                                         // the dark opening
+            foreach (float x in new[] { -6.5f, 6.5f })
+            {
+                Block(b, x, 0f, portalZ - 2f, 1.2f, portalHeight, 1.2f, Accent);                    // side pillars
+            }
+            // Lamps over the entrance (gold dots that look lit)
+            for (int i = 0; i < 4; i++)
+            {
+                b.AddEllipsoid(new Vector3(-3f + i * 2f, 9.3f, portalZ - 1.7f), Vector3.one * 0.35f, 4, 8, Gold);
+            }
+            // The road running into the tunnel
+            Block(b, 0f, 0f, portalZ - 9f, 9f, 0.15f, 16f, Dark);
+        }
+
+        // A high mountain pass, like Baralacha La or Tanglang La: two snowy peaks with the pass between them,
+        // a stone marker, a small white chorten, and strings of colourful prayer flags across the pass.
+        // Main = the rock, Accent = the snow.
+        private static void BuildPass(MeshBuilder b)
+        {
+            // Two peaks either side of the pass, each with a cap of snow
+            Vector3[] peaks = { new Vector3(-13f, 0f, 6f), new Vector3(14f, 0f, 8f) };
+            float[] heights = { 22f, 26f };
+            for (int i = 0; i < peaks.Length; i++)
+            {
+                b.AddTaperedCylinder(peaks[i], 13f, 1.5f, heights[i], 9, Main);
+                b.AddTaperedCylinder(peaks[i] + Vector3.up * (heights[i] * 0.6f), 13f * 0.42f + 0.3f, 1.4f, heights[i] * 0.42f, 9, Accent, true); // capped, so no hole shows at the tip
+            }
+            // The saddle of the pass, a low snowy ridge between them
+            b.AddEllipsoid(new Vector3(0f, 2f, 8f), new Vector3(12f, 5f, 8f), 6, 14, Main, 0.12f, 71);
+            b.AddEllipsoid(new Vector3(0f, 4.6f, 8f), new Vector3(10f, 2.2f, 6.5f), 5, 14, Accent, 0.1f, 72);
+
+            // The stone marker with the pass's name (a tall, flat stone), and a small chorten beside it
+            Block(b, -2.5f, 0f, -4f, 2.6f, 3.6f, 0.6f, Accent);
+            b.AddCylinder(new Vector3(3f, 0f, -4f), 1.2f, 1.2f, 10, Accent);
+            b.AddEllipsoid(new Vector3(3f, 1.9f, -4f), new Vector3(1f, 0.9f, 1f), 5, 10, Accent);
+            Finial(b, new Vector3(3f, 2.7f, -4f), 1.2f);
+
+            // Prayer flags: two poles with lines of small square flags between them (gold dots on the poles)
+            Vector3 poleA = new Vector3(-9f, 0f, -2f), poleB = new Vector3(9f, 0f, -1f);
+            const float poleHeight = 6f;
+            foreach (Vector3 pole in new[] { poleA, poleB })
+            {
+                b.AddCylinder(pole, 0.12f, poleHeight, 6, Dark);
+                Finial(b, pole + Vector3.up * poleHeight, 0.8f);
+            }
+            const int flags = 14;
+            for (int line = 0; line < 2; line++)
+            {
+                for (int i = 1; i < flags; i++)
+                {
+                    float t = i / (float)flags;
+                    Vector3 spot = Vector3.Lerp(poleA, poleB, t) + Vector3.up * (poleHeight - 0.4f - line * 1.1f - Mathf.Sin(t * Mathf.PI) * 1.2f);
+                    int slot = (i + line) % 3 == 0 ? Gold : ((i + line) % 3 == 1 ? Accent : Main);
+                    Block(b, spot.x, spot.y - 0.5f, spot.z, 0.7f, 0.5f, 0.05f, slot);
+                }
+            }
         }
 
         // A royal palace: a long building with rows of windows, an upper storey, a grand gate and corner towers

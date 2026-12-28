@@ -100,6 +100,25 @@ namespace InfiniteRoad.Util
             }
         }
 
+        // Makes a group of shapes light like one soft, round object (a tree crown made of many leaf clumps):
+        // every vertex added since "fromVertex" has its normal bent towards the direction pointing out from "center".
+        // Without this, each bumpy clump catches the light on its own facets and the crown looks like a pile of balls.
+        //   share         - 0 = keep the clump's own normals, 1 = fully round like one big ball
+        //   verticalScale - the crown's height divided by its width (tall, narrow trees get normals that point
+        //                   more sideways, like a column, instead of a ball)
+        public void SoftenNormals(int fromVertex, Vector3 center, float share, float verticalScale = 1f)
+        {
+            if (fromVertex < 0) fromVertex = 0;
+            float stretch = Mathf.Max(0.01f, verticalScale); // never divide by zero
+            for (int i = fromVertex; i < normals.Count; i++)
+            {
+                Vector3 outward = vertices[i] - center;
+                outward.y /= stretch;
+                if (outward.sqrMagnitude < 0.0001f) continue; // exactly at the centre: keep its own normal
+                normals[i] = Vector3.Lerp(normals[i], outward.normalized, share).normalized;
+            }
+        }
+
         // Adds a flat four-cornered face (two triangles) with its own UVs
         public void AddQuad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 normal,
             Vector2 uvA, Vector2 uvB, Vector2 uvC, Vector2 uvD, int submesh)

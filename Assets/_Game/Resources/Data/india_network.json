@@ -100,7 +100,7 @@
    "state": "Madhya Pradesh",
    "lat": 23.26,
    "lon": 77.413,
-   "start": false
+   "start": true
   },
   {
    "id": "nagpur",
@@ -118,7 +118,7 @@
    "state": "Chhattisgarh",
    "lat": 21.251,
    "lon": 81.63,
-   "start": false
+   "start": true
   },
   {
    "id": "hyderabad",
@@ -154,7 +154,7 @@
    "state": "Andhra Pradesh",
    "lat": 16.506,
    "lon": 80.648,
-   "start": false
+   "start": true
   },
   {
    "id": "visakhapatnam",
@@ -172,7 +172,7 @@
    "state": "Odisha",
    "lat": 20.296,
    "lon": 85.825,
-   "start": false
+   "start": true
   },
   {
    "id": "kolkata",
@@ -190,7 +190,7 @@
    "state": "Chandigarh",
    "lat": 30.733,
    "lon": 76.779,
-   "start": false
+   "start": true
   },
   {
    "id": "panipat",
@@ -199,7 +199,7 @@
    "state": "Haryana",
    "lat": 29.3913,
    "lon": 76.9772,
-   "start": false
+   "start": true
   },
   {
    "id": "amritsar",
@@ -235,7 +235,7 @@
    "state": "Ladakh",
    "lat": 34.152,
    "lon": 77.577,
-   "start": false
+   "start": true
   },
   {
    "id": "manali",
@@ -244,7 +244,7 @@
    "state": "Himachal Pradesh",
    "lat": 32.24,
    "lon": 77.189,
-   "start": false
+   "start": true
   },
   {
    "id": "dehradun",
@@ -253,7 +253,7 @@
    "state": "Uttarakhand",
    "lat": 30.317,
    "lon": 78.032,
-   "start": false
+   "start": true
   },
   {
    "id": "patna",
@@ -271,7 +271,7 @@
    "state": "Jharkhand",
    "lat": 23.344,
    "lon": 85.31,
-   "start": false
+   "start": true
   },
   {
    "id": "siliguri",
@@ -298,7 +298,7 @@
    "state": "Sikkim",
    "lat": 27.339,
    "lon": 88.607,
-   "start": false
+   "start": true
   },
   {
    "id": "guwahati",
@@ -316,7 +316,7 @@
    "state": "Meghalaya",
    "lat": 25.578,
    "lon": 91.893,
-   "start": false
+   "start": true
   },
   {
    "id": "silchar",
@@ -334,7 +334,7 @@
    "state": "Mizoram",
    "lat": 23.727,
    "lon": 92.718,
-   "start": false
+   "start": true
   },
   {
    "id": "agartala",
@@ -343,7 +343,7 @@
    "state": "Tripura",
    "lat": 23.831,
    "lon": 91.287,
-   "start": false
+   "start": true
   },
   {
    "id": "imphal",
@@ -352,7 +352,7 @@
    "state": "Manipur",
    "lat": 24.817,
    "lon": 93.937,
-   "start": false
+   "start": true
   },
   {
    "id": "kohima",
@@ -361,7 +361,7 @@
    "state": "Nagaland",
    "lat": 25.674,
    "lon": 94.11,
-   "start": false
+   "start": true
   },
   {
    "id": "itanagar",
@@ -370,7 +370,7 @@
    "state": "Arunachal Pradesh",
    "lat": 27.084,
    "lon": 93.605,
-   "start": false
+   "start": true
   },
   {
    "id": "panaji",
@@ -424,7 +424,7 @@
    "state": "Puducherry",
    "lat": 11.934,
    "lon": 79.83,
-   "start": false
+   "start": true
   }
  ],
  "roads": [
@@ -2848,6 +2848,13 @@
      "side": "R"
     },
     {
+     "name": "Bhor Ghat",
+     "type": "Mountain Pass",
+     "km": 75.3,
+     "offKm": 1,
+     "side": "L"
+    },
+    {
      "name": "Della Adventure",
      "type": "Theme Park",
      "km": 79.8,
@@ -3189,6 +3196,13 @@
      "type": "Area",
      "km": 88.9,
      "offKm": 1,
+     "side": "L"
+    },
+    {
+     "name": "Thal Ghat",
+     "type": "Mountain Pass",
+     "km": 109.3,
+     "offKm": 0,
      "side": "L"
     },
     {
@@ -3663,6 +3677,13 @@
      "km": 85.8,
      "offKm": 6,
      "side": "R"
+    },
+    {
+     "name": "Thal Ghat",
+     "type": "Mountain Pass",
+     "km": 106.2,
+     "offKm": 0,
+     "side": "L"
     },
     {
      "name": "Sri Sheetala Mata Mandir, Gavdevi",
@@ -4609,6 +4630,13 @@
      "type": "Fort",
      "km": 56.2,
      "offKm": 11,
+     "side": "R"
+    },
+    {
+     "name": "Khambatki Tunnel",
+     "type": "Tunnel",
+     "km": 69.3,
+     "offKm": 0,
      "side": "R"
     },
     {
@@ -11365,8 +11393,8 @@
      "side": "L"
     },
     {
-     "name": "Chenani- Nashri (patnitop) Tunnel",
-     "type": "Attraction",
+     "name": "Chenani-Nashri Tunnel",
+     "type": "Tunnel",
      "km": 91.4,
      "offKm": 1,
      "side": "R"
@@ -11398,6 +11426,13 @@
      "km": 143.8,
      "offKm": 0,
      "side": "L"
+    },
+    {
+     "name": "Banihal-Qazigund Tunnel",
+     "type": "Tunnel",
+     "km": 167.0,
+     "offKm": 0,
+     "side": "R"
     },
     {
      "name": "Levdoora",
@@ -11677,6 +11712,13 @@
      "side": "L"
     },
     {
+     "name": "Zoji La",
+     "type": "Mountain Pass",
+     "km": 103.1,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
      "name": "Dras River",
      "type": "River",
      "km": 119.4,
@@ -11712,6 +11754,13 @@
      "side": "R"
     },
     {
+     "name": "Namika La",
+     "type": "Mountain Pass",
+     "km": 252.4,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
      "name": "Sangeluma River",
      "type": "River",
      "km": 267.0,
@@ -11724,6 +11773,13 @@
      "km": 277.2,
      "offKm": 0,
      "side": "L"
+    },
+    {
+     "name": "Fotu La",
+     "type": "Mountain Pass",
+     "km": 284.7,
+     "offKm": 0,
+     "side": "R"
     },
     {
      "name": "Lamayuru Meditation Center",
@@ -11928,6 +11984,13 @@
      "side": "L"
     },
     {
+     "name": "Tanglang La",
+     "type": "Mountain Pass",
+     "km": 111.6,
+     "offKm": 0,
+     "side": "R"
+    },
+    {
      "name": "Zara Chu River",
      "type": "River",
      "km": 149.9,
@@ -11938,6 +12001,13 @@
      "name": "Tsarap River",
      "type": "River",
      "km": 198.2,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Lachalung La",
+     "type": "Mountain Pass",
+     "km": 199.5,
      "offKm": 0,
      "side": "L"
     },
@@ -11963,8 +12033,8 @@
      "side": "L"
     },
     {
-     "name": "Baralacha Pass",
-     "type": "Attraction",
+     "name": "Baralacha La",
+     "type": "Mountain Pass",
      "km": 266.3,
      "offKm": 5,
      "side": "L"
@@ -11995,6 +12065,27 @@
      "type": "River",
      "km": 368.2,
      "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Sissu Waterfall",
+     "type": "Waterfall",
+     "km": 372.5,
+     "offKm": 1,
+     "side": "R"
+    },
+    {
+     "name": "Atal Tunnel",
+     "type": "Tunnel",
+     "km": 382.3,
+     "offKm": 0,
+     "side": "L"
+    },
+    {
+     "name": "Jogini Falls",
+     "type": "Waterfall",
+     "km": 402.7,
+     "offKm": 1,
      "side": "L"
     },
     {
@@ -14891,6 +14982,13 @@
      "side": "R"
     },
     {
+     "name": "Sweet Falls",
+     "type": "Waterfall",
+     "km": 13.7,
+     "offKm": 2,
+     "side": "L"
+    },
+    {
      "name": "Umngot River",
      "type": "River",
      "km": 40.1,
@@ -17586,6 +17684,13 @@
      "km": 185.7,
      "offKm": 0,
      "side": "L"
+    },
+    {
+     "name": "Apsarakonda Falls",
+     "type": "Waterfall",
+     "km": 187.9,
+     "offKm": 1,
+     "side": "R"
     },
     {
      "name": "Sri Durga Parameshwari Temple",

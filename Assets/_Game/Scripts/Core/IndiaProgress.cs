@@ -19,6 +19,10 @@ namespace InfiniteRoad.Core
         private const string PlacesKey = "india_places";
         private const string TreasuresKey = "india_treasures";
         private const string AnimalsKey = "india_animals";
+        // The river bridges crossed, each saved as "river|state|town" pieces joined by RiverPartMark
+        private const string RiversKey = "india_rivers";
+        // Splits the parts of one river crossing (never used in a name)
+        private const char RiverPartMark = '~';
 
         // How far along each road the player has been, per direction: "roadId>fromCityId=km|..."
         private const string RoadsKey = "india_roads";
@@ -40,6 +44,7 @@ namespace InfiniteRoad.Core
         private static HashSet<string> places;
         private static HashSet<string> treasures;
         private static HashSet<string> animals;
+        private static HashSet<string> rivers;
         private static Dictionary<string, float> roadKm;
 
         // Raised when something new is discovered (the My India screen refreshes)
@@ -97,12 +102,64 @@ namespace InfiniteRoad.Core
             Changed?.Invoke();
         }
 
+        // ---------- River crossings (for the RIVER CROSSER badge's details) ----------
+
+        // One river bridge crossed: the river, the state it was in and the last town before it
+        public struct RiverCrossing
+        {
+            public string River;   // e.g. "Yamuna"
+            public string State;   // e.g. "Uttar Pradesh" (may be empty)
+            public string Town;    // e.g. "Agra" (may be empty)
+        }
+
+        // Remembers a river crossed (each river once per state); the text is saved as typed, so names keep their capitals
+        public static void AddRiverCrossing(string river, string state, string town)
+        {
+            if (string.IsNullOrEmpty(river)) return;
+            string entry = Clean(river) + RiverPartMark + Clean(state) + RiverPartMark + Clean(town);
+            // The same river in the same state counts once (the town is only where it was first crossed)
+            foreach (string saved in Rivers)
+            {
+                string[] parts = saved.Split(RiverPartMark);
+                if (parts.Length >= 2 && Key(parts[0]) == Key(river) && Key(parts[1]) == Key(state)) return;
+            }
+            Rivers.Add(entry);
+            PlayerPrefs.SetString(RiversKey, string.Join(Separator.ToString(), Rivers));
+            PlayerPrefs.Save();
+        }
+
+        // Every river crossing remembered, river names A to Z
+        public static List<RiverCrossing> RiverCrossings()
+        {
+            List<RiverCrossing> result = new List<RiverCrossing>();
+            foreach (string saved in Rivers)
+            {
+                string[] parts = saved.Split(RiverPartMark);
+                result.Add(new RiverCrossing
+                {
+                    River = parts[0],
+                    State = parts.Length > 1 ? parts[1] : "",
+                    Town = parts.Length > 2 ? parts[2] : "",
+                });
+            }
+            result.Sort((a, b) => string.Compare(a.River, b.River, StringComparison.OrdinalIgnoreCase));
+            return result;
+        }
+
+        // A name made safe for saving: no separator characters, no extra spaces
+        private static string Clean(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return "";
+            return text.Replace(Separator, ' ').Replace(RiverPartMark, ' ').Trim();
+        }
+
         // The lists, loaded on first use
         private static HashSet<string> Cities => cities ?? (cities = Load(CitiesKey));
         private static HashSet<string> States => states ?? (states = Load(StatesKey));
         private static HashSet<string> Places => places ?? (places = Load(PlacesKey));
         private static HashSet<string> Treasures => treasures ?? (treasures = Load(TreasuresKey));
         private static HashSet<string> Animals => animals ?? (animals = Load(AnimalsKey));
+        private static HashSet<string> Rivers => rivers ?? (rivers = Load(RiversKey));
 
         // How far (km) the player has been along a road, driving it from one of its two end cities (0 = never)
         public static float RoadKm(string roadId, string fromCityId)

@@ -23,6 +23,7 @@ MonoBehaviour:
   bark: {fileID: 2100000, guid: 6134dfcbdc6cda948b33ca011880b813, type: 2}
   leavesDark: {fileID: 2100000, guid: c0941b7146b5dcd4a8ea185230b88938, type: 2}
   leavesLight: {fileID: 2100000, guid: 2749b9c7f373e9642ac375aaf7808da7, type: 2}
+  leafCards: {fileID: 2100000, guid: 93b6557f6d0b3ec48bd866b186cae201, type: 2}
   trunkPaintRed: {fileID: 2100000, guid: 3c8383c28f4062640aefe2cbaaf99746, type: 2}
   houseWalls:
   - {fileID: 2100000, guid: 51c90b114efcf444095be4a82b643952, type: 2}

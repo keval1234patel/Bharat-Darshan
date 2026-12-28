@@ -12,9 +12,9 @@
     {
       "state": "Arunachal Pradesh",
       "title": "Tawang Monastery",
-      "model": "Palace",
-      "color": "F2EEE4",
-      "accent": "A93226",
+      "model": "Monastery",
+      "color": "F4F1EA",
+      "accent": "8E2A2A",
       "animal": ""
     },
     {
@@ -132,9 +132,9 @@
     {
       "state": "Ladakh",
       "title": "Thiksey Monastery",
-      "model": "Palace",
-      "color": "F5F2EA",
-      "accent": "A3302A",
+      "model": "Monastery",
+      "color": "F4F1EA",
+      "accent": "8E2A2A",
       "animal": ""
     },
     {
@@ -172,7 +172,7 @@
     {
       "state": "Mizoram",
       "title": "Solomon's Temple, Aizawl",
-      "model": "Palace",
+      "model": "Church",
       "color": "F4F4F0",
       "accent": "9AA6B2",
       "animal": ""
@@ -204,9 +204,9 @@
     {
       "state": "Punjab",
       "title": "Golden Temple",
-      "model": "Temple",
-      "color": "E8B923",
-      "accent": "F5E6A8",
+      "model": "Gurdwara",
+      "color": "F4F1EA",
+      "accent": "E8B923",
       "animal": ""
     },
     {

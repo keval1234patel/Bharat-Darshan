@@ -138,11 +138,15 @@ namespace InfiniteRoad.UI
         // MY INDIA: the BADGES page
         // ------------------------------------------------------------------
 
-        // One tile per badge: a gold medal with a star when earned, a grey medal with "3/5" when not
+        // One tile per badge: a gold medal with a star when earned, a grey medal with "3/5" when not.
+        // Tap a badge to see what counts towards it. "page" is the scrolling content of the BADGES page.
         private void BuildBadgePage(RectTransform page)
         {
             ClearChildren(page);
             IReadOnlyList<BadgeInfo> badges = Badges.All;
+            int rowCount = (badges.Count + BadgeColumns - 1) / BadgeColumns;
+            page.sizeDelta = new Vector2(0f, rowCount * (BadgeTileHeight + BadgeTileGapY));
+            page.anchoredPosition = Vector2.zero; // opens at the top
             float tileWidth = (IndiaPageWidth - (BadgeColumns - 1) * TileGap) / BadgeColumns;
             for (int i = 0; i < badges.Count; i++)
             {
@@ -152,6 +156,8 @@ namespace InfiniteRoad.UI
 
                 Image tile = CreateImage("Badge " + badge.id, page, earned ? Color.white : WithAlpha(CardMuted, 0.15f), true);
                 PlaceInCard(tile.rectTransform, column * (tileWidth + TileGap), -row * (BadgeTileHeight + BadgeTileGapY), tileWidth, BadgeTileHeight);
+                BadgeInfo tappedBadge = badge; // a copy for the tap handler
+                MakeTappable(tile, () => ShowBadgeDetails(tappedBadge)); // tap: progress and what counted
 
                 // The medal, at the top in the middle
                 Image medal = CreateImage("Medal", tile.rectTransform, earned ? Warning : WithAlpha(CardMuted, 0.35f), true);

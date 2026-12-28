@@ -78,6 +78,9 @@ namespace InfiniteRoad.Audio
                 engine.Play();
             }
 
+            // Quieter while a river or an animal is heard (see GameAudio.BackgroundShare)
+            engine.volume = EngineVolume * GameAudio.BackgroundShare;
+
             // Ahead of the camera = coming closer = slightly higher; behind = going away = lower
             float ahead = Mathf.Clamp(offset.z / PassPitchSoftness, -1f, 1f);
             engine.pitch = basePitch * (1f + PassPitchShift * ahead);

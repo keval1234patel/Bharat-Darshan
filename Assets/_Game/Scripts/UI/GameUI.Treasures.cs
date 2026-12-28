@@ -23,9 +23,6 @@ namespace InfiniteRoad.UI
         private const float TreasureTileHeight = 200f;
         private const float TreasureTileGapY = 16f;
         private const float TreasureSwatchSize = 84f;
-        private const float TreasureFactHeight = 170f;
-
-        private Text treasureFactText;        // the fact of the treasure tapped on the TREASURES page
 
         // ------------------------------------------------------------------
         // Catching
@@ -78,11 +75,15 @@ namespace InfiniteRoad.UI
         // TREASURES page of the "My India" book
         // ------------------------------------------------------------------
 
-        // One tile per treasure, and a box at the bottom for the fact of the tapped one
+        // One tile per treasure (tap one for its details). "page" is the scrolling content of the TREASURES page.
         private void BuildTreasurePage(RectTransform page)
         {
             ClearChildren(page);
             IReadOnlyList<TreasureInfo> treasures = Treasures.All;
+            // The grid is as tall as its rows (taller than the page, so it scrolls), and opens at the top
+            int rowCount = (treasures.Count + TreasureColumns - 1) / TreasureColumns;
+            page.sizeDelta = new Vector2(0f, rowCount * (TreasureTileHeight + TreasureTileGapY));
+            page.anchoredPosition = Vector2.zero;
             float tileWidth = (IndiaPageWidth - (TreasureColumns - 1) * TileGap * 0.8f) / TreasureColumns;
 
             for (int i = 0; i < treasures.Count; i++)
@@ -96,7 +97,7 @@ namespace InfiniteRoad.UI
                 Button tile = CreateButton("Treasure " + treasure.id, page, "", found ? Color.white : WithAlpha(CardMuted, 0.15f), 10);
                 PlaceInCard((RectTransform)tile.transform, left, top, tileWidth, TreasureTileHeight);
                 TreasureInfo tapped = treasure; // a copy for the click handler
-                tile.onClick.AddListener(() => ShowTreasureFact(tapped));
+                tile.onClick.AddListener(() => ShowTreasureDetails(tapped));
                 RectTransform tileRect = (RectTransform)tile.transform;
                 if (found)
                 {
@@ -137,30 +138,6 @@ namespace InfiniteRoad.UI
                 NoShadow(state);
             }
 
-            // The fact box under the tiles
-            int rows = (treasures.Count + TreasureColumns - 1) / TreasureColumns;
-            float factTop = -rows * (TreasureTileHeight + TreasureTileGapY) - 6f;
-            Image factBox = CreateImage("FactBox", page, WithAlpha(Primary, 0.1f), true);
-            PlaceInCard(factBox.rectTransform, 0f, factTop, IndiaPageWidth, TreasureFactHeight);
-            treasureFactText = CreateText("Fact", factBox.rectTransform, "", 28, FontStyle.Normal, TextAnchor.MiddleCenter, Dark);
-            SetAnchors(treasureFactText.rectTransform, Vector2.zero, Vector2.one, new Vector2(24f, 10f), new Vector2(-24f, -10f));
-            treasureFactText.supportRichText = true;
-            treasureFactText.resizeTextForBestFit = true;
-            treasureFactText.resizeTextMinSize = 18;
-            treasureFactText.resizeTextMaxSize = 28;
-            NoShadow(treasureFactText);
-            treasureFactText.text = IndiaProgress.TreasureCount > 0
-                ? "Tap a treasure to read about it."
-                : "Catch the glowing treasures on the road. Each state has its own!";
-        }
-
-        // A tile was tapped: its fact (or a hint where to find it)
-        private void ShowTreasureFact(TreasureInfo treasure)
-        {
-            if (treasureFactText == null) return;
-            treasureFactText.text = IndiaProgress.HasTreasure(treasure.id)
-                ? "<b>" + treasure.name + "</b>\n" + treasure.fact
-                : "This treasure hides on the roads of <b>" + treasure.state + "</b>. Run there to catch it!";
         }
 
         // Editor screenshot: the running HUD with a new treasure's card

@@ -25,6 +25,7 @@ namespace InfiniteRoad.World
         public Material bark;             // tree trunks
         public Material leavesDark;       // dark green tree crowns (neem, mango)
         public Material leavesLight;      // lighter, sunlit tree crowns
+        public Material leafCards;        // see-through sprays of leaves on the outside of tree crowns (alpha cut-out, both sides)
         public Material trunkPaintRed;    // the red band painted on roadside tree trunks
 
         // ---------- Indian buildings ----------

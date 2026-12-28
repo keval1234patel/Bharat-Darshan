@@ -55,6 +55,11 @@ namespace InfiniteRoad.Audio
         // Waits so the same effect cannot pile up (several warnings arriving together)
         private const float WarningRepeatSeconds = 0.4f;
 
+        // While a river or an animal is heard, the music and the vehicle engines drop to this share of their
+        // loudness, so the water or the animal's call stands out; they fade down and back at this speed (share per second)
+        private const float FocusBackgroundShare = 0.3f;
+        private const float FocusFadePerSecond = 2f;
+
         // The "disappointed" tune starts just after the crash sound
         private const float GameOverTuneDelay = 0.55f;
 
@@ -79,6 +84,11 @@ namespace InfiniteRoad.Audio
         private int coinCombo;                                  // how many coins in a quick row (for rising notes)
         private float lastWarningTime = -10f;                   // when the last warning horn played
         private bool adPlaying;                                 // a (placeholder) ad is on screen: silence
+        private float focusUntil;                               // a river or animal sound plays until then (real seconds)
+
+        // How loud the "background" (music, vehicle engines) is right now: 1 normally, lower while a river or
+        // an animal is heard. Vehicle engines multiply their loudness by this.
+        public static float BackgroundShare { get; private set; } = 1f;
 
         // Creates the GameAudio before the first scene loads, so it is ready for everything
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -253,11 +263,14 @@ namespace InfiniteRoad.Audio
                 player.Crashed += OnCrashed;
             }
             if (journey != null) journey.RoadChosen += OnRoadChosen;
+            TrackManager.AnimalPassed -= OnAnimalPassed; // never twice (Bind can run again for a new scene)
+            TrackManager.AnimalPassed += OnAnimalPassed;
         }
 
         // Disconnects from the previous scene's objects
         private void Unbind()
         {
+            TrackManager.AnimalPassed -= OnAnimalPassed;
             if (game != null)
             {
                 game.StateChanged -= OnStateChanged;
@@ -288,10 +301,14 @@ namespace InfiniteRoad.Audio
             float duckTarget = Speech.IsSpeaking ? VoiceDuckVolume : 1f;
             AudioListener.volume = Mathf.MoveTowards(AudioListener.volume, duckTarget, VoiceDuckFadePerSecond * Time.unscaledDeltaTime);
 
+            // A river or an animal is being heard: the music and the engines step back
+            float backgroundTarget = Time.unscaledTime < focusUntil ? FocusBackgroundShare : 1f;
+            BackgroundShare = Mathf.MoveTowards(BackgroundShare, backgroundTarget, FocusFadePerSecond * Time.unscaledDeltaTime);
+
             StartMusicWhenReady();
             if (musicPlayer.clip == null) return;
 
-            float target = MusicOn && !adPlaying ? TargetMusicVolume() : 0f;
+            float target = MusicOn && !adPlaying ? TargetMusicVolume() * BackgroundShare : 0f;
             bool crashed = game != null && game.State == GameState.GameOver;
             float fadeSpeed = crashed ? CrashFadePerSecond : MusicFadePerSecond;
             musicPlayer.volume = Mathf.MoveTowards(musicPlayer.volume, target, fadeSpeed * Time.unscaledDeltaTime);
@@ -344,6 +361,39 @@ namespace InfiniteRoad.Audio
             source.pitch = pitch;
             source.volume = SoundEffects.Volume(sfx);
             source.Play();
+
+            // The river and the animals are "focus" sounds: the rest of the game goes quieter while they play
+            if (IsFocusSound(sfx) && source.clip != null) focusUntil = Mathf.Max(focusUntil, Time.unscaledTime + source.clip.length);
+        }
+
+        // True for the sounds the game steps back for (the river's water and the animals' calls)
+        private static bool IsFocusSound(Sfx sfx)
+        {
+            return sfx >= Sfx.River; // River and every animal call come last in the list
+        }
+
+        // The call of each kind of animal (also used when an animal flies in for a famous place)
+        public static Sfx AnimalCall(AnimalKind kind)
+        {
+            switch (kind)
+            {
+                case AnimalKind.Peacock: return Sfx.AnimalPeacock;
+                case AnimalKind.Camel: return Sfx.AnimalCamel;
+                case AnimalKind.Elephant: return Sfx.AnimalElephant;
+                case AnimalKind.Deer: return Sfx.AnimalDeer;
+                case AnimalKind.Monkey: return Sfx.AnimalMonkey;
+                case AnimalKind.Yak: return Sfx.AnimalYak;
+                case AnimalKind.Rhino: return Sfx.AnimalRhino;
+                case AnimalKind.Tiger: return Sfx.AnimalTiger;
+                default: return Sfx.AnimalCow;
+            }
+        }
+
+        // The runner is passing a group of animals: play their call (only while running)
+        private void OnAnimalPassed(AnimalKind kind)
+        {
+            if (game != null && game.State != GameState.Running) return;
+            PlayEffect(AnimalCall(kind), 1f);
         }
 
         // ------------------------------------------------------------------

@@ -387,9 +387,10 @@ namespace InfiniteRoad.UI
 
         // A road was taken: the quiz is over. The answer is shown on the "HEADING TO" banner (the box closed as soon
         // as it was answered), so the player always sees it. Returns true when that banner was shown here.
-        private bool TryShowQuizResult(JourneyLeg leg)
+        //   title - the banner's big line, e.g. "HEADING TO AGRA" or "ONE MORE SPLIT AHEAD"
+        private bool TryShowQuizResult(string title)
         {
-            if (quizCurrent == null || leg == null || leg.to == null) return false;
+            if (quizCurrent == null) return false;
             CityQuiz quiz = quizCurrent;
             bool answered = quizAnswered;
             quizCurrent = null;
@@ -397,7 +398,7 @@ namespace InfiniteRoad.UI
             ResetQuizBox();
             if (!answered) Speech.Speak(quiz.answer); // not answered: still say the answer
 
-            ShowBanner("HEADING TO " + leg.to.name.ToUpperInvariant(), quiz.answer, Success);
+            ShowBanner(title, quiz.answer, Success);
             return true;
         }
 
@@ -464,6 +465,13 @@ namespace InfiniteRoad.UI
             IndiaProgress.AddCount(Badges.BridgesCounter, 1); // towards the RIVER CROSSER badge
             if (string.IsNullOrEmpty(riverName)) return;
 
+            // Remember where: the river, its state and the last town before the bridge (shown on the badge)
+            JourneyManager crossingJourney = JourneyManager.Instance;
+            TownData lastTown = crossingJourney != null ? crossingJourney.LastReached : null;
+            string crossingState = lastTown != null && !string.IsNullOrEmpty(lastTown.state) ? lastTown.state
+                : crossingJourney != null && crossingJourney.CurrentLeg != null ? crossingJourney.CurrentLeg.from.state : "";
+            IndiaProgress.AddRiverCrossing(riverName, crossingState, lastTown != null ? lastTown.name : "");
+
             // A famous river (in famous_places.json) gets its postcard here, and no second card later at its board
             FamousPlace place = FamousPlaces.Find(riverName);
             if (place != null)
@@ -472,7 +480,7 @@ namespace InfiniteRoad.UI
                 IndiaProgress.AddPlace(place.title);
             }
 
-            string fact = IndiaFacts.RiverFactFor(riverName) ?? (place != null ? place.fact : null);
+            string fact = IndiaFacts.RiverFactFor(riverName, crossingState) ?? (place != null ? place.fact : null);
             GameAudio.Play(Sfx.FamousChime);
             GameAudio.Play(Sfx.River); // the sound of the water under the bridge
             ShowInfoCard("RIVER CROSSING  ·  ON A BRIDGE", riverName, fact, "We are crossing the " + riverName + "! " + (fact ?? ""));

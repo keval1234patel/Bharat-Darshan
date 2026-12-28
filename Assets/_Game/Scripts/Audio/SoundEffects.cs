@@ -23,7 +23,17 @@ namespace InfiniteRoad.Audio
         Denied,      // a low "uh-uh" when there are not enough coins
         GameOver,    // a "disappointed" sad-trombone tune when the runner crashes ("wah-wah-wah-waaah")
         Go,          // a short rising tune when a run starts or continues
-        River        // flowing, bubbling water while crossing a river bridge (about 10 seconds)
+        River,       // flowing, bubbling water while crossing a river bridge (about 10 seconds)
+        // The animals' own calls, heard as the runner passes them (the game sounds go quieter meanwhile)
+        AnimalCow,       // a long, low "moo"
+        AnimalPeacock,   // the peacock's loud "may-awe" cry
+        AnimalCamel,     // a grumbly camel groan
+        AnimalElephant,  // the elephant's trumpet
+        AnimalDeer,      // the chital's short, high alarm calls
+        AnimalMonkey,    // a langur's "whoop-whoop"
+        AnimalYak,       // the yak's deep grunts
+        AnimalRhino,     // the rhino's snorts
+        AnimalTiger      // the tiger's deep, rumbling roar (when a tiger flies in for a tiger reserve or zoo)
     }
 
     // The three kinds of engine sound for vehicles on the road
@@ -73,7 +83,16 @@ namespace InfiniteRoad.Audio
                 case Sfx.Point: return 0.5f;
                 case Sfx.Crash: return 0.9f;
                 case Sfx.Denied: return 0.4f;   // a buzzy sound: kept soft so it never feels like a telling-off
-                case Sfx.River: return 0.55f;   // a background sound: under the music, not over it
+                case Sfx.River: return 0.9f;    // the game's music and engines go quieter, so the water is clearly heard
+                case Sfx.AnimalCow:
+                case Sfx.AnimalPeacock:
+                case Sfx.AnimalCamel:
+                case Sfx.AnimalElephant:
+                case Sfx.AnimalDeer:
+                case Sfx.AnimalMonkey:
+                case Sfx.AnimalYak:
+                case Sfx.AnimalRhino:
+                case Sfx.AnimalTiger: return 0.95f; // the animal is the star for a moment (the rest goes quieter)
                 default: return 0.65f;
             }
         }
@@ -210,6 +229,88 @@ namespace InfiniteRoad.Audio
 
                 case Sfx.River:
                     sound = BuildRiver(random);
+                    break;
+
+                case Sfx.AnimalCow:
+                    // "Mm-mooo": a short low hum, then a long call that slides down and dies away
+                    sound = SoundSynth.NewBuffer(1.5f);
+                    SoundSynth.AddVibratoTone(sound, 0f, 118f, 0.45f, 0.3f, Horn, 0.01f, 4f, 0.08f, 0.1f);
+                    SoundSynth.AddVibratoTone(sound, 0.22f, 160f, 0.8f, 1.2f, Horn, 0.015f, 4.5f, 0.15f, 0.45f, 0.72f);
+                    SoundSynth.AddNoise(sound, 0.22f, 1f, 0.06f, 1.5f, 0.2f, 0f, random, 0.15f); // breath
+                    break;
+
+                case Sfx.AnimalPeacock:
+                    // "May-awe!" twice: a sharp rise, then a fall, nasal and loud
+                    sound = SoundSynth.NewBuffer(1.3f);
+                    for (int call = 0; call < 2; call++)
+                    {
+                        float at = call * 0.6f;
+                        SoundSynth.AddSweep(sound, at, 650f, 1150f, 0.6f, 0.18f, Square, 0.5f, 0.02f);
+                        SoundSynth.AddSweep(sound, at + 0.16f, 1150f, 620f, 0.7f, 0.34f, Square, 1.6f, 0.01f);
+                    }
+                    break;
+
+                case Sfx.AnimalCamel:
+                    // A gargling groan: a low buzzy note that wobbles fast, with a rough breathy noise
+                    sound = SoundSynth.NewBuffer(1.2f);
+                    SoundSynth.AddVibratoTone(sound, 0f, 95f, 0.8f, 1.1f, Square, 0.09f, 13f, 0.1f, 0.4f, 0.85f);
+                    SoundSynth.AddNoise(sound, 0f, 1.1f, 0.25f, 1.2f, 0.25f, 0.2f, random, 0.1f);
+                    break;
+
+                case Sfx.AnimalElephant:
+                    // The trumpet: a brassy blast that rises, wavers and falls, with a rush of air
+                    sound = SoundSynth.NewBuffer(1.4f);
+                    SoundSynth.AddSweep(sound, 0f, 380f, 820f, 0.7f, 0.25f, Horn, 0.4f, 0.03f);
+                    SoundSynth.AddVibratoTone(sound, 0.22f, 820f, 0.75f, 0.95f, Horn, 0.035f, 9f, 0.02f, 0.5f, 0.78f);
+                    SoundSynth.AddNoise(sound, 0f, 1.1f, 0.18f, 1.5f, 0.6f, 0.3f, random, 0.05f);
+                    break;
+
+                case Sfx.AnimalDeer:
+                    // The chital's alarm: three short, high "ow!" barks
+                    sound = SoundSynth.NewBuffer(1.1f);
+                    for (int bark = 0; bark < 3; bark++)
+                    {
+                        SoundSynth.AddSweep(sound, bark * 0.32f, 1250f, 820f, 0.7f, 0.14f, Soft, 1.4f, 0.01f);
+                    }
+                    break;
+
+                case Sfx.AnimalMonkey:
+                    // "Whoop-whoop-whoop": rising hoots, each a little higher
+                    sound = SoundSynth.NewBuffer(1.1f);
+                    for (int hoot = 0; hoot < 3; hoot++)
+                    {
+                        float low = 300f + hoot * 60f;
+                        SoundSynth.AddSweep(sound, hoot * 0.3f, low, low * 2.3f, 0.7f, 0.24f, Soft, 1.2f, 0.02f);
+                    }
+                    break;
+
+                case Sfx.AnimalYak:
+                    // Two deep grunts
+                    sound = SoundSynth.NewBuffer(1.1f);
+                    for (int grunt = 0; grunt < 2; grunt++)
+                    {
+                        SoundSynth.AddVibratoTone(sound, grunt * 0.5f, 78f, 0.9f, 0.4f, Square, 0.06f, 11f, 0.04f, 0.2f, 0.8f);
+                        SoundSynth.AddNoise(sound, grunt * 0.5f, 0.35f, 0.2f, 4f, 0.2f, 0f, random, 0.02f);
+                    }
+                    break;
+
+                case Sfx.AnimalRhino:
+                    // Two heavy snorts: a puff of air through the nose with a low rumble under it
+                    sound = SoundSynth.NewBuffer(1.1f);
+                    for (int snort = 0; snort < 2; snort++)
+                    {
+                        float at = snort * 0.45f;
+                        SoundSynth.AddNoise(sound, at, 0.35f, 0.9f, 7f, 0.18f, 0.15f, random, 0.01f);
+                        SoundSynth.AddSweep(sound, at, 140f, 70f, 0.6f, 0.3f, Soft, 1.5f, 0.01f);
+                    }
+                    break;
+
+                case Sfx.AnimalTiger:
+                    // A roar that is friendly rather than scary: a deep rumble that swells and falls, with breath in it
+                    sound = SoundSynth.NewBuffer(1.5f);
+                    SoundSynth.AddSweep(sound, 0f, 170f, 105f, 0.6f, 1.2f, Soft, 1.2f, 0.15f);
+                    SoundSynth.AddVibratoTone(sound, 0.05f, 118f, 0.7f, 1.2f, Square, 0.07f, 10f, 0.25f, 0.5f, 0.8f);
+                    SoundSynth.AddNoise(sound, 0f, 1.3f, 0.3f, 1.6f, 0.3f, 0.25f, random, 0.15f);
                     break;
 
                 default: // Sfx.Go

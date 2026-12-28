@@ -51,8 +51,6 @@ namespace InfiniteRoad.UI
         private const float PostcardGap = 14f;
         private const float PostcardStripeWidth = 12f;
 
-        // Stamp colours (taken in turn)
-        private static readonly Color[] StampColors = { Hex(0x1A73E8), Hex(0xEA4335), Hex(0x34A853), Hex(0xF29900) };
 
         private RectTransform indiaPanel;                  // dim background + card
         private RectTransform indiaCard;                   // the card
@@ -63,6 +61,8 @@ namespace InfiniteRoad.UI
         private RectTransform stateChipsArea;              // where the state chips go on the MAP page
         private RectTransform postcardContent;             // the scrolling list of postcards
         private RectTransform stampContent;                // the scrolling sheet of city stamps
+        private RectTransform treasureContent;             // the scrolling grid of treasures (34: taller than the page)
+        private RectTransform badgeContent;                // the scrolling grid of badges
         private int indiaPageShown;                        // which page is open
 
         // The green "MY INDIA" button under the shop button on the start screen
@@ -129,6 +129,8 @@ namespace InfiniteRoad.UI
             BuildMapPage(indiaPages[0]);
             stampContent = BuildPageScroller(indiaPages[1]);   // 46 city stamps: more than one page, so it scrolls
             postcardContent = BuildPageScroller(indiaPages[2]);
+            treasureContent = BuildPageScroller(indiaPages[TreasuresPage]); // 34 treasures: more than one page
+            badgeContent = BuildPageScroller(indiaPages[BadgesPage]);
 
             Button close = CreateButton("Close", indiaCard, "CLOSE", Primary, 44);
             PlaceInCard((RectTransform)close.transform, (IndiaCardWidth - 520f) * 0.5f, -1370f, 520f, 100f);
@@ -136,6 +138,7 @@ namespace InfiniteRoad.UI
 
             NoShadow(title);
             NoShadow(indiaSummaryText);
+            BuildDetailsCard(indiaPanel); // the card that opens when a chip, stamp, postcard, treasure or badge is tapped
             indiaPanel.gameObject.SetActive(false);
         }
 
@@ -197,6 +200,7 @@ namespace InfiniteRoad.UI
         // Closes the book
         private void CloseIndia()
         {
+            CloseDetails();
             if (indiaPanel != null) indiaPanel.gameObject.SetActive(false);
         }
 
@@ -237,8 +241,8 @@ namespace InfiniteRoad.UI
             BuildStateChips();
             BuildStamps(database);
             BuildPostcards();
-            BuildTreasurePage(indiaPages[TreasuresPage]);
-            BuildBadgePage(indiaPages[BadgesPage]);
+            BuildTreasurePage(treasureContent);
+            BuildBadgePage(badgeContent);
         }
 
         // The road network (from the journey, or read from the file in the editor)
@@ -261,6 +265,8 @@ namespace InfiniteRoad.UI
                 int column = i % StateChipColumns, row = i / StateChipColumns;
                 Image chip = CreateImage("State " + states[i], stateChipsArea, visited ? Success : WithAlpha(CardMuted, 0.25f), true);
                 PlaceInCard(chip.rectTransform, column * (chipWidth + TileGap * 0.6f), -row * (StateChipHeight + StateChipGapY), chipWidth, StateChipHeight);
+                string tappedState = states[i]; // a copy for the tap handler
+                MakeTappable(chip, () => ShowStateDetails(tappedState)); // tap: the state's facts
                 Text label = CreateText("Label", chip.rectTransform, ChipName(states[i]), 24, FontStyle.Bold, TextAnchor.MiddleCenter,
                     visited ? Color.white : CardMuted);
                 SetAnchors(label.rectTransform, Vector2.zero, Vector2.one, new Vector2(6f, 0f), new Vector2(-6f, 0f));
@@ -284,9 +290,10 @@ namespace InfiniteRoad.UI
             RectTransform page = stampContent;
             ClearChildren(page);
             if (database == null || database.cities == null) return;
-            // The sheet is as tall as its rows of stamps, and opens at the top
+            // The colour key on top, then the stamps; the sheet is as tall as both, and opens at the top
+            BuildZoneKey(page);
             int stampRows = (database.cities.Length + StampColumns - 1) / StampColumns;
-            page.sizeDelta = new Vector2(0f, stampRows * (StampHeight + StampGapY) + StampMaxTilt * 4f);
+            page.sizeDelta = new Vector2(0f, ZoneKeyHeight + stampRows * (StampHeight + StampGapY) + StampMaxTilt * 4f);
             page.anchoredPosition = Vector2.zero;
 
             float stampWidth = (IndiaPageWidth - (StampColumns - 1) * TileGap * 0.8f) / StampColumns;
@@ -295,10 +302,13 @@ namespace InfiniteRoad.UI
                 CityData city = database.cities[i];
                 bool visited = IndiaProgress.HasCity(city.id);
                 int column = i % StampColumns, row = i / StampColumns;
-                Color color = visited ? StampColors[i % StampColors.Length] : WithAlpha(CardMuted, 0.18f);
+                // A reached city's stamp has the colour of its part of India (see the key); the others are grey
+                Color color = visited ? ZoneColor(IndiaZones.Of(city.state)) : WithAlpha(CardMuted, 0.18f);
 
                 Image stamp = CreateImage("Stamp " + city.name, page, color, true);
-                PlaceInCard(stamp.rectTransform, column * (stampWidth + TileGap * 0.8f), -row * (StampHeight + StampGapY), stampWidth, StampHeight);
+                PlaceInCard(stamp.rectTransform, column * (stampWidth + TileGap * 0.8f), -ZoneKeyHeight - row * (StampHeight + StampGapY), stampWidth, StampHeight);
+                CityData tappedCity = city; // a copy for the tap handler
+                MakeTappable(stamp, () => ShowCityDetails(tappedCity)); // tap: the city's facts
 
                 if (visited)
                 {
@@ -356,6 +366,8 @@ namespace InfiniteRoad.UI
 
                 Image card = CreateImage("Postcard " + place.title, postcardContent, found ? Color.white : WithAlpha(CardMuted, 0.15f), true);
                 PlaceInCard(card.rectTransform, 0f, top, IndiaPageWidth, PostcardHeight);
+                FamousPlace tappedPlace = place; // a copy for the tap handler
+                MakeTappable(card, () => ShowPlaceDetails(tappedPlace)); // tap: the whole fact, bigger
 
                 Image stripe = CreateImage("Stripe", card.rectTransform, found ? Primary : WithAlpha(CardMuted, 0.4f), false);
                 SetAnchors(stripe.rectTransform, Vector2.zero, new Vector2(0f, 1f), new Vector2(0f, 12f), new Vector2(PostcardStripeWidth, -12f));
