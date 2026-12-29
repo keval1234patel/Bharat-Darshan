@@ -83,6 +83,15 @@ namespace InfiniteRoad.Journey
         // The compass direction of the road at a given km, in degrees: 0 = north, 90 = east, 180 = south, 270 = west
         public float HeadingAtKm(float km)
         {
+            // Near (or past) either end of the road the measuring window is kept fully on the road. Otherwise
+            // both of its ends would sit on the last point, the direction would read as 0 ("north"), and the
+            // curved road would swing hard to one side for no reason (seen after a split with several roads,
+            // when the runner goes on past the end of the old road until the next split).
+            if (Points.Count > 0)
+            {
+                float lastKm = Points[Points.Count - 1].km;
+                km = Mathf.Clamp(km, HeadingWindowKm, Mathf.Max(HeadingWindowKm, lastKm - HeadingWindowKm));
+            }
             Vector2 from = PositionAtKm(km - HeadingWindowKm);
             Vector2 to = PositionAtKm(km + HeadingWindowKm);
             Vector2 direction = to - from;

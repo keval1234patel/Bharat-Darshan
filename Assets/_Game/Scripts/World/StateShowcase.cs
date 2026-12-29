@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using InfiniteRoad.Core;
 using InfiniteRoad.Journey;
 using InfiniteRoad.Player;
+using InfiniteRoad.Util;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace InfiniteRoad.World
 {
@@ -77,6 +79,39 @@ namespace InfiniteRoad.World
         private const float AnimalFacingYaw = 135f;
         // A gentle sway left and right while floating (degrees)
         private const float HoverSwayDegrees = 12f;
+
+        // ------------------------------------------------------------------
+        // The name tag that travels with the model (so the child knows what they are looking at)
+        // ------------------------------------------------------------------
+
+        // Screen size the tag is designed for (the same as the game's screens); it scales to any phone
+        private static readonly Vector2 TagReferenceResolution = new Vector2(1080f, 1920f);
+        // Drawn in front of the game's HUD (the game UI uses 10), so nothing covers the name
+        private const int TagSortingOrder = 11;
+        // Letter size of the name (in the reference resolution)
+        private const int TagFontSize = 54;
+        // The tag's top edge never comes higher than this share of the screen height (from the bottom):
+        // the town banner and the info cards live above it, and the name must not sit on top of them
+        private const float TagHighestScreenShare = 0.5f;
+        // Space around the name inside its dark strip (pixels, reference resolution)
+        private static readonly Vector2 TagPadding = new Vector2(40f, 18f);
+        // The tag hangs this far below the model's base (meters), between the model and the road
+        private const float TagBelowModel = 0.35f;
+        // Seconds the tag takes to fade in at the start of the show
+        private const float TagFadeInSeconds = 0.5f;
+        // Colours from the app palette: near-black strip (#202124, a little see-through) and off-white letters (#F8F9FA)
+        private static readonly Color TagBackColor = new Color(0x20 / 255f, 0x21 / 255f, 0x24 / 255f, 0.82f);
+        private static readonly Color TagTextColor = new Color(0xF8 / 255f, 0xF9 / 255f, 0xFA / 255f, 1f);
+
+        // The tag's parts (made once, reused for every show)
+        private Canvas tagCanvas;
+        private RectTransform tagRect;
+        private Image tagBack;
+        private Text tagText;
+
+        // The curved road's shader settings (to put the tag where the bent model is drawn)
+        private static readonly int CurveOriginId = Shader.PropertyToID("_CurveOrigin");
+        private static readonly int CurveAmountId = Shader.PropertyToID("_CurveAmount");
 
         // Where the list lives (inside a Resources folder, without the .json extension)
         private const string ResourcePath = "Data/state_showcase";
@@ -286,7 +321,86 @@ namespace InfiniteRoad.World
                 InfiniteRoad.Audio.GameAudio.Play(InfiniteRoad.Audio.GameAudio.AnimalCall(kind));
             }
             Pose(model.transform, AnchorNow(), 0f, fullScale, facingYaw);
+            ShowTag(entry.title);
+            UpdateTag();
             return true;
+        }
+
+        // Makes the name tag (the first time) and writes the famous thing's name on it
+        private void ShowTag(string title)
+        {
+            if (tagCanvas == null) BuildTag();
+            tagText.text = string.IsNullOrEmpty(title) ? "" : title.ToUpperInvariant();
+            // Fit the dark strip around the name
+            tagRect.sizeDelta = new Vector2(tagText.preferredWidth + TagPadding.x * 2f, tagText.preferredHeight + TagPadding.y * 2f);
+            tagCanvas.gameObject.SetActive(!string.IsNullOrEmpty(title));
+        }
+
+        // Builds the tag: its own screen layer, a dark rounded-looking strip and the name in bold letters
+        private void BuildTag()
+        {
+            GameObject canvasObject = new GameObject("Showcase name tag", typeof(RectTransform));
+            canvasObject.transform.SetParent(transform, false);
+            tagCanvas = canvasObject.AddComponent<Canvas>();
+            tagCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            tagCanvas.sortingOrder = TagSortingOrder;
+            CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = TagReferenceResolution;
+            scaler.matchWidthOrHeight = 0.5f;
+
+            GameObject back = new GameObject("Strip", typeof(RectTransform));
+            back.transform.SetParent(canvasObject.transform, false);
+            tagRect = back.GetComponent<RectTransform>();
+            tagRect.anchorMin = tagRect.anchorMax = Vector2.zero;   // placed in screen pixels from the bottom-left
+            tagRect.pivot = new Vector2(0.5f, 1f);                  // hangs below its point (the model's base)
+            tagBack = back.AddComponent<Image>();
+            tagBack.color = TagBackColor;
+            tagBack.raycastTarget = false; // never blocks the player's taps
+
+            GameObject label = new GameObject("Name", typeof(RectTransform));
+            label.transform.SetParent(back.transform, false);
+            RectTransform labelRect = label.GetComponent<RectTransform>();
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
+            tagText = label.AddComponent<Text>();
+            tagText.font = GameFont.Get();
+            tagText.fontSize = TagFontSize;
+            tagText.fontStyle = FontStyle.Bold;
+            tagText.alignment = TextAnchor.MiddleCenter;
+            tagText.horizontalOverflow = HorizontalWrapMode.Overflow; // one line, the strip is sized to fit it
+            tagText.verticalOverflow = VerticalWrapMode.Overflow;
+            tagText.color = TagTextColor;
+            tagText.raycastTarget = false;
+        }
+
+        // Moves the tag under the model on screen every frame, and fades it in and out with the show
+        private void UpdateTag()
+        {
+            if (tagCanvas == null || !tagCanvas.gameObject.activeSelf || model == null) return;
+            Camera view = Camera.main;
+            if (view == null) return;
+
+            // The point just under the model, moved the way the curved road shader moves it on screen
+            Vector3 point = model.transform.position + Vector3.down * TagBelowModel;
+            Vector4 origin = Shader.GetGlobalVector(CurveOriginId);
+            Vector4 amount = Shader.GetGlobalVector(CurveAmountId);
+            float ahead = Mathf.Max(0f, point.z - origin.z);
+            point += new Vector3(amount.x, amount.y, 0f) * (ahead * ahead);
+
+            Vector3 screen = view.WorldToScreenPoint(point);
+            bool visible = screen.z > 0f; // behind the camera: hide
+            tagRect.gameObject.SetActive(visible);
+            if (!visible) return;
+            tagRect.position = new Vector3(screen.x, Mathf.Min(screen.y, Screen.height * TagHighestScreenShare), 0f);
+
+            // Fade in at the start, and out while the model shrinks away at the end
+            float fadeIn = Mathf.Clamp01(elapsed / TagFadeInSeconds);
+            float fadeOut = Mathf.Clamp01((TotalDuration - elapsed) / VanishDuration);
+            float alpha = Mathf.Min(fadeIn, fadeOut);
+            tagBack.color = new Color(TagBackColor.r, TagBackColor.g, TagBackColor.b, TagBackColor.a * alpha);
+            tagText.color = new Color(TagTextColor.r, TagTextColor.g, TagTextColor.b, alpha);
         }
 
         // Moves the model along its path every frame (frozen while paused, gone on game over)
@@ -308,6 +422,7 @@ namespace InfiniteRoad.World
                 return;
             }
             Pose(model.transform, AnchorNow(), elapsed, fullScale, facingYaw);
+            UpdateTag();
         }
 
         // The ground point the path is measured from: under the runner, following their lane like the camera does
@@ -322,6 +437,7 @@ namespace InfiniteRoad.World
         {
             if (model != null) Destroy(model);
             model = null;
+            if (tagCanvas != null) tagCanvas.gameObject.SetActive(false); // the name goes with its model
         }
 
         // Places, turns and sizes a model for a moment of the show.

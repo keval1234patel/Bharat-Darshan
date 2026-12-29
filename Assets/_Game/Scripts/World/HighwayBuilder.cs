@@ -97,7 +97,7 @@ namespace InfiniteRoad.World
         // No avenue tree stands this far in front of a roadside board (about one tree gap),
         // or this close past it, so the runner can read the whole board while coming up to it
         private const float SignClearBefore = 10f;
-        private const float SignClearAfter = 1.5f;
+        private const float SignClearAfter = 3f; // boards are turned towards the road and can be wide: their far end reaches about this far
 
         // Number of trees in the distant tree lines on each side, and how many of them are palms
         private const int FarTreesPerSide = 6;

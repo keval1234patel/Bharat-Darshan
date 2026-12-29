@@ -29,8 +29,8 @@ namespace InfiniteRoad.Audio
         AnimalPeacock,   // the peacock's loud "may-awe" cry
         AnimalCamel,     // a grumbly camel groan
         AnimalElephant,  // the elephant's trumpet
-        AnimalDeer,      // the chital's short, high alarm calls
-        AnimalMonkey,    // a langur's "whoop-whoop"
+        AnimalDeer,      // a deer's hoarse bark
+        AnimalMonkey,    // a monkey's loud "whoop"
         AnimalYak,       // the yak's deep grunts
         AnimalRhino,     // the rhino's snorts
         AnimalTiger      // the tiger's deep, rumbling roar (when a tiger flies in for a tiger reserve or zoo)
@@ -84,16 +84,39 @@ namespace InfiniteRoad.Audio
                 case Sfx.Crash: return 0.9f;
                 case Sfx.Denied: return 0.4f;   // a buzzy sound: kept soft so it never feels like a telling-off
                 case Sfx.River: return 0.9f;    // the game's music and engines go quieter, so the water is clearly heard
+                case Sfx.AnimalPeacock: return 0.45f; // a high call carries well: softer than the others
                 case Sfx.AnimalCow:
-                case Sfx.AnimalPeacock:
                 case Sfx.AnimalCamel:
                 case Sfx.AnimalElephant:
                 case Sfx.AnimalDeer:
                 case Sfx.AnimalMonkey:
                 case Sfx.AnimalYak:
                 case Sfx.AnimalRhino:
-                case Sfx.AnimalTiger: return 0.95f; // the animal is the star for a moment (the rest goes quieter)
+                case Sfx.AnimalTiger: return 0.7f; // the animal is the star for a moment (the rest goes quieter), but never loud
                 default: return 0.65f;
+            }
+        }
+
+        // The folder in Resources that holds the real animal recordings (public-domain / CC0 sounds,
+        // each cut to its best 1-2 seconds and set to the same loudness)
+        private const string RecordingsFolder = "AnimalCalls/";
+
+        // The Resources path of an effect's real recording, or null when the effect is always built.
+        // The built animal calls below stay as a fallback in case a recording is missing.
+        public static string RecordingPath(Sfx sfx)
+        {
+            switch (sfx)
+            {
+                case Sfx.AnimalCow: return RecordingsFolder + "cow";
+                case Sfx.AnimalPeacock: return RecordingsFolder + "peacock";
+                case Sfx.AnimalCamel: return RecordingsFolder + "camel";
+                case Sfx.AnimalElephant: return RecordingsFolder + "elephant";
+                case Sfx.AnimalDeer: return RecordingsFolder + "deer";
+                case Sfx.AnimalMonkey: return RecordingsFolder + "monkey";
+                case Sfx.AnimalYak: return RecordingsFolder + "yak";
+                case Sfx.AnimalRhino: return RecordingsFolder + "rhino";
+                case Sfx.AnimalTiger: return RecordingsFolder + "tiger";
+                default: return null;
             }
         }
 
@@ -245,12 +268,11 @@ namespace InfiniteRoad.Audio
                     break;
 
                 case Sfx.AnimalPeacock:
-                    // "May-awe!" twice: a loud, raspy, nasal call that leaps up and falls back
-                    sound = SoundSynth.NewBuffer(1.3f);
-                    for (int call = 0; call < 2; call++)
-                    {
-                        SoundSynth.AddVoice(sound, call * 0.65f, 0.45f, 0.8f, Voice(520f, 880f, 560f, 0.3f, 1000f, 2400f, 0.12f, 0.03f, 35f, 0.25f, 0.03f, 0.15f), random);
-                    }
+                    // A gentle "mee-aaw" twice, the second one quieter like an echo. Kept soft on purpose: the old
+                    // loud, raspy call with a big leap in pitch sounded like a siren to players.
+                    sound = SoundSynth.NewBuffer(1.5f);
+                    SoundSynth.AddVoice(sound, 0f, 0.55f, 0.8f, Voice(600f, 780f, 620f, 0.35f, 850f, 1700f, 0.2f, 0.02f, 0f, 0f, 0.07f, 0.25f), random);
+                    SoundSynth.AddVoice(sound, 0.75f, 0.55f, 0.5f, Voice(580f, 740f, 600f, 0.35f, 850f, 1700f, 0.22f, 0.02f, 0f, 0f, 0.07f, 0.25f), random);
                     break;
 
                 case Sfx.AnimalCamel:

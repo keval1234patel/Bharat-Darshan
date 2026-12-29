@@ -199,6 +199,17 @@ namespace InfiniteRoad.Audio
             return source;
         }
 
+        // Loads the real recording of an effect from Resources (only the animals have one).
+        // Returns null when the effect has no recording or the file is missing, so the built sound is used instead.
+        private static AudioClip LoadRecording(Sfx sfx)
+        {
+            string path = SoundEffects.RecordingPath(sfx);
+            if (path == null) return null;
+            AudioClip clip = Resources.Load<AudioClip>(path);
+            if (clip == null) Debug.LogWarning("Animal recording missing, using the built sound: " + path);
+            return clip;
+        }
+
         // Builds every effect, engine and horn clip (fast: they are all short)
         private void BuildEffects()
         {
@@ -206,7 +217,8 @@ namespace InfiniteRoad.Audio
             effectClips = new AudioClip[effects.Length];
             foreach (Sfx sfx in effects)
             {
-                effectClips[(int)sfx] = SoundSynth.ToClip("Sfx_" + sfx, SoundEffects.Build(sfx));
+                // A real recording (the animals' calls) is used when it is in the game; otherwise the sound is built
+                effectClips[(int)sfx] = LoadRecording(sfx) ?? SoundSynth.ToClip("Sfx_" + sfx, SoundEffects.Build(sfx));
             }
 
             Array voices = Enum.GetValues(typeof(VehicleVoice));

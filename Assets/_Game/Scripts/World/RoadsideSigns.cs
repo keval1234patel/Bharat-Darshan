@@ -14,15 +14,38 @@ namespace InfiniteRoad.World
     {
         // ---------- Board measurements (meters) ----------
 
-        // Distance from the road centre to the middle of a board (it stands on the shoulder)
-        private const float BoardX = 7.0f;
+        // Distance from the road centre to the edge of a board nearest the road. A board that is made wider
+        // for a long name grows AWAY from the road from here, so it never hangs over the lanes.
+        private const float BoardInnerEdgeX = 4.8f;
+
+        // Boards are turned this much towards the road (degrees), so they face the runner and can be read
+        // from further away and for longer (a board standing square to the road is seen almost edge-on at speed)
+        private const float BoardTiltDegrees = 20f;
 
         // Height of the bottom edge of the board (well above the runner and parked vehicles)
         private const float BoardBottom = 2.6f;
 
-        // Size of a town/distance board, and of a (longer) tourist board
-        private static readonly Vector2 GreenBoardSize = new Vector2(4.4f, 1.9f);
-        private static readonly Vector2 BrownBoardSize = new Vector2(5.2f, 2.0f);
+        // Normal size of a town/distance board, and of a (longer) tourist board (20 % bigger than at first,
+        // so the letters are easier to read while running)
+        private static readonly Vector2 GreenBoardSize = new Vector2(5.3f, 2.3f);
+        private static readonly Vector2 BrownBoardSize = new Vector2(6.2f, 2.4f);
+
+        // A board for a long name may grow up to this many times its normal width, so its letters stay big
+        private const float MaxWidenFactor = 1.6f;
+
+        // A name too long even for the widest board is written on two lines; the board is then this much taller
+        private const float TwoLineHeightFactor = 1.55f;
+
+        // Share of the board's height used by the name (one line), and by the line under it
+        private const float TitleHeightShare = 0.42f;
+        private const float SubtitleHeightShare = 0.2f;
+
+        // On a two-line board: the share of the height for both name lines together, and for the line under them
+        private const float TwoLineTitleHeightShare = 0.6f;
+        private const float TwoLineSubtitleHeightShare = 0.14f;
+
+        // Board widths are rounded up to steps of this many metres, so boards of nearly the same size share one mesh
+        private const float WidthStep = 0.25f;
 
         // Width of the white border around the board face
         private const float BorderWidth = 0.07f;
@@ -45,9 +68,8 @@ namespace InfiniteRoad.World
         // Material slots of the board mesh: 0 = white border, 1 = board face colour, 2 = steel posts
         private const int SlotBorder = 0, SlotFace = 1, SlotPost = 2;
 
-        // Shared board meshes (one per board size), built the first time they are needed
-        private static Mesh greenBoardMesh;
-        private static Mesh brownBoardMesh;
+        // Shared board meshes, one per board size (width step and height), built the first time each is needed
+        private static readonly Dictionary<Vector2, Mesh> boardMeshes = new Dictionary<Vector2, Mesh>();
 
         // The lettering material: the theme's Curved Text material, with the font's letter atlas plugged in
         private static Material textMaterial;
@@ -58,26 +80,91 @@ namespace InfiniteRoad.World
         public static void Create(Transform parent, WorldTheme theme, RoadSign sign, float localZ)
         {
             bool brown = sign.kind == RoadSignKind.Landmark;
-            Vector2 size = brown ? BrownBoardSize : GreenBoardSize;
             float side = sign.rightSide ? 1f : -1f;
+
+            // Size the board for its name: wider for a long name, and two lines (a taller board) for a very long one
+            string title = sign.title ?? "";
+            Vector2 size = FitBoard(brown ? BrownBoardSize : GreenBoardSize, ref title, out bool twoLines);
 
             GameObject board = new GameObject("Board " + sign.title);
             board.transform.SetParent(parent, false);
-            board.transform.localPosition = new Vector3(side * BoardX, 0f, localZ);
+            board.transform.localPosition = new Vector3(side * (BoardInnerEdgeX + size.x * 0.5f), 0f, localZ);
+            board.transform.localRotation = Quaternion.Euler(0f, side * BoardTiltDegrees, 0f); // turned to face the runner
 
-            // The board and its posts
-            Mesh mesh = brown ? (brownBoardMesh != null ? brownBoardMesh : brownBoardMesh = BuildBoardMesh(BrownBoardSize))
-                              : (greenBoardMesh != null ? greenBoardMesh : greenBoardMesh = BuildBoardMesh(GreenBoardSize));
+            // The board and its posts (one shared mesh per board size)
+            if (!boardMeshes.TryGetValue(size, out Mesh mesh) || mesh == null)
+            {
+                mesh = BuildBoardMesh(size);
+                boardMeshes[size] = mesh;
+            }
             board.AddComponent<MeshFilter>().sharedMesh = mesh;
             board.AddComponent<MeshRenderer>().sharedMaterials = new[] { theme.plasticWhite, brown ? theme.signBrown : theme.signGreen, theme.galvanized };
 
             // The lettering, on the face of the board that looks at the runner
             float faceZ = -BoardDepth * 0.5f - 0.02f;
             float textWidth = size.x - TextMargin * 2f;
-            float titleCenterY = BoardBottom + size.y * 0.64f;
-            float subtitleCenterY = BoardBottom + size.y * 0.24f;
-            AddText(board.transform, theme, sign.title, new Vector3(0f, titleCenterY, faceZ), textWidth, size.y * 0.42f, FontStyle.Bold);
-            AddText(board.transform, theme, sign.subtitle, new Vector3(0f, subtitleCenterY, faceZ), textWidth, size.y * 0.2f, FontStyle.Normal);
+            float titleShare = twoLines ? TwoLineTitleHeightShare : TitleHeightShare;
+            float subtitleShare = twoLines ? TwoLineSubtitleHeightShare : SubtitleHeightShare;
+            float titleCenterY = BoardBottom + size.y * (twoLines ? 0.6f : 0.64f);
+            float subtitleCenterY = BoardBottom + size.y * (twoLines ? 0.17f : 0.24f);
+            AddText(board.transform, theme, title, new Vector3(0f, titleCenterY, faceZ), textWidth, size.y * titleShare, FontStyle.Bold);
+            AddText(board.transform, theme, sign.subtitle, new Vector3(0f, subtitleCenterY, faceZ), textWidth, size.y * subtitleShare, FontStyle.Normal);
+        }
+
+        // Works out the size of a board for its name, so the letters stay big:
+        //  1) a short name keeps the normal board;
+        //  2) a longer one makes the board wider (up to MaxWidenFactor times);
+        //  3) a name too long even for that is split onto two lines, on a taller board.
+        //   normalSize - the board's normal size
+        //   title      - the name; on return it holds a line break ("\n") when it was split
+        //   twoLines   - true when the name was split
+        private static Vector2 FitBoard(Vector2 normalSize, ref string title, out bool twoLines)
+        {
+            twoLines = false;
+            float maxWidth = normalSize.x * MaxWidenFactor;
+            float letterHeight = normalSize.y * TitleHeightShare;            // the height the name is meant to have
+            float wanted = TextAspect(title) * letterHeight + TextMargin * 2f; // board width that gives it that height
+
+            if (wanted > maxWidth && title.IndexOf(' ') > 0)
+            {
+                // Too long: split at the space nearest the middle, so both lines are about as long
+                int middle = title.Length / 2;
+                int split = -1;
+                for (int i = 0; i < title.Length; i++)
+                {
+                    if (title[i] == ' ' && (split < 0 || Mathf.Abs(i - middle) < Mathf.Abs(split - middle))) split = i;
+                }
+                string first = title.Substring(0, split), second = title.Substring(split + 1);
+                title = first + "\n" + second;
+                twoLines = true;
+
+                float tallHeight = normalSize.y * TwoLineHeightFactor;
+                float lineHeight = tallHeight * TwoLineTitleHeightShare * 0.5f;
+                wanted = Mathf.Max(TextAspect(first), TextAspect(second)) * lineHeight + TextMargin * 2f;
+                return new Vector2(RoundWidth(Mathf.Clamp(wanted, normalSize.x, maxWidth)), tallHeight);
+            }
+            return new Vector2(RoundWidth(Mathf.Clamp(wanted, normalSize.x, maxWidth)), normalSize.y);
+        }
+
+        // Rounds a board width up to the next WidthStep (so similar boards share a mesh)
+        private static float RoundWidth(float width)
+        {
+            return Mathf.Ceil(width / WidthStep) * WidthStep;
+        }
+
+        // How many times wider than tall a line of bold lettering is (from the font's letter widths)
+        private static float TextAspect(string content)
+        {
+            if (string.IsNullOrEmpty(content)) return 0f;
+            Font font = GameFont.Get();
+            if (font == null) return content.Length * 0.6f; // no font (should not happen): about 0.6 of a letter height each
+            font.RequestCharactersInTexture(content, TextFontSize, FontStyle.Bold);
+            float width = 0f;
+            foreach (char letter in content)
+            {
+                if (font.GetCharacterInfo(letter, out CharacterInfo info, TextFontSize, FontStyle.Bold)) width += info.advance;
+            }
+            return width / TextFontSize;
         }
 
         // Builds a board without posts, for overhead gantries: a white border and a green face centred on

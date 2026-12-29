@@ -1,0 +1,17 @@
+Animal call recordings (Assets/_Game/Resources/AnimalCalls)
+===========================================================
+All recordings are released under CC0 1.0 (public domain) on Freesound.org.
+CC0 needs no attribution; the authors are thanked here anyway.
+Each recording was cut to its best 1-2 seconds, cleaned of steady background noise,
+resampled to 22050 Hz mono and set to the same loudness.
+
+File          Part used     Source
+cow.wav       7.00-9.30 s   "Cow moo #8" by spurioustransients - https://freesound.org/people/spurioustransients/sounds/513565/
+peacock.wav   1.50-2.95 s   "Peacock call" by richwise - https://freesound.org/people/richwise/sounds/810711/
+camel.wav     17.85-19.90 s "Camel.mp3" by jlseagull - https://freesound.org/people/jlseagull/sounds/685761/
+deer.wav      7.45-9.30 s   "Deers barking at sunset" by mattl83 - https://freesound.org/people/mattl83/sounds/710264/
+monkey.wav    25.95-28.25 s "siamang monkeys" by ikbenraar - https://freesound.org/people/ikbenraar/sounds/819670/
+yak.wav       4.60-6.60 s   "Yak grunts" by ali.g - https://freesound.org/people/ali.g/sounds/834331/
+elephant.wav  0.42-2.75 s   "elephant_trumpeting" by okaywhatever444 - https://freesound.org/people/okaywhatever444/sounds/885934/
+rhino.wav     0.00-1.95 s   "Indian rhinoceros (Rhinoceros unicornis)" by Breviceps - https://freesound.org/people/Breviceps/sounds/535810/
+tiger.wav     whole file    "tiger_roar.wav" by Vaporpup - https://freesound.org/people/Vaporpup/sounds/571288/

@@ -153,7 +153,7 @@ namespace InfiniteRoad.World
         // ---------- Animals beside the road ----------
 
         // Chance that a chunk of open countryside has a group of animals in its fields
-        private const float AnimalChance = 0.22f; // often enough to see each state's animals, but not on every stretch
+        private const float AnimalChance = 0.15f; // now and then: each state's animals still show up, but the road is not crowded with herds
 
         // Animals stand in the fields this far from the road centre (meters): close enough to see well,
         // clear of the road, the shoulder and the roadside trees
