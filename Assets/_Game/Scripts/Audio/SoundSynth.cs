@@ -234,6 +234,112 @@ namespace InfiniteRoad.Audio
             return clip;
         }
 
+        // ------------------------------------------------------------------
+        // Animal voices
+        // ------------------------------------------------------------------
+
+        // How an animal's call is shaped. A real call is made like a voice: the throat buzzes (a pitch with
+        // MANY harmonics), the mouth and nose make some of those harmonics loud ("formants", which give the
+        // vowel: "ooo", "aaa", "eee"), and there is always some breath and some unsteadiness in it.
+        // Plain sine tones with none of this sound like electronic beeps ("tiu tiu"), which is why calls use this.
+        public struct VoiceShape
+        {
+            public float startHz;      // pitch at the start of the call
+            public float peakHz;       // pitch at its highest (or lowest) point
+            public float endHz;        // pitch at the end
+            public float peakAt;       // where in the call (0..1) the peak pitch comes
+            public float formant1Hz;   // the first mouth resonance (low = "ooo", high = "aaa")
+            public float formant2Hz;   // the second mouth resonance (low = "ooo", high = "eee")
+            public float breathiness;  // 0 = a clean voice, 1 = mostly breath (a snort or a hiss)
+            public float jitter;       // natural pitch unsteadiness (0.02 = 2 %): real throats are never steady
+            public float growlHz;      // speed of a rough "rrr" in the voice (0 = none)
+            public float growlDepth;   // strength of that roughness (0..1)
+            public float attackSeconds;  // how long the call takes to swell in
+            public float releaseSeconds; // how long it takes to die away at the end
+        }
+
+        // Width of each mouth resonance (Hz): narrow sounds whistly, wide sounds natural
+        private const float FormantWidthHz = 260f;
+
+        // How loud harmonics far from both resonances still are (so the voice never turns into a pure whistle)
+        private const float FormantFloor = 0.06f;
+
+        // At most this many harmonics are added (enough for a rich voice, cheap enough to build on a phone)
+        private const int VoiceHarmonics = 28;
+
+        // How fast the natural pitch unsteadiness drifts (per second): slow, like a real voice
+        private const float JitterDriftRate = 9f;
+
+        // The breath's brightness (0..1 for a one-pole filter): softer than plain hiss
+        private const float BreathBrightness = 0.35f;
+
+        // Adds one animal call shaped by a VoiceShape (see above), "durationSeconds" long
+        public static void AddVoice(float[] buffer, float startSeconds, float durationSeconds, float gain, VoiceShape voice, System.Random random)
+        {
+            int start = ToSamples(startSeconds);
+            int length = Mathf.Max(1, ToSamples(durationSeconds));
+            int attack = Mathf.Max(1, ToSamples(voice.attackSeconds));
+            int release = Mathf.Clamp(ToSamples(voice.releaseSeconds), 1, length);
+            double phase = 0.0;         // how far through the throat's wave we are (in cycles)
+            float drift = 0f;           // the slowly wandering pitch unsteadiness
+            float driftTarget = 0f;     // where the unsteadiness is wandering to
+            float breath = 0f;          // the softened breath noise
+            float driftStep = JitterDriftRate / SampleRate;
+
+            for (int n = 0; n < length; n++)
+            {
+                float t = (float)n / length; // 0 at the start of the call, 1 at the end
+
+                // The pitch: start -> peak -> end, sliding smoothly (eased) between them
+                float pitch;
+                if (t < voice.peakAt)
+                {
+                    float u = voice.peakAt > 0f ? t / voice.peakAt : 1f;
+                    pitch = Mathf.Lerp(voice.startHz, voice.peakHz, u * u * (3f - 2f * u));
+                }
+                else
+                {
+                    float u = voice.peakAt < 1f ? (t - voice.peakAt) / (1f - voice.peakAt) : 1f;
+                    pitch = Mathf.Lerp(voice.peakHz, voice.endHz, u * u * (3f - 2f * u));
+                }
+
+                // Natural unsteadiness: every so often pick a new random target and drift towards it
+                if (random.NextDouble() < driftStep) driftTarget = (float)(random.NextDouble() * 2.0 - 1.0);
+                drift += (driftTarget - drift) * 0.0015f;
+                pitch *= 1f + voice.jitter * drift;
+                phase += pitch / SampleRate;
+
+                // The throat's buzz, with each harmonic made louder or softer by the mouth's resonances
+                float sample = 0f;
+                for (int h = 1; h <= VoiceHarmonics; h++)
+                {
+                    float frequency = pitch * h;
+                    if (frequency >= MaxFrequency) break;
+                    float near1 = (frequency - voice.formant1Hz) / FormantWidthHz;
+                    float near2 = (frequency - voice.formant2Hz) / FormantWidthHz;
+                    float loudness = 1f / (1f + near1 * near1) + 0.7f / (1f + near2 * near2) + FormantFloor;
+                    sample += loudness / h * Mathf.Sin((float)(2.0 * System.Math.PI * phase * h)) * 2f;
+                }
+
+                // Breath: soft noise mixed in
+                breath += BreathBrightness * ((float)(random.NextDouble() * 2.0 - 1.0) - breath);
+                sample = sample * (1f - voice.breathiness) + breath * voice.breathiness * 2.5f;
+
+                // Growl: a fast, rough wobble in loudness ("rrr")
+                if (voice.growlHz > 0f)
+                {
+                    float growl = 0.5f + 0.5f * Mathf.Sin(2f * Mathf.PI * voice.growlHz * n / SampleRate);
+                    sample *= 1f - voice.growlDepth * growl;
+                }
+
+                // Swell in, and die away smoothly
+                float shape = 1f;
+                if (n < attack) shape *= (float)n / attack;
+                if (n > length - release) shape *= (float)(length - n) / release;
+                Write(buffer, start + n, sample * shape * gain, false);
+            }
+        }
+
         // Adds one sample at a position; loops round to the start when "wrap" is on, otherwise ignores the overflow
         private static void Write(float[] buffer, int position, float value, bool wrap)
         {
