@@ -85,11 +85,11 @@ namespace InfiniteRoad.Audio
                 case Sfx.Denied: return 0.4f;   // a buzzy sound: kept soft so it never feels like a telling-off
                 case Sfx.River: return 0.9f;    // the game's music and engines go quieter, so the water is clearly heard
                 case Sfx.AnimalPeacock: return 0.45f; // a high call carries well: softer than the others
+                case Sfx.AnimalMonkey: return 0.4f;   // the monkey recording is a busy, noisy whoop: kept softest
                 case Sfx.AnimalCow:
                 case Sfx.AnimalCamel:
                 case Sfx.AnimalElephant:
                 case Sfx.AnimalDeer:
-                case Sfx.AnimalMonkey:
                 case Sfx.AnimalYak:
                 case Sfx.AnimalRhino:
                 case Sfx.AnimalTiger: return 0.7f; // the animal is the star for a moment (the rest goes quieter), but never loud

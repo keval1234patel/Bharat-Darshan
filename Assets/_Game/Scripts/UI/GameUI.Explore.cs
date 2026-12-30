@@ -43,6 +43,7 @@ namespace InfiniteRoad.UI
         private StateFacts stateWaiting;         // a state card waiting for the screen to be free (null = none)
         private float stateWaitingFrom;          // it may not show before this time (real seconds)
         private StateFacts showcaseStartedFor;   // the state whose famous thing already flew in (the card follows it)
+        private StateFacts showcaseLaterFor;     // a state entered just before a road split: its famous thing flies in after the split
         private readonly HashSet<string> statesShownThisRun = new HashSet<string>(); // each state's card once per run
 
         // ---------- Road quiz ----------
@@ -88,6 +89,7 @@ namespace InfiniteRoad.UI
         private void UpdateExplore(GameManager game, JourneyManager journey)
         {
             TryShowWaitingStateCard();
+            TryPlayLaterShowcase();
             AnimateStateCard(game);
             UpdateQuiz(game, journey);
             UpdateMissionKm(game, journey);
@@ -101,12 +103,18 @@ namespace InfiniteRoad.UI
         private void OnExploreRunStarted()
         {
             statesShownThisRun.Clear();
+            showcaseLaterFor = null;
+            ResetStateWords();
+            LearnedFacts.StartTrip(); // the trip quiz asks only about this run's cards
+            ResetTripQuiz();
             CityData start = CurrentStartCity();
             OnMissionsRunStarted(start != null ? start.state : null); // one-run missions start again
             if (start == null) return;
             IndiaProgress.AddCity(start.id);
             IndiaProgress.AddState(start.state);
             QueueStateCard(start.state, StartStateCardDelay);
+            // The starting state's word follows its card (no famous things: the player chose this city)
+            QueueHighlights(start.name, start.state, new CityHighlight[0], null, start.state);
         }
 
         // A town was passed: record its state (and a city's passport stamp). Returns true if the city is a NEW stamp.
@@ -143,17 +151,23 @@ namespace InfiniteRoad.UI
             GameManager game = GameManager.Instance;
             if (game == null || game.State != GameState.Running) return;
             if (Time.unscaledTime < stateWaitingFrom) return;
+            if (!StillInState(stateWaiting.name))
+            {
+                stateWaiting = null; // the runner has already left that state: a "welcome" now would be wrong
+                return;
+            }
             if (stateCardTimer > 0f || cityCardTimer > 0f || famousTimer > 0f || toastTimer > 0f) return;
             if (forkPrompt != null && forkPrompt.activeSelf) return;
 
             // First the state's famous thing flies down from the sky; the card comes once it has gone
             if (showcaseStartedFor != stateWaiting)
             {
-                // Not just before a road split: the "choose your road" box and the quiz would cover the model.
-                // The show (and the card after it) waits until the road has been chosen.
-                if (ForkPromptDueDuringShowcase()) return;
+                // Just before a road split the "choose your road" box and the quiz would cover the model:
+                // the welcome card comes now (the player is entering the state now), and the model flies in
+                // after the road has been chosen.
                 showcaseStartedFor = stateWaiting;
-                if (StateShowcase.Play(stateWaiting.name))
+                if (ForkPromptDueDuringShowcase()) showcaseLaterFor = stateWaiting;
+                else if (StateShowcase.Play(stateWaiting.name))
                 {
                     Speech.Speak("Look! The " + StateShowcase.TitleFor(stateWaiting.name) + "!", Speech.StateTag);
                     return;
@@ -166,6 +180,36 @@ namespace InfiniteRoad.UI
             stateWaiting = null;
             stateCardTimer = StateCardDuration;
             GameAudio.Play(Sfx.FamousChime);
+        }
+
+        // After a road split: the famous thing of a state entered just before it flies in now
+        // (only while still in that state, and when nothing else is on screen)
+        private void TryPlayLaterShowcase()
+        {
+            if (showcaseLaterFor == null) return;
+            GameManager game = GameManager.Instance;
+            if (game == null || game.State != GameState.Running) return;
+            if (!StillInState(showcaseLaterFor.name))
+            {
+                showcaseLaterFor = null; // left the state already: the model would be out of place
+                return;
+            }
+            if (stateWaiting != null || stateCardTimer > 0f || cityCardTimer > 0f || famousTimer > 0f || toastTimer > 0f) return;
+            if (StateShowcase.Playing || (forkPrompt != null && forkPrompt.activeSelf) || ForkPromptDueDuringShowcase()) return;
+            if (StateShowcase.Play(showcaseLaterFor.name))
+            {
+                Speech.Speak("Look! The " + StateShowcase.TitleFor(showcaseLaterFor.name) + "!", Speech.StateTag);
+            }
+            showcaseLaterFor = null;
+        }
+
+        // True while the runner is still in a state (judged by the last town passed; true when that is unknown)
+        private static bool StillInState(string stateName)
+        {
+            JourneyManager journey = JourneyManager.Instance;
+            TownData last = journey != null ? journey.LastReached : null;
+            if (last == null || string.IsNullOrEmpty(last.state)) return true;
+            return string.Equals(last.state, stateName, System.StringComparison.OrdinalIgnoreCase);
         }
 
         // Extra meters of road kept clear after the showcase ends, before the "choose your road" box may appear
@@ -186,6 +230,7 @@ namespace InfiniteRoad.UI
         private void FillStateCard(StateFacts facts)
         {
             stateCardName.text = facts.name.ToUpperInvariant();
+            FitOneLine(stateCardName, 78, 24); // "DADRA AND NAGAR HAVELI AND DAMAN AND DIU" shrinks instead of wrapping over the card
             stateCardGreeting.text = facts.greeting + "   ·   that's hello in " + FirstLanguage(facts.language);
             stateCardFacts.text =
                 "<b>Capital:</b>  " + facts.capital + "\n" +
@@ -297,13 +342,45 @@ namespace InfiniteRoad.UI
                     quizForkKey = key;
                     CityData first = Random.value < 0.5f ? journey.LeftOption.to : journey.RightOption.to;
                     CityData second = first == journey.LeftOption.to ? journey.RightOption.to : journey.LeftOption.to;
-                    quizCurrent = IndiaFacts.Quiz(first.id) ?? IndiaFacts.Quiz(second.id);
+                    quizCurrent = NextQuizQuestion(first, second) ?? NextQuizQuestion(second, first);
                     if (quizCurrent != null) SetUpQuizAnswers(journey.LeftOption.to, journey.RightOption.to);
                 }
             }
             bool show = forkShowing && quizCurrent != null && game.State == GameState.Running && !QuizClosed();
             if (quizBox.activeSelf != show) quizBox.SetActive(show);
             if (show) AnimateQuizClose();
+        }
+
+        // Saved key prefix of each city's turn in its question pool ("quiz_turn_agra" = 3)
+        private const string QuizTurnKeyPrefix = "quiz_turn_";
+
+        // The next question about a city, taking turns through all its questions (saved, so the same one
+        // does not come back until all the others have been asked). Questions whose answer would also fit
+        // the other road's city (both famous for "Ganga Aarti") are skipped. Null when the city has none.
+        private static CityQuiz NextQuizQuestion(CityData city, CityData otherCity)
+        {
+            List<CityQuiz> pool = IndiaFacts.QuizPool(city.id, city.name);
+            if (pool.Count == 0) return null;
+
+            // Names the other city is also famous for (in lower case)
+            HashSet<string> otherFamous = new HashSet<string>();
+            foreach (CityHighlight highlight in IndiaFacts.CityHighlights(otherCity.id))
+            {
+                if (highlight != null && !string.IsNullOrEmpty(highlight.name)) otherFamous.Add(highlight.name.ToLowerInvariant());
+            }
+
+            string turnKey = QuizTurnKeyPrefix + city.id;
+            int turn = PlayerPrefs.GetInt(turnKey, 0);
+            for (int step = 0; step < pool.Count; step++)
+            {
+                CityQuiz candidate = pool[(turn + step) % pool.Count];
+                if (!string.IsNullOrEmpty(candidate.famous) && candidate.famous.IndexOf(',') < 0 &&
+                    otherFamous.Contains(candidate.famous.ToLowerInvariant())) continue; // would fit both roads
+                PlayerPrefs.SetInt(turnKey, (turn + step + 1) % pool.Count); // next time: the one after this
+                PlayerPrefs.Save();
+                return candidate;
+            }
+            return null; // every question would fit both roads
         }
 
         // True once the answered box has finished sliding away

@@ -6,11 +6,11 @@ using UnityEngine.UI;
 namespace InfiniteRoad.UI
 {
     // Sound settings (the rest of GameUI is in GameUI.cs and the other GameUI.*.cs files):
-    // three switches, "MUSIC ON/OFF", "SOUND ON/OFF" and "VOICE ON/OFF", on the start screen (top left, one under
-    // the other, so they never reach the SHOP button on narrow phones) and on the pause screen (side by side).
-    //  - MUSIC: the background music
-    //  - SOUND: every sound effect (jumps, coins, crashes, buttons) and the vehicles' engines and horns
-    //  - VOICE: the phone reading the facts on the cards out loud
+    // two switches, "SOUND ON/OFF" and "VOICE ON/OFF", on the start screen (top left, one under the other,
+    // so they never reach the SHOP button on narrow phones) and on the pause screen (side by side).
+    //  - SOUND: everything you hear except the voice: the music, coins, jumps, crashes, buttons, engines and horns,
+    //           and the animals' calls and the river's water
+    //  - VOICE: the phone talking about the places (reading the facts on the cards out loud)
     // The choice is saved on the phone by GameAudio.
     public partial class GameUI
     {
@@ -20,10 +20,10 @@ namespace InfiniteRoad.UI
         private const float SoundButtonGap = 20f;
 
         // Which setting a switch changes
-        private enum SoundSetting { Music, Sound, Voice }
+        private enum SoundSetting { Sound, Voice }
 
         // How many switches there are in a row or column (one per setting)
-        private const int SoundSwitchCount = 3;
+        private const int SoundSwitchCount = 2;
 
         // One switch on screen: its background, its label, and which setting it changes
         private struct SoundSwitch
@@ -39,7 +39,7 @@ namespace InfiniteRoad.UI
         // The width of the switches side by side (for centring them)
         private static float SoundSwitchesRowWidth => SoundButtonWidth * SoundSwitchCount + SoundButtonGap * (SoundSwitchCount - 1);
 
-        // Builds the MUSIC, SOUND and VOICE switches, side by side or one under the other.
+        // Builds the SOUND and VOICE switches, side by side or one under the other.
         // anchor: the point of the parent they hang from; firstMin: the bottom-left corner of the first switch from that point.
         private void BuildSoundSwitches(RectTransform parent, Vector2 anchor, Vector2 firstMin, bool stacked)
         {
@@ -76,8 +76,12 @@ namespace InfiniteRoad.UI
         {
             switch (setting)
             {
-                case SoundSetting.Music: GameAudio.SetMusicOn(!GameAudio.MusicOn); break;
-                case SoundSetting.Sound: GameAudio.SetSoundOn(!GameAudio.SoundOn); break;
+                case SoundSetting.Sound:
+                    // Music and sound effects go on or off together
+                    bool turnOn = !IsSoundSettingOn(SoundSetting.Sound);
+                    GameAudio.SetMusicOn(turnOn);
+                    GameAudio.SetSoundOn(turnOn);
+                    break;
                 default: GameAudio.SetVoiceOn(!GameAudio.VoiceOn); break;
             }
         }
@@ -87,8 +91,8 @@ namespace InfiniteRoad.UI
         {
             switch (setting)
             {
-                case SoundSetting.Music: return GameAudio.MusicOn;
-                case SoundSetting.Sound: return GameAudio.SoundOn;
+                // On if anything is still playing (a player of an older version may have turned off only one of them)
+                case SoundSetting.Sound: return GameAudio.MusicOn || GameAudio.SoundOn;
                 default: return GameAudio.VoiceOn;
             }
         }

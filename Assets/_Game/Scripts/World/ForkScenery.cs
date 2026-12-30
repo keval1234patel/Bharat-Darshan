@@ -107,6 +107,13 @@ namespace InfiniteRoad.World
 
         // Material slots of the split mesh
         private const int SlotField = 0, SlotShoulder = 1, SlotAsphalt = 2, SlotPaint = 3, SlotStripes = 4;
+        private const int SplitSlotCount = 5;
+
+        // Names of the split's parts that can be removed once a road is chosen: each new road (asphalt, shoulders,
+        // lane lines) and the striped posts between the two roads
+        private const string LeftBranchName = "Road split branch left";
+        private const string RightBranchName = "Road split branch right";
+        private const string BollardsName = "Road split bollards";
 
         // Builds the overhead gantry sign inside a chunk at localZ, with the two choices written on it
         public static void CreateGantry(Transform chunk, WorldTheme theme, float localZ,
@@ -178,8 +185,9 @@ namespace InfiniteRoad.World
             chunk.Prepare(BranchLength); // the chunk "ends" where its branch ends
             List<Mesh> owned = chunk.OwnedMeshes;
 
-            MeshBuilder builder = new MeshBuilder(5);
+            MeshBuilder builder = new MeshBuilder(SplitSlotCount);
             MeshBuilder trees = new MeshBuilder(HighwayBuilder.TreeSlotCount);
+            Material[] splitMaterials = { theme.fieldGreen, theme.shoulder, theme.asphalt, theme.lanePaint, theme.hazardStripes };
 
             // Fields all around (under the roads too)
             float groundLength = GroundBehind + GroundAhead;
@@ -188,8 +196,12 @@ namespace InfiniteRoad.World
 
             foreach (float side in new[] { -1f, 1f })
             {
+                // Each new road is its own object, so the road NOT chosen can be removed (see RemoveUnusedBranch)
                 float lift = side > 0f ? RightRoadLift : 0f;
-                AddBranchRoad(builder, side, lift);
+                MeshBuilder road = new MeshBuilder(SplitSlotCount);
+                AddBranchRoad(road, side, lift);
+                HighwayBuilder.CreateMeshObject(side < 0f ? LeftBranchName : RightBranchName, chunk.transform,
+                    road.Build("RoadSplitBranch"), splitMaterials, owned, false);
 
                 // Trees along both sides of the branch (the inner side only once the two roads are apart)
                 for (float s = FirstTreeZ; s < BranchLength; s += TreeSpacing)
@@ -208,16 +220,33 @@ namespace InfiniteRoad.World
             trees.ResetTransform();
 
             // Striped bollards in the middle, where the two roads have separated (halfway between them)
+            MeshBuilder bollards = new MeshBuilder(SplitSlotCount);
             for (float s = BollardsFromZ; s < BollardsFromZ + BollardsUntilZ; s += BollardSpacing)
             {
                 BranchFrame(1f, s, out Vector3 point, out float heading);
-                builder.AddCylinder(new Vector3(0f, 0f, point.z), BollardRadius, BollardHeight, 8, SlotStripes);
+                bollards.AddCylinder(new Vector3(0f, 0f, point.z), BollardRadius, BollardHeight, 8, SlotStripes);
             }
+            HighwayBuilder.CreateMeshObject(BollardsName, chunk.transform, bollards.Build("RoadSplitBollards"), splitMaterials, owned, false);
 
-            HighwayBuilder.CreateMeshObject("Road split", chunk.transform, builder.Build("RoadSplit"),
-                new[] { theme.fieldGreen, theme.shoulder, theme.asphalt, theme.lanePaint, theme.hazardStripes }, owned, false);
+            HighwayBuilder.CreateMeshObject("Road split", chunk.transform, builder.Build("RoadSplit"), splitMaterials, owned, false);
             HighwayBuilder.CreateMeshObject("Road split trees", chunk.transform, trees.Build("RoadSplitTrees"),
                 HighwayBuilder.TreeMaterials(theme), owned, true);
+        }
+
+        // Once a road is chosen, removes the other one (and the posts between them). Right after the split the
+        // two roads still overlap, and as the world turns onto the chosen road the other road's white edge line
+        // and lane dashes would cut across it and run off over the fields - it looked like the road's border
+        // was going off the road. The fields and trees stay.
+        //   chosenSide - -1 the left road was chosen, +1 the right road
+        public static void RemoveUnusedBranch(TrackChunk split, int chosenSide)
+        {
+            if (split == null) return;
+            string unusedName = chosenSide < 0 ? RightBranchName : LeftBranchName;
+            foreach (string partName in new[] { unusedName, BollardsName })
+            {
+                Transform part = split.transform.Find(partName);
+                if (part != null) Object.Destroy(part.gameObject); // its mesh is freed with the chunk (OwnedMeshes)
+            }
         }
 
         // The direction of a branch (degrees around the up axis, + = right) at distance s along it:

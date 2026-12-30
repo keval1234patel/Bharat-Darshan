@@ -8,7 +8,11 @@
    "food": "Pesarattu and spicy Andhra meals",
    "dance": "Kuchipudi",
    "festival": "Sankranti",
-   "fact": "The Tirumala temple near Tirupati is visited by tens of thousands of people every day."
+   "fact": "The Tirumala temple near Tirupati is visited by tens of thousands of people every day.",
+   "word": "Dhanyavadalu",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Telugu",
+   "wordNote": ""
   },
   {
    "name": "Arunachal Pradesh",
@@ -18,7 +22,11 @@
    "food": "Thukpa and bamboo-shoot dishes",
    "dance": "The Yak Dance",
    "festival": "Losar and Solung",
-   "fact": "The 'land of the rising sun': India's first sunrise is seen at Dong village here."
+   "fact": "The 'land of the rising sun': India's first sunrise is seen at Dong village here.",
+   "word": "Arunachal",
+   "wordMeaning": "Land of the dawn-lit mountains",
+   "wordLanguage": "Sanskrit",
+   "wordNote": "India's first sunrise is seen here!"
   },
   {
    "name": "Assam",
@@ -28,7 +36,11 @@
    "food": "Assam tea and pitha (rice cakes)",
    "dance": "Bihu",
    "festival": "Bihu",
-   "fact": "Kaziranga National Park in Assam is home to about two-thirds of all the one-horned rhinos in the world."
+   "fact": "Kaziranga National Park in Assam is home to about two-thirds of all the one-horned rhinos in the world.",
+   "word": "Dhonyobad",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Assamese",
+   "wordNote": ""
   },
   {
    "name": "Bihar",
@@ -38,7 +50,11 @@
    "food": "Litti chokha",
    "dance": "Jat-Jatin",
    "festival": "Chhath Puja",
-   "fact": "Nalanda in Bihar was one of the world's first great universities, over 1,500 years ago."
+   "fact": "Nalanda in Bihar was one of the world's first great universities, over 1,500 years ago.",
+   "word": "Ka haal ba?",
+   "wordMeaning": "How are you?",
+   "wordLanguage": "Bhojpuri",
+   "wordNote": ""
   },
   {
    "name": "Chandigarh",
@@ -48,7 +64,11 @@
    "food": "Chole bhature",
    "dance": "Bhangra",
    "festival": "Baisakhi",
-   "fact": "One of India's first planned cities. Its Rock Garden was built by Nek Chand from broken bangles, tiles and scrap."
+   "fact": "One of India's first planned cities. Its Rock Garden was built by Nek Chand from broken bangles, tiles and scrap.",
+   "word": "Ki haal aa?",
+   "wordMeaning": "How are you?",
+   "wordLanguage": "Punjabi",
+   "wordNote": ""
   },
   {
    "name": "Chhattisgarh",
@@ -58,7 +78,11 @@
    "food": "Chila and fara",
    "dance": "Panthi",
    "festival": "Bastar Dussehra, which lasts 75 days",
-   "fact": "Chitrakote Falls on the Indravati river is called the Niagara of India."
+   "fact": "Chitrakote Falls on the Indravati river is called the Niagara of India.",
+   "word": "Bore Baasi",
+   "wordMeaning": "Rice soaked in water overnight",
+   "wordLanguage": "Chhattisgarhi",
+   "wordNote": "A cool breakfast on hot days."
   },
   {
    "name": "Dadra and Nagar Haveli and Daman and Diu",
@@ -68,7 +92,11 @@
    "food": "Fish curry and Gujarati thali",
    "dance": "Tarpa, a dance of the Warli people",
    "festival": "Navratri and Diwali",
-   "fact": "Daman was a Portuguese town for about 400 years; its old fort walls still stand by the sea."
+   "fact": "Daman was a Portuguese town for about 400 years; its old fort walls still stand by the sea.",
+   "word": "Obrigado",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Portuguese",
+   "wordNote": "Still known here from Portuguese times."
   },
   {
    "name": "Delhi",
@@ -78,7 +106,11 @@
    "food": "Chole bhature and parathas",
    "dance": "Kathak shows from all over India",
    "festival": "The Republic Day parade on 26 January",
-   "fact": "The Qutub Minar in Delhi is about 73 metres tall: the tallest brick minaret in the world."
+   "fact": "The Qutub Minar in Delhi is about 73 metres tall: the tallest brick minaret in the world.",
+   "word": "Shukriya",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Hindi and Urdu",
+   "wordNote": ""
   },
   {
    "name": "Goa",
@@ -88,7 +120,11 @@
    "food": "Fish curry rice and bebinca (a layered cake)",
    "dance": "Dekhni and Fugdi",
    "festival": "Goa Carnival and Shigmo",
-   "fact": "India's smallest state by area. Its old Portuguese churches are World Heritage Sites."
+   "fact": "India's smallest state by area. Its old Portuguese churches are World Heritage Sites.",
+   "word": "Dev borem korum",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Konkani",
+   "wordNote": "It really means 'God bless you'."
   },
   {
    "name": "Gujarat",
@@ -98,7 +134,11 @@
    "food": "Dhokla and thepla",
    "dance": "Garba",
    "festival": "Navratri and the Uttarayan kite festival",
-   "fact": "Gir forest is the only place in the world where wild Asiatic lions live."
+   "fact": "Gir forest is the only place in the world where wild Asiatic lions live.",
+   "word": "Aavjo",
+   "wordMeaning": "Goodbye",
+   "wordLanguage": "Gujarati",
+   "wordNote": "It really means 'please come again'!"
   },
   {
    "name": "Haryana",
@@ -108,7 +148,11 @@
    "food": "Bajra roti with white butter, and lassi",
    "dance": "Phag",
    "festival": "Teej",
-   "fact": "Kurukshetra in Haryana is where the Bhagavad Gita was told, in the Mahabharata."
+   "fact": "Kurukshetra in Haryana is where the Bhagavad Gita was told, in the Mahabharata.",
+   "word": "Ke haal se?",
+   "wordMeaning": "How are you?",
+   "wordLanguage": "Haryanvi",
+   "wordNote": ""
   },
   {
    "name": "Himachal Pradesh",
@@ -118,7 +162,11 @@
    "food": "Siddu (steamed bread) and Himachali dham",
    "dance": "Nati",
    "festival": "Kullu Dussehra",
-   "fact": "The Atal Tunnel near Manali is over 9 km long, the longest highway tunnel this high up in the world."
+   "fact": "The Atal Tunnel near Manali is over 9 km long, the longest highway tunnel this high up in the world.",
+   "word": "Pahad",
+   "wordMeaning": "Mountain",
+   "wordLanguage": "Hindi",
+   "wordNote": "Himachal is full of them!"
   },
   {
    "name": "Jammu and Kashmir",
@@ -128,7 +176,11 @@
    "food": "Kahwa (saffron tea) and Kashmiri pulao",
    "dance": "Rouf",
    "festival": "Eid, Lohri and the spring Tulip Festival",
-   "fact": "Saffron, the costliest spice in the world, grows in the purple fields of Pampore near Srinagar."
+   "fact": "Saffron, the costliest spice in the world, grows in the purple fields of Pampore near Srinagar.",
+   "word": "Kangri",
+   "wordMeaning": "A clay pot of hot coals",
+   "wordLanguage": "Kashmiri",
+   "wordNote": "Kept under the cloak to stay warm in winter."
   },
   {
    "name": "Jharkhand",
@@ -138,7 +190,11 @@
    "food": "Dhuska",
    "dance": "Chhau",
    "festival": "Sarhul, the spring flower festival",
-   "fact": "Jharkhand means land of forests, and it is rich in coal and iron."
+   "fact": "Jharkhand means land of forests, and it is rich in coal and iron.",
+   "word": "Sohrai",
+   "wordMeaning": "The harvest festival",
+   "wordLanguage": "Santali",
+   "wordNote": "Houses are painted with animals and flowers for it."
   },
   {
    "name": "Karnataka",
@@ -148,7 +204,11 @@
    "food": "Masala dosa and Mysore pak",
    "dance": "Yakshagana",
    "festival": "Mysuru Dasara",
-   "fact": "Hampi in Karnataka was the capital of the great Vijayanagara empire."
+   "fact": "Hampi in Karnataka was the capital of the great Vijayanagara empire.",
+   "word": "Dhanyavadagalu",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Kannada",
+   "wordNote": ""
   },
   {
    "name": "Kerala",
@@ -158,7 +218,11 @@
    "food": "Appam with stew, and sadya served on a banana leaf",
    "dance": "Kathakali and Mohiniyattam",
    "festival": "Onam, with its snake-boat races",
-   "fact": "Kerala's backwaters are a maze of lakes and canals, travelled by houseboats called kettuvallams."
+   "fact": "Kerala's backwaters are a maze of lakes and canals, travelled by houseboats called kettuvallams.",
+   "word": "Nanni",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Malayalam",
+   "wordNote": ""
   },
   {
    "name": "Ladakh",
@@ -168,7 +232,11 @@
    "food": "Thukpa (noodle soup) and butter tea",
    "dance": "Cham, the masked dance of the monasteries",
    "festival": "Hemis Festival and Losar",
-   "fact": "Ladakh is a cold desert high behind the Himalaya, with some of the highest roads in the world."
+   "fact": "Ladakh is a cold desert high behind the Himalaya, with some of the highest roads in the world.",
+   "word": "Gompa",
+   "wordMeaning": "Monastery",
+   "wordLanguage": "Ladakhi",
+   "wordNote": "Ladakh has many gompas high on the hills."
   },
   {
    "name": "Madhya Pradesh",
@@ -178,7 +246,11 @@
    "food": "Poha and jalebi",
    "dance": "Matki",
    "festival": "Diwali and the Khajuraho Dance Festival",
-   "fact": "Called the Heart of India, it has more tigers than any other state."
+   "fact": "Called the Heart of India, it has more tigers than any other state.",
+   "word": "Jangal",
+   "wordMeaning": "Forest",
+   "wordLanguage": "Hindi",
+   "wordNote": "English took its word 'jungle' from it!"
   },
   {
    "name": "Maharashtra",
@@ -188,7 +260,11 @@
    "food": "Vada pav and puran poli",
    "dance": "Lavani",
    "festival": "Ganesh Chaturthi",
-   "fact": "The Ajanta and Ellora caves were carved out of solid rock by hand."
+   "fact": "The Ajanta and Ellora caves were carved out of solid rock by hand.",
+   "word": "Kasa aahes?",
+   "wordMeaning": "How are you?",
+   "wordLanguage": "Marathi",
+   "wordNote": ""
   },
   {
    "name": "Manipur",
@@ -198,7 +274,11 @@
    "food": "Eromba and chak-hao (black rice) kheer",
    "dance": "Manipuri Ras Lila",
    "festival": "Yaoshang and Lai Haraoba",
-   "fact": "Loktak Lake has floating islands called phumdis, and the world's only floating national park."
+   "fact": "Loktak Lake has floating islands called phumdis, and the world's only floating national park.",
+   "word": "Thagatchari",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Manipuri (Meitei)",
+   "wordNote": ""
   },
   {
    "name": "Meghalaya",
@@ -208,7 +288,11 @@
    "food": "Jadoh and pukhlein (sweet rice cakes)",
    "dance": "Shad Suk Mynsiem",
    "festival": "Wangala",
-   "fact": "Among the wettest places on Earth. People here grow bridges out of living tree roots!"
+   "fact": "Among the wettest places on Earth. People here grow bridges out of living tree roots!",
+   "word": "Meghalaya",
+   "wordMeaning": "Home of the clouds",
+   "wordLanguage": "Sanskrit",
+   "wordNote": "One of the rainiest places on Earth."
   },
   {
    "name": "Mizoram",
@@ -218,7 +302,11 @@
    "food": "Bai, a vegetable stew",
    "dance": "Cheraw, the bamboo dance",
    "festival": "Chapchar Kut",
-   "fact": "Bamboo forests cover a large part of Mizoram, one of India's greenest states."
+   "fact": "Bamboo forests cover a large part of Mizoram, one of India's greenest states.",
+   "word": "Ka lawm e",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Mizo",
+   "wordNote": ""
   },
   {
    "name": "Nagaland",
@@ -228,7 +316,11 @@
    "food": "Galho (rice porridge) and bamboo-shoot dishes",
    "dance": "Naga warrior dances",
    "festival": "Hornbill Festival",
-   "fact": "Every December all the Naga tribes meet at the Hornbill Festival near Kohima."
+   "fact": "Every December all the Naga tribes meet at the Hornbill Festival near Kohima.",
+   "word": "Morung",
+   "wordMeaning": "The village youth house",
+   "wordLanguage": "Naga",
+   "wordNote": "Where young people once learned crafts, songs and stories."
   },
   {
    "name": "Odisha",
@@ -238,7 +330,11 @@
    "food": "Pakhala bhata and rasagola",
    "dance": "Odissi",
    "festival": "Rath Yatra at Puri",
-   "fact": "The Sun Temple at Konark is shaped like a giant chariot with 24 stone wheels."
+   "fact": "The Sun Temple at Konark is shaped like a giant chariot with 24 stone wheels.",
+   "word": "Dhanyabad",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Odia",
+   "wordNote": ""
   },
   {
    "name": "Puducherry",
@@ -248,7 +344,11 @@
    "food": "Idli, dosa and fresh French bread",
    "dance": "Bharatanatyam",
    "festival": "Pongal",
-   "fact": "A French town until 1954: its streets still have French names and yellow colonial houses."
+   "fact": "A French town until 1954: its streets still have French names and yellow colonial houses.",
+   "word": "Merci",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "French",
+   "wordNote": "French is still known here from French times."
   },
   {
    "name": "Punjab",
@@ -258,7 +358,11 @@
    "food": "Makki di roti and sarson da saag",
    "dance": "Bhangra and Giddha",
    "festival": "Baisakhi",
-   "fact": "The free kitchen (langar) of the Golden Temple in Amritsar serves meals to tens of thousands of people every day."
+   "fact": "The free kitchen (langar) of the Golden Temple in Amritsar serves meals to tens of thousands of people every day.",
+   "word": "Chak de!",
+   "wordMeaning": "Come on, lift it up!",
+   "wordLanguage": "Punjabi",
+   "wordNote": "A cheer that means 'you can do it!'"
   },
   {
    "name": "Rajasthan",
@@ -268,7 +372,11 @@
    "food": "Dal baati churma",
    "dance": "Ghoomar",
    "festival": "Teej and the Pushkar camel fair",
-   "fact": "Rajasthan is India's largest state, and the Thar desert covers much of it."
+   "fact": "Rajasthan is India's largest state, and the Thar desert covers much of it.",
+   "word": "Padharo mhare des",
+   "wordMeaning": "Welcome to my land",
+   "wordLanguage": "Rajasthani",
+   "wordNote": ""
   },
   {
    "name": "Sikkim",
@@ -278,7 +386,11 @@
    "food": "Momos and thukpa",
    "dance": "Singhi Chham, the snow lion dance",
    "festival": "Losar and Saga Dawa",
-   "fact": "India's first fully organic state. Kangchenjunga, the world's third-highest mountain, stands on its border."
+   "fact": "India's first fully organic state. Kangchenjunga, the world's third-highest mountain, stands on its border.",
+   "word": "Kasto chha?",
+   "wordMeaning": "How are you?",
+   "wordLanguage": "Nepali",
+   "wordNote": ""
   },
   {
    "name": "Tamil Nadu",
@@ -288,7 +400,11 @@
    "food": "Idli, dosa and sambar",
    "dance": "Bharatanatyam",
    "festival": "Pongal",
-   "fact": "Tamil is one of the oldest languages in the world that people still speak."
+   "fact": "Tamil is one of the oldest languages in the world that people still speak.",
+   "word": "Nandri",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Tamil",
+   "wordNote": ""
   },
   {
    "name": "Telangana",
@@ -298,7 +414,11 @@
    "food": "Hyderabadi biryani",
    "dance": "Perini Sivatandavam",
    "festival": "Bathukamma, the festival of flowers",
-   "fact": "Telangana became India's newest state in 2014."
+   "fact": "Telangana became India's newest state in 2014.",
+   "word": "Ela unnaru?",
+   "wordMeaning": "How are you?",
+   "wordLanguage": "Telugu",
+   "wordNote": ""
   },
   {
    "name": "Tripura",
@@ -308,7 +428,11 @@
    "food": "Chakhwi (bamboo shoot stew) and Bengali sweets",
    "dance": "Hojagiri",
    "festival": "Kharchi Puja",
-   "fact": "The white Ujjayanta Palace in Agartala was once the home of Tripura's kings."
+   "fact": "The white Ujjayanta Palace in Agartala was once the home of Tripura's kings.",
+   "word": "Tui",
+   "wordMeaning": "Water",
+   "wordLanguage": "Kokborok",
+   "wordNote": "The name Tripura may come from 'tui', water."
   },
   {
    "name": "Uttar Pradesh",
@@ -318,7 +442,11 @@
    "food": "Lucknowi kebabs and Agra's petha",
    "dance": "Kathak",
    "festival": "Holi in Mathura and the Kumbh Mela",
-   "fact": "More people live in Uttar Pradesh than in any other state of India."
+   "fact": "More people live in Uttar Pradesh than in any other state of India.",
+   "word": "Dhanyavaad",
+   "wordMeaning": "Thank you",
+   "wordLanguage": "Hindi",
+   "wordNote": ""
   },
   {
    "name": "Uttarakhand",
@@ -328,7 +456,11 @@
    "food": "Aloo ke gutke and bal mithai",
    "dance": "Chholiya, a sword dance",
    "festival": "Kumbh Mela at Haridwar",
-   "fact": "The Ganga starts at the Gangotri glacier in Uttarakhand and enters the plains at Haridwar."
+   "fact": "The Ganga starts at the Gangotri glacier in Uttarakhand and enters the plains at Haridwar.",
+   "word": "Himalaya",
+   "wordMeaning": "Home of snow",
+   "wordLanguage": "Sanskrit",
+   "wordNote": "The Himalayas rise all across Uttarakhand."
   },
   {
    "name": "West Bengal",
@@ -338,7 +470,11 @@
    "food": "Fish curry with rice, and rosogolla",
    "dance": "Chhau and Rabindra Nritya",
    "festival": "Durga Puja",
-   "fact": "The Sundarbans mangrove forest is the home of the Royal Bengal tiger."
+   "fact": "The Sundarbans mangrove forest is the home of the Royal Bengal tiger.",
+   "word": "Kemon acho?",
+   "wordMeaning": "How are you?",
+   "wordLanguage": "Bengali",
+   "wordNote": ""
   }
  ],
  "cities": [
@@ -356,8 +492,24 @@
     {
      "name": "Qutub Minar",
      "fact": "A 73-metre tower of red and buff stone, built more than 800 years ago."
+    },
+    {
+     "name": "India Gate",
+     "fact": "A tall stone arch built to remember Indian soldiers. Thousands of their names are carved on its walls."
+    },
+    {
+     "name": "Lotus Temple",
+     "fact": "Shaped like a white lotus flower with 27 petals. People of every religion can come in and sit quietly."
+    },
+    {
+     "name": "Humayun's Tomb",
+     "fact": "A grand garden tomb built over 450 years ago. It gave the builders of the Taj Mahal their ideas."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Virat Kohli",
+    "fact": "The cricket star was born in Delhi in 1988."
+   }
   },
   {
    "id": "jaipur",
@@ -373,6 +525,18 @@
     {
      "name": "Amber Fort",
      "fact": "A hilltop fort of yellow and pink stone, with a Hall of Mirrors that sparkles like stars."
+    },
+    {
+     "name": "Pink City",
+     "fact": "In 1876 the old city was painted pink to welcome a British prince. Pink is the colour of welcome here."
+    },
+    {
+     "name": "Jantar Mantar",
+     "fact": "A park of giant stone instruments for studying the sky. Its huge sundial tells the time to about 2 seconds!"
+    },
+    {
+     "name": "Dal Baati Churma",
+     "fact": "Rajasthan's famous meal: baked wheat balls dipped in ghee, with dal and sweet crumbled churma."
     }
    ]
   },
@@ -390,6 +554,18 @@
     {
      "name": "Petha",
      "fact": "A soft, sweet candy made from ash gourd. Agra has made it for hundreds of years."
+    },
+    {
+     "name": "Agra Fort",
+     "fact": "A huge red sandstone fort. Emperor Shah Jahan spent his last years here, looking out at the Taj Mahal."
+    },
+    {
+     "name": "Fatehpur Sikri",
+     "fact": "A whole city of red stone built by Emperor Akbar, with a giant gateway called the Buland Darwaza."
+    },
+    {
+     "name": "Baby Taj",
+     "fact": "The tomb of Itmad-ud-Daulah, covered in tiny pieces of coloured stone. It is called the Baby Taj."
     }
    ]
   },
@@ -407,6 +583,18 @@
     {
      "name": "Chikankari",
      "fact": "Delicate white embroidery on light cloth, stitched by hand in Lucknow for about 400 years."
+    },
+    {
+     "name": "Rumi Darwaza",
+     "fact": "A giant gateway about 18 metres tall, built in 1784. It is also called the Turkish Gate."
+    },
+    {
+     "name": "Bhool Bhulaiya",
+     "fact": "Inside the Bara Imambara is a maze of hundreds of narrow passages. It is very easy to get lost!"
+    },
+    {
+     "name": "Galouti Kebab",
+     "fact": "Kebabs so soft they melt in your mouth. People say they were first made for a Nawab who had no teeth!"
     }
    ]
   },
@@ -424,6 +612,18 @@
     {
      "name": "Rani Mahal",
      "fact": "The queen's palace, with painted walls, is now a museum of old sculptures."
+    },
+    {
+     "name": "Rani Lakshmibai",
+     "fact": "The brave queen of Jhansi fought the British in 1857 on horseback, with her little son tied to her back."
+    },
+    {
+     "name": "Orchha",
+     "fact": "A small town near Jhansi full of old palaces and temples beside the Betwa river."
+    },
+    {
+     "name": "Ram Raja Temple",
+     "fact": "In nearby Orchha, Lord Ram is worshipped as a king, and police give him a guard of honour every day."
     }
    ]
   },
@@ -441,8 +641,24 @@
     {
      "name": "Banarasi Silk",
      "fact": "Shiny silk saris woven with gold and silver threads, worn at weddings all over India."
+    },
+    {
+     "name": "Kashi Vishwanath Temple",
+     "fact": "One of the holiest temples of Lord Shiva. Its tall spire is covered with gold."
+    },
+    {
+     "name": "Ghats of Varanasi",
+     "fact": "More than 80 long stone stairways, called ghats, lead down into the Ganga along the riverbank."
+    },
+    {
+     "name": "Sarnath",
+     "fact": "Near Varanasi, where the Buddha gave his very first teaching. India's lion emblem was found here."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Rani Lakshmibai",
+    "fact": "The brave queen of Jhansi was born in Varanasi in 1828. Her childhood name was Manu."
+   }
   },
   {
    "id": "ahmedabad",
@@ -458,8 +674,24 @@
     {
      "name": "Dhokla",
      "fact": "A soft, spongy steamed snack made from gram flour, a favourite all over Gujarat."
+    },
+    {
+     "name": "Sabarmati Ashram",
+     "fact": "Mahatma Gandhi lived here. In 1930 he set off from here on the famous Salt March to Dandi."
+    },
+    {
+     "name": "Pols of the Old City",
+     "fact": "Old neighbourhoods of carved wooden houses. Ahmedabad was India's first World Heritage City."
+    },
+    {
+     "name": "Adalaj Stepwell",
+     "fact": "A five-storey stepwell carved with flowers and elephants, built over 500 years ago to store water."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Vikram Sarabhai",
+    "fact": "The father of India's space programme was born in Ahmedabad in 1919."
+   }
   },
   {
    "id": "mumbai",
@@ -475,8 +707,24 @@
     {
      "name": "Vada Pav",
      "fact": "A spicy potato fritter in a soft bun: Mumbai's favourite quick snack."
+    },
+    {
+     "name": "Marine Drive",
+     "fact": "A long curved road by the sea. At night its street lights shine like a necklace: the Queen's Necklace."
+    },
+    {
+     "name": "Dabbawalas",
+     "fact": "They deliver about 2 lakh home-cooked lunchboxes every day by train and bicycle, almost never late!"
+    },
+    {
+     "name": "Chhatrapati Shivaji Terminus",
+     "fact": "A railway station so beautiful that it is a World Heritage Site. Lakhs of people pass through it daily."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Sachin Tendulkar",
+    "fact": "The 'Master Blaster', the first to score 100 international centuries, was born in Mumbai."
+   }
   },
   {
    "id": "pune",
@@ -492,6 +740,18 @@
     {
      "name": "Sinhagad Fort",
      "fact": "The Lion's Fort on a steep hill, famous for a brave night climb by Tanaji Malusare."
+    },
+    {
+     "name": "Aga Khan Palace",
+     "fact": "Mahatma Gandhi and Kasturba were kept here as prisoners. Kasturba's memorial is in its garden."
+    },
+    {
+     "name": "Ganeshotsav",
+     "fact": "Lokmanya Tilak made Ganesh Chaturthi a big public festival in Pune in the 1890s. The whole city celebrates."
+    },
+    {
+     "name": "Bhakarwadi",
+     "fact": "A crunchy, sweet-and-spicy spiral snack that Pune is famous for."
     }
    ]
   },
@@ -509,8 +769,24 @@
     {
      "name": "Poha",
      "fact": "Flattened rice cooked with onions and spices, topped with sev: Indore's breakfast."
+    },
+    {
+     "name": "Rajwada",
+     "fact": "A seven-storey palace gateway of the Holkar kings, standing in the middle of the old city."
+    },
+    {
+     "name": "Cleanest City",
+     "fact": "Indore has been chosen as India's cleanest city again and again, many years in a row!"
+    },
+    {
+     "name": "Lal Bagh Palace",
+     "fact": "A grand palace of the Holkar kings. Its gates are copies of the gates of Buckingham Palace in London."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Lata Mangeshkar",
+    "fact": "The 'Nightingale of India', who sang thousands of songs, was born in Indore in 1929."
+   }
   },
   {
    "id": "bhopal",
@@ -526,6 +802,18 @@
     {
      "name": "Bhimbetka",
      "fact": "Caves near Bhopal with rock paintings of animals and hunters, made thousands of years ago."
+    },
+    {
+     "name": "Taj-ul-Masajid",
+     "fact": "One of the biggest mosques in India, with pink walls and three white domes."
+    },
+    {
+     "name": "City of Lakes",
+     "fact": "Bhopal has so many lakes, big and small, that it is called the City of Lakes."
+    },
+    {
+     "name": "Sanchi Stupa",
+     "fact": "About 45 km away, the Great Stupa of Sanchi was first built by Emperor Ashoka over 2,000 years ago."
     }
    ]
   },
@@ -543,6 +831,18 @@
     {
      "name": "Zero Mile Stone",
      "fact": "A pillar the British used as the centre point for measuring distances across India."
+    },
+    {
+     "name": "Deekshabhoomi",
+     "fact": "In 1956 Dr. B. R. Ambedkar became a Buddhist here with lakhs of people. Its big white dome is hollow."
+    },
+    {
+     "name": "Tadoba Tiger Reserve",
+     "fact": "Maharashtra's oldest and biggest tiger reserve is a short drive from Nagpur."
+    },
+    {
+     "name": "Saoji Food",
+     "fact": "A fiery, spicy style of cooking that Nagpur is famous for."
     }
    ]
   },
@@ -560,6 +860,18 @@
     {
      "name": "Chitrakote Falls",
      "fact": "A wide waterfall on the Indravati River, often called the Niagara of India."
+    },
+    {
+     "name": "Purkhauti Muktangan",
+     "fact": "An open-air museum that shows the village life, dances and crafts of Chhattisgarh's tribes."
+    },
+    {
+     "name": "Jungle Safari",
+     "fact": "One of Asia's biggest man-made jungle safaris, where you can see tigers and lions from a bus."
+    },
+    {
+     "name": "Swami Vivekananda",
+     "fact": "Swami Vivekananda lived in Raipur for two years as a boy. The airport is named after him."
     }
    ]
   },
@@ -577,6 +889,18 @@
     {
      "name": "Golconda Fort",
      "fact": "Clap at its gate and the sound can be heard at the very top of the fort!"
+    },
+    {
+     "name": "Hyderabadi Biryani",
+     "fact": "Rice and spices cooked slowly in a sealed pot, called 'dum'. Famous all over the world."
+    },
+    {
+     "name": "City of Pearls",
+     "fact": "Pearls from many countries are drilled, polished and sold in Hyderabad's markets."
+    },
+    {
+     "name": "Ramoji Film City",
+     "fact": "One of the biggest film studios in the world, with whole streets and towns built for movies."
     }
    ]
   },
@@ -594,6 +918,18 @@
     {
      "name": "Bangalore Palace",
      "fact": "A palace that looks like an English castle, with towers and wooden carvings."
+    },
+    {
+     "name": "Cubbon Park",
+     "fact": "A huge green park with thousands of trees right in the middle of the city."
+    },
+    {
+     "name": "Silicon Valley of India",
+     "fact": "Many of India's computer companies work here, and ISRO, India's space agency, has its headquarters here."
+    },
+    {
+     "name": "Vidhana Soudha",
+     "fact": "A grand granite building where Karnataka's lawmakers meet. It glows with lights on holidays."
     }
    ]
   },
@@ -611,6 +947,18 @@
     {
      "name": "Idli and Dosa",
      "fact": "Soft steamed rice cakes and crispy rice pancakes, served with sambar and chutney."
+    },
+    {
+     "name": "Kapaleeshwarar Temple",
+     "fact": "A Shiva temple with a tall tower covered in hundreds of brightly painted statues."
+    },
+    {
+     "name": "Fort St. George",
+     "fact": "Built by the British in 1644, it was their first big fort in India. Chennai grew up around it."
+    },
+    {
+     "name": "December Music Season",
+     "fact": "Every December, Chennai holds a huge festival of Carnatic music and Bharatanatyam dance."
     }
    ]
   },
@@ -628,6 +976,18 @@
     {
      "name": "Prakasam Barrage",
      "fact": "A long dam across the Krishna River that waters the green fields around the city."
+    },
+    {
+     "name": "Undavalli Caves",
+     "fact": "Caves cut into a hill, with a giant statue of Lord Vishnu lying down, carved from a single rock."
+    },
+    {
+     "name": "Bhavani Island",
+     "fact": "One of the biggest river islands in India, in the middle of the Krishna river."
+    },
+    {
+     "name": "Kondapalli Toys",
+     "fact": "Light wooden toys carved and painted by hand in the nearby village of Kondapalli."
     }
    ]
   },
@@ -645,6 +1005,18 @@
     {
      "name": "Kailasagiri",
      "fact": "A green hilltop park with a ropeway and big statues of Shiva and Parvati."
+    },
+    {
+     "name": "RK Beach",
+     "fact": "A long city beach. Navy ships are often seen out at sea, because the Eastern Naval Command is here."
+    },
+    {
+     "name": "Borra Caves",
+     "fact": "Deep caves in the hills, with strange shapes made by dripping water over a very long time."
+    },
+    {
+     "name": "Araku Coffee",
+     "fact": "Coffee grown by tribal farmers in the Araku hills near Visakhapatnam."
     }
    ]
   },
@@ -662,6 +1034,18 @@
     {
      "name": "Konark Sun Temple",
      "fact": "Nearby, a stone temple built like the Sun God's chariot, with 24 carved wheels."
+    },
+    {
+     "name": "Temple City",
+     "fact": "Bhubaneswar once had hundreds of stone temples, so it is called the Temple City of India."
+    },
+    {
+     "name": "Udayagiri Caves",
+     "fact": "Rock caves cut over 2,000 years ago as homes for Jain monks, with carvings on the walls."
+    },
+    {
+     "name": "Nandankanan Zoo",
+     "fact": "A big zoo and forest park, famous for its white tigers."
     }
    ]
   },
@@ -679,8 +1063,24 @@
     {
      "name": "Rasgulla",
      "fact": "Soft, spongy balls of cheese soaked in sugar syrup: Bengal's favourite sweet."
+    },
+    {
+     "name": "Victoria Memorial",
+     "fact": "A huge white marble building with a big garden and a museum about the city's history."
+    },
+    {
+     "name": "Durga Puja",
+     "fact": "Kolkata's biggest festival, with thousands of colourful pandals. UNESCO calls it world heritage."
+    },
+    {
+     "name": "Indian Museum",
+     "fact": "The oldest museum in India, opened in 1814. It even has an Egyptian mummy!"
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Rabindranath Tagore",
+    "fact": "The poet who wrote India's national anthem, Jana Gana Mana, was born here in 1861."
+   }
   },
   {
    "id": "chandigarh",
@@ -700,6 +1100,14 @@
     {
      "name": "Capitol Complex",
      "fact": "Le Corbusier's buildings, with the giant Open Hand monument, are a World Heritage Site."
+    },
+    {
+     "name": "Planned City",
+     "fact": "Designed by the French architect Le Corbusier. The city is divided into neat numbered sectors."
+    },
+    {
+     "name": "Open Hand Monument",
+     "fact": "A giant metal hand that turns in the wind. It is the symbol of Chandigarh."
     }
    ]
   },
@@ -721,8 +1129,20 @@
     {
      "name": "City of Weavers",
      "fact": "Panipat turns old cloth into new blankets, rugs and carpets that are sold all over the world."
+    },
+    {
+     "name": "Pachranga Pickle",
+     "fact": "Panipat is famous for its 'five-colour' mixed pickle, sold all over India."
+    },
+    {
+     "name": "Ibrahim Lodi's Tomb",
+     "fact": "The tomb of the Sultan who lost the first Battle of Panipat in 1526."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Neeraj Chopra",
+    "fact": "The Olympic gold medal javelin thrower was born in a village near Panipat."
+   }
   },
   {
    "id": "amritsar",
@@ -742,6 +1162,14 @@
     {
      "name": "Amritsari Kulcha",
      "fact": "A crisp stuffed bread baked in a clay tandoor, eaten with chole and butter."
+    },
+    {
+     "name": "Jallianwala Bagh",
+     "fact": "A garden where many people were killed in 1919. Bullet marks can still be seen on its walls."
+    },
+    {
+     "name": "Langar",
+     "fact": "The Golden Temple's free kitchen feeds tens of thousands of people every day. Anyone can eat there."
     }
    ]
   },
@@ -759,6 +1187,18 @@
     {
      "name": "Vaishno Devi",
      "fact": "Millions of pilgrims walk about 12 km up the hills near Katra to this cave shrine every year."
+    },
+    {
+     "name": "Bahu Fort",
+     "fact": "An old fort above the Tawi river, with a temple of Goddess Kali inside."
+    },
+    {
+     "name": "City of Temples",
+     "fact": "Jammu has so many temples that it is called the City of Temples."
+    },
+    {
+     "name": "Kalari",
+     "fact": "A local cheese that is fried in its own fat until golden, and eaten with bread."
     }
    ]
   },
@@ -780,6 +1220,14 @@
     {
      "name": "Pashmina",
      "fact": "Soft pashmina shawls are woven from the fine wool of Himalayan goats."
+    },
+    {
+     "name": "Shikaras",
+     "fact": "Wooden boats paddled across Dal Lake. Some sellers even run a floating vegetable market from them!"
+    },
+    {
+     "name": "Saffron",
+     "fact": "Kashmir's saffron grows in nearby Pampore. Its purple crocus flowers bloom in autumn."
     }
    ]
   },
@@ -801,6 +1249,14 @@
     {
      "name": "Pangong Lake",
      "fact": "A long, high lake whose water changes from blue to green; part of it lies in Tibet."
+    },
+    {
+     "name": "Thiksey Monastery",
+     "fact": "A monastery on a hill, with a statue of the future Buddha as tall as a two-storey house."
+    },
+    {
+     "name": "Magnetic Hill",
+     "fact": "A road near Leh where cars seem to roll uphill on their own. It is a trick of the eye!"
     }
    ]
   },
@@ -822,6 +1278,14 @@
     {
      "name": "Apples",
      "fact": "The hills around Manali and Kullu are full of apple orchards."
+    },
+    {
+     "name": "Atal Tunnel",
+     "fact": "A 9 km road tunnel under the mountains, one of the longest tunnels this high up in the world."
+    },
+    {
+     "name": "Vashisht Hot Springs",
+     "fact": "Natural hot water comes out of the ground near Manali, and people bathe in it."
     }
    ]
   },
@@ -839,6 +1303,18 @@
     {
      "name": "Robber's Cave",
      "fact": "A narrow cave with a cool stream running through it: you walk in the water!"
+    },
+    {
+     "name": "Indian Military Academy",
+     "fact": "Young officers of the Indian Army are trained here before they lead soldiers."
+    },
+    {
+     "name": "Doon Basmati",
+     "fact": "Long, sweet-smelling basmati rice grown in the Doon valley."
+    },
+    {
+     "name": "Tapkeshwar Temple",
+     "fact": "A Shiva temple inside a cave, where water drips down onto the Shiva lingam."
     }
    ]
   },
@@ -860,8 +1336,20 @@
     {
      "name": "Mahatma Gandhi Setu",
      "fact": "One of India's longest river bridges, almost 6 km long over the Ganga."
+    },
+    {
+     "name": "Pataliputra",
+     "fact": "One of the world's oldest cities. As Pataliputra, it was the capital of Emperor Ashoka."
+    },
+    {
+     "name": "Litti Chokha",
+     "fact": "Baked wheat balls stuffed with roasted gram flour, eaten with mashed brinjal and potato."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Guru Gobind Singh",
+    "fact": "The tenth Sikh Guru was born in Patna in 1666."
+   }
   },
   {
    "id": "ranchi",
@@ -877,6 +1365,18 @@
     {
      "name": "MS Dhoni",
      "fact": "India's famous cricket captain MS Dhoni grew up in Ranchi."
+    },
+    {
+     "name": "Jagannath Temple",
+     "fact": "A temple on a hill built like the one in Puri. It holds its own Rath Yatra every year."
+    },
+    {
+     "name": "Birsa Munda",
+     "fact": "The tribal hero who fought for his people's land. Ranchi's airport is named after him."
+    },
+    {
+     "name": "Dassam Falls",
+     "fact": "A waterfall near Ranchi where the river drops down a rocky cliff into a pool."
     }
    ]
   },
@@ -894,6 +1394,18 @@
     {
      "name": "Tea Gardens",
      "fact": "Rows of tea bushes cover the land around Siliguri, all the way up to Darjeeling."
+    },
+    {
+     "name": "Toy Train Start",
+     "fact": "The famous Darjeeling toy train begins its climb into the hills from New Jalpaiguri, in Siliguri."
+    },
+    {
+     "name": "Mahananda Sanctuary",
+     "fact": "Forests near the city where elephants, deer and many birds live."
+    },
+    {
+     "name": "Coronation Bridge",
+     "fact": "An old arch bridge high over the Teesta river, built in 1941."
     }
    ]
   },
@@ -915,6 +1427,14 @@
     {
      "name": "Tiger Hill",
      "fact": "At sunrise the snowy peak of Kangchenjunga turns pink, then gold."
+    },
+    {
+     "name": "Kanchenjunga View",
+     "fact": "On clear days you can see Kanchenjunga, the third highest mountain in the world."
+    },
+    {
+     "name": "Batasia Loop",
+     "fact": "The toy train goes round in a full circle here, around a garden with a war memorial."
     }
    ]
   },
@@ -936,6 +1456,14 @@
     {
      "name": "Tsomgo Lake",
      "fact": "A glacier lake high up on the road to Nathu La, frozen in winter."
+    },
+    {
+     "name": "Nathu La",
+     "fact": "A high mountain pass on the border with China, about 55 km from Gangtok."
+    },
+    {
+     "name": "Organic State",
+     "fact": "Sikkim was India's first fully organic state: its farms do not use chemical fertilisers."
     }
    ]
   },
@@ -957,6 +1485,14 @@
     {
      "name": "Assam Tea",
      "fact": "Assam grows more tea than any other state in India."
+    },
+    {
+     "name": "Brahmaputra",
+     "fact": "One of the biggest rivers in the world. At Guwahati it is so wide it looks like a sea."
+    },
+    {
+     "name": "Muga Silk",
+     "fact": "Weavers in nearby Sualkuchi make golden muga silk, which comes only from Assam."
     }
    ]
   },
@@ -974,6 +1510,18 @@
     {
      "name": "Umiam Lake",
      "fact": "A big blue lake surrounded by pine hills, right beside the road from Guwahati."
+    },
+    {
+     "name": "Ward's Lake",
+     "fact": "A pretty lake with a curved wooden bridge, made in British times."
+    },
+    {
+     "name": "Scotland of the East",
+     "fact": "Its green, rolling, misty hills remind visitors of Scotland."
+    },
+    {
+     "name": "Don Bosco Museum",
+     "fact": "A seven-storey museum about the many peoples and cultures of the Northeast."
     }
    ]
   },
@@ -991,6 +1539,18 @@
     {
      "name": "Tea Gardens",
      "fact": "Green tea gardens cover the low hills all around the Barak valley."
+    },
+    {
+     "name": "Polo Club",
+     "fact": "The world's first polo club was started here by British planters in 1859, after they saw Manipuri polo."
+    },
+    {
+     "name": "Language Martyrs",
+     "fact": "In 1961, people here gave their lives for the Bengali language. They are remembered every 19 May."
+    },
+    {
+     "name": "Bhuban Hill",
+     "fact": "A Shiva temple high on a hill, visited by many pilgrims during Shivratri."
     }
    ]
   },
@@ -1008,6 +1568,18 @@
     {
      "name": "Durtlang Hills",
      "fact": "Hills north of the city, with views over Aizawl's houses climbing the ridges."
+    },
+    {
+     "name": "Hilltop City",
+     "fact": "Aizawl's houses are built on steep hillsides, one above the other, along the ridges."
+    },
+    {
+     "name": "Solomon's Temple",
+     "fact": "A big white church with tall towers, one of the largest in the Northeast."
+    },
+    {
+     "name": "Calm Traffic",
+     "fact": "Aizawl is known for its patient drivers who wait in neat lines and hardly ever honk."
     }
    ]
   },
@@ -1025,6 +1597,18 @@
     {
      "name": "Neermahal",
      "fact": "A palace in the middle of Rudrasagar lake, reached by boat."
+    },
+    {
+     "name": "Queen Pineapple",
+     "fact": "Tripura's very sweet 'Queen' pineapples are loved all over India."
+    },
+    {
+     "name": "Tripura Sundari Temple",
+     "fact": "An old temple of the Goddess on a small hill, with a lake full of big turtles."
+    },
+    {
+     "name": "Bamboo Crafts",
+     "fact": "Tripura's craftspeople make beautiful baskets, mats and furniture from bamboo and cane."
     }
    ]
   },
@@ -1046,6 +1630,14 @@
     {
      "name": "Loktak Lake",
      "fact": "Floating islands drift on the lake; the rare sangai deer lives on them."
+    },
+    {
+     "name": "Home of Polo",
+     "fact": "Modern polo comes from Manipur's game Sagol Kangjei. Imphal has one of the oldest polo grounds."
+    },
+    {
+     "name": "Manipuri Dance",
+     "fact": "A graceful dance about Krishna, with round, stiff, shiny skirts that look like drums."
     }
    ]
   },
@@ -1063,6 +1655,18 @@
     {
      "name": "Hornbill Festival",
      "fact": "Each December the Naga tribes show their dances, songs, games and food at Kisama village."
+    },
+    {
+     "name": "Naga Shawls",
+     "fact": "Each Naga tribe weaves its own colourful shawl pattern, so you can tell who is who!"
+    },
+    {
+     "name": "King Chilli",
+     "fact": "Raja Mircha, one of the hottest chillies in the world, grows in Nagaland."
+    },
+    {
+     "name": "Dzukou Valley",
+     "fact": "A grassy valley near Kohima famous for its flowers, like the rare Dzukou lily."
     }
    ]
   },
@@ -1080,6 +1684,18 @@
     {
      "name": "Ganga Lake",
      "fact": "A quiet green lake in the forest, ringed by tall trees and orchids."
+    },
+    {
+     "name": "Land of the Rising Sun",
+     "fact": "Arunachal Pradesh sees the sun rise before any other state of India."
+    },
+    {
+     "name": "State Museum",
+     "fact": "Shows the clothes, tools, masks and crafts of Arunachal's many tribes."
+    },
+    {
+     "name": "Buddhist Gompa",
+     "fact": "A peaceful monastery with a yellow roof on a hilltop, blessed by the Dalai Lama."
     }
    ]
   },
@@ -1101,6 +1717,14 @@
     {
      "name": "Beaches",
      "fact": "Goa has dozens of golden beaches lined with coconut palms."
+    },
+    {
+     "name": "Fish Curry Rice",
+     "fact": "Goa's everyday meal: fish cooked in a tangy coconut curry, eaten with rice."
+    },
+    {
+     "name": "Goa Carnival",
+     "fact": "Every February, colourful floats, music and dancers fill the streets of Panaji."
     }
    ]
   },
@@ -1122,6 +1746,14 @@
     {
      "name": "Mangalore Buns",
      "fact": "Soft, sweet puris made with ripe bananas."
+    },
+    {
+     "name": "Kambala",
+     "fact": "Buffalo races on muddy, water-filled rice fields, held in villages near Mangaluru."
+    },
+    {
+     "name": "Kadri Temple",
+     "fact": "An old temple with bronze statues more than 1,000 years old."
     }
    ]
   },
@@ -1143,6 +1775,14 @@
     {
      "name": "Kathakali",
      "fact": "Dancers with painted green faces tell old stories without a single word."
+    },
+    {
+     "name": "Fort Kochi",
+     "fact": "Old streets with Portuguese, Dutch and British buildings. Vasco da Gama was first buried here."
+    },
+    {
+     "name": "Paradesi Synagogue",
+     "fact": "A Jewish prayer hall built in 1568, with a floor of hand-painted Chinese tiles."
     }
    ]
   },
@@ -1160,6 +1800,18 @@
     {
      "name": "Kovalam",
      "fact": "A curved beach with a red-and-white striped lighthouse."
+    },
+    {
+     "name": "Napier Museum",
+     "fact": "A colourful museum with a funny striped roof, built in 1880 in a big garden."
+    },
+    {
+     "name": "Thumba Rockets",
+     "fact": "India's first rocket was launched from Thumba, here, in 1963. Its parts came by bicycle!"
+    },
+    {
+     "name": "Attukal Pongala",
+     "fact": "Lakhs of women cook a sweet rice offering in pots on the streets, all on the same day."
     }
    ]
   },
@@ -1181,6 +1833,14 @@
     {
      "name": "Madurai Jasmine",
      "fact": "Madurai's jasmine flowers are famous for their sweet smell."
+    },
+    {
+     "name": "Thirumalai Nayak Palace",
+     "fact": "A grand palace from 1636, with huge white pillars and a great hall."
+    },
+    {
+     "name": "Jallikattu",
+     "fact": "A bull-taming sport held during Pongal in villages near Madurai, like Alanganallur."
     }
    ]
   },
@@ -1198,6 +1858,18 @@
     {
      "name": "Auroville",
      "fact": "A township where people from many countries live together; its golden Matrimandir looks like a giant ball."
+    },
+    {
+     "name": "French Quarter",
+     "fact": "Bright yellow houses and French street names. The police here wear red caps called kepis."
+    },
+    {
+     "name": "Aurobindo Ashram",
+     "fact": "Founded by the thinker Sri Aurobindo. Visitors come to sit in silence by his memorial."
+    },
+    {
+     "name": "Paradise Beach",
+     "fact": "A golden beach reached by a short boat ride through the backwaters."
     }
    ]
   },
@@ -1211,6 +1883,22 @@
     {
      "name": "Sayaji Baug",
      "fact": "A huge garden with a zoo, a museum and a toy train, made by Maharaja Sayajirao Gaekwad III in 1879."
+    },
+    {
+     "name": "Laxmi Vilas Palace",
+     "fact": "About four times as big as Buckingham Palace: one of the largest homes ever built for a family."
+    },
+    {
+     "name": "Navratri Garba",
+     "fact": "During Navratri, thousands of people dance Garba all night long in huge grounds."
+    },
+    {
+     "name": "Champaner-Pavagadh",
+     "fact": "A World Heritage park near Vadodara, with old mosques, forts and a temple on a hill."
+    },
+    {
+     "name": "Sayajirao Gaekwad III",
+     "fact": "A wise king of Baroda who opened schools for everyone and started the Bank of Baroda."
     }
    ]
   },
@@ -1224,6 +1912,22 @@
     {
      "name": "Surat Castle",
      "fact": "A fort on the Tapi river, built in the 1540s to protect the city from raiders coming by sea."
+    },
+    {
+     "name": "Diamonds",
+     "fact": "Most of the world's diamonds are cut and polished in Surat's workshops."
+    },
+    {
+     "name": "Textile City",
+     "fact": "Surat's looms weave a huge share of India's saree cloth every day."
+    },
+    {
+     "name": "Locho",
+     "fact": "A soft, steamed snack of gram flour, topped with butter, spices and sev."
+    },
+    {
+     "name": "Dumas Beach",
+     "fact": "A beach of dark sand on the Arabian Sea, with lots of street food."
     }
    ]
   },
@@ -1237,6 +1941,22 @@
     {
      "name": "Sardar Sarovar Dam",
      "fact": "One of India's biggest dams, on the Narmada river. It brings water to millions of people."
+    },
+    {
+     "name": "Statue of Unity",
+     "fact": "The tallest statue in the world, 182 metres high: Sardar Vallabhbhai Patel."
+    },
+    {
+     "name": "Narmada River",
+     "fact": "Gujarat's lifeline. Its water reaches thousands of villages through long canals."
+    },
+    {
+     "name": "Jungle Safari",
+     "fact": "A zoo park with animals and birds from many parts of the world."
+    },
+    {
+     "name": "Cactus Garden",
+     "fact": "One of Asia's biggest cactus gardens, with hundreds of kinds of cactus."
     }
    ]
   },
@@ -1250,6 +1970,22 @@
     {
      "name": "Watson Museum",
      "fact": "A museum of old coins, statues and royal things from Saurashtra, in a garden in the city centre."
+    },
+    {
+     "name": "Kaba Gandhi no Delo",
+     "fact": "Mahatma Gandhi's family home, where he lived as a schoolboy."
+    },
+    {
+     "name": "Alfred High School",
+     "fact": "The school young Gandhi went to. Today it is a museum about his life."
+    },
+    {
+     "name": "Gathiya",
+     "fact": "Crunchy, salty gram flour snacks. Rajkot is famous for its farsan."
+    },
+    {
+     "name": "Afternoon Rest",
+     "fact": "Many shops in Rajkot close after lunch for a rest. The city is famous for it!"
     }
    ]
   },
@@ -1263,6 +1999,22 @@
     {
      "name": "Sudarshan Setu",
      "fact": "India's longest cable-stayed bridge, opened in 2024. It crosses the sea to the island of Beyt Dwarka."
+    },
+    {
+     "name": "Dwarkadhish Temple",
+     "fact": "A five-storey temple of Lord Krishna. The flag on its top is changed several times every day."
+    },
+    {
+     "name": "Beyt Dwarka",
+     "fact": "An island near Dwarka, now reached by a new bridge over the sea."
+    },
+    {
+     "name": "City Under the Sea",
+     "fact": "Divers have found old stone walls and anchors under the sea near Dwarka, Krishna's legendary city."
+    },
+    {
+     "name": "Shivrajpur Beach",
+     "fact": "A clean, clear-water beach near Dwarka with a Blue Flag award."
     }
    ]
   },
@@ -1276,6 +2028,22 @@
     {
      "name": "Gir National Park",
      "fact": "The only place in the world where Asiatic lions live in the wild. Hundreds of lions roam its forests."
+    },
+    {
+     "name": "Somnath Temple",
+     "fact": "The first of Lord Shiva's 12 Jyotirlingas, standing right beside the sea. It was rebuilt many times."
+    },
+    {
+     "name": "Baan Stambh",
+     "fact": "An arrow pillar by the temple says there is no land in a straight line from here to the South Pole!"
+    },
+    {
+     "name": "Triveni Sangam",
+     "fact": "Three rivers, the Hiran, Kapila and Saraswati, meet here before they join the sea."
+    },
+    {
+     "name": "Bhalka Tirth",
+     "fact": "The holy place where, as the story goes, Lord Krishna was hit by a hunter's arrow."
     }
    ]
   },
@@ -1289,6 +2057,22 @@
     {
      "name": "Rann of Kutch",
      "fact": "A huge white desert of salt. At the Rann Utsav, people stay in tents and watch the moon shine on the salt."
+    },
+    {
+     "name": "Aina Mahal",
+     "fact": "The 'Hall of Mirrors', a palace from the 1750s decorated with glass and mirrors."
+    },
+    {
+     "name": "Kutch Embroidery",
+     "fact": "Bright embroidery with tiny mirrors sewn in, made by women in Kutch villages."
+    },
+    {
+     "name": "Rann Utsav",
+     "fact": "A winter festival in tents beside the white salt desert. Under the full moon the salt shines!"
+    },
+    {
+     "name": "Smritivan",
+     "fact": "A big memorial park for the people lost in the 2001 Gujarat earthquake."
     }
    ]
   },
@@ -1302,6 +2086,22 @@
     {
      "name": "Ana Sagar",
      "fact": "A big lake made about 900 years ago by King Arnoraja, with white marble pavilions on its bank."
+    },
+    {
+     "name": "Ajmer Sharif Dargah",
+     "fact": "The shrine of the Sufi saint Khwaja Moinuddin Chishti. People of all faiths come here."
+    },
+    {
+     "name": "Giant Degs",
+     "fact": "Two huge cooking pots in the Dargah can cook thousands of kilos of sweet rice at once."
+    },
+    {
+     "name": "Pushkar",
+     "fact": "A holy town nearby with one of the very few Brahma temples in the world, and a big camel fair."
+    },
+    {
+     "name": "Taragarh Fort",
+     "fact": "One of India's oldest hill forts, high above the city."
     }
    ]
   },
@@ -1315,6 +2115,22 @@
     {
      "name": "Lake Pichola",
      "fact": "A big lake with palaces on its islands. Boats take you across at sunset."
+    },
+    {
+     "name": "City Palace",
+     "fact": "Rajasthan's largest palace, built by many kings over about 400 years, beside Lake Pichola."
+    },
+    {
+     "name": "Lake Palace",
+     "fact": "A white marble palace that seems to float in the middle of Lake Pichola."
+    },
+    {
+     "name": "City of Lakes",
+     "fact": "Udaipur has several lovely lakes joined together, like Fateh Sagar and Pichola."
+    },
+    {
+     "name": "Saheliyon ki Bari",
+     "fact": "The 'Garden of the Maidens', with fountains, lotus pools and marble elephants."
     }
    ]
   },
@@ -1328,6 +2144,22 @@
     {
      "name": "Umaid Bhawan Palace",
      "fact": "One of the biggest private homes in the world. The royal family still lives in part of it."
+    },
+    {
+     "name": "Mehrangarh Fort",
+     "fact": "One of India's biggest forts, sitting on a rocky hill high above the city."
+    },
+    {
+     "name": "Blue City",
+     "fact": "Many houses in the old city are painted blue, so Jodhpur is called the Blue City."
+    },
+    {
+     "name": "Mirchi Bada",
+     "fact": "A big green chilli stuffed with potato, dipped in batter and fried. Spicy!"
+    },
+    {
+     "name": "Jaswant Thada",
+     "fact": "A memorial of thin white marble that glows warmly when the sun shines on it."
     }
    ]
   },
@@ -1341,6 +2173,22 @@
     {
      "name": "Patwon ki Haveli",
      "fact": "Five houses joined together, with stone carved as finely as lace."
+    },
+    {
+     "name": "Sonar Qila",
+     "fact": "The Golden Fort. Thousands of people still live inside its yellow sandstone walls!"
+    },
+    {
+     "name": "Sam Sand Dunes",
+     "fact": "Golden sand dunes of the Thar Desert, where you can ride a camel at sunset."
+    },
+    {
+     "name": "Desert Festival",
+     "fact": "Every February: camel races, turban-tying contests and folk music in the desert."
+    },
+    {
+     "name": "Gadisar Lake",
+     "fact": "An old lake with stone temples and gates. It once gave the whole city its water."
     }
    ]
   },
@@ -1354,6 +2202,22 @@
     {
      "name": "Karni Mata Temple",
      "fact": "A temple at Deshnoke near Bikaner where thousands of rats are fed and looked after."
+    },
+    {
+     "name": "Junagarh Fort",
+     "fact": "A fort built in the 1590s, with rooms painted in gold, red and blue."
+    },
+    {
+     "name": "Bikaneri Bhujia",
+     "fact": "A crispy, spicy snack made of moth bean flour, sent from Bikaner all over the world."
+    },
+    {
+     "name": "Camel Research Centre",
+     "fact": "See baby camels and even taste camel milk ice cream!"
+    },
+    {
+     "name": "Camel Festival",
+     "fact": "Every January, decorated camels dance, race and show off in Bikaner."
     }
    ]
   },
@@ -1367,6 +2231,22 @@
     {
      "name": "Chambal River",
      "fact": "A clean river with crocodiles, gharials and river dolphins in the sanctuary downstream."
+    },
+    {
+     "name": "Kota Doria",
+     "fact": "Very light cotton and silk sarees, woven with a little checked pattern."
+    },
+    {
+     "name": "Coaching City",
+     "fact": "Students from all over India come to Kota to prepare for big exams."
+    },
+    {
+     "name": "Garh Palace",
+     "fact": "A large palace of the Kota kings, with beautiful wall paintings."
+    },
+    {
+     "name": "Kota Kachori",
+     "fact": "Crispy fried kachoris stuffed with spicy dal. Loved by everyone in Kota."
     }
    ]
   },
@@ -1380,6 +2260,22 @@
     {
      "name": "Jantar Mantar, Ujjain",
      "fact": "An old observatory built by Maharaja Jai Singh II to watch the sun and stars."
+    },
+    {
+     "name": "Mahakaleshwar Temple",
+     "fact": "One of Lord Shiva's 12 Jyotirlingas. Its early-morning Bhasma Aarti uses holy ash."
+    },
+    {
+     "name": "Simhastha Kumbh",
+     "fact": "Every 12 years, millions of pilgrims gather here to bathe in the Shipra river."
+    },
+    {
+     "name": "Ram Ghat",
+     "fact": "Old stone steps on the Shipra river, where an evening aarti is held."
+    },
+    {
+     "name": "Zero Line of Time",
+     "fact": "Long ago, Indian astronomers used Ujjain as the zero line for time, like Greenwich today."
     }
    ]
   },
@@ -1393,8 +2289,28 @@
     {
      "name": "Tansen's Tomb",
      "fact": "A music festival is held here every winter in memory of the great singer Tansen."
+    },
+    {
+     "name": "Gwalior Fort",
+     "fact": "A huge fort on a hill, called 'the pearl among the fortresses of India'."
+    },
+    {
+     "name": "Oldest Zero",
+     "fact": "A small temple in the fort has one of the oldest written zeros in the world, carved about 1,150 years ago!"
+    },
+    {
+     "name": "Jai Vilas Palace",
+     "fact": "Before hanging its giant chandeliers, elephants were lifted onto the roof to test it was strong enough!"
+    },
+    {
+     "name": "Sas-Bahu Temples",
+     "fact": "Two old temples side by side, covered with beautiful stone carvings."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Atal Bihari Vajpayee",
+    "fact": "Poet and Prime Minister of India, born in Gwalior in 1924."
+   }
   },
   {
    "id": "khajuraho",
@@ -1406,6 +2322,22 @@
     {
      "name": "Western Group of Temples",
      "fact": "A World Heritage Site, with temples carved with dancers, musicians and animals."
+    },
+    {
+     "name": "Kandariya Mahadeva",
+     "fact": "The biggest temple here. Its towers rise one above another like mountain peaks."
+    },
+    {
+     "name": "Dance Festival",
+     "fact": "Every February, classical dancers perform with the lit-up temples behind them."
+    },
+    {
+     "name": "Panna Tiger Reserve",
+     "fact": "A forest near Khajuraho where tigers, leopards and crocodiles live."
+    },
+    {
+     "name": "Raneh Falls",
+     "fact": "A deep canyon of red, pink and grey rocks with waterfalls in the rainy season."
     }
    ]
   },
@@ -1419,8 +2351,28 @@
     {
      "name": "Triveni Sangam",
      "fact": "Where the muddy Ganga, the green Yamuna and the hidden Saraswati are said to meet."
+    },
+    {
+     "name": "Kumbh Mela",
+     "fact": "The biggest gathering of people in the world. It is so big it can be seen from space!"
+    },
+    {
+     "name": "Anand Bhawan",
+     "fact": "The family home of Jawaharlal Nehru, India's first Prime Minister. Now a museum."
+    },
+    {
+     "name": "Akshayavat",
+     "fact": "A very old holy banyan tree inside the fort, written about in old stories."
+    },
+    {
+     "name": "Allahabad University",
+     "fact": "One of India's oldest universities, once called the 'Oxford of the East'."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Jawaharlal Nehru",
+    "fact": "India's first Prime Minister was born here in 1889. Children's Day is on his birthday."
+   }
   },
   {
    "id": "mathura",
@@ -1432,6 +2384,22 @@
     {
      "name": "Mathura Peda",
      "fact": "A sweet made of milk cooked slowly until brown, Mathura's most famous treat."
+    },
+    {
+     "name": "Krishna Janmabhoomi",
+     "fact": "The temple at the place where Lord Krishna was born, people believe."
+    },
+    {
+     "name": "Vrindavan",
+     "fact": "Krishna's childhood town nearby, with thousands of temples."
+    },
+    {
+     "name": "Lathmar Holi",
+     "fact": "In nearby Barsana, women playfully hit men with sticks at Holi, and the men hide behind shields!"
+    },
+    {
+     "name": "Govardhan Hill",
+     "fact": "The hill Lord Krishna lifted on one finger, says the story. Pilgrims walk all the way around it."
     }
    ]
   },
@@ -1445,8 +2413,28 @@
     {
      "name": "Ram ki Paidi",
      "fact": "Long steps along the Sarayu river, lit by lakhs of diyas on Deepotsav night."
+    },
+    {
+     "name": "Ram Mandir",
+     "fact": "A grand temple of Lord Ram, opened in 2024 and built of pink sandstone without any steel."
+    },
+    {
+     "name": "Sarayu River",
+     "fact": "The holy river of Ayodhya. Pilgrims bathe at its ghats."
+    },
+    {
+     "name": "Deepotsav",
+     "fact": "On Diwali, lakhs of oil lamps are lit along the river, setting world records."
+    },
+    {
+     "name": "Hanuman Garhi",
+     "fact": "A temple of Lord Hanuman on a small hill, reached by climbing 76 steps."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Lord Ram",
+    "fact": "The Ramayana says Lord Ram was born in Ayodhya."
+   }
   },
   {
    "id": "bareilly",
@@ -1458,6 +2446,22 @@
     {
      "name": "Cane Furniture",
      "fact": "Craftspeople in Bareilly weave chairs and tables from cane and bamboo."
+    },
+    {
+     "name": "Jhumka Tiraha",
+     "fact": "A giant earring stands at a crossing, from the famous old song 'Jhumka gira re, Bareilly ke bazaar mein'."
+    },
+    {
+     "name": "Surma",
+     "fact": "Bareilly is famous for surma, a black powder people put around their eyes."
+    },
+    {
+     "name": "Zari Work",
+     "fact": "Shining gold and silver thread embroidery sewn on clothes and bags."
+    },
+    {
+     "name": "Manjha",
+     "fact": "Bareilly makes strong kite string, flown all over India at kite festivals."
     }
    ]
   },
@@ -1471,6 +2475,22 @@
     {
      "name": "Mansa Devi Temple",
      "fact": "A hilltop temple you can reach by cable car, with a view over the Ganga."
+    },
+    {
+     "name": "Har Ki Pauri",
+     "fact": "The most famous ghat on the Ganga, where the river leaves the mountains for the plains."
+    },
+    {
+     "name": "Ganga Aarti",
+     "fact": "Every evening, big brass lamps are waved and little leaf-boats with diyas float down the river."
+    },
+    {
+     "name": "Kumbh Mela",
+     "fact": "Every 12 years, millions of pilgrims come to bathe in the Ganga at Haridwar."
+    },
+    {
+     "name": "Chandi Devi Temple",
+     "fact": "A hilltop temple you can reach by a cable car ride over the forest."
     }
    ]
   },
@@ -1484,6 +2504,22 @@
     {
      "name": "River Rafting",
      "fact": "Rubber boats bounce down the fast, cold Ganga through rocky rapids."
+    },
+    {
+     "name": "Ram Jhula",
+     "fact": "A long hanging bridge over the Ganga. People, cows and monkeys all walk across it!"
+    },
+    {
+     "name": "Yoga Capital",
+     "fact": "People from all over the world come to learn yoga here. A big yoga festival is held every March."
+    },
+    {
+     "name": "Beatles Ashram",
+     "fact": "The famous band The Beatles stayed here in 1968 and wrote many songs."
+    },
+    {
+     "name": "Triveni Ghat",
+     "fact": "A ghat where a lovely evening aarti is held on the banks of the Ganga."
     }
    ]
   },
@@ -1497,6 +2533,22 @@
     {
      "name": "Naini Lake",
      "fact": "A lake in the hills where colourful sailing boats and rowing boats glide."
+    },
+    {
+     "name": "Naina Devi Temple",
+     "fact": "A temple of the Goddess on the edge of the lake. The town is named after her."
+    },
+    {
+     "name": "Snow View Point",
+     "fact": "Ride a cable car up the hill to see a long line of snowy Himalayan peaks."
+    },
+    {
+     "name": "Jim Corbett Park",
+     "fact": "Nearby is India's first national park, started in 1936, home to tigers and elephants."
+    },
+    {
+     "name": "Nainital Candles",
+     "fact": "Nainital is known for its colourful handmade candles of many shapes."
     }
    ]
   },
@@ -1510,6 +2562,22 @@
     {
      "name": "Kalka-Shimla Railway",
      "fact": "A narrow toy-train line through 102 tunnels and over hundreds of bridges."
+    },
+    {
+     "name": "The Ridge",
+     "fact": "A wide open road in the middle of town with views of snowy mountains."
+    },
+    {
+     "name": "Christ Church",
+     "fact": "A yellow church from the 1850s with colourful stained-glass windows."
+    },
+    {
+     "name": "Summer Capital",
+     "fact": "Long ago the British moved their government up to Shimla every summer to escape the heat."
+    },
+    {
+     "name": "Jakhoo Temple",
+     "fact": "A hilltop temple with a giant Hanuman statue, 33 metres tall. Watch out for monkeys!"
     }
    ]
   },
@@ -1523,6 +2591,22 @@
     {
      "name": "Shivratri Fair",
      "fact": "For a week, gods are carried from hill villages into Mandi in a grand parade."
+    },
+    {
+     "name": "Chhoti Kashi",
+     "fact": "Mandi has so many old temples that it is called the 'Varanasi of the hills'."
+    },
+    {
+     "name": "Bhutnath Temple",
+     "fact": "An old Shiva temple in the heart of the town, the centre of the Shivratri fair."
+    },
+    {
+     "name": "Prashar Lake",
+     "fact": "A high mountain lake with a small floating island that moves around the water."
+    },
+    {
+     "name": "Rewalsar Lake",
+     "fact": "A lake holy to Hindus, Buddhists and Sikhs, with a giant statue of Guru Padmasambhava."
     }
    ]
   },
@@ -1536,6 +2620,22 @@
     {
      "name": "McLeod Ganj",
      "fact": "A hill town above Dharamshala with Tibetan monasteries, prayer wheels and momos."
+    },
+    {
+     "name": "Tsuglagkhang",
+     "fact": "The main temple of the Dalai Lama, where monks debate with loud claps."
+    },
+    {
+     "name": "Cricket Stadium",
+     "fact": "One of the world's most beautiful cricket grounds, with snowy mountains behind it."
+    },
+    {
+     "name": "Bhagsu Falls",
+     "fact": "A waterfall near McLeod Ganj, next to an old Shiva temple."
+    },
+    {
+     "name": "Kangra Tea",
+     "fact": "Green and black tea grown in the Kangra valley below the mountains."
     }
    ]
   },
@@ -1549,6 +2649,22 @@
     {
      "name": "Ranjit Sagar Dam",
      "fact": "A big dam on the Ravi river that makes electricity and stores water for farms."
+    },
+    {
+     "name": "Meeting of Three",
+     "fact": "Pathankot is where Punjab, Himachal Pradesh and Jammu & Kashmir meet."
+    },
+    {
+     "name": "Nurpur Fort",
+     "fact": "The ruins of an old fort nearby, with a temple of Lord Krishna inside."
+    },
+    {
+     "name": "Mukteshwar Temple",
+     "fact": "Cave temples by the Ravi river, linked in stories to the Pandavas."
+    },
+    {
+     "name": "Shahpurkandi Fort",
+     "fact": "An old fort high above the Ravi river."
     }
    ]
   },
@@ -1562,6 +2678,22 @@
     {
      "name": "Jyotisar",
      "fact": "The spot where, the story says, Krishna gave Arjuna the Gita under a banyan tree."
+    },
+    {
+     "name": "Brahma Sarovar",
+     "fact": "A huge holy water tank. Lakhs of people bathe here during a solar eclipse."
+    },
+    {
+     "name": "Mahabharata Battlefield",
+     "fact": "The great battle of the Mahabharata was fought here, the story says."
+    },
+    {
+     "name": "Gita Jayanti",
+     "fact": "A big festival every year celebrating the Bhagavad Gita, with lamps on the water."
+    },
+    {
+     "name": "Sheikh Chilli's Tomb",
+     "fact": "A tomb of a Sufi saint, built with white marble and a dome."
     }
    ]
   },
@@ -1575,6 +2707,22 @@
     {
      "name": "Trikuta Hills",
      "fact": "Three-peaked hills above Katra. Pilgrims climb them day and night."
+    },
+    {
+     "name": "Vaishno Devi",
+     "fact": "Pilgrims walk about 13 km up the Trikuta hills to the holy cave of Mata Vaishno Devi."
+    },
+    {
+     "name": "Ban Ganga",
+     "fact": "A stream on the way up, which the story says came out when the Goddess shot an arrow into the ground."
+    },
+    {
+     "name": "Ardhkuwari",
+     "fact": "A narrow cave halfway up the path, where the Goddess is said to have rested."
+    },
+    {
+     "name": "Bhairon Temple",
+     "fact": "A temple above the shrine. Pilgrims finish their journey here."
     }
    ]
   },
@@ -1588,6 +2736,22 @@
     {
      "name": "Chenab Bridge",
      "fact": "A railway arch bridge about 359 metres above the river, higher than the Eiffel Tower."
+    },
+    {
+     "name": "Northern Command",
+     "fact": "The Indian Army's headquarters for guarding the northern borders is here."
+    },
+    {
+     "name": "Kalari Cheese",
+     "fact": "Udhampur is famous for kalari, a local cheese fried until golden."
+    },
+    {
+     "name": "Krimchi Temples",
+     "fact": "A group of old stone temples, more than 1,000 years old, near the town."
+    },
+    {
+     "name": "Patnitop",
+     "fact": "A hill resort nearby with pine forests, meadows and snow in winter."
     }
    ]
   },
@@ -1601,6 +2765,22 @@
     {
      "name": "Suru Valley",
      "fact": "A green valley below snowy peaks, where farmers grow barley in the short summer."
+    },
+    {
+     "name": "Kargil War Memorial",
+     "fact": "Remembers the soldiers of the 1999 Kargil war. Vijay Diwas is on 26 July."
+    },
+    {
+     "name": "Drass",
+     "fact": "A town nearby that is one of the coldest places in the world where people live."
+    },
+    {
+     "name": "Mulbekh Buddha",
+     "fact": "A giant figure of the future Buddha carved on a rock wall, about 9 metres tall."
+    },
+    {
+     "name": "Apricots",
+     "fact": "Sweet Kargil apricots are dried in the sun on rooftops."
     }
    ]
   },
@@ -1614,6 +2794,22 @@
     {
      "name": "Bodhi Tree",
      "fact": "This sacred fig tree grew from a cutting of the tree under which the Buddha sat."
+    },
+    {
+     "name": "Mahabodhi Temple",
+     "fact": "In Bodh Gaya, where the Buddha found enlightenment. It is a World Heritage Site."
+    },
+    {
+     "name": "Vishnupad Temple",
+     "fact": "A temple built around a footprint of Lord Vishnu pressed into a rock."
+    },
+    {
+     "name": "Tilkut",
+     "fact": "A crunchy sweet made of sesame seeds and jaggery. Gaya's tilkut is the most famous."
+    },
+    {
+     "name": "Great Buddha Statue",
+     "fact": "A huge stone statue of the Buddha, about 25 metres tall, in Bodh Gaya."
     }
    ]
   },
@@ -1627,6 +2823,22 @@
     {
      "name": "Tata Steel",
      "fact": "The steel plant, started in 1907, is the reason the city was built."
+    },
+    {
+     "name": "Jamsetji Tata",
+     "fact": "India's first planned industrial city, named after Jamsetji Tata, who dreamed of it."
+    },
+    {
+     "name": "Jubilee Park",
+     "fact": "A large city park with gardens, a lake and lit-up fountains."
+    },
+    {
+     "name": "Dimna Lake",
+     "fact": "A big lake below the Dalma hills, where people go boating."
+    },
+    {
+     "name": "Dalma Sanctuary",
+     "fact": "Hills near the city where wild elephants live."
     }
    ]
   },
@@ -1640,6 +2852,22 @@
     {
      "name": "Samdruptse",
      "fact": "A hill whose name means 'wish-fulfilling', topped by a giant golden statue."
+    },
+    {
+     "name": "Siddhesvara Dham",
+     "fact": "A hilltop with copies of India's four holy shrines and a giant statue of Lord Shiva."
+    },
+    {
+     "name": "Temi Tea Garden",
+     "fact": "Sikkim's only tea estate, on green slopes with mountain views."
+    },
+    {
+     "name": "Buddha Park",
+     "fact": "In nearby Ravangla, a huge Buddha statue sits among the hills."
+    },
+    {
+     "name": "Kanchenjunga View",
+     "fact": "On clear days, the snowy Kanchenjunga range shines above Namchi."
     }
    ]
   },
@@ -1653,6 +2881,22 @@
     {
      "name": "Batadrava Than",
      "fact": "The birthplace of Srimanta Sankardev, with a big prayer hall called a namghar."
+    },
+    {
+     "name": "Srimanta Sankardeva",
+     "fact": "The great saint and artist of Assam was born at Batadrava, near Nagaon."
+    },
+    {
+     "name": "Sattriya Dance",
+     "fact": "A classical dance of Assam, first created by Sankardeva for the monasteries."
+    },
+    {
+     "name": "Kaziranga Nearby",
+     "fact": "Nagaon is on the way to Kaziranga, home of the one-horned rhino."
+    },
+    {
+     "name": "Kolong River",
+     "fact": "A river that flows right through the middle of the town."
     }
    ]
   },
@@ -1666,6 +2910,22 @@
     {
      "name": "Elephant Safari",
      "fact": "Visitors ride elephants through tall grass to see rhinos up close."
+    },
+    {
+     "name": "One-horned Rhinos",
+     "fact": "About two out of every three one-horned rhinos in the world live in Kaziranga!"
+    },
+    {
+     "name": "Tigers",
+     "fact": "Kaziranga has many tigers too, hiding in its tall elephant grass."
+    },
+    {
+     "name": "Wild Water Buffalo",
+     "fact": "Most of the world's wild water buffaloes live here, with huge curved horns."
+    },
+    {
+     "name": "Highlands",
+     "fact": "In the monsoon floods, the animals climb onto raised highlands to stay dry."
     }
    ]
   },
@@ -1679,6 +2939,22 @@
     {
      "name": "Tocklai",
      "fact": "A tea research centre started in 1911, where scientists study how to grow better tea."
+    },
+    {
+     "name": "Majuli",
+     "fact": "One of the biggest river islands in the world, in the Brahmaputra, full of old monasteries."
+    },
+    {
+     "name": "Hoolock Gibbons",
+     "fact": "India's only apes swing through the trees of the Gibbon Sanctuary near Jorhat."
+    },
+    {
+     "name": "Tea Capital",
+     "fact": "Jorhat is surrounded by tea gardens and is called the tea capital of the world."
+    },
+    {
+     "name": "Lachit Borphukan",
+     "fact": "The brave Ahom general who defeated the Mughals in 1671. His memorial is near Jorhat."
     }
    ]
   },
@@ -1692,6 +2968,22 @@
     {
      "name": "Triple Falls",
      "fact": "A waterfall near Dimapur that drops down a rocky hillside in three steps."
+    },
+    {
+     "name": "Kachari Ruins",
+     "fact": "Rows of big mushroom-shaped stone pillars, left by an old kingdom."
+    },
+    {
+     "name": "Biggest City",
+     "fact": "Dimapur is the biggest city of Nagaland and its busiest market town."
+    },
+    {
+     "name": "Diezephe Craft Village",
+     "fact": "Craftspeople here weave bamboo and cane into baskets and furniture."
+    },
+    {
+     "name": "Naga Food",
+     "fact": "Naga cooking uses smoked meat, bamboo shoot and very hot chillies."
     }
    ]
   },
@@ -1705,6 +2997,22 @@
     {
      "name": "Thadlaskein Lake",
      "fact": "Legend says the followers of the rebel leader Sajar Nangli dug this lake using the ends of their bows."
+    },
+    {
+     "name": "Behdienkhlam",
+     "fact": "A festival to chase away sickness, with tall decorated towers carried through the town."
+    },
+    {
+     "name": "Krang Suri Falls",
+     "fact": "A waterfall that falls into a bright blue pool."
+    },
+    {
+     "name": "Nartiang Monoliths",
+     "fact": "A garden of giant standing stones, some among the tallest in the world."
+    },
+    {
+     "name": "Myntdu River",
+     "fact": "A river that curves around Jowai on three sides."
     }
    ]
   },
@@ -1718,6 +3026,22 @@
     {
      "name": "Living Root Bridge",
      "fact": "Bridges made by guiding the roots of rubber trees across a stream. They take years to grow!"
+    },
+    {
+     "name": "Umngot River",
+     "fact": "The water is so clear that boats seem to float in the air above the river bed!"
+    },
+    {
+     "name": "Mawlynnong",
+     "fact": "A village nearby called the cleanest village in Asia."
+    },
+    {
+     "name": "Dawki Bridge",
+     "fact": "A hanging bridge over the Umngot river, built in 1932."
+    },
+    {
+     "name": "Bangladesh Border",
+     "fact": "From Dawki you can see Bangladesh just across the river."
     }
    ]
   },
@@ -1731,6 +3055,22 @@
     {
      "name": "Rath Yatra",
      "fact": "Lakhs of people pull huge chariots carrying Lord Jagannath, his brother and sister."
+    },
+    {
+     "name": "Jagannath Temple",
+     "fact": "Every day a man climbs the tall temple dome, without any ropes, to change its flag."
+    },
+    {
+     "name": "Temple Kitchen",
+     "fact": "One of the biggest kitchens in the world, cooking for thousands in clay pots on wood fires."
+    },
+    {
+     "name": "Sand Art",
+     "fact": "Artists make giant sand sculptures on Puri beach, some known all over the world."
+    },
+    {
+     "name": "Chilika Lake",
+     "fact": "Asia's biggest salt-water lagoon is nearby, where dolphins swim!"
     }
    ]
   },
@@ -1744,6 +3084,22 @@
     {
      "name": "Stone Wheels",
      "fact": "Each carved wheel is a sundial: its shadow tells the time of day!"
+    },
+    {
+     "name": "Sun Temple",
+     "fact": "Built like a giant chariot for the Sun God, with 24 carved wheels and seven horses."
+    },
+    {
+     "name": "Black Pagoda",
+     "fact": "Sailors long ago called the temple the Black Pagoda and used it to find their way."
+    },
+    {
+     "name": "Chandrabhaga Beach",
+     "fact": "A quiet beach near the temple, lovely at sunrise."
+    },
+    {
+     "name": "Konark Dance Festival",
+     "fact": "Every December, classical dancers perform with the Sun Temple behind them."
     }
    ]
   },
@@ -1757,6 +3113,22 @@
     {
      "name": "Tirupati Laddu",
      "fact": "A big, sweet laddu given to pilgrims. Lakhs are made in the temple kitchen every day."
+    },
+    {
+     "name": "Tirumala Temple",
+     "fact": "The temple of Lord Venkateswara on the seven hills, one of the most visited holy places in the world."
+    },
+    {
+     "name": "Hair Offering",
+     "fact": "Many pilgrims have their heads shaved as an offering to the Lord."
+    },
+    {
+     "name": "Silathoranam",
+     "fact": "A natural arch of rock on Tirumala hill, very, very old."
+    },
+    {
+     "name": "Tirupati Zoo",
+     "fact": "One of the biggest zoos in India, set in a forest at the foot of the hills."
     }
    ]
   },
@@ -1770,6 +3142,22 @@
     {
      "name": "Ramappa Temple",
      "fact": "A World Heritage Site built with bricks so light that they float on water!"
+    },
+    {
+     "name": "Warangal Fort",
+     "fact": "Its carved stone gateway, the Kakatiya Kala Thoranam, is on Telangana's emblem."
+    },
+    {
+     "name": "Thousand Pillar Temple",
+     "fact": "A star-shaped temple full of finely carved stone pillars, built about 850 years ago."
+    },
+    {
+     "name": "Bhadrakali Temple",
+     "fact": "A temple of the Goddess on a hill beside a lake."
+    },
+    {
+     "name": "Warangal Durries",
+     "fact": "Colourful cotton rugs woven by hand in Warangal."
     }
    ]
   },
@@ -1783,6 +3171,22 @@
     {
      "name": "Bastar Dussehra",
      "fact": "A festival that lasts 75 days, with a giant wooden chariot pulled through the city."
+    },
+    {
+     "name": "Chitrakote Falls",
+     "fact": "The widest waterfall in India, called the Niagara of India."
+    },
+    {
+     "name": "Tirathgarh Falls",
+     "fact": "A waterfall that tumbles down many rocky steps in the forest."
+    },
+    {
+     "name": "Dhokra Art",
+     "fact": "Metal figures made with an old method using wax, clay and molten brass."
+    },
+    {
+     "name": "Kutumsar Caves",
+     "fact": "Dark caves with stalactites, where blind fish swim in the pools."
     }
    ]
   },
@@ -1796,6 +3200,22 @@
     {
      "name": "Panchavati",
      "fact": "Where, the Ramayana says, Rama, Sita and Lakshmana lived in the forest."
+    },
+    {
+     "name": "Trimbakeshwar",
+     "fact": "One of Lord Shiva's 12 Jyotirlingas, near where the Godavari river begins."
+    },
+    {
+     "name": "Grapes",
+     "fact": "Nashik grows more grapes than anywhere else in India. It is the Grape Capital!"
+    },
+    {
+     "name": "Kumbh Mela",
+     "fact": "Every 12 years, millions of pilgrims gather to bathe in the Godavari."
+    },
+    {
+     "name": "Pandavleni Caves",
+     "fact": "Buddhist caves cut into a hill about 2,000 years ago."
     }
    ]
   },
@@ -1809,6 +3229,22 @@
     {
      "name": "Ajanta Caves",
      "fact": "Caves full of Buddhist paintings that are about 2,000 years old."
+    },
+    {
+     "name": "Ellora Caves",
+     "fact": "The Kailasa temple here was carved out of one single giant rock, from the top down!"
+    },
+    {
+     "name": "Bibi Ka Maqbara",
+     "fact": "Called the 'Taj of the Deccan', because it looks like a small Taj Mahal."
+    },
+    {
+     "name": "Daulatabad Fort",
+     "fact": "A fort on a steep hill, with a dark, twisting tunnel built to confuse enemies."
+    },
+    {
+     "name": "Himroo Shawls",
+     "fact": "Soft cotton-and-silk cloth woven with beautiful patterns, a craft of this city."
     }
    ]
   },
@@ -1822,6 +3258,22 @@
     {
      "name": "Mysore Pak",
      "fact": "A rich sweet of gram flour, ghee and sugar, first made in the palace kitchen."
+    },
+    {
+     "name": "Mysore Palace",
+     "fact": "On Sundays and festivals, nearly a lakh of light bulbs make the whole palace glow."
+    },
+    {
+     "name": "Mysuru Dasara",
+     "fact": "A grand festival with decorated elephants carrying a golden seat through the city."
+    },
+    {
+     "name": "Chamundi Hills",
+     "fact": "A hill temple of Goddess Chamundeshwari, with a giant stone Nandi bull on the way up."
+    },
+    {
+     "name": "Mysore Silk",
+     "fact": "Soft, shiny silk sarees woven in Mysuru with real gold thread."
     }
    ]
   },
@@ -1835,6 +3287,22 @@
     {
      "name": "Dharwad Peda",
      "fact": "A brown milk sweet from Dharwad, so special it has its own GI tag."
+    },
+    {
+     "name": "Longest Platform",
+     "fact": "Hubballi station has the longest railway platform in the world, about 1.5 km long!"
+    },
+    {
+     "name": "Flag Makers",
+     "fact": "India's official national flags are made by hand in Bengeri, in Hubballi."
+    },
+    {
+     "name": "Unkal Lake",
+     "fact": "A lake in the city where people go boating and watch the sunset."
+    },
+    {
+     "name": "Music of Dharwad",
+     "fact": "This region has given India great classical singers, like Gangubai Hangal."
     }
    ]
   },
@@ -1848,6 +3316,22 @@
     {
      "name": "Stone Chariot",
      "fact": "A shrine carved to look like a chariot. Its stone wheels were once made to turn!"
+    },
+    {
+     "name": "Virupaksha Temple",
+     "fact": "A temple where prayers have gone on for well over 1,000 years. It is still in use today."
+    },
+    {
+     "name": "Musical Pillars",
+     "fact": "The stone pillars of the Vittala temple make musical notes when tapped."
+    },
+    {
+     "name": "Vijayanagara",
+     "fact": "Hampi was the capital of a great empire, once one of the biggest cities in the world."
+    },
+    {
+     "name": "Coracle Rides",
+     "fact": "Round basket boats spin across the Tungabhadra river."
     }
    ]
   },
@@ -1861,6 +3345,22 @@
     {
      "name": "Onake Obavva",
      "fact": "A brave woman who guarded a gap in the fort wall with a wooden pestle (onake)."
+    },
+    {
+     "name": "Chitradurga Fort",
+     "fact": "A huge fort with seven rings of stone walls, built on rocky hills."
+    },
+    {
+     "name": "Wind Farms",
+     "fact": "Rows of tall wind turbines turn on the windy hills around the town."
+    },
+    {
+     "name": "Chandravalli Caves",
+     "fact": "Old caves and a lake where coins and pots from long ago were found."
+    },
+    {
+     "name": "Jogimatti",
+     "fact": "A forest on a windy hilltop, one of the coolest places in the area."
     }
    ]
   },
@@ -1874,6 +3374,22 @@
     {
      "name": "Nilgiri Mountain Railway",
      "fact": "A little blue train that climbs from Mettupalayam through 16 tunnels."
+    },
+    {
+     "name": "Botanical Garden",
+     "fact": "A big garden with a fossil tree trunk that is about 20 million years old!"
+    },
+    {
+     "name": "Doddabetta",
+     "fact": "The highest peak of the Nilgiri hills, with a telescope to look far away."
+    },
+    {
+     "name": "Ooty Lake",
+     "fact": "A lake made in 1824, where families go boating."
+    },
+    {
+     "name": "Homemade Chocolates",
+     "fact": "Ooty is famous for its homemade chocolates, sold in many little shops."
     }
    ]
   },
@@ -1887,6 +3403,22 @@
     {
      "name": "Cotton Mills",
      "fact": "Coimbatore's mills spin cotton into thread and cloth for all of India."
+    },
+    {
+     "name": "Adiyogi",
+     "fact": "A giant face of Lord Shiva, 34 metres tall: the biggest bust statue in the world."
+    },
+    {
+     "name": "Marudamalai Temple",
+     "fact": "A hill temple of Lord Murugan with views over the city."
+    },
+    {
+     "name": "Siruvani Water",
+     "fact": "Coimbatore's drinking water comes from the Siruvani river and is famous for its sweet taste."
+    },
+    {
+     "name": "Wet Grinders",
+     "fact": "Most of India's wet grinders, used to make idli and dosa batter, are made here."
     }
    ]
   },
@@ -1900,8 +3432,28 @@
     {
      "name": "Dhanushkodi",
      "fact": "A ghost town at the tip of the island, washed away by a cyclone in 1964."
+    },
+    {
+     "name": "Ramanathaswamy Temple",
+     "fact": "Its pillared corridors are the longest of any temple in the world."
+    },
+    {
+     "name": "Pamban Bridge",
+     "fact": "India's first sea bridge, from 1914, joins the island to the mainland. A new one lifts up for ships."
+    },
+    {
+     "name": "Agni Theertham",
+     "fact": "The beach in front of the temple, where pilgrims take a holy dip in the sea."
+    },
+    {
+     "name": "22 Holy Wells",
+     "fact": "Inside the temple, pilgrims are splashed with water from 22 different wells."
     }
-   ]
+   ],
+   "bornHere": {
+    "name": "Dr. APJ Abdul Kalam",
+    "fact": "The 'Missile Man' who became President of India was born here, a boat owner's son."
+   }
   },
   {
    "id": "kanyakumari",
@@ -1913,6 +3465,22 @@
     {
      "name": "Glass Bridge",
      "fact": "A glass-floored bridge over the sea joins the Vivekananda Rock and the Thiruvalluvar statue."
+    },
+    {
+     "name": "Vivekananda Rock",
+     "fact": "A memorial on a rock in the sea, where Swami Vivekananda sat and thought in 1892."
+    },
+    {
+     "name": "Thiruvalluvar Statue",
+     "fact": "A 133-foot statue of the poet, one foot for each of the 133 chapters of his book!"
+    },
+    {
+     "name": "Three Seas",
+     "fact": "The Arabian Sea, the Indian Ocean and the Bay of Bengal meet here at India's southern tip."
+    },
+    {
+     "name": "Sunrise and Sunset",
+     "fact": "One of the few places where you can watch the sun both rise and set over the sea."
     }
    ]
   },
@@ -1926,6 +3494,22 @@
     {
      "name": "Tanjore Dolls",
      "fact": "Clay dolls that wobble and nod their heads but never fall over."
+    },
+    {
+     "name": "Brihadeeswara Temple",
+     "fact": "Built about 1010 by Raja Raja Chola. A giant stone block weighing about 80 tonnes sits on its top."
+    },
+    {
+     "name": "Thanjavur Paintings",
+     "fact": "Bright paintings of gods decorated with real gold foil and glass stones."
+    },
+    {
+     "name": "Saraswathi Mahal Library",
+     "fact": "One of Asia's oldest libraries, with old books written on palm leaves."
+    },
+    {
+     "name": "Rice Bowl",
+     "fact": "The green Kaveri delta around Thanjavur grows so much rice it is called Tamil Nadu's rice bowl."
     }
    ]
   },
@@ -1939,6 +3523,22 @@
     {
      "name": "Eravikulam National Park",
      "fact": "Home of the Nilgiri tahr, a wild mountain goat found only in the Western Ghats."
+    },
+    {
+     "name": "Tea Gardens",
+     "fact": "Hills covered with neat green rows of tea bushes as far as you can see."
+    },
+    {
+     "name": "Neelakurinji",
+     "fact": "A flower that blooms only once in 12 years, turning the hills blue."
+    },
+    {
+     "name": "Anamudi",
+     "fact": "The highest peak in South India rises above Munnar."
+    },
+    {
+     "name": "Mattupetty Dam",
+     "fact": "A lake among the hills where you can go boating and sometimes see wild elephants."
     }
    ]
   }

@@ -62,8 +62,14 @@ namespace InfiniteRoad.Journey
 
         // Saved choice of starting city, and the prefixes of the saved best km and place
         private const string StartCityKey = "InfiniteWorld.StartCity";
+        // (the old bests, one per starting city and mode, are only read once to fill in the overall best)
         private const string BestKmKeyPrefix = "InfiniteWorld.BestKm.";
         private const string BestPlaceKeyPrefix = "InfiniteWorld.BestPlace.";
+
+        // The one overall best trip: its km, the place reached, and the city it started from
+        private const string OverallBestKmKey = "InfiniteWorld.Best.Km";
+        private const string OverallBestPlaceKey = "InfiniteWorld.Best.Place";
+        private const string OverallBestFromKey = "InfiniteWorld.Best.From";
 
         // The city used the very first time: Zero Mile, the centre of India
         private const string DefaultStartCityId = "nagpur";
@@ -152,9 +158,10 @@ namespace InfiniteRoad.Journey
         // The real shape of the current leg on the map (null before the first road is chosen)
         public RouteGeometry Geometry => CurrentLeg?.geometry;
 
-        // The best km from this starting city in this difficulty mode, and the place reached then
+        // The best trip ever (from any starting city, in any mode): its km, the place reached, and where it started
         public int BestKm { get; private set; }
         public string BestPlace { get; private set; } = "";
+        public string BestFrom { get; private set; } = "";
 
         // True when the run that just ended went further than the old best
         public bool IsNewBest { get; private set; }
@@ -703,37 +710,61 @@ namespace InfiniteRoad.Journey
             {
                 BestKm = km;
                 BestPlace = LastReached != null ? LastReached.name : "";
-                PlayerPrefs.SetInt(BestKmKeyPrefix + BestKeySuffix(), BestKm);
-                PlayerPrefs.SetString(BestPlaceKeyPrefix + BestKeySuffix(), BestPlace);
-                PlayerPrefs.Save(); // write to disk now, in case the app is closed
+                BestFrom = StartCity.name;
+                SaveOverallBest();
             }
         }
 
-        // Each difficulty mode has its own best from each starting city
+        // The best is the same in every mode now, so nothing changes when the mode does
         private void OnModeChanged(DifficultyMode mode)
         {
-            LoadBest();
         }
 
-        // Reads the saved best for the current starting city and mode
+        // Reads the overall best. The first time (after this update) it is filled in from the old bests,
+        // which were kept per starting city and mode, so no record the player already had is lost.
         private void LoadBest()
         {
             if (!HasNetwork)
             {
                 BestKm = 0;
                 BestPlace = "";
+                BestFrom = "";
                 return;
             }
-            BestKm = PlayerPrefs.GetInt(BestKmKeyPrefix + BestKeySuffix(), 0);
-            BestPlace = PlayerPrefs.GetString(BestPlaceKeyPrefix + BestKeySuffix(), "");
+            if (!PlayerPrefs.HasKey(OverallBestKmKey)) MoveOldBests();
+            BestKm = PlayerPrefs.GetInt(OverallBestKmKey, 0);
+            BestPlace = PlayerPrefs.GetString(OverallBestPlaceKey, "");
+            BestFrom = PlayerPrefs.GetString(OverallBestFromKey, "");
         }
 
-        // The end of the save keys, e.g. "ahmedabad.Normal"
-        private string BestKeySuffix()
+        // Looks through the old bests (one per starting city and mode) and keeps the longest as the overall best
+        private void MoveOldBests()
         {
-            GameManager game = GameManager.Instance;
-            DifficultyMode mode = game != null ? game.Mode : DifficultyPrefs.SavedMode;
-            return StartCity.id + "." + mode;
+            BestKm = 0;
+            BestPlace = "";
+            BestFrom = "";
+            foreach (CityData city in Database.cities)
+            {
+                foreach (DifficultyMode mode in System.Enum.GetValues(typeof(DifficultyMode)))
+                {
+                    string suffix = city.id + "." + mode;
+                    int km = PlayerPrefs.GetInt(BestKmKeyPrefix + suffix, 0);
+                    if (km <= BestKm) continue;
+                    BestKm = km;
+                    BestPlace = PlayerPrefs.GetString(BestPlaceKeyPrefix + suffix, "");
+                    BestFrom = city.name;
+                }
+            }
+            SaveOverallBest();
+        }
+
+        // Writes the overall best to the phone now, in case the app is closed
+        private void SaveOverallBest()
+        {
+            PlayerPrefs.SetInt(OverallBestKmKey, BestKm);
+            PlayerPrefs.SetString(OverallBestPlaceKey, BestPlace);
+            PlayerPrefs.SetString(OverallBestFromKey, BestFrom);
+            PlayerPrefs.Save();
         }
     }
 

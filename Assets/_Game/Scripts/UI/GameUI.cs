@@ -134,7 +134,7 @@ namespace InfiniteRoad.UI
 
             // Coins, shields and the shop (also dresses the runner in the look chosen in the shop)
             SubscribeShop();
-            SubscribeSound(); // MUSIC / SOUND switches refresh when changed
+            SubscribeSound(); // the SOUND / VOICE switches refresh when changed
             SubscribeExplore(); // river bridges show their name
             SubscribeMissions(); // mission progress and "MISSION COMPLETE!" banners
             SubscribeTreasures(); // treasures caught on the road
@@ -265,7 +265,8 @@ namespace InfiniteRoad.UI
                 case GameState.GameOver:
                     // Only once the crash screen is visible, so a panicked tap does not skip it,
                     // and never while CONTINUE is offered (the player must pick a button)
-                    if (gameOverPanel.activeSelf && gameOverGroup.alpha > 0.6f && !game.CanContinue && !AdShowing) game.Restart();
+                    // (and never while the trip quiz is open: its answers are being chosen)
+                    if (gameOverPanel.activeSelf && gameOverGroup.alpha > 0.6f && !game.CanContinue && !AdShowing && !TripQuizOpen) game.Restart();
                     break;
             }
         }
@@ -283,6 +284,7 @@ namespace InfiniteRoad.UI
         private void RefreshBestLabels()
         {
             startBestText.text = BestLabel();
+            FitOneLine(startBestText, 34, 20); // "BEST TRIP: AHMEDABAD → VISAKHAPATNAM · 1,520 km" can be long
             bestText.text = BestLabel(true);
         }
 
@@ -562,7 +564,7 @@ namespace InfiniteRoad.UI
 
             BuildCitySelector(panel);
             BuildShopButton(startPanel.GetComponent<RectTransform>()); // top-right corner, above the shade
-            // MUSIC, SOUND and VOICE switches, top-left corner, one under the other (MUSIC level with the SHOP button)
+            // SOUND and VOICE switches, top-left corner, one under the other (SOUND level with the SHOP button)
             BuildSoundSwitches(startPanel.GetComponent<RectTransform>(), new Vector2(0f, 1f), new Vector2(40f, -170f), true);
             BuildIndiaButton(startPanel.GetComponent<RectTransform>()); // "MY INDIA", under the SHOP button
             BuildMissionsButton(startPanel.GetComponent<RectTransform>()); // "MISSIONS", under MY INDIA
@@ -602,7 +604,7 @@ namespace InfiniteRoad.UI
             SetAnchors((RectTransform)resume.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-260f, -140f), new Vector2(260f, -10f));
             resume.onClick.AddListener(() => GameManager.Instance?.Resume());
 
-            // MUSIC, SOUND and VOICE switches under the resume button
+            // SOUND and VOICE switches under the resume button
             BuildSoundSwitches(panel, new Vector2(0.5f, 0.5f), new Vector2(-SoundSwitchesRowWidth * 0.5f, -290f), false);
 
             // END TRIP: with no obstacles a run never ends by itself, so the player finishes it here.
@@ -672,6 +674,9 @@ namespace InfiniteRoad.UI
             // CONTINUE (watch an ad) and START AGAIN
             BuildContinueButtons(cardRect);
 
+            // TRIP QUIZ under the card, and its quiz card (hidden until opened)
+            BuildTripQuiz(panel);
+
             gameOverPanel.SetActive(false);
         }
 
@@ -694,6 +699,23 @@ namespace InfiniteRoad.UI
             RectTransform rect = go.GetComponent<RectTransform>();
             SetAnchors(rect, anchorMin, anchorMax, offsetMin, offsetMax);
             return rect;
+        }
+
+        // Keeps a label on ONE line: full size for a short text, smaller (never below minSize) for a long one like
+        // "PANDIT DEEN DAYAL UPADHYAYA NAGAR", so it never wraps onto a second line over the text below it.
+        // Call it right after changing the label's text.
+        private static void FitOneLine(Text text, int maxSize, int minSize)
+        {
+            if (text == null) return;
+            text.resizeTextForBestFit = false;
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            text.fontSize = maxSize;
+            float available = text.rectTransform.rect.width;
+            float needed = text.preferredWidth; // the text's width on one line at full size
+            if (available <= 0f || needed <= available) return;
+            text.fontSize = Mathf.Clamp(Mathf.FloorToInt(maxSize * available / needed), minSize, maxSize);
+            // Still too wide even at the smallest size (very rare): let it wrap rather than run off the screen
+            if (text.preferredWidth > available) text.horizontalOverflow = HorizontalWrapMode.Wrap;
         }
 
         // Positions a rectangle using anchors (relative to the parent) and offsets (in UI pixels)

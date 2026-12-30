@@ -16,6 +16,12 @@ namespace InfiniteRoad.Journey
         public string dance;      // a famous dance
         public string festival;   // a famous festival
         public string fact;       // one short, true fact
+
+        // The "word of the state", taught on its own card after the state card (empty when there is none)
+        public string word;          // e.g. "Aavjo"
+        public string wordMeaning;   // what it means, short, e.g. "Goodbye"
+        public string wordLanguage;  // the language it is from, e.g. "Gujarati"
+        public string wordNote;      // a fun extra line, e.g. "It really means 'please come again'!" (may be empty)
     }
 
     // A quiz question about a big city, asked at a road split ("Where is the Taj Mahal?")
@@ -28,6 +34,7 @@ namespace InfiniteRoad.Journey
         public string fact;       // one short, interesting fact, shown on the "WELCOME TO" card
         public string famous;     // what the city is famous for, e.g. "Charminar, Golconda Fort, biryani"
         public CityHighlight[] highlights; // a few of those famous things, each with a short fact (shown while passing through)
+        public CityHighlight bornHere;     // a famous person born in the city, with a short fact (empty name when none)
     }
 
     // One famous thing of a city, e.g. "Hawa Mahal" with a one-line fact
@@ -105,6 +112,44 @@ namespace InfiniteRoad.Journey
             return quiz;
         }
 
+        // All the road-quiz questions about a city: its own question, then "Which city is famous for ...?" for each
+        // of its famous things, and "In which city was ... born?" for its famous person. The answer is always the city,
+        // so each one works as a "left road or right road" question. Empty when the file has nothing for the city.
+        //   cityName - the city's name as shown to the player ("Jaipur"), used in the answer sentences
+        public static List<CityQuiz> QuizPool(string cityId, string cityName)
+        {
+            List<CityQuiz> pool = new List<CityQuiz>();
+            CityQuiz entry = Quiz(cityId);
+            if (entry == null) return pool;
+            if (!string.IsNullOrEmpty(entry.question)) pool.Add(entry);
+            if (entry.highlights != null)
+            {
+                foreach (CityHighlight highlight in entry.highlights)
+                {
+                    if (highlight == null || string.IsNullOrEmpty(highlight.name)) continue; // a broken entry
+                    pool.Add(new CityQuiz
+                    {
+                        id = entry.id,
+                        question = "Which city is famous for " + highlight.name + "?",
+                        answer = cityName + " is famous for " + highlight.name + ".",
+                        famous = highlight.name // remembered, so a split between two cities famous for it can skip it
+                    });
+                }
+            }
+            CityHighlight person = CityBornHere(cityId);
+            if (person != null)
+            {
+                pool.Add(new CityQuiz
+                {
+                    id = entry.id,
+                    question = "In which city was " + person.name + " born?",
+                    answer = person.name + " was born in " + cityName + ".",
+                    famous = person.name
+                });
+            }
+            return pool;
+        }
+
         // The short fact about a city (by its id, or its name in lower case), or null if there is none
         public static string CityFact(string cityIdOrName)
         {
@@ -117,6 +162,13 @@ namespace InfiniteRoad.Journey
         {
             CityQuiz entry = Quiz(cityIdOrName);
             return entry != null && entry.highlights != null ? entry.highlights : new CityHighlight[0];
+        }
+
+        // A famous person born in a city, or null if the file names nobody for it
+        public static CityHighlight CityBornHere(string cityIdOrName)
+        {
+            CityQuiz entry = Quiz(cityIdOrName);
+            return entry != null && entry.bornHere != null && !string.IsNullOrEmpty(entry.bornHere.name) ? entry.bornHere : null;
         }
 
         // What a city is famous for (its famous places and foods), or null if the file has nothing for it

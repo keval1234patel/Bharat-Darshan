@@ -128,22 +128,64 @@ namespace InfiniteRoad.UI
 
         // ---------- A city's or town's famous things, shown one after another while passing through it ----------
         private const float CityHighlightGap = 2f;          // seconds of free screen between two of them
-        private const float CityHighlightTimeLimit = 90f;   // after this long (seconds of running) the rest are skipped
+        private const float CityHighlightTimeLimit = 150f;  // after this long (seconds of running) the rest are skipped (room for all 5)
 
-        private readonly Queue<CityHighlight> cityHighlightsWaiting = new Queue<CityHighlight>(); // still to show
-        private string cityHighlightsCity;          // the city or town they belong to ("JAIPUR")
-        private string cityHighlightsSpokenName;    // the same name as it is said ("Jaipur")
+        // One card waiting to be shown while passing through a place: a famous thing, the word of the state,
+        // or a famous person born there
+        private class QueuedFact
+        {
+            public LearnedKind kind;   // Famous, Word or Person
+            public string header;      // the small yellow line, e.g. "FAMOUS IN JAIPUR"
+            public string title;       // the big name, e.g. "Hawa Mahal"
+            public string fact;        // the short fact shown under it
+            public string spoken;      // what the voice says
+            public string learnedPlace; // the place (or, for a word, the language) remembered for the quiz and album
+            public string learnedFact;  // the fact remembered (for a word: its meaning)
+        }
+
+        private readonly Queue<QueuedFact> cityHighlightsWaiting = new Queue<QueuedFact>(); // still to show
+        private string cityHighlightsState;         // the state of the place they belong to ("Rajasthan")
         private float cityHighlightsSince;          // run time when the city was reached
         private float cityHighlightLastShown;       // real time the last one went away (or was shown)
+        private readonly HashSet<string> wordsShownThisRun = new HashSet<string>(); // each state's word once per run
 
-        // A city or town was reached: its famous things will follow its welcome card or banner, one by one
-        // (a place with none clears any still waiting from the place before)
-        private void QueueHighlights(string placeName, CityHighlight[] highlights)
+        // A city or town was reached: its cards will follow its welcome card or banner, one by one:
+        // the word of a newly entered state first, then the place's famous things, then a famous person born there.
+        // (a place with none of these clears any cards still waiting from the place before)
+        //   wordState - the state just entered (its word is taught), or null
+        private void QueueHighlights(string placeName, string stateName, CityHighlight[] highlights, CityHighlight bornHere, string wordState)
         {
             cityHighlightsWaiting.Clear();
-            foreach (CityHighlight highlight in highlights) cityHighlightsWaiting.Enqueue(highlight);
-            cityHighlightsCity = placeName.ToUpperInvariant();
-            cityHighlightsSpokenName = placeName;
+            QueueStateWord(wordState);
+            string upperName = placeName.ToUpperInvariant();
+            foreach (CityHighlight highlight in highlights)
+            {
+                if (highlight == null || string.IsNullOrEmpty(highlight.name)) continue; // a broken entry
+                cityHighlightsWaiting.Enqueue(new QueuedFact
+                {
+                    kind = LearnedKind.Famous,
+                    header = "FAMOUS IN " + upperName,
+                    title = highlight.name,
+                    fact = highlight.fact,
+                    spoken = placeName + " is famous for " + highlight.name + ". " + highlight.fact,
+                    learnedPlace = placeName,
+                    learnedFact = highlight.fact
+                });
+            }
+            if (bornHere != null && !string.IsNullOrEmpty(bornHere.name))
+            {
+                cityHighlightsWaiting.Enqueue(new QueuedFact
+                {
+                    kind = LearnedKind.Person,
+                    header = "BORN IN " + upperName,
+                    title = bornHere.name,
+                    fact = bornHere.fact,
+                    spoken = bornHere.name + " was born in " + placeName + ". " + bornHere.fact,
+                    learnedPlace = placeName,
+                    learnedFact = bornHere.fact
+                });
+            }
+            cityHighlightsState = stateName ?? "";
             GameManager game = GameManager.Instance;
             cityHighlightsSince = game != null ? game.RunTime : 0f;
             cityHighlightLastShown = Time.unscaledTime;
@@ -165,11 +207,39 @@ namespace InfiniteRoad.UI
             }
             if (Time.unscaledTime - cityHighlightLastShown < CityHighlightGap) return;
 
-            CityHighlight next = cityHighlightsWaiting.Dequeue();
+            QueuedFact next = cityHighlightsWaiting.Dequeue();
+            if (next.kind == LearnedKind.Famous && famousShown.Contains(next.title)) return; // it already flew in as a 3D famous place on this run
             GameAudio.Play(Sfx.FamousChime);
-            ShowInfoCard("FAMOUS IN " + cityHighlightsCity, next.name, next.fact,
-                cityHighlightsSpokenName + " is famous for " + next.name + ". " + next.fact);
+            ShowInfoCard(next.header, next.title, next.fact, next.spoken);
+            LearnedFacts.Learn(next.kind, cityHighlightsState, next.learnedPlace, next.title, next.learnedFact);
             cityHighlightLastShown = Time.unscaledTime;
+        }
+
+        // Puts the "word of the state" card first in the queue (once per state per run).
+        // e.g. "WORD OF GUJARAT  ·  GUJARATI" - "AAVJO" - "It means: Goodbye. It really means 'please come again'!"
+        private void QueueStateWord(string stateName)
+        {
+            StateFacts facts = IndiaFacts.State(stateName);
+            if (facts == null || string.IsNullOrEmpty(facts.word) || string.IsNullOrEmpty(facts.wordMeaning)) return;
+            if (!wordsShownThisRun.Add(facts.name)) return; // already taught on this run
+            string language = string.IsNullOrEmpty(facts.wordLanguage) ? FirstLanguage(facts.language) : facts.wordLanguage;
+            string note = string.IsNullOrEmpty(facts.wordNote) ? "" : " " + facts.wordNote;
+            cityHighlightsWaiting.Enqueue(new QueuedFact
+            {
+                kind = LearnedKind.Word,
+                header = "WORD OF " + facts.name.ToUpperInvariant() + "  ·  " + language.ToUpperInvariant(),
+                title = facts.word,
+                fact = "It means: " + facts.wordMeaning + "." + note,
+                spoken = "Word of " + facts.name + "! In " + language + ", " + facts.word + " means " + facts.wordMeaning + "." + note,
+                learnedPlace = language,
+                learnedFact = facts.wordMeaning
+            });
+        }
+
+        // A new run: every state's word may be taught again
+        private void ResetStateWords()
+        {
+            wordsShownThisRun.Clear();
         }
 
         // True while something more important is on screen: the road choice, the city card, a banner or a lane warning
@@ -200,6 +270,11 @@ namespace InfiniteRoad.UI
                 kind += "  ·  " + landmark.offKm + " km " + (landmark.side == "R" ? "→" : "←");
             }
             ShowInfoCard(kind, place.title, place.fact);
+            // Remembered for the trip quiz and the album, with the state it is in
+            JourneyManager journey = JourneyManager.Instance;
+            TownData lastTown = journey != null ? journey.LastReached : null;
+            LearnedFacts.Learn(LearnedKind.Place, lastTown != null ? lastTown.state : "", lastTown != null ? lastTown.state : "",
+                place.title, place.fact);
             // Its model (or animal) flies down and floats in front of the runner, unless a road split is about to
             // ask "choose your road": that box and the quiz would hide it, so then only the card is shown
             if (!ForkPromptDueDuringShowcase()) StateShowcase.PlayPlace(place);
@@ -213,6 +288,8 @@ namespace InfiniteRoad.UI
             if (famousGroup == null) return; // HUD not built yet
             famousKindText.text = kind;
             famousTitleText.text = title.ToUpperInvariant();
+            FitOneLine(famousKindText, 28, 18);   // "FAMOUS IN PANDIT DEEN DAYAL UPADHYAYA NAGAR" is long
+            FitOneLine(famousTitleText, 58, 28);
             famousFactText.text = fact ?? "";
             famousTimer = FamousCardDuration;
             toastTimer = 0f; // the small banner would sit on top of the card

@@ -89,8 +89,9 @@ namespace InfiniteRoad.World
 
         // ---------- Coins ----------
 
-        // Chance that the open lane after a row gets a line of coins, and the space between coins (meters)
-        private const double CoinLineChance = 0.45;
+        // Chance that the open lane after a row gets a line of coins, and the space between coins (meters).
+        // Kept low (about 75% fewer than at first): the game is about getting to know the places, not chasing coins.
+        private const double CoinLineChance = 0.11;
         private const float CoinSpacing = 2.5f;
 
         // Coins stop this far before the next row, so a coin line never runs into an obstacle (meters)
@@ -106,7 +107,7 @@ namespace InfiniteRoad.World
 
         // Chance of an arc of coins over a jump obstacle, how many coins it has, and how far it reaches
         // before and after the obstacle (meters)
-        private const double CoinArcChance = 0.35;
+        private const double CoinArcChance = 0.09; // about 75% fewer than at first, like the coin lines
         private const int CoinArcCount = 5;
         private const float CoinArcReach = 2.6f;
 

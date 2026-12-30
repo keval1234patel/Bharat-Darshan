@@ -20,6 +20,7 @@ namespace InfiniteRoad.Journey
             public string name;                 // as in the road data, e.g. "Surat"
             public string state;                // its state (some town names are used in two states)
             public CityHighlight[] highlights;  // its famous things, each with a short fact
+            public CityHighlight bornHere;      // a famous person born there (empty name when none)
         }
 
         // The whole file, as JsonUtility reads it
@@ -32,6 +33,9 @@ namespace InfiniteRoad.Journey
         // "name|state" in lower case -> famous things (filled on first use)
         private static Dictionary<string, CityHighlight[]> byTown;
 
+        // "name|state" in lower case -> the famous person born there (only towns that have one)
+        private static Dictionary<string, CityHighlight> bornByTown;
+
         // Nothing to show for a town
         private static readonly CityHighlight[] None = new CityHighlight[0];
 
@@ -40,6 +44,13 @@ namespace InfiniteRoad.Journey
         {
             if (byTown == null) Load();
             return byTown.TryGetValue(Key(townName, stateName), out CityHighlight[] found) ? found : None;
+        }
+
+        // A famous person born in a town, or null when the file names nobody for it
+        public static CityHighlight BornHere(string townName, string stateName)
+        {
+            if (byTown == null) Load();
+            return bornByTown.TryGetValue(Key(townName, stateName), out CityHighlight found) ? found : null;
         }
 
         // The look-up key of a town
@@ -52,6 +63,7 @@ namespace InfiniteRoad.Journey
         private static void Load()
         {
             byTown = new Dictionary<string, CityHighlight[]>();
+            bornByTown = new Dictionary<string, CityHighlight>();
             TextAsset file = Resources.Load<TextAsset>(ResourcePath);
             if (file == null)
             {
@@ -66,6 +78,7 @@ namespace InfiniteRoad.Journey
                 {
                     if (town == null || string.IsNullOrEmpty(town.name) || town.highlights == null) continue; // a broken entry
                     byTown[Key(town.name, town.state)] = town.highlights;
+                    if (town.bornHere != null && !string.IsNullOrEmpty(town.bornHere.name)) bornByTown[Key(town.name, town.state)] = town.bornHere;
                 }
             }
             catch (Exception error)

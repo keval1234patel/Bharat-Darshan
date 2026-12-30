@@ -30,10 +30,11 @@ namespace InfiniteRoad.World
         }
 
         // ---------- The cycle (seconds of running) ----------
-        // Each step: how long a look stays, then how long it takes to blend into the next one
-        private const float DayHold = 75f;
+        // Each step: how long a look stays, then how long it takes to blend into the next one.
+        // Mostly day: a short night (about 35 s of darkness in a 188 s cycle) so the trip stays bright and fun.
+        private const float DayHold = 90f;
         private const float EveningHold = 10f;
-        private const float NightHold = 50f;
+        private const float NightHold = 20f;
         private const float DawnHold = 8f;
         private const float BlendSeconds = 15f;
 

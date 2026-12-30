@@ -25,8 +25,15 @@ namespace InfiniteRoad.UI
 
         // Size of the arrow buttons and of the city name box, and the gap between them (UI pixels)
         private const float CityArrowSize = 95f;
-        private const float CityNameWidth = 520f;
+        private const float CityNameWidth = 660f;  // wide enough for "CHHATRAPATI SAMBHAJINAGAR" on one line
         private const float CitySelectorGap = 14f;
+
+        // The city name's letter size: the biggest it can be, and the smallest it may shrink to so a long name fits on one line
+        private const int CityNameMaxFont = 46;
+        private const int CityNameMinFont = 22;
+
+        // Empty space kept at each end of the city name, inside its yellow box (UI pixels)
+        private const float CityNamePadding = 12f;
 
         // Distance of the selector from the bottom of the screen (UI pixels)
         private const float CitySelectorBottom = 392f;
@@ -60,7 +67,7 @@ namespace InfiniteRoad.UI
         private const float CityNameSidePadding = 60f;
         private const float CityNameCharWidthShare = 0.68f;
         private const int MinCityNameFontSize = 22;
-        // The card starts this far below the top of the screen, under the MUSIC / SHOP / MY INDIA buttons
+        // The card starts this far below the top of the screen, under the SOUND / SHOP / MY INDIA buttons
         // (they are drawn on top of the start screen, so a taller card would hide its first rows behind them)
         private const float CityListTopGap = 430f;
 
@@ -214,8 +221,13 @@ namespace InfiniteRoad.UI
                 return;
             }
             // A well-known town (Surat, Anand, Mathura ...): what it is famous for follows its banner
+            // (and the word of a newly entered state first, and a famous person born there last)
             CityHighlight[] townHighlights = TownFacts.Highlights(town.name, town.state);
-            if (townHighlights.Length > 0) QueueHighlights(town.name, townHighlights);
+            CityHighlight townBornHere = TownFacts.BornHere(town.name, town.state);
+            if (townHighlights.Length > 0 || townBornHere != null || newState)
+            {
+                QueueHighlights(town.name, town.state, townHighlights, townBornHere, newState ? town.state : null);
+            }
 
             if (newState)
             {
@@ -263,13 +275,17 @@ namespace InfiniteRoad.UI
         {
             if (cityCardGroup == null) return; // HUD not built yet
             cityCardName.text = town.name.ToUpperInvariant();
+            FitOneLine(cityCardName, 96, 40);
             string state = string.IsNullOrEmpty(town.state) ? "" : town.state;
             cityCardSubtitle.text = newState && state.Length > 0 ? "Now entering " + state : state;
+            FitOneLine(cityCardSubtitle, 34, 18); // a long state name stays on one line
             cityCardFact.text = IndiaFacts.CityFact(town.name) ?? "";
             string famous = IndiaFacts.CityFamous(town.name);
             cityCardFamous.text = famous != null ? "<b>FAMOUS FOR</b>   " + famous.Replace(", ", "  ·  ") : "";
             cityCardTimer = CityCardDuration;
-            QueueHighlights(town.name, IndiaFacts.CityHighlights(town.name)); // its famous things follow, one card each
+            // Its famous things follow, one card each (after the word of a newly entered state), then who was born there
+            QueueHighlights(town.name, town.state, IndiaFacts.CityHighlights(town.name), IndiaFacts.CityBornHere(town.name),
+                newState ? town.state : null);
             Speech.Speak("Welcome to " + town.name + "! " + cityCardFact.text +
                          (famous != null ? " It is famous for " + famous + "." : ""), Speech.CityTag);
             GameAudio.Play(Sfx.CityChime); // a happy chime for arriving in a big city
@@ -323,7 +339,9 @@ namespace InfiniteRoad.UI
                 return;
             }
             toastTitle.text = title;
+            FitOneLine(toastTitle, 50, 22); // a long town name shrinks instead of covering the line under it
             toastSubtitle.text = subtitle;
+            FitOneLine(toastSubtitle, 28, 16); // "Now entering Dadra and Nagar Haveli and Daman and Diu" too
             toastBackground.color = new Color(color.r, color.g, color.b, 0.88f);
             toastTimer = ToastDuration;
         }
@@ -427,9 +445,15 @@ namespace InfiniteRoad.UI
             distanceText.text = Mathf.FloorToInt(journey.KmTravelled).ToString("N0") + " km";
 
             TownData next = journey.NextTown;
-            if (journey.CurrentLeg == null) nextTownText.text = "LEAVING " + journey.StartCity.name.ToUpperInvariant();
-            else if (next != null) nextTownText.text = "NEXT  " + next.name.ToUpperInvariant() + "  ·  " + Mathf.CeilToInt(journey.KmToNextTown) + " km";
-            else nextTownText.text = journey.ForkPending ? "CHOOSE YOUR ROAD" : journey.CurrentLeg.to.name.ToUpperInvariant();
+            string nextLine;
+            if (journey.CurrentLeg == null) nextLine = "LEAVING " + journey.StartCity.name.ToUpperInvariant();
+            else if (next != null) nextLine = "NEXT  " + next.name.ToUpperInvariant() + "  ·  " + Mathf.CeilToInt(journey.KmToNextTown) + " km";
+            else nextLine = journey.ForkPending ? "CHOOSE YOUR ROAD" : journey.CurrentLeg.to.name.ToUpperInvariant();
+            if (nextLine != nextTownText.text)
+            {
+                nextTownText.text = nextLine;
+                FitOneLine(nextTownText, 34, 18); // only when the words change (measuring text every frame is wasteful)
+            }
 
             progressFill.anchorMax = new Vector2(journey.LegProgress, 1f);
             UpdateForkPrompt(journey, game);
@@ -571,12 +595,25 @@ namespace InfiniteRoad.UI
             return database != null ? (database.City(JourneyManager.SavedStartCityId) ?? database.cities[0]) : null;
         }
 
+        // Picks the letter size that keeps the city name on one line inside its box:
+        // full size for short names, smaller (down to CityNameMinFont) for long ones like "CHHATRAPATI SAMBHAJINAGAR"
+        private void FitCityName()
+        {
+            float available = CityNameWidth - 2f * CityNamePadding;
+            cityNameText.fontSize = CityNameMaxFont;
+            float fullWidth = cityNameText.preferredWidth; // the name's width on one line at full size
+            if (fullWidth <= available || fullWidth <= 0f) return;
+            int fitted = Mathf.FloorToInt(CityNameMaxFont * available / fullWidth);
+            cityNameText.fontSize = Mathf.Clamp(fitted, CityNameMinFont, CityNameMaxFont);
+        }
+
         // Shows the chosen starting city and where its roads go
         private void RefreshCitySelector()
         {
             CityData city = CurrentStartCity();
             NetworkDatabase database = NetworkDatabase.Load();
             cityNameText.text = city != null ? city.name.ToUpperInvariant() + "  ▼" : "NO MAP DATA";
+            FitCityName();
             cityDescriptionText.text = city != null && database != null ? CityDescription(database, city) : "";
             RefreshCityList();
 
@@ -630,8 +667,13 @@ namespace InfiniteRoad.UI
             if (bestKm <= 0) return shortForm ? "none yet" : "NO BEST YET";
             if (shortForm) return bestKm.ToString("N0") + " km";
 
-            string place = !string.IsNullOrEmpty(journey.BestPlace) ? journey.BestPlace.ToUpperInvariant() + ", " : "";
-            return "BEST: " + place + bestKm.ToString("N0") + " km";
+            // e.g. "BEST TRIP: AHMEDABAD → GWALIOR · 730 km" (from any starting city)
+            string from = journey.BestFrom ?? "";
+            string to = journey.BestPlace ?? "";
+            string route = from.Length > 0 && to.Length > 0 && !string.Equals(from, to, System.StringComparison.OrdinalIgnoreCase)
+                ? from.ToUpperInvariant() + " → " + to.ToUpperInvariant() + "  ·  "
+                : to.Length > 0 ? to.ToUpperInvariant() + "  ·  " : "";
+            return "BEST TRIP: " + route + bestKm.ToString("N0") + " km";
         }
 
         // The credit the map data licence asks for
@@ -649,6 +691,7 @@ namespace InfiniteRoad.UI
             gameOverTitleText.text = game.TripEnded ? "TRIP COMPLETE!" : "CRASHED!";
             gameOverTitleText.color = game.TripEnded ? Success : Danger;
             RefreshContinueButtons(game);
+            RefreshTripQuizButton(); // the quiz about this trip, when it taught enough
 
             JourneyManager journey = JourneyManager.Instance;
             if (journey == null || !journey.HasNetwork)
@@ -665,10 +708,12 @@ namespace InfiniteRoad.UI
             TownData town = journey.LastReached;
             int km = Mathf.FloorToInt(journey.KmTravelled);
             gameOverDistanceText.text = town != null ? town.name.ToUpperInvariant() : km + " km";
+            FitOneLine(gameOverDistanceText, 104, 36); // the big "YOU REACHED" name stays on one line
             string state = town != null && !string.IsNullOrEmpty(town.state) ? town.state + "  ·  " : "";
             gameOverDetailText.text = state + km.ToString("N0") + " km travelled" + PointsSummary(game);
             gameOverTripText.text = TripText(journey);
             gameOverBestText.text = BestLabel();
+            FitOneLine(gameOverBestText, 34, 18);
             newBestBadge.SetActive(journey.IsNewBest);
         }
 
@@ -702,10 +747,11 @@ namespace InfiniteRoad.UI
             nameButton.onClick.AddListener(OpenCityList);
             cityNameText = nameButton.GetComponentInChildren<Text>();
             cityNameText.color = Dark;
-            SetAnchors(cityNameText.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 0f), new Vector2(-12f, 0f));
-            cityNameText.resizeTextForBestFit = true; // "VISAKHAPATNAM" is long
-            cityNameText.resizeTextMinSize = 26;
-            cityNameText.resizeTextMaxSize = 46;
+            SetAnchors(cityNameText.rectTransform, Vector2.zero, Vector2.one, new Vector2(CityNamePadding, 0f), new Vector2(-CityNamePadding, 0f));
+            // Always one line: a long name is shrunk to fit (see FitCityName) instead of breaking onto a second line
+            cityNameText.resizeTextForBestFit = false;
+            cityNameText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            cityNameText.fontSize = CityNameMaxFont;
             Shadow shadow = cityNameText.GetComponent<Shadow>();
             if (shadow != null) shadow.enabled = false; // dark text on yellow needs no shadow
 

@@ -170,6 +170,11 @@ namespace InfiniteRoad.Core
             // Aim for smooth 60 frames per second (mobile devices default to 30)
             Application.targetFrameRate = 60;
 
+            // The screen never switches itself off while the game is open: children watch the road, read the
+            // cards, look at the map or do the quiz for a long time without touching the screen, and the phone's
+            // auto-lock would turn it off. Leaving the game or pressing the power button still turns it off as usual.
+            Screen.sleepTimeout = SleepTimeout.NeverSleep;
+
             // Make sure time runs normally (it may still be slowed down from a crash before a restart)
             Time.timeScale = 1f;
 
@@ -346,12 +351,16 @@ namespace InfiniteRoad.Core
             StartCoroutine(CrashSlowMotion());
         }
 
+        // What one coin on the road is worth. Coins are rare (the game is about the places), so each one
+        // counts for more, and the shop can still be reached at a fair pace.
+        private const int CoinValue = 3;
+
         // Adds one collected coin to this run and to the shop savings. Only counts during a run.
         public void AddCoin()
         {
             if (State != GameState.Running) return;
-            Coins++;
-            Shop.AddCoins(1);
+            Coins += CoinValue;
+            Shop.AddCoins(CoinValue);
             CoinCollected?.Invoke(Coins);
         }
 

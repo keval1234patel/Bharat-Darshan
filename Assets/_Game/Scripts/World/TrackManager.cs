@@ -315,6 +315,7 @@ namespace InfiniteRoad.World
             if (passedSplit != null) Destroy(passedSplit.gameObject);
             passedSplit = splitChunk;
             splitChunk = null;
+            ForkScenery.RemoveUnusedBranch(passedSplit, side); // only the chosen road stays (no stray white lines)
 
             // The chosen branch bends away to side * BranchAngle; turning the world the other way straightens it
             turnSide = side;

@@ -13,6 +13,7 @@ namespace InfiniteRoad.UI
     //  - POSTCARDS : every famous place passed, with its fact (a scrolling list; unfound ones are hidden)
     //  - TREASURES : every state's treasure (built in GameUI.Treasures.cs)
     //  - BADGES    : the travel badges, earned and still to earn (built in GameUI.Badges.cs)
+    //  - LEARNED   : every fact card seen on the road, grouped by state (built in GameUI.Learned.cs)
     public partial class GameUI
     {
         // Size of the card and the space below it (UI pixels); it shrinks on short screens
@@ -26,11 +27,11 @@ namespace InfiniteRoad.UI
         private const float IndiaPageWidth = 920f;
         private const float IndiaPageHeight = 1050f;
 
-        // Tabs: five across the page width (their labels shrink to fit)
+        // Tabs: six across the page width (their labels shrink to fit)
         private const float IndiaTabHeight = 90f;
         private const int IndiaTabFontSize = 30;
         private const int IndiaTabMinFontSize = 18;
-        private static readonly string[] IndiaTabNames = { "MAP", "PASSPORT", "POSTCARDS", "TREASURES", "BADGES" };
+        private static readonly string[] IndiaTabNames = { "MAP", "PASSPORT", "POSTCARDS", "TREASURES", "BADGES", "LEARNED" };
         private const int TreasuresPage = 3; // the page number of TREASURES
 
         // Map page
@@ -131,6 +132,7 @@ namespace InfiniteRoad.UI
             postcardContent = BuildPageScroller(indiaPages[2]);
             treasureContent = BuildPageScroller(indiaPages[TreasuresPage]); // 34 treasures: more than one page
             badgeContent = BuildPageScroller(indiaPages[BadgesPage]);
+            learnedContent = BuildPageScroller(indiaPages[LearnedPage]); // every fact seen: a long list, so it scrolls
 
             Button close = CreateButton("Close", indiaCard, "CLOSE", Primary, 44);
             PlaceInCard((RectTransform)close.transform, (IndiaCardWidth - 520f) * 0.5f, -1370f, 520f, 100f);
@@ -235,7 +237,8 @@ namespace InfiniteRoad.UI
             indiaSummaryText.text = "Cities " + IndiaProgress.CityCount + "/" + cityTotal +
                                     "  ·  States " + IndiaProgress.StateCount + "/" + stateTotal +
                                     "  ·  Postcards " + IndiaProgress.PlaceCount + "/" + postcardTotal +
-                                    "  ·  Treasures " + IndiaProgress.TreasureCount + "/" + treasureTotal;
+                                    "  ·  Treasures " + IndiaProgress.TreasureCount + "/" + treasureTotal +
+                                    "  ·  Learned " + LearnedFacts.Album.Count;
 
             if (database != null) indiaMap.Show(database);
             BuildStateChips();
@@ -243,6 +246,7 @@ namespace InfiniteRoad.UI
             BuildPostcards();
             BuildTreasurePage(treasureContent);
             BuildBadgePage(badgeContent);
+            BuildLearnedPage();
         }
 
         // The road network (from the journey, or read from the file in the editor)

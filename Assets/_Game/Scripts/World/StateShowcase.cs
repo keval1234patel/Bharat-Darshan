@@ -90,6 +90,11 @@ namespace InfiniteRoad.World
         private const int TagSortingOrder = 11;
         // Letter size of the name (in the reference resolution)
         private const int TagFontSize = 54;
+
+        // The widest the name tag may be (UI pixels of the 1080-wide reference screen), and the smallest its
+        // letters may shrink to, so a very long name still fits on the screen
+        private const float TagMaxWidth = 1000f;
+        private const int TagMinFontSize = 26;
         // The tag's top edge never comes higher than this share of the screen height (from the bottom):
         // the town banner and the info cards live above it, and the name must not sit on top of them
         private const float TagHighestScreenShare = 0.5f;
@@ -331,6 +336,13 @@ namespace InfiniteRoad.World
         {
             if (tagCanvas == null) BuildTag();
             tagText.text = string.IsNullOrEmpty(title) ? "" : title.ToUpperInvariant();
+            // A long name gets smaller letters so the tag stays inside the screen
+            tagText.fontSize = TagFontSize;
+            float textRoom = TagMaxWidth - TagPadding.x * 2f;
+            if (tagText.preferredWidth > textRoom)
+            {
+                tagText.fontSize = Mathf.Max(TagMinFontSize, Mathf.FloorToInt(TagFontSize * textRoom / tagText.preferredWidth));
+            }
             // Fit the dark strip around the name
             tagRect.sizeDelta = new Vector2(tagText.preferredWidth + TagPadding.x * 2f, tagText.preferredHeight + TagPadding.y * 2f);
             tagCanvas.gameObject.SetActive(!string.IsNullOrEmpty(title));
