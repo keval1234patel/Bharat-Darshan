@@ -1,0 +1,393 @@
+{
+ "_about": "Real positions of the hand-written famous places (add_city_icons.py / add_extra_places.py), used by fix_real_road.py. Checked by hand (Jan 2027): Wikidata record of the place's English Wikipedia article where one exists, otherwise OpenStreetMap.",
+ "Anand Bhawan": {
+  "lat": 25.45938,
+  "lon": 81.85998,
+  "source": "Wikidata Q4751243 (en.wikipedia: Anand Bhavan)"
+ },
+ "Bahu Fort": {
+  "lat": 32.7261,
+  "lon": 74.8803,
+  "source": "Wikidata Q4492015 (en.wikipedia: Bahu Fort)"
+ },
+ "Banihal-Qazigund Tunnel": {
+  "lat": 33.5646,
+  "lon": 75.1867,
+  "source": "Wikidata Q29025795 (en.wikipedia: Banihal Qazigund Road Tunnel)"
+ },
+ "Bara Imambara": {
+  "lat": 26.8691,
+  "lon": 80.91289,
+  "source": "Wikidata Q3630998 (en.wikipedia: Bara Imambara)"
+ },
+ "Baralacha La": {
+  "lat": 32.75722,
+  "lon": 77.41444,
+  "source": "Wikidata Q807246 (en.wikipedia: Bara-lacha la)"
+ },
+ "Batasia Loop": {
+  "lat": 27.01667,
+  "lon": 88.24722,
+  "source": "Wikidata Q4868648 (en.wikipedia: Batasia Loop)"
+ },
+ "Bhor Ghat": {
+  "lat": 18.76667,
+  "lon": 73.36667,
+  "source": "Wikidata Q4902044 (en.wikipedia: Bhor Ghat)"
+ },
+ "Bibi ka Maqbara": {
+  "lat": 19.90139,
+  "lon": 75.32083,
+  "source": "Wikidata Q856259 (en.wikipedia: Bibi Ka Maqbara)"
+ },
+ "Chhatrapati Shivaji Terminus": {
+  "lat": 18.9398,
+  "lon": 72.8355,
+  "source": "Wikidata Q235884 (en.wikipedia: Chhatrapati Shivaji Terminus)"
+ },
+ "Chitradurga Fort": {
+  "lat": 14.2152,
+  "lon": 76.3953,
+  "source": "Wikidata Q5102308 (en.wikipedia: Chitradurga Fort)"
+ },
+ "Chitrakote Falls": {
+  "lat": 19.2065,
+  "lon": 81.69998,
+  "source": "Wikidata Q38372 (en.wikipedia: Chitrakote Falls)"
+ },
+ "Christ Church, Shimla": {
+  "lat": 31.1043,
+  "lon": 77.17605,
+  "source": "Wikidata Q5108761 (en.wikipedia: Christ Church, Shimla)"
+ },
+ "Dashashwamedh Ghat": {
+  "lat": 25.30717,
+  "lon": 83.01034,
+  "source": "Wikidata Q3630402 (en.wikipedia: Dashashwamedh Ghat)"
+ },
+ "Doddabetta Peak": {
+  "lat": 11.40242,
+  "lon": 76.73672,
+  "source": "Wikidata Q336749 (en.wikipedia: Doddabetta)"
+ },
+ "Dwarkadhish Temple": {
+  "lat": 22.23789,
+  "lon": 68.96756,
+  "source": "Wikidata Q1268294 (en.wikipedia: Dwarkadhish Temple)"
+ },
+ "Ellora Caves": {
+  "lat": 20.02639,
+  "lon": 75.17917,
+  "source": "Wikidata Q189616 (en.wikipedia: Ellora Caves)"
+ },
+ "Forest Research Institute": {
+  "lat": 30.3439,
+  "lon": 77.9994,
+  "source": "Wikidata Q3635071 (en.wikipedia: Forest Research Institute (India))"
+ },
+ "Gateway of India": {
+  "lat": 18.92184,
+  "lon": 72.8347,
+  "source": "Wikidata Q864862 (en.wikipedia: Gateway of India)"
+ },
+ "Golden Temple": {
+  "lat": 31.62,
+  "lon": 74.87667,
+  "source": "Wikidata Q180422 (en.wikipedia: Golden Temple)"
+ },
+ "HPCA Stadium": {
+  "lat": 32.19767,
+  "lon": 76.326,
+  "source": "Wikidata Q5635576 (en.wikipedia: Himachal Pradesh Cricket Association Stadium)"
+ },
+ "Ita Fort": {
+  "lat": 27.092,
+  "lon": 93.632,
+  "source": "Wikidata Q1755902 (en.wikipedia: Ita Fort)"
+ },
+ "Jaisalmer Fort": {
+  "lat": 26.9127,
+  "lon": 70.9126,
+  "source": "Wikidata Q3634368 (en.wikipedia: Jaisalmer Fort)"
+ },
+ "Jubilee Park": {
+  "lat": 22.81052,
+  "lon": 86.19515,
+  "source": "Wikidata Q41459629 (en.wikipedia: Jubilee Park, Jamshedpur)"
+ },
+ "Kaba Gandhi no Delo": {
+  "lat": 22.29707,
+  "lon": 70.805,
+  "source": "Wikidata Q6343704 (en.wikipedia: Kaba Gandhi No Delo)"
+ },
+ "Kadri Manjunath Temple": {
+  "lat": 12.88578,
+  "lon": 74.85558,
+  "source": "Wikidata Q6345684 (en.wikipedia: Kadri Manjunath Temple)"
+ },
+ "Kamakhya Temple": {
+  "lat": 26.16643,
+  "lon": 91.70551,
+  "source": "Wikidata Q3629418 (en.wikipedia: Kamakhya Temple)"
+ },
+ "Kandariya Mahadeva Temple": {
+  "lat": 24.85297,
+  "lon": 79.91956,
+  "source": "Wikidata Q648390 (en.wikipedia: Kandariya Mahadeva Temple)"
+ },
+ "Kargil War Memorial": {
+  "lat": 34.43324,
+  "lon": 75.80581,
+  "source": "Wikidata Q16962739 (en.wikipedia: Kargil War Memorial)"
+ },
+ "Kohima War Cemetery": {
+  "lat": 25.66736,
+  "lon": 94.10373,
+  "source": "Wikidata Q19841008 (en.wikipedia: Kohima War Cemetery)"
+ },
+ "Krishna Janmabhoomi": {
+  "lat": 27.50475,
+  "lon": 77.66975,
+  "source": "Wikidata Q6394892 (en.wikipedia: Krishna Janmasthan Temple Complex)"
+ },
+ "Laxman Jhula": {
+  "lat": 30.12636,
+  "lon": 78.32989,
+  "source": "Wikidata Q2689560 (en.wikipedia: Lakshman Jhula)"
+ },
+ "Laxmi Vilas Palace": {
+  "lat": 22.2939,
+  "lon": 73.1914,
+  "source": "Wikidata Q3360979 (en.wikipedia: Lakshmi Vilas Palace, Vadodara)"
+ },
+ "Mahakaleshwar Temple": {
+  "lat": 23.18278,
+  "lon": 75.76833,
+  "source": "Wikidata Q2721992 (en.wikipedia: Mahakaleshwar Jyotirlinga)"
+ },
+ "Majuli": {
+  "lat": 26.95,
+  "lon": 94.16667,
+  "source": "Wikidata Q277552 (en.wikipedia: Majuli)"
+ },
+ "Mehrangarh Fort": {
+  "lat": 26.29806,
+  "lon": 73.01889,
+  "source": "Wikidata Q1483099 (en.wikipedia: Mehrangarh)"
+ },
+ "Namika La": {
+  "lat": 34.38333,
+  "lon": 76.45972,
+  "source": "Wikidata Q6961848 (en.wikipedia: Namika La)"
+ },
+ "Pushkar Brahma Temple": {
+  "lat": 26.48733,
+  "lon": 74.54888,
+  "source": "Wikidata Q4955510 (en.wikipedia: Brahma Temple, Pushkar)"
+ },
+ "Raghunath Temple": {
+  "lat": 32.731,
+  "lon": 74.8638,
+  "source": "Wikidata Q7283020 (en.wikipedia: Raghunath Temple)"
+ },
+ "Ram Mandir": {
+  "lat": 26.7956,
+  "lon": 82.1943,
+  "source": "Wikidata Q96401169 (en.wikipedia: Ram Mandir)"
+ },
+ "Ramanathaswamy Temple": {
+  "lat": 9.28811,
+  "lon": 79.31728,
+  "source": "Wikidata Q14565670 (en.wikipedia: Ramanathaswamy Temple)"
+ },
+ "Sissu Waterfall": {
+  "lat": 32.48056,
+  "lon": 77.12333,
+  "source": "Wikidata Q7530977 (en.wikipedia: Sissu)"
+ },
+ "Sree Padmanabhaswamy Temple": {
+  "lat": 8.48278,
+  "lon": 76.94361,
+  "source": "Wikidata Q1473969 (en.wikipedia: Padmanabhaswamy Temple)"
+ },
+ "Thal Ghat": {
+  "lat": 19.67,
+  "lon": 73.48,
+  "source": "Wikidata Q6374022 (en.wikipedia: Thal Ghat)"
+ },
+ "Thiruvalluvar Statue": {
+  "lat": 8.07778,
+  "lon": 77.55389,
+  "source": "Wikidata Q1146547 (en.wikipedia: Thiruvalluvar Statue)"
+ },
+ "Thousand Pillar Temple": {
+  "lat": 18.00376,
+  "lon": 79.5747,
+  "source": "Wikidata Q7797068 (en.wikipedia: Thousand Pillar Temple)"
+ },
+ "Tirumala Temple": {
+  "lat": 13.68306,
+  "lon": 79.34694,
+  "source": "Wikidata Q9375937 (en.wikipedia: Venkateswara Temple, Tirumala)"
+ },
+ "Udaipur City Palace": {
+  "lat": 24.576,
+  "lon": 73.683,
+  "source": "Wikidata Q2723521 (en.wikipedia: City Palace, Udaipur)"
+ },
+ "Vaishno Devi": {
+  "lat": 33.03,
+  "lon": 74.94806,
+  "source": "Wikidata Q611371 (en.wikipedia: Vaishno Devi Temple)"
+ },
+ "Vivekananda Rock Memorial": {
+  "lat": 8.0781,
+  "lon": 77.55537,
+  "source": "Wikidata Q3344887 (en.wikipedia: Vivekananda Rock Memorial)"
+ },
+ "Warangal Fort": {
+  "lat": 17.95722,
+  "lon": 79.61444,
+  "source": "Wikidata Q7968796 (en.wikipedia: Warangal Fort)"
+ },
+ "Adiyogi Shiva Statue": {
+  "lat": 10.97944,
+  "lon": 76.735,
+  "source": "Wikidata Q29026064 (Adiyogi Shiva statue)"
+ },
+ "Ajmer Sharif Dargah": {
+  "lat": 26.45728,
+  "lon": 74.62719,
+  "source": "Wikidata Q5222593 (Ajmer Sharif Dargah)"
+ },
+ "Batadrava Than": {
+  "lat": 26.35038,
+  "lon": 92.67959,
+  "source": "Wikidata Q115937565 (Bordowa Than)"
+ },
+ "Chenani-Nashri Tunnel": {
+  "lat": 33.08475,
+  "lon": 75.28637,
+  "source": "Wikidata Q15922786 (Chenani-Nashri Tunnel)"
+ },
+ "Hoollongapar Gibbon Sanctuary": {
+  "lat": 26.71667,
+  "lon": 94.38333,
+  "source": "Wikidata Q3471776 (Hoollongapar Gibbon Sanctuary)"
+ },
+ "Jai Vilas Palace": {
+  "lat": 26.20472,
+  "lon": 78.16859,
+  "source": "Wikidata Q6123487 (Jai Vilas Mahal)"
+ },
+ "Kachari Ruins": {
+  "lat": 25.90361,
+  "lon": 93.74028,
+  "source": "Wikidata Q7743925 (The Kachari Ruins)"
+ },
+ "Nandanvan Jungle Safari": {
+  "lat": 21.0985,
+  "lon": 81.7778,
+  "source": "Wikidata Q107079912 (Nandanvan Jungle Safari)"
+ },
+ "Nurpur Fort": {
+  "lat": 32.07351,
+  "lon": 76.13766,
+  "source": "Wikidata Q56984331 (Nurpur Fort)"
+ },
+ "Robber's Cave": {
+  "lat": 30.3759,
+  "lon": 78.06092,
+  "source": "Wikidata Q3632720 (Robber's Cave)"
+ },
+ "Trimbakeshwar Temple": {
+  "lat": 19.93224,
+  "lon": 73.53069,
+  "source": "Wikidata Q2426825 (Trimbakeshwar Shiva Temple)"
+ },
+ "Kala Amb": {
+  "lat": 29.39623,
+  "lon": 77.02128,
+  "source": "Wikidata Q59633562 (Kala Amb Battle of Panipat Obelisk)"
+ },
+ "Bhutnath Temple": {
+  "lat": 31.71014,
+  "lon": 76.9316,
+  "source": "OpenStreetMap node/1797502091 (BhootNath Temple, BhootNath Road, Padal, Mandi, Himachal Pradesh, 1750)"
+ },
+ "Dawki Bridge": {
+  "lat": 25.18563,
+  "lon": 92.02157,
+  "source": "OpenStreetMap node/830103865 (Dawki, Amlarem, West Jaintia Hills, Meghalaya, 793109, India)"
+ },
+ "Itanagar Buddhist Gompa": {
+  "lat": 27.0819,
+  "lon": 93.60663,
+  "source": "OpenStreetMap way/458436665 (Theravada Buddhist Temple, NH415, Doni Colony, Itanagar EAC, Papum Par)"
+ },
+ "Japanese Peace Pagoda": {
+  "lat": 27.02757,
+  "lon": 88.259,
+  "source": "OpenStreetMap way/348905527 (Peace Pagoda, Gandhi Road, Wild Thrills Homestay & Multicuisine Restau)"
+ },
+ "Jogini Falls": {
+  "lat": 32.2752,
+  "lon": 77.18801,
+  "source": "OpenStreetMap node/856333170 (Lower Jogini Falls, Bahang, Manali, Kullu, Himachal Pradesh, 175103, I)"
+ },
+ "Khaspur": {
+  "lat": 24.9348,
+  "lon": 92.93124,
+  "source": "OpenStreetMap way/751024179 (Kashpur Cachari Ruins, SH-1022, Pānigrām, Udharbond, Udarbond, Cachar,)"
+ },
+ "Kota Garh Palace": {
+  "lat": 25.17505,
+  "lon": 75.83049,
+  "source": "OpenStreetMap way/657202090 (City Palace, Barrage Road, Kota, Ladpura Tehsil, Kota, Rajasthan, 3240)"
+ },
+ "Samdruptse": {
+  "lat": 27.18184,
+  "lon": 88.38331,
+  "source": "OpenStreetMap node/4574489596 (Samdruptse Hill, Namchi, Sikkim, 737126, India)"
+ },
+ "Siddharoodha Math": {
+  "lat": 15.33582,
+  "lon": 75.11861,
+  "source": "OpenStreetMap way/285367812 (Shri Siddharoodha Swami Math, Anand Nagar Road, Gurunath Nagar, Padmar)"
+ },
+ "Vittala Temple": {
+  "lat": 15.34229,
+  "lon": 76.47547,
+  "source": "OpenStreetMap way/140192978 (Vijaya Vitthala Temple, Sule Bazaar, Hampi, Hosapete taluk, Vijayanaga)"
+ },
+ "Khambatki Tunnel": {
+  "lat": 18.01403,
+  "lon": 74.00498,
+  "source": "OpenStreetMap way/51350967 (Khambatki Ghat Tunnel, Wai, Satara, Maharashtra, 415536, India)"
+ },
+ "Vishnupad Temple": {
+  "lat": 24.77736,
+  "lon": 85.00934,
+  "source": "OpenStreetMap way/313423568 (Shri Vishnupad Temple, Vishnupad Rd, Gaya, Gaya Town C.D.Block, Gaya, )"
+ },
+ "Siddhesvara Dham": {
+  "lat": 27.15266,
+  "lon": 88.34133,
+  "source": "OpenStreetMap node/4559873290 (Siddheshwara Dham, Solophok, Namchi)"
+ },
+ "Krang Suri Falls": {
+  "lat": 25.28736,
+  "lon": 92.1257,
+  "source": "OpenStreetMap node/5381302678 (Krang Shuri)"
+ },
+ "Tsuglagkhang": {
+  "lat": 32.23244,
+  "lon": 76.32444,
+  "source": "OpenStreetMap way/229259676 (Dalai Lama temple, McLeod Ganj)"
+ },
+ "Jhumka Tiraha": {
+  "lat": 28.42907,
+  "lon": 79.34447,
+  "source": "APPROXIMATE: Parsakhera junction on the Delhi-Bareilly road (en.wikipedia: Bareilly ka Jhumka); point = Parsa Khera station"
+ }
+}

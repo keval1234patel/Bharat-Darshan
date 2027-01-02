@@ -658,7 +658,7 @@ namespace InfiniteRoad.World
         {
             int index = bridgeChunkTotal - bridgeChunksLeft;
             BridgePart part = index == 0 ? BridgePart.Start : bridgeChunksLeft == 1 ? BridgePart.End : BridgePart.Middle;
-            chunk.BuildBridge(theme, chunkLength, runSeed + chunkCounter * 7919, part, index == 0 ? bridgeRiver : null);
+            chunk.BuildBridge(theme, chunkLength, runSeed + chunkCounter * 7919, part, index == 0 ? bridgeRiver : null, bridgeChunkTotal);
             obstacleSpawner.PlaceBridgeCoins(chunk, theme, nextChunkZ + BridgeCoinMargin, nextChunkZ + chunkLength - BridgeCoinMargin);
             bridgeChunksLeft--;
         }

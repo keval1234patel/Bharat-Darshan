@@ -139,7 +139,7 @@ CITY_QUIZ = {
                     [("Jyotisar", "The spot where, the story says, Krishna gave Arjuna the Gita under a banyan tree.")]),
     # ---------------- Jammu and Kashmir, Ladakh ----------------
     "katra": ("From which town do pilgrims walk up to Vaishno Devi?", "From Katra.",
-              "Pilgrims walk about 12 km up the Trikuta hills to the cave shrine of Mata Vaishno Devi.",
+              "Pilgrims walk about 13 km up the Trikuta hills to the cave shrine of Mata Vaishno Devi.",
               "Vaishno Devi, Trikuta hills",
               [("Trikuta Hills", "Three-peaked hills above Katra. Pilgrims climb them day and night.")]),
     "udhampur": ("Which town is the headquarters of the Indian Army's Northern Command?", "Udhampur.",
@@ -148,7 +148,7 @@ CITY_QUIZ = {
                  [("Chenab Bridge", "A railway arch bridge about 359 metres above the river, higher than the Eiffel Tower.")]),
     "kargil": ("Which Ladakh town is remembered for the war of 1999?", "Kargil.",
                "Every year on 26 July, Kargil Vijay Diwas, India remembers its brave soldiers.",
-               "Kargil War Memorial, Suru valley",
+               "Suru valley, Kargil War Memorial at nearby Drass",
                [("Suru Valley", "A green valley below snowy peaks, where farmers grow barley in the short summer.")]),
     # ---------------- Bihar, Jharkhand, Sikkim ----------------
     "gaya": ("Near which city did the Buddha find enlightenment under the Bodhi tree?", "At Bodh Gaya, near Gaya.",
@@ -202,7 +202,7 @@ CITY_QUIZ = {
                  "Tirumala Temple, Tirupati laddu",
                  [("Tirupati Laddu", "A big, sweet laddu given to pilgrims. Lakhs are made in the temple kitchen every day.")]),
     "warangal": ("Which city was the capital of the Kakatiya kings, near the Ramappa Temple?", "Warangal.",
-                 "The Kakatiya kings ruled from here. Their stone gateway is on Telangana's state emblem.",
+                 "The Kakatiya kings ruled from here. Their carved stone gateway, the Kakatiya Kala Thoranam, is a symbol of Telangana.",
                  "Warangal Fort, Thousand Pillar Temple, Ramappa Temple",
                  [("Ramappa Temple", "A World Heritage Site built with bricks so light that they float on water!")]),
     "jagdalpur": ("Which city is near Chitrakote, the widest waterfall in India?", "Jagdalpur.",

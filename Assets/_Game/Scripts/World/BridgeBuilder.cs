@@ -25,6 +25,10 @@ namespace InfiniteRoad.World
         private const float DeckDepth = 1.4f;         // the thickness of the concrete deck under the road
         private const float BankLength = 9f;          // how far the bank slopes down into the river (along the road)
 
+        // Share of the river's water (along the road) that is kept as grassy land at the two ends of the bridge.
+        // 0.25 makes the water 25 % shorter than the bridge allows (players saw too much river).
+        private const float LandShare = 0.25f;
+
         // Widths (metres from the road centre)
         private const float RiverHalfWidth = 170f;    // water and banks reach this far to both sides
         private const float FootpathWidth = 0.9f;     // raised footpath on both edges of the deck
@@ -59,14 +63,18 @@ namespace InfiniteRoad.World
         private const int SlotBank = 3;
         private const int SlotWood = 4;
         private const int SlotStripes = 5;
-        private const int SlotCount = 6;
+        private const int SlotGrass = 6;   // the grassy land at the ends of the bridge
+        private const int SlotCount = 7;
 
         // Builds one bridge chunk.
         //   part       - start bank, open water or far bank
         //   riverName  - written on the board at the start of the bridge (e.g. "NARMADA RIVER")
+        //   bridgeChunks - how many chunks the whole bridge has (sets how much land is kept at each end)
         public static void Build(Transform parent, WorldTheme theme, float length, System.Random random, List<Mesh> ownedMeshes,
-            BridgePart part, string riverName)
+            BridgePart part, string riverName, int bridgeChunks = 4)
         {
+            float land = LandLength(length, bridgeChunks); // grassy land before the bank, on the first and last chunk
+
             // The road surface and its lane markings: exactly like a normal road
             HighwayBuilder.BuildRoadSurface(parent, theme, length, random, ownedMeshes);
 
@@ -75,7 +83,7 @@ namespace InfiniteRoad.World
 
             AddDeck(builder, length, deckHalf);
             AddRailings(builder, length, deckHalf);
-            AddRiver(builder, length, part);
+            AddRiver(builder, length, part, land);
             if (part == BridgePart.Middle)
             {
                 AddPiers(builder, length * 0.5f);
@@ -84,15 +92,17 @@ namespace InfiniteRoad.World
             else
             {
                 // An abutment (end wall) where the bridge meets the bank
-                float wallZ = part == BridgePart.Start ? 0.5f : length - 0.5f;
+                float wallZ = part == BridgePart.Start ? land + 0.5f : length - land - 0.5f;
                 const float deckBottom = -0.2f; // the underside of the road slab
                 builder.AddBox(new Vector3(0f, (RiverBedY + deckBottom) * 0.5f, wallZ), new Vector3(deckHalf * 2f, deckBottom - RiverBedY, 1f), SlotConcrete, 2f, true);
-                AddPiers(builder, part == BridgePart.Start ? length * 0.65f : length * 0.35f);
+                float waterFrom = land + BankLength; // where the water starts, counted from the chunk's land end
+                AddPiers(builder, part == BridgePart.Start ? (waterFrom + length) * 0.5f : (length - waterFrom) * 0.5f);
             }
 
             HighwayBuilder.CreateMeshObject("Bridge", parent, builder.Build("Bridge"),
                 new[] { theme.concrete, theme.plasticWhite, theme.water != null ? theme.water : theme.glass,
-                        theme.shoulder, theme.wood, theme.hazardStripes }, ownedMeshes, true);
+                        theme.shoulder, theme.wood, theme.hazardStripes,
+                        theme.grassVerge != null ? theme.grassVerge : theme.fieldGreen }, ownedMeshes, true);
 
             // The river's name on a board at the start of the bridge, on the left like Indian road signs
             if (part == BridgePart.Start && !string.IsNullOrEmpty(riverName))
@@ -145,18 +155,37 @@ namespace InfiniteRoad.World
             }
         }
 
-        // The water, and on the first and last chunk the sloping mud bank between the fields and the water
-        private static void AddRiver(MeshBuilder builder, float length, BridgePart part)
+        // How much grassy land (metres along the road) the first and last chunk keep before the bank:
+        // LandShare of the water the bridge would otherwise show, split between its two ends.
+        //   length       - one chunk's length
+        //   bridgeChunks - how many chunks the whole bridge has
+        private static float LandLength(float length, int bridgeChunks)
         {
-            // The water surface across the whole width
+            float fullWater = Mathf.Max(0f, bridgeChunks * length - 2f * BankLength); // water with no land kept
+            float land = fullWater * LandShare * 0.5f;
+            return Mathf.Clamp(land, 0f, length - BankLength - 2f); // always leave some water in the end chunks
+        }
+
+        // The water, and on the first and last chunk the grassy land and the sloping mud bank down to the water
+        //   land - metres of grassy land at the chunk's outer edge before the bank starts (first and last chunk)
+        private static void AddRiver(MeshBuilder builder, float length, BridgePart part, float land)
+        {
+            // The water surface across the whole width (under the land it is hidden)
             AddFlat(builder, -RiverHalfWidth, RiverHalfWidth, 0f, length, WaterY, SlotWater, 6f);
 
             if (part == BridgePart.Middle) return;
 
-            // The bank: from field level at the chunk's edge down below the water
             bool start = part == BridgePart.Start;
-            float topZ = start ? 0f : length;
-            float bottomZ = start ? BankLength : length - BankLength;
+            // The land: flat grass at field level from the chunk's outer edge
+            if (land > 0f)
+            {
+                float landFrom = start ? 0f : length - land;
+                AddFlat(builder, -RiverHalfWidth, RiverHalfWidth, landFrom, landFrom + land, FieldY, SlotGrass, 4f);
+            }
+
+            // The bank: from field level where the land ends down below the water
+            float topZ = start ? land : length - land;
+            float bottomZ = start ? land + BankLength : length - land - BankLength;
             Vector3 normal = new Vector3(0f, 1f, start ? 0.6f : -0.6f).normalized;
             builder.AddQuad(
                 new Vector3(-RiverHalfWidth, FieldY, topZ), new Vector3(RiverHalfWidth, FieldY, topZ),

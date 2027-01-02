@@ -134,7 +134,7 @@
    "food": "Dhokla and thepla",
    "dance": "Garba",
    "festival": "Navratri and the Uttarayan kite festival",
-   "fact": "Gir forest is the only place in the world where wild Asiatic lions live.",
+   "fact": "Gir forest and the land around it are the only place in the world where wild Asiatic lions live.",
    "word": "Aavjo",
    "wordMeaning": "Goodbye",
    "wordLanguage": "Gujarati",
@@ -615,7 +615,7 @@
     },
     {
      "name": "Rani Lakshmibai",
-     "fact": "The brave queen of Jhansi fought the British in 1857 on horseback, with her little son tied to her back."
+     "fact": "The brave queen of Jhansi fought the British in 1858 on horseback, with her little son tied to her back."
     },
     {
      "name": "Orchha",
@@ -702,7 +702,7 @@
    "highlights": [
     {
      "name": "Gateway of India",
-     "fact": "A grand stone arch by the sea, built to welcome King George V in 1911."
+     "fact": "A grand stone arch by the sea, built to remember King George V's arrival here in 1911."
     },
     {
      "name": "Vada Pav",
@@ -838,7 +838,7 @@
     },
     {
      "name": "Tadoba Tiger Reserve",
-     "fact": "Maharashtra's oldest and biggest tiger reserve is a short drive from Nagpur."
+     "fact": "Maharashtra's oldest and biggest tiger reserve is about 140 km from Nagpur."
     },
     {
      "name": "Saoji Food",
@@ -1070,7 +1070,7 @@
     },
     {
      "name": "Durga Puja",
-     "fact": "Kolkata's biggest festival, with thousands of colourful pandals. UNESCO calls it world heritage."
+     "fact": "Kolkata's biggest festival, with thousands of colourful pandals. UNESCO lists it as an Intangible Cultural Heritage of Humanity."
     },
     {
      "name": "Indian Museum",
@@ -1186,7 +1186,7 @@
     },
     {
      "name": "Vaishno Devi",
-     "fact": "Millions of pilgrims walk about 12 km up the hills near Katra to this cave shrine every year."
+     "fact": "Millions of pilgrims walk about 13 km up the hills near Katra to this cave shrine every year."
     },
     {
      "name": "Bahu Fort",
@@ -1252,7 +1252,7 @@
     },
     {
      "name": "Thiksey Monastery",
-     "fact": "A monastery on a hill, with a statue of the future Buddha as tall as a two-storey house."
+     "fact": "A monastery on a hill, with a statue of the future Buddha about 15 metres tall."
     },
     {
      "name": "Magnetic Hill",
@@ -2701,7 +2701,7 @@
    "id": "katra",
    "question": "From which town do pilgrims walk up to Vaishno Devi?",
    "answer": "From Katra.",
-   "fact": "Pilgrims walk about 12 km up the Trikuta hills to the cave shrine of Mata Vaishno Devi.",
+   "fact": "Pilgrims walk about 13 km up the Trikuta hills to the cave shrine of Mata Vaishno Devi.",
    "famous": "Vaishno Devi, Trikuta hills",
    "highlights": [
     {
@@ -2760,7 +2760,7 @@
    "question": "Which Ladakh town is remembered for the war of 1999?",
    "answer": "Kargil.",
    "fact": "Every year on 26 July, Kargil Vijay Diwas, India remembers its brave soldiers.",
-   "famous": "Kargil War Memorial, Suru valley",
+   "famous": "Suru valley, Kargil War Memorial at nearby Drass",
    "highlights": [
     {
      "name": "Suru Valley",
@@ -2768,7 +2768,7 @@
     },
     {
      "name": "Kargil War Memorial",
-     "fact": "Remembers the soldiers of the 1999 Kargil war. Vijay Diwas is on 26 July."
+     "fact": "At nearby Drass, it remembers the soldiers of the 1999 Kargil war. Vijay Diwas is on 26 July."
     },
     {
      "name": "Drass",
@@ -3136,7 +3136,7 @@
    "id": "warangal",
    "question": "Which city was the capital of the Kakatiya kings, near the Ramappa Temple?",
    "answer": "Warangal.",
-   "fact": "The Kakatiya kings ruled from here. Their stone gateway is on Telangana's state emblem.",
+   "fact": "The Kakatiya kings ruled from here. Their carved stone gateway, the Kakatiya Kala Thoranam, is a symbol of Telangana.",
    "famous": "Warangal Fort, Thousand Pillar Temple, Ramappa Temple",
    "highlights": [
     {
@@ -3576,6 +3576,11 @@
     "It begins at Amarkantak, high in the hills of Madhya Pradesh.",
     "Near Jabalpur it flows between shining white Marble Rocks at Bhedaghat.",
     "The Statue of Unity, the tallest statue in the world, stands beside it in Gujarat."
+   ],
+   "states": [
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Gujarat"
    ]
   },
   {
@@ -3585,6 +3590,11 @@
    "more": [
     "Its deep, twisting ravines were cut into the soft soil by the river over thousands of years.",
     "River dolphins and many birds live in the National Chambal Sanctuary along it."
+   ],
+   "states": [
+    "Madhya Pradesh",
+    "Rajasthan",
+    "Uttar Pradesh"
    ]
   },
   {
@@ -3608,7 +3618,12 @@
   {
    "key": "mahi",
    "name": "Mahi",
-   "fact": "A special river: it crosses the Tropic of Cancer twice on its way to the sea!"
+   "fact": "A special river: it crosses the Tropic of Cancer twice on its way to the sea!",
+   "states": [
+    "Madhya Pradesh",
+    "Rajasthan",
+    "Gujarat"
+   ]
   },
   {
    "key": "betwa",
@@ -3616,6 +3631,10 @@
    "fact": "The old palaces and temples of Orchha stand right on its banks.",
    "more": [
     "It joins the Yamuna in Uttar Pradesh after flowing through Bundelkhand."
+   ],
+   "states": [
+    "Madhya Pradesh",
+    "Uttar Pradesh"
    ]
   },
   {
@@ -3624,6 +3643,9 @@
    "fact": "Lucknow, the capital of Uttar Pradesh, is built on the banks of this river.",
    "more": [
     "It begins at a small lake near Pilibhit and later joins the Ganga."
+   ],
+   "states": [
+    "Uttar Pradesh"
    ]
   },
   {
@@ -3632,6 +3654,10 @@
    "fact": "It was once called the Sorrow of Bengal because of its floods. Dams now keep it calm.",
    "more": [
     "India's first big river valley project, the Damodar Valley Corporation, built dams on it."
+   ],
+   "states": [
+    "Jharkhand",
+    "West Bengal"
    ]
   },
   {
@@ -3639,13 +3665,20 @@
    "name": "Wainganga",
    "fact": "This river flows through the forests that inspired The Jungle Book, the story of Mowgli.",
    "more": [
-    "The Pench Tiger Reserve lies along this river."
+    "Its tributary, the Pench, gives the Pench Tiger Reserve its name."
+   ],
+   "states": [
+    "Madhya Pradesh",
+    "Maharashtra"
    ]
   },
   {
    "key": "tawa",
    "name": "Tawa",
-   "fact": "The longest river that flows into the Narmada. The Satpura hills rise around it."
+   "fact": "The longest river that flows into the Narmada. The Satpura hills rise around it.",
+   "states": [
+    "Madhya Pradesh"
+   ]
   },
   {
    "key": "musi",
@@ -3653,12 +3686,19 @@
    "fact": "This river flows through the middle of Hyderabad, close to the Charminar.",
    "more": [
     "The Musi starts in the Ananthagiri Hills near Vikarabad and joins the Krishna."
+   ],
+   "states": [
+    "Telangana"
    ]
   },
   {
    "key": "wardha",
    "name": "Wardha",
-   "fact": "It joins the Wainganga River, and together they form the Pranhita River."
+   "fact": "It joins the Wainganga River, and together they form the Pranhita River.",
+   "states": [
+    "Maharashtra",
+    "Madhya Pradesh"
+   ]
   },
   {
    "key": "bhima",
@@ -3666,6 +3706,11 @@
    "fact": "Pilgrims walk to the famous Vithoba temple at Pandharpur, on the bank of this river.",
    "more": [
     "It starts at Bhimashankar in the Sahyadri hills, home of the giant Indian squirrel."
+   ],
+   "states": [
+    "Maharashtra",
+    "Karnataka",
+    "Telangana"
    ]
   },
   {
@@ -3674,62 +3719,109 @@
    "fact": "It makes the wide Chitrakote Falls, sometimes called the Niagara of India.",
    "more": [
     "It flows through the Bastar forests of Chhattisgarh and joins the Godavari."
+   ],
+   "states": [
+    "Odisha",
+    "Chhattisgarh",
+    "Maharashtra",
+    "Telangana"
    ]
   },
   {
    "key": "kharun",
    "name": "Kharun",
-   "fact": "This river gives water to Raipur, the capital of Chhattisgarh."
+   "fact": "This river gives water to Raipur, the capital of Chhattisgarh.",
+   "states": [
+    "Chhattisgarh"
+   ]
   },
   {
    "key": "sindh",
    "name": "Sindh",
-   "fact": "A river of Madhya Pradesh that flows north and joins the Yamuna."
+   "fact": "A river of Madhya Pradesh that flows north and joins the Yamuna.",
+   "states": [
+    "Madhya Pradesh",
+    "Uttar Pradesh"
+   ]
   },
   {
    "key": "palar",
    "name": "Palar",
-   "fact": "It flows through Vellore in Tamil Nadu, home to a big old fort with a moat."
+   "fact": "It flows through Vellore in Tamil Nadu, home to a big old fort with a moat.",
+   "states": [
+    "Karnataka",
+    "Andhra Pradesh",
+    "Tamil Nadu"
+   ]
   },
   {
    "key": "penna",
    "name": "Penna",
-   "fact": "Also called the Pennar. It flows across Andhra Pradesh into the Bay of Bengal near Nellore."
+   "fact": "Also called the Pennar. It flows across Andhra Pradesh into the Bay of Bengal near Nellore.",
+   "states": [
+    "Karnataka",
+    "Andhra Pradesh"
+   ]
   },
   {
    "key": "barakar",
    "name": "Barakar",
-   "fact": "It joins the Damodar River. The Maithon Dam stands where the two meet."
+   "fact": "It joins the Damodar River. The Maithon Dam stands on it, a little above where the two meet.",
+   "states": [
+    "Jharkhand",
+    "West Bengal"
+   ]
   },
   {
    "key": "punpun",
    "name": "Punpun",
-   "fact": "A river of Bihar that joins the mighty Ganga near Patna."
+   "fact": "A river of Bihar that joins the mighty Ganga near Patna.",
+   "states": [
+    "Bihar",
+    "Jharkhand"
+   ]
   },
   {
    "key": "niranjana",
    "name": "Niranjana",
-   "fact": "The Buddha meditated near this river at Bodh Gaya, under the Bodhi tree."
+   "fact": "The Buddha meditated near this river at Bodh Gaya, under the Bodhi tree.",
+   "states": [
+    "Bihar",
+    "Jharkhand"
+   ]
   },
   {
    "key": "nag",
    "name": "Nag",
-   "fact": "Nagpur, the Orange City, is named after this little river!"
+   "fact": "Nagpur, the Orange City, is named after this little river!",
+   "states": [
+    "Maharashtra"
+   ]
   },
   {
    "key": "swarnamukhi",
    "name": "Swarnamukhi",
-   "fact": "The temple town of Srikalahasti stands on its bank. Its name means 'golden face'."
+   "fact": "The temple town of Srikalahasti stands on its bank. Its name means 'golden face'.",
+   "states": [
+    "Andhra Pradesh"
+   ]
   },
   {
    "key": "rushikulya",
    "name": "Rushikulya",
-   "fact": "Where it meets the sea, thousands of Olive Ridley sea turtles come to lay their eggs."
+   "fact": "Where it meets the sea, thousands of Olive Ridley sea turtles come to lay their eggs.",
+   "states": [
+    "Odisha"
+   ]
   },
   {
    "key": "kangsabati",
    "name": "Kangsabati",
-   "fact": "Also called the Kasai. It flows through the red soil country of West Bengal."
+   "fact": "Also called the Kasai. It flows through the red soil country of West Bengal.",
+   "states": [
+    "West Bengal",
+    "Jharkhand"
+   ]
   },
   {
    "key": "beas",
@@ -3763,7 +3855,7 @@
    "fact": "The Chenab Rail Bridge over this river is the highest railway bridge in the world.",
    "more": [
     "It is born where two rivers, the Chandra and the Bhaga, meet at Tandi in Lahaul.",
-    "It carries more water than any other river of Jammu and Kashmir."
+    "It flows from Himachal Pradesh through the Jammu region into Pakistan."
    ]
   },
   {
@@ -3781,6 +3873,10 @@
    "fact": "The Tawi flows through Jammu, the city of temples.",
    "more": [
     "It comes down from the mountains and joins the Chenab."
+   ],
+   "states": [
+    "Jammu and Kashmir",
+    "Himachal Pradesh"
    ]
   },
   {
@@ -3800,6 +3896,10 @@
    "more": [
     "Rafting on its fast, rocky water is a favourite adventure in Sikkim and Bengal.",
     "It starts near the Tso Lhamo lake, high in North Sikkim."
+   ],
+   "states": [
+    "Sikkim",
+    "West Bengal"
    ]
   },
   {
@@ -3811,9 +3911,7 @@
     "Kaziranga National Park, home of the one-horned rhino, lies on its southern bank.",
     "In the monsoon it can be many kilometres wide, like a moving sea!"
    ],
-   "aliases": [
-    "jamuna"
-   ]
+   "aliases": []
   },
   {
    "key": "barak",
@@ -3821,6 +3919,11 @@
    "fact": "The Barak comes from the hills of Manipur and flows past Silchar into Bangladesh.",
    "more": [
     "It is the second biggest river of the North-East, after the Brahmaputra."
+   ],
+   "states": [
+    "Manipur",
+    "Mizoram",
+    "Assam"
    ]
   },
   {
@@ -3830,6 +3933,10 @@
    "more": [
     "The Periyar Tiger Reserve, with elephants and tigers, is named after it.",
     "The Idukki Dam, built between two tall granite hills, holds back its water."
+   ],
+   "states": [
+    "Kerala",
+    "Tamil Nadu"
    ]
   },
   {
@@ -3843,6 +3950,12 @@
    ],
    "aliases": [
     "kaveripakkam"
+   ],
+   "states": [
+    "Karnataka",
+    "Tamil Nadu",
+    "Puducherry",
+    "Kerala"
    ]
   },
   {
@@ -3852,6 +3965,12 @@
    "more": [
     "It starts at Talakaveri, a holy spring in the Kodagu hills of Karnataka.",
     "The Grand Anicut, a dam built on it about 2,000 years ago, is still in use today!"
+   ],
+   "states": [
+    "Karnataka",
+    "Tamil Nadu",
+    "Puducherry",
+    "Kerala"
    ]
   },
   {
@@ -3860,6 +3979,10 @@
    "fact": "The Mandovi flows past Panaji, Goa's capital, into the Arabian Sea.",
    "more": [
     "Big river cruises with music and dance sail on it in the evening at Panaji."
+   ],
+   "states": [
+    "Goa",
+    "Karnataka"
    ]
   },
   {
@@ -3868,6 +3991,9 @@
    "fact": "Goa's biggest river. With the Mandovi it makes Goa's capital an island.",
    "more": [
     "Iron ore from Goa's mines was carried on barges down this river to the port."
+   ],
+   "states": [
+    "Goa"
    ]
   },
   {
@@ -3876,6 +4002,9 @@
    "fact": "The Netravati meets the Arabian Sea at Mangaluru.",
    "more": [
     "Its name means 'river of the eyes'. It begins in the Western Ghats of Karnataka."
+   ],
+   "states": [
+    "Karnataka"
    ]
   },
   {
@@ -3887,6 +4016,9 @@
    ],
    "aliases": [
     "koshi"
+   ],
+   "states": [
+    "Bihar"
    ]
   },
   {
@@ -3903,6 +4035,11 @@
    "fact": "Its name means 'streak of gold': people once found gold dust in its sand.",
    "more": [
     "It flows past Ranchi and Jamshedpur and reaches the sea in Odisha."
+   ],
+   "states": [
+    "Jharkhand",
+    "West Bengal",
+    "Odisha"
    ]
   },
   {
@@ -3911,6 +4048,9 @@
    "fact": "A branch of the Ganga. Kolkata's famous Howrah Bridge crosses it.",
    "more": [
     "Ships sail up it from the sea to the port of Kolkata."
+   ],
+   "states": [
+    "West Bengal"
    ]
   },
   {
@@ -3919,12 +4059,19 @@
    "fact": "The Vaigai flows through Madurai, the temple city.",
    "more": [
     "Madurai's great Meenakshi temple stands close to its bank."
+   ],
+   "states": [
+    "Tamil Nadu"
    ]
   },
   {
    "key": "mahananda",
    "name": "Mahananda",
-   "fact": "The Mahananda comes down from the Darjeeling hills and flows past Siliguri."
+   "fact": "The Mahananda comes down from the Darjeeling hills and flows past Siliguri.",
+   "states": [
+    "West Bengal",
+    "Bihar"
+   ]
   },
   {
    "key": "thamirabarani",
@@ -3936,6 +4083,9 @@
    "aliases": [
     "thamirabharani",
     "tamirabarani"
+   ],
+   "states": [
+    "Tamil Nadu"
    ]
   },
   {
@@ -3959,6 +4109,11 @@
    "more": [
     "Surat, the city famous for diamonds and cloth, stands on its bank.",
     "It begins at Multai in the Satpura hills of Madhya Pradesh."
+   ],
+   "states": [
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Gujarat"
    ]
   },
   {
@@ -3969,6 +4124,10 @@
    "more": [
     "A long riverfront walkway runs along both its banks in Ahmedabad.",
     "It starts in the Aravalli hills of Rajasthan."
+   ],
+   "states": [
+    "Rajasthan",
+    "Gujarat"
    ]
   },
   {
@@ -3979,6 +4138,11 @@
    "more": [
     "It is made by two rivers, the Tunga and the Bhadra, that meet in Karnataka.",
     "People cross it at Hampi in round basket boats called coracles."
+   ],
+   "states": [
+    "Karnataka",
+    "Andhra Pradesh",
+    "Telangana"
    ]
   },
   {
@@ -3988,6 +4152,13 @@
    "aliases": [],
    "more": [
     "It begins at Amarkantak, close to where the Narmada starts."
+   ],
+   "states": [
+    "Madhya Pradesh",
+    "Chhattisgarh",
+    "Uttar Pradesh",
+    "Bihar",
+    "Jharkhand"
    ]
   },
   {
@@ -4009,6 +4180,9 @@
    "aliases": [],
    "more": [
     "The big Bisalpur Dam on it gives drinking water to Jaipur and Ajmer."
+   ],
+   "states": [
+    "Rajasthan"
    ]
   },
   {
@@ -4020,6 +4194,13 @@
    ],
    "more": [
     "It starts in the Shivalik hills of Himachal Pradesh and flows past Chandigarh's neighbour, Panchkula."
+   ],
+   "states": [
+    "Himachal Pradesh",
+    "Haryana",
+    "Punjab",
+    "Rajasthan",
+    "Chandigarh"
    ]
   },
   {
@@ -4027,14 +4208,21 @@
    "name": "Hindon",
    "fact": "A river of western Uttar Pradesh that flows past Ghaziabad and joins the Yamuna.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Uttar Pradesh",
+    "Delhi"
+   ]
   },
   {
    "key": "uhl",
    "name": "Uhl",
    "fact": "Its water runs one of India's first big hydroelectric plants, at Shanan near Jogindernagar, built about 90 years ago.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Himachal Pradesh"
+   ]
   },
   {
    "key": "bhaga",
@@ -4043,6 +4231,9 @@
    "aliases": [],
    "more": [
     "Keylong, the main town of Lahaul, stands above its valley."
+   ],
+   "states": [
+    "Himachal Pradesh"
    ]
   },
   {
@@ -4052,6 +4243,9 @@
    "aliases": [],
    "more": [
     "It joins the Bhaga at Tandi to make the Chenab."
+   ],
+   "states": [
+    "Himachal Pradesh"
    ]
   },
   {
@@ -4059,28 +4253,42 @@
    "name": "Dras",
    "fact": "It flows past Dras, one of the coldest places in India where people live.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Ladakh"
+   ]
   },
   {
    "key": "rangit",
    "name": "Rangit",
    "fact": "It joins the Teesta in Sikkim, where you can see the waters of two colours meet.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Sikkim",
+    "West Bengal"
+   ]
   },
   {
    "key": "torsa",
    "name": "Torsa",
    "fact": "It flows past Jaldapara National Park in North Bengal, home of one-horned rhinos.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "West Bengal"
+   ]
   },
   {
    "key": "sankosh",
    "name": "Sankosh",
    "fact": "It comes down from Bhutan and makes part of the border between Assam and West Bengal.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "West Bengal",
+    "Assam"
+   ]
   },
   {
    "key": "umngot",
@@ -4089,6 +4297,9 @@
    "aliases": [],
    "more": [
     "It flows from Meghalaya into Bangladesh."
+   ],
+   "states": [
+    "Meghalaya"
    ]
   },
   {
@@ -4096,7 +4307,10 @@
    "name": "Myntdu",
    "fact": "It flows past Jowai in the Jaintia Hills of Meghalaya.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Meghalaya"
+   ]
   },
   {
    "key": "kameng",
@@ -4105,6 +4319,10 @@
    "aliases": [],
    "more": [
     "In Assam it is called the Jia Bharali, and it is famous for river rafting and fishing."
+   ],
+   "states": [
+    "Arunachal Pradesh",
+    "Assam"
    ]
   },
   {
@@ -4112,70 +4330,104 @@
    "name": "Subansiri",
    "fact": "The biggest river that flows into the Brahmaputra. Long ago people collected gold dust from its sand!",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Arunachal Pradesh",
+    "Assam"
+   ]
   },
   {
    "key": "imphal",
    "name": "Imphal",
    "fact": "It flows through Imphal, the capital of Manipur, and on south into Myanmar.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Manipur"
+   ]
   },
   {
    "key": "tlawng",
    "name": "Tlawng",
    "fact": "Also called the Dhaleswari. It is one of the longest rivers in Mizoram.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Mizoram",
+    "Assam"
+   ]
   },
   {
    "key": "manu",
    "name": "Manu",
    "fact": "One of the longest rivers of Tripura. It flows north into Bangladesh.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Tripura"
+   ]
   },
   {
    "key": "haora",
    "name": "Haora",
    "fact": "Agartala, the capital of Tripura, stands on its bank.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Tripura"
+   ]
   },
   {
    "key": "dhansiri",
    "name": "Dhansiri",
    "fact": "It flows past Dimapur in Nagaland and joins the Brahmaputra in Assam.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Assam",
+    "Nagaland"
+   ]
   },
   {
    "key": "dihing",
    "name": "Burhi Dihing",
    "fact": "Its valley in upper Assam is full of tea gardens, oil wells and rainforest.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Assam",
+    "Arunachal Pradesh"
+   ]
   },
   {
    "key": "kolong",
    "name": "Kolong",
    "fact": "A branch of the Brahmaputra that flows past the town of Nagaon in Assam.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Assam"
+   ]
   },
   {
    "key": "balasan",
    "name": "Balasan",
    "fact": "It rushes down from the Darjeeling hills through green tea gardens.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "West Bengal"
+   ]
   },
   {
    "key": "mithi",
    "name": "Mithi",
    "fact": "A small river that flows right through Mumbai, past the airport, to the sea at Mahim.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Maharashtra"
+   ]
   },
   {
    "key": "vishwamitri",
@@ -4184,70 +4436,109 @@
    "aliases": [
     "vishwamitry"
    ],
-   "more": []
+   "more": [],
+   "states": [
+    "Gujarat"
+   ]
   },
   {
    "key": "kharkai",
    "name": "Kharkai",
    "fact": "It joins the Subarnarekha at Jamshedpur, India's first planned steel city.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Jharkhand",
+    "Odisha"
+   ]
   },
   {
    "key": "phalgu",
    "name": "Phalgu",
    "fact": "The holy river of Gaya. For most of the year it looks like a wide bed of sand, with water flowing under it.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Bihar"
+   ]
   },
   {
    "key": "bharathapuzha",
    "name": "Bharathapuzha",
    "fact": "Also called the Nila. It is Kerala's second-longest river, and many poets wrote about it.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Kerala",
+    "Tamil Nadu"
+   ]
   },
   {
    "key": "kollidam",
    "name": "Kollidam",
    "fact": "A branch of the Kaveri. Together they make the temple island of Srirangam.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Tamil Nadu"
+   ]
   },
   {
    "key": "vennar",
    "name": "Vennar",
    "fact": "A branch of the Kaveri that waters the rice fields of the Thanjavur delta.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Tamil Nadu"
+   ]
   },
   {
    "key": "ponnaiyar",
    "name": "Ponnaiyar",
    "fact": "Also called the Thenpennai. It starts in Karnataka and reaches the sea near Cuddalore.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Karnataka",
+    "Tamil Nadu",
+    "Puducherry"
+   ]
   },
   {
    "key": "chitravati",
    "name": "Chitravati",
    "fact": "The town of Puttaparthi in Andhra Pradesh stands on its bank.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Andhra Pradesh",
+    "Karnataka"
+   ]
   },
   {
    "key": "vamsadhara",
    "name": "Vamsadhara",
    "fact": "It flows from the hills of Odisha into Andhra Pradesh and reaches the Bay of Bengal.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Odisha",
+    "Andhra Pradesh"
+   ]
   },
   {
    "key": "sabari",
    "name": "Sabari",
    "fact": "It flows through the forests of Odisha and Chhattisgarh and joins the Godavari.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Odisha",
+    "Chhattisgarh",
+    "Andhra Pradesh",
+    "Telangana"
+   ]
   },
   {
    "key": "penganga",
@@ -4256,42 +4547,64 @@
    "aliases": [
     "painganga"
    ],
-   "more": []
+   "more": [],
+   "states": [
+    "Maharashtra",
+    "Telangana"
+   ]
   },
   {
    "key": "ghataprabha",
    "name": "Ghataprabha",
    "fact": "Its water tumbles over the wide Gokak Falls in Karnataka.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Karnataka",
+    "Maharashtra"
+   ]
   },
   {
    "key": "savitri",
    "name": "Savitri",
    "fact": "It flows past Mahad, close to Raigad Fort, the capital of Chhatrapati Shivaji Maharaj.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Maharashtra"
+   ]
   },
   {
    "key": "terekhol",
    "name": "Terekhol",
    "fact": "It makes part of the border between Goa and Maharashtra. An old fort guards its mouth.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Goa",
+    "Maharashtra"
+   ]
   },
   {
    "key": "aghanashini",
    "name": "Aghanashini",
    "fact": "It flows freely from the Western Ghats to the sea, with no big dam on it.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Karnataka"
+   ]
   },
   {
    "key": "kanhan",
    "name": "Kanhan",
    "fact": "It gives drinking water to Nagpur and joins the Wainganga.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Maharashtra",
+    "Madhya Pradesh"
+   ]
   },
   {
    "key": "bhagirathi",
@@ -4321,28 +4634,43 @@
    "name": "Sahibi",
    "fact": "It flows from Rajasthan into Haryana and reaches Delhi as the Najafgarh drain.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Rajasthan",
+    "Haryana",
+    "Delhi"
+   ]
   },
   {
    "key": "markanda",
    "name": "Markanda",
    "fact": "It comes down from the Shivalik hills of Himachal Pradesh into Haryana.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Himachal Pradesh",
+    "Haryana"
+   ]
   },
   {
    "key": "ambika",
    "name": "Ambika",
    "fact": "It flows from the Saputara hills of Gujarat to the Arabian Sea.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Gujarat"
+   ]
   },
   {
    "key": "auranga",
    "name": "Auranga",
    "fact": "It flows past Valsad in south Gujarat into the Arabian Sea.",
    "aliases": [],
-   "more": []
+   "more": [],
+   "states": [
+    "Gujarat"
+   ]
   }
  ],
  "riverFallbacks": [

@@ -36,10 +36,11 @@ namespace InfiniteRoad.World
         }
 
         // Builds this chunk as part of a bridge over a river (no buildings, no obstacles)
-        public void BuildBridge(WorldTheme theme, float length, int seed, BridgePart part, string riverName)
+        //   bridgeChunks - how many chunks the whole bridge has (sets how much land is kept at each end)
+        public void BuildBridge(WorldTheme theme, float length, int seed, BridgePart part, string riverName, int bridgeChunks = 4)
         {
             Length = length;
-            BridgeBuilder.Build(transform, theme, length, new System.Random(seed), ownedMeshes, part, riverName);
+            BridgeBuilder.Build(transform, theme, length, new System.Random(seed), ownedMeshes, part, riverName, bridgeChunks);
         }
 
         // Sets up the chunk for scenery built by someone else (the road split): only its length is set,

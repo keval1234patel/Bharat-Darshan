@@ -54,6 +54,9 @@ namespace InfiniteRoad.Journey
         public string fact;       // one short, true fact
         public string[] aliases;  // other spellings of the key word, e.g. "ganga" for "ganges" (may be empty)
         public string[] more;     // more facts: each crossing of the same river shows the next one (may be empty)
+        public string[] states;   // the states it flows through (may be empty = anywhere). Another river with the
+                                  // same name elsewhere (the Gomti at Dwarka, the Kaveri in Gujarat) then gets its
+                                  // state's general river facts instead of this river's
     }
 
     // General facts about the rivers of one state, for its small rivers that have no fact of their own
@@ -190,7 +193,7 @@ namespace InfiniteRoad.Journey
             if (rivers == null) Load();
 
             List<string> choices = new List<string>();
-            RiverFact known = FindRiver(riverName);
+            RiverFact known = FindRiver(riverName, stateName);
             if (known != null)
             {
                 choices.Add(known.fact);
@@ -220,11 +223,15 @@ namespace InfiniteRoad.Journey
 
         // The river whose key word (or another spelling of it) is one of the words of the map name, or null.
         // Whole words only, so "Nag River" matches "nag" but "Nagara Halla River" does not.
-        private static RiverFact FindRiver(string riverName)
+        // A river with a states list is found only for a bridge in one of those states (when the state is known).
+        //   stateName - the state where the bridge is (may be empty)
+        private static RiverFact FindRiver(string riverName, string stateName)
         {
             string[] words = riverName.ToLowerInvariant().Split(' ', '-');
+            string state = string.IsNullOrEmpty(stateName) ? "" : stateName.Trim().ToLowerInvariant(); // lower-case, for comparing
             foreach (RiverFact river in rivers)
             {
+                if (!FlowsThrough(river, state)) continue; // a different river with the same name
                 if (System.Array.IndexOf(words, river.key) >= 0) return river;
                 if (river.aliases == null) continue;
                 foreach (string alias in river.aliases)
@@ -233,6 +240,19 @@ namespace InfiniteRoad.Journey
                 }
             }
             return null;
+        }
+
+        // True when the river may be the one at a bridge in this state: it has no states list, the state is
+        // unknown, or the state is in its list.
+        //   state - the bridge's state in lower case (may be empty)
+        private static bool FlowsThrough(RiverFact river, string state)
+        {
+            if (river.states == null || river.states.Length == 0 || state.Length == 0) return true;
+            foreach (string name in river.states)
+            {
+                if (!string.IsNullOrEmpty(name) && name.Trim().ToLowerInvariant() == state) return true;
+            }
+            return false;
         }
 
         // A hash of a text that is the same on every device and every run (string.GetHashCode is not)
